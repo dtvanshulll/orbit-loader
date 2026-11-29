@@ -76,6 +76,36 @@
     var breathe = options.breathe != null ? options.breathe : 0;
     var breatheMs = options.breatheMs != null ? options.breatheMs : 1600;
 
+    /** Live retune (OPTIMISATIONS.md #10): merge new options and restart the
+        loop in place — no destroy, no DOM rebuild, no lost position beyond
+        the lap itself. Returns false for changes it cannot apply (a new `d`
+        needs the playground's path resolution), so callers can fall back to
+        a rebuild. */
+    function update(next) {
+      next = next || {};
+      if (next.d !== undefined && next.d !== options.d) return false;
+      var wasRunning = !!animation;
+      stop();
+      if (next.segmentFraction != null) segmentFraction = next.segmentFraction;
+      if (next.durationMs != null) durationMs = next.durationMs;
+      if (next.direction !== undefined) reverse = next.direction === "reverse";
+      if (next.color !== undefined) {
+        color = next.color != null ? next.color : null;
+        pathEl.style.stroke = color != null ? color : "";
+      }
+      if (next.strokeWidth !== undefined) {
+        strokeWidth = next.strokeWidth != null ? next.strokeWidth : null;
+        pathEl.style.strokeWidth = strokeWidth != null ? strokeWidth : "";
+      }
+      if (next.steps !== undefined) steps = Math.max(0, Math.round(next.steps != null ? next.steps : 0));
+      if (next.breathe !== undefined) breathe = next.breathe != null ? next.breathe : 0;
+      if (next.breatheMs != null) breatheMs = next.breatheMs;
+      segment = total * segmentFraction;
+      pathEl.style.strokeDasharray = segment + " " + (total - segment);
+      if (wasRunning) beginAnimation();
+      return true;
+    }
+
     // Measured at creation: getTotalLength() is pure path-data geometry
     // (SVG2), so it works even inside a display:none subtree — no
     // layout dependency, no deferred-measure machinery needed.
@@ -168,6 +198,7 @@
       path: pathEl,
       start: start,
       stop: stop,
+      update: update,
       destroy: destroy,
       isRunning: function () { return !!animation; },
     };

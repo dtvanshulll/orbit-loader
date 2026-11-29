@@ -314,6 +314,22 @@
     // it did at page load. Dirty tracking rides along so Reset only
     // shows while there is something to restore.
     var redraw = function () {
+      // Live retune first (OPTIMISATIONS.md #10): a controller that exposes
+      // update() re-applies simple options in place — no destroy, no DOM
+      // rebuild, no lost animation position. It returns false for changes
+      // it cannot apply (a new `d`, a different variant), and any scene
+      // card or controller without update() falls through to the rebuild,
+      // which stays the guaranteed-correct path.
+      var live = false;
+      if (card.controller && typeof card.controller.update === "function" && !card.cfg.parts) {
+        try { live = card.controller.update(opts) === true; } catch (e) { live = false; }
+      }
+      if (live) {
+        if (card.snippet) card.snippet.textContent = PG.buildSnippet(card);
+        if (card.refreshCodePanel) card.refreshCodePanel();
+        if (card.updateDirty) card.updateDirty();
+        return;
+      }
       render(card);
       if (card.snippet) card.snippet.textContent = PG.buildSnippet(card);
       if (card.refreshCodePanel) card.refreshCodePanel();

@@ -114,6 +114,35 @@
     }
 
     var headRadius = options.headRadius != null ? options.headRadius : 3;
+
+    var color = options.color != null ? options.color : null;
+    var guideOpacity = options.guideOpacity != null ? options.guideOpacity : 0.3;
+
+    /** Live retune (OPTIMISATIONS.md #10): restyle in place — color,
+      strokeWidth and guideOpacity repaint without rebuilding; a `d` or
+      variant change returns false so the caller rebuilds. */
+    function update(next) {
+      next = next || {};
+      if (next.d !== undefined && next.d !== options.d) return false;
+      if (next.variant !== undefined && next.variant !== variant) return false;
+      if (next.color !== undefined) {
+        color = next.color != null ? next.color : null;
+        guide.style.stroke = color != null ? color : "";
+        pathEl.style.stroke = color != null ? color : "";
+        head.style.fill = color != null ? color : "";
+      }
+      if (next.strokeWidth != null) {
+        strokeWidth = next.strokeWidth;
+        guide.style.strokeWidth = strokeWidth;
+        pathEl.style.strokeWidth = strokeWidth;
+      }
+      if (next.guideOpacity !== undefined) {
+        guideOpacity = next.guideOpacity != null ? next.guideOpacity : 0.3;
+        guide.style.opacity = guideOpacity;
+      }
+      if (next.to != null) setProgress(next.to);
+      return true;
+    }
     var color = options.color != null ? options.color : null;
     var autoStart = options.autoStart !== false;
 
@@ -344,6 +373,7 @@
       path: pathEl,
       head: head,
       setProgress: setProgress,
+      update: update,
       done: done,
       start: start,
       stop: stop,
