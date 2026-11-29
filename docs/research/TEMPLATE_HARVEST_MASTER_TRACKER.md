@@ -181,3 +181,20 @@ applicants-by-country (Location Finder covers map+table), admissions-report
 (Report Page), reviews pages (Review Highlight), orders (Order History),
 revenue/dashboard/analytics (Chart Card), checkout (three checkout blocks),
 vehicle/room/listing details (Product Detail), services (Feature Grid).
+
+## Ideas pass over the component libraries — done
+
+Studied the component inventories of mantine (100+ core components), chakra-ui
+(~90), radix primitives (~40), headlessui (~25), primereact (~80), nuxt/ui
+(~90) and daisyui. Findings split into two standing docs:
+
+- docs/OPTIMISATIONS.md — runtime (shared rAF ticker, will-change hygiene,
+  coalesced pointer events, lazy playground render), interaction primitives
+  worth sharing (dismissable layer, roving tabindex, focus trap, positioner),
+  API (update() in place of remount), build (bundle-size gate), DX (daisyui's
+  agent-skill idea). Two deliberate non-goals recorded.
+- docs/BACKLOG.md — 15 high-value component candidates (tour, splitter,
+  floating panel, editable, tags input, knob, mention, scroll-top, meter
+  group, pick list, tree, cascader, split button, lightbox, data scroller),
+  8 block candidates from unmined pages, infrastructure and research next
+  steps.
