@@ -1,0 +1,4195 @@
+{
+  "cards": 264,
+  "styles": [
+    {
+      "name": "typewriter",
+      "group": "text",
+      "groupLabel": "Text & Typography",
+      "file": "src/styles/typewriter-loader.js",
+      "lines": 254,
+      "global": "TypewriterLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 7,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "countup",
+      "group": "text",
+      "groupLabel": "Text & Typography",
+      "file": "src/styles/countup-loader.js",
+      "lines": 187,
+      "global": "CountUpLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 10,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": false,
+      "cards": 3,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "shuffle",
+      "group": "text",
+      "groupLabel": "Text & Typography",
+      "file": "src/styles/shuffle-loader.js",
+      "lines": 181,
+      "global": "ShuffleLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": false,
+      "cards": 2,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "textrotate",
+      "group": "text",
+      "groupLabel": "Text & Typography",
+      "file": "src/styles/textrotate-loader.js",
+      "lines": 159,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 7,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "textmask",
+      "group": "text",
+      "groupLabel": "Text & Typography",
+      "file": "src/styles/textmask-loader.js",
+      "lines": 75,
+      "global": "TextMaskLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "wordmorph",
+      "group": "text",
+      "groupLabel": "Text & Typography",
+      "file": "src/styles/wordmorph-loader.js",
+      "lines": 113,
+      "global": "WordMorphLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "charflip",
+      "group": "text",
+      "groupLabel": "Text & Typography",
+      "file": "src/styles/charflip-loader.js",
+      "lines": 121,
+      "global": "CharFlipLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "letterstagger",
+      "group": "text",
+      "groupLabel": "Text & Typography",
+      "file": "src/styles/letterstagger-loader.js",
+      "lines": 99,
+      "global": "LetterStaggerLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 6,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "highlight",
+      "group": "text",
+      "groupLabel": "Text & Typography",
+      "file": "src/styles/highlight-loader.js",
+      "lines": 232,
+      "global": "HighlightLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": true,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "quotefade",
+      "group": "text",
+      "groupLabel": "Text & Typography",
+      "file": "src/styles/quotefade-loader.js",
+      "lines": 153,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "linkunderline",
+      "group": "text",
+      "groupLabel": "Text & Typography",
+      "file": "src/styles/linkunderline-loader.js",
+      "lines": 53,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 3,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "charcounter",
+      "group": "text",
+      "groupLabel": "Text & Typography",
+      "file": "src/styles/charcounter-loader.js",
+      "lines": 78,
+      "global": "CharCounterLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 3,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "button",
+      "group": "buttons",
+      "groupLabel": "Buttons & Actions",
+      "file": "src/styles/button-loader.js",
+      "lines": 400,
+      "global": "ButtonLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 7,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 10,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "like",
+      "group": "buttons",
+      "groupLabel": "Buttons & Actions",
+      "file": "src/styles/like-loader.js",
+      "lines": 269,
+      "global": "LikeLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 9,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": true,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "bookmark",
+      "group": "buttons",
+      "groupLabel": "Buttons & Actions",
+      "file": "src/styles/bookmark-loader.js",
+      "lines": 111,
+      "global": "BookmarkLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "copybutton",
+      "group": "buttons",
+      "groupLabel": "Buttons & Actions",
+      "file": "src/styles/copybutton-loader.js",
+      "lines": 123,
+      "global": "CopyButtonLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "iconbutton",
+      "group": "buttons",
+      "groupLabel": "Buttons & Actions",
+      "file": "src/styles/iconbutton-loader.js",
+      "lines": 89,
+      "global": "IconButtonLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "ripplebutton",
+      "group": "buttons",
+      "groupLabel": "Buttons & Actions",
+      "file": "src/styles/ripplebutton-loader.js",
+      "lines": 89,
+      "global": "RippleButtonLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 3,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "voting",
+      "group": "buttons",
+      "groupLabel": "Buttons & Actions",
+      "file": "src/styles/voting-loader.js",
+      "lines": 106,
+      "global": "VotingLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 3,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "magnetic",
+      "group": "buttons",
+      "groupLabel": "Buttons & Actions",
+      "file": "src/styles/magnetic-loader.js",
+      "lines": 126,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 6,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "fab",
+      "group": "buttons",
+      "groupLabel": "Buttons & Actions",
+      "file": "src/styles/fab-loader.js",
+      "lines": 136,
+      "global": "FabLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 3,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "sharebar",
+      "group": "buttons",
+      "groupLabel": "Buttons & Actions",
+      "file": "src/styles/sharebar-loader.js",
+      "lines": 101,
+      "global": "ShareBarLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 3,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "liquidhover",
+      "group": "buttons",
+      "groupLabel": "Buttons & Actions",
+      "file": "src/styles/liquidhover-loader.js",
+      "lines": 106,
+      "global": "LiquidHoverLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "input",
+      "group": "forms",
+      "groupLabel": "Inputs & Fields",
+      "file": "src/styles/input-loader.js",
+      "lines": 329,
+      "global": "InputLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 8,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 14,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "search",
+      "group": "forms",
+      "groupLabel": "Inputs & Fields",
+      "file": "src/styles/search-loader.js",
+      "lines": 271,
+      "global": "SearchLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 8,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 3,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "combobox",
+      "group": "forms",
+      "groupLabel": "Inputs & Fields",
+      "file": "src/styles/combobox-loader.js",
+      "lines": 276,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 8,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "otp",
+      "group": "forms",
+      "groupLabel": "Inputs & Fields",
+      "file": "src/styles/otp-loader.js",
+      "lines": 375,
+      "global": "OtpLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 10,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": true,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "taginput",
+      "group": "forms",
+      "groupLabel": "Inputs & Fields",
+      "file": "src/styles/taginput-loader.js",
+      "lines": 124,
+      "global": "TagInputLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "maskinput",
+      "group": "forms",
+      "groupLabel": "Inputs & Fields",
+      "file": "src/styles/maskinput-loader.js",
+      "lines": 92,
+      "global": "MaskInputLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 3,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "stepperinput",
+      "group": "forms",
+      "groupLabel": "Inputs & Fields",
+      "file": "src/styles/stepperinput-loader.js",
+      "lines": 125,
+      "global": "StepperInputLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 6,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "subscribe",
+      "group": "forms",
+      "groupLabel": "Inputs & Fields",
+      "file": "src/styles/subscribe-loader.js",
+      "lines": 139,
+      "global": "SubscribeLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "dropzone",
+      "group": "forms",
+      "groupLabel": "Inputs & Fields",
+      "file": "src/styles/dropzone-loader.js",
+      "lines": 98,
+      "global": "DropzoneLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "attachment",
+      "group": "forms",
+      "groupLabel": "Inputs & Fields",
+      "file": "src/styles/attachment-loader.js",
+      "lines": 109,
+      "global": "AttachmentLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "creditcard",
+      "group": "forms",
+      "groupLabel": "Inputs & Fields",
+      "file": "src/styles/creditcard-loader.js",
+      "lines": 100,
+      "global": "CreditCardLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "kbd",
+      "group": "forms",
+      "groupLabel": "Inputs & Fields",
+      "file": "src/styles/kbd-loader.js",
+      "lines": 248,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 8,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "checkbox",
+      "group": "controls",
+      "groupLabel": "Selection & Controls",
+      "file": "src/styles/checkbox-loader.js",
+      "lines": 195,
+      "global": "CheckboxLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 7,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "radio",
+      "group": "controls",
+      "groupLabel": "Selection & Controls",
+      "file": "src/styles/radio-loader.js",
+      "lines": 249,
+      "global": "RadioLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 6,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "slider",
+      "group": "controls",
+      "groupLabel": "Selection & Controls",
+      "file": "src/styles/slider-loader.js",
+      "lines": 273,
+      "global": "SliderLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 9,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "functional"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "switch",
+      "group": "controls",
+      "groupLabel": "Selection & Controls",
+      "file": "src/styles/switch-loader.js",
+      "lines": 197,
+      "global": "SwitchLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 7,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "rating",
+      "group": "controls",
+      "groupLabel": "Selection & Controls",
+      "file": "src/styles/rating-loader.js",
+      "lines": 207,
+      "global": "RatingLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 9,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "swatch",
+      "group": "controls",
+      "groupLabel": "Selection & Controls",
+      "file": "src/styles/swatch-loader.js",
+      "lines": 103,
+      "global": "SwatchLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "chip",
+      "group": "controls",
+      "groupLabel": "Selection & Controls",
+      "file": "src/styles/chip-loader.js",
+      "lines": 105,
+      "global": "ChipLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 6,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "segment",
+      "group": "controls",
+      "groupLabel": "Selection & Controls",
+      "file": "src/styles/segment-loader.js",
+      "lines": 235,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 7,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": true,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "stepper",
+      "group": "controls",
+      "groupLabel": "Selection & Controls",
+      "file": "src/styles/stepper-loader.js",
+      "lines": 401,
+      "global": "StepperLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 9,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "functional"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "gooeymorph",
+      "group": "controls",
+      "groupLabel": "Selection & Controls",
+      "file": "src/styles/gooeymorph-loader.js",
+      "lines": 110,
+      "global": "GooeyMorphLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "tab",
+      "group": "nav",
+      "groupLabel": "Navigation",
+      "file": "src/styles/tab-loader.js",
+      "lines": 273,
+      "global": "TabLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 10,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 3,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": true,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "tabbar",
+      "group": "nav",
+      "groupLabel": "Navigation",
+      "file": "src/styles/tabbar-loader.js",
+      "lines": 123,
+      "global": "TabBarLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "menubar",
+      "group": "nav",
+      "groupLabel": "Navigation",
+      "file": "src/styles/menubar-loader.js",
+      "lines": 164,
+      "global": "MenuBarLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 2,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "breadcrumb",
+      "group": "nav",
+      "groupLabel": "Navigation",
+      "file": "src/styles/breadcrumb-loader.js",
+      "lines": 117,
+      "global": "BreadcrumbLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 3,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": true,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "pagination",
+      "group": "nav",
+      "groupLabel": "Navigation",
+      "file": "src/styles/pagination-loader.js",
+      "lines": 258,
+      "global": "PaginationLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 8,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "scrolltop",
+      "group": "nav",
+      "groupLabel": "Navigation",
+      "file": "src/styles/scrolltop-loader.js",
+      "lines": 111,
+      "global": "ScrollTopLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "scrollprogress",
+      "group": "nav",
+      "groupLabel": "Navigation",
+      "file": "src/styles/scrollprogress-loader.js",
+      "lines": 145,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 6,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "functional"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "themeswitch",
+      "group": "nav",
+      "groupLabel": "Navigation",
+      "file": "src/styles/themeswitch-loader.js",
+      "lines": 131,
+      "global": "ThemeSwitchLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "stickyheader",
+      "group": "nav",
+      "groupLabel": "Navigation",
+      "file": "src/styles/stickyheader-loader.js",
+      "lines": 76,
+      "global": "StickyHeaderLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 2,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "scrollshadow",
+      "group": "nav",
+      "groupLabel": "Navigation",
+      "file": "src/styles/scrollshadow-loader.js",
+      "lines": 80,
+      "global": "ScrollShadowLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 2,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "toast",
+      "group": "feedback",
+      "groupLabel": "Feedback & Status",
+      "file": "src/styles/toast-loader.js",
+      "lines": 330,
+      "global": "ToastLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 10,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 6,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "toaststack",
+      "group": "feedback",
+      "groupLabel": "Feedback & Status",
+      "file": "src/styles/toaststack-loader.js",
+      "lines": 125,
+      "global": "ToastStackLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 3,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "progress",
+      "group": "feedback",
+      "groupLabel": "Feedback & Status",
+      "file": "src/styles/progress-loader.js",
+      "lines": 360,
+      "global": "ProgressLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 7,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 24,
+      "motions": [
+        "functional"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "progressring",
+      "group": "feedback",
+      "groupLabel": "Feedback & Status",
+      "file": "src/styles/progressring-loader.js",
+      "lines": 132,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 8,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "progresspills",
+      "group": "feedback",
+      "groupLabel": "Feedback & Status",
+      "file": "src/styles/progresspills-loader.js",
+      "lines": 97,
+      "global": "ProgressPillsLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "meter",
+      "group": "feedback",
+      "groupLabel": "Feedback & Status",
+      "file": "src/styles/meter-loader.js",
+      "lines": 109,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 6,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "notificationbadge",
+      "group": "feedback",
+      "groupLabel": "Feedback & Status",
+      "file": "src/styles/notificationbadge-loader.js",
+      "lines": 94,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "statusdot",
+      "group": "feedback",
+      "groupLabel": "Feedback & Status",
+      "file": "src/styles/statusdot-loader.js",
+      "lines": 76,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "countdown",
+      "group": "feedback",
+      "groupLabel": "Feedback & Status",
+      "file": "src/styles/countdown-loader.js",
+      "lines": 114,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "functional"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "alert",
+      "group": "feedback",
+      "groupLabel": "Feedback & Status",
+      "file": "src/styles/alert-loader.js",
+      "lines": 104,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "banner",
+      "group": "feedback",
+      "groupLabel": "Feedback & Status",
+      "file": "src/styles/banner-loader.js",
+      "lines": 298,
+      "global": "BannerLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 8,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "ticker",
+      "group": "feedback",
+      "groupLabel": "Feedback & Status",
+      "file": "src/styles/ticker-loader.js",
+      "lines": 98,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "functional"
+      ],
+      "docs": {
+        "styles": true,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "sparkline",
+      "group": "feedback",
+      "groupLabel": "Feedback & Status",
+      "file": "src/styles/sparkline-loader.js",
+      "lines": 111,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 7,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "shake",
+      "group": "feedback",
+      "groupLabel": "Feedback & Status",
+      "file": "src/styles/shake-loader.js",
+      "lines": 130,
+      "global": "ShakeLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": false,
+      "cards": 2,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": true,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "modal",
+      "group": "overlays",
+      "groupLabel": "Overlays",
+      "file": "src/styles/modal-loader.js",
+      "lines": 266,
+      "global": "ModalLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 8,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "drawer",
+      "group": "overlays",
+      "groupLabel": "Overlays",
+      "file": "src/styles/drawer-loader.js",
+      "lines": 270,
+      "global": "DrawerLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 9,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 2,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "tooltip",
+      "group": "overlays",
+      "groupLabel": "Overlays",
+      "file": "src/styles/tooltip-loader.js",
+      "lines": 293,
+      "global": "TooltipLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 8,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "toggletip",
+      "group": "overlays",
+      "groupLabel": "Overlays",
+      "file": "src/styles/toggletip-loader.js",
+      "lines": 129,
+      "global": "ToggletipLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "popover",
+      "group": "overlays",
+      "groupLabel": "Overlays",
+      "file": "src/styles/popover-loader.js",
+      "lines": 108,
+      "global": "PopoverLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "contextmenu",
+      "group": "overlays",
+      "groupLabel": "Overlays",
+      "file": "src/styles/contextmenu-loader.js",
+      "lines": 205,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 6,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "dropdown",
+      "group": "overlays",
+      "groupLabel": "Overlays",
+      "file": "src/styles/dropdown-loader.js",
+      "lines": 366,
+      "global": "DropdownLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 6,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 3,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "command",
+      "group": "overlays",
+      "groupLabel": "Overlays",
+      "file": "src/styles/command-loader.js",
+      "lines": 397,
+      "global": "CommandLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 10,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "coachmark",
+      "group": "overlays",
+      "groupLabel": "Overlays",
+      "file": "src/styles/coachmark-loader.js",
+      "lines": 161,
+      "global": "CoachmarkLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "cookiebar",
+      "group": "overlays",
+      "groupLabel": "Overlays",
+      "file": "src/styles/cookiebar-loader.js",
+      "lines": 89,
+      "global": "CookieBarLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "accordion",
+      "group": "cards",
+      "groupLabel": "Cards & Containers",
+      "file": "src/styles/accordion-loader.js",
+      "lines": 240,
+      "global": "AccordionLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 7,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 3,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "split",
+      "group": "cards",
+      "groupLabel": "Cards & Containers",
+      "file": "src/styles/split-loader.js",
+      "lines": 166,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 7,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "functional"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "dock",
+      "group": "cards",
+      "groupLabel": "Cards & Containers",
+      "file": "src/styles/dock-loader.js",
+      "lines": 138,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 6,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "emptystate",
+      "group": "cards",
+      "groupLabel": "Cards & Containers",
+      "file": "src/styles/emptystate-loader.js",
+      "lines": 102,
+      "global": "EmptyStateLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 6,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "cellglide",
+      "group": "cards",
+      "groupLabel": "Cards & Containers",
+      "file": "src/styles/cellglide-loader.js",
+      "lines": 122,
+      "global": "CellGlideLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "elasticstack",
+      "group": "cards",
+      "groupLabel": "Cards & Containers",
+      "file": "src/styles/elasticstack-loader.js",
+      "lines": 102,
+      "global": "ElasticStackLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "lift",
+      "group": "cards",
+      "groupLabel": "Cards & Containers",
+      "file": "src/styles/lift-loader.js",
+      "lines": 79,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": true,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "shimmer",
+      "group": "cards",
+      "groupLabel": "Cards & Containers",
+      "file": "src/styles/shimmer-loader.js",
+      "lines": 155,
+      "global": "ShimmerLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 8,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 2,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": true,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "cornerbrackets",
+      "group": "cards",
+      "groupLabel": "Cards & Containers",
+      "file": "src/styles/cornerbrackets-loader.js",
+      "lines": 66,
+      "global": "CornerBracketsLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "blurup",
+      "group": "cards",
+      "groupLabel": "Cards & Containers",
+      "file": "src/styles/blurup-loader.js",
+      "lines": 90,
+      "global": "BlurUpLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "swipe",
+      "group": "cards",
+      "groupLabel": "Cards & Containers",
+      "file": "src/styles/swipe-loader.js",
+      "lines": 110,
+      "global": "SwipeLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "flip",
+      "group": "cards",
+      "groupLabel": "Cards & Containers",
+      "file": "src/styles/flip-loader.js",
+      "lines": 167,
+      "global": "FlipLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 10,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "speeddial",
+      "group": "cards",
+      "groupLabel": "Cards & Containers",
+      "file": "src/styles/speeddial-loader.js",
+      "lines": 307,
+      "global": "SpeedDialLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 9,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "static"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "sharedtooltip",
+      "group": "cards",
+      "groupLabel": "Cards & Containers",
+      "file": "src/styles/sharedtooltip-loader.js",
+      "lines": 94,
+      "global": "SharedTooltipLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 2,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "chat",
+      "group": "cards",
+      "groupLabel": "Cards & Containers",
+      "file": "src/styles/chat-loader.js",
+      "lines": 141,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 10,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": true,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "thread",
+      "group": "cards",
+      "groupLabel": "Cards & Containers",
+      "file": "src/styles/thread-loader.js",
+      "lines": 174,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 6,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "functional"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "tilt",
+      "group": "media",
+      "groupLabel": "Media & Galleries",
+      "file": "src/styles/tilt-loader.js",
+      "lines": 131,
+      "global": "TiltLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 6,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "avatar",
+      "group": "media",
+      "groupLabel": "Media & Galleries",
+      "file": "src/styles/avatar-loader.js",
+      "lines": 274,
+      "global": "AvatarLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 8,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 2,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": true,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "zoom",
+      "group": "media",
+      "groupLabel": "Media & Galleries",
+      "file": "src/styles/zoom-loader.js",
+      "lines": 329,
+      "global": "ZoomLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 8,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "carousel",
+      "group": "media",
+      "groupLabel": "Media & Galleries",
+      "file": "src/styles/carousel-loader.js",
+      "lines": 387,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 13,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "coverflow",
+      "group": "media",
+      "groupLabel": "Media & Galleries",
+      "file": "src/styles/coverflow-loader.js",
+      "lines": 162,
+      "global": "CoverflowLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 7,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "hoverpreview",
+      "group": "media",
+      "groupLabel": "Media & Galleries",
+      "file": "src/styles/hoverpreview-loader.js",
+      "lines": 100,
+      "global": "HoverPreviewLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 3,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "cursorcard",
+      "group": "media",
+      "groupLabel": "Media & Galleries",
+      "file": "src/styles/cursorcard-loader.js",
+      "lines": 109,
+      "global": "CursorCardLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "deckfan",
+      "group": "media",
+      "groupLabel": "Media & Galleries",
+      "file": "src/styles/deckfan-loader.js",
+      "lines": 106,
+      "global": "DeckFanLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "glowfollow",
+      "group": "media",
+      "groupLabel": "Media & Galleries",
+      "file": "src/styles/glowfollow-loader.js",
+      "lines": 70,
+      "global": "GlowFollowLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 3,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "cursortrail",
+      "group": "media",
+      "groupLabel": "Media & Galleries",
+      "file": "src/styles/cursortrail-loader.js",
+      "lines": 121,
+      "global": "CursorTrailLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "functional"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "reveal",
+      "group": "media",
+      "groupLabel": "Media & Galleries",
+      "file": "src/styles/reveal-loader.js",
+      "lines": 157,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 9,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "pixeldissolve",
+      "group": "media",
+      "groupLabel": "Media & Galleries",
+      "file": "src/styles/pixeldissolve-loader.js",
+      "lines": 130,
+      "global": "PixelDissolveLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 6,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "timeline",
+      "group": "data",
+      "groupLabel": "Data & Lists",
+      "file": "src/styles/timeline-loader.js",
+      "lines": 353,
+      "global": "TimelineLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 9,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "functional"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "sortheader",
+      "group": "data",
+      "groupLabel": "Data & Lists",
+      "file": "src/styles/sortheader-loader.js",
+      "lines": 105,
+      "global": "SortHeaderLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 3,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "sortable",
+      "group": "data",
+      "groupLabel": "Data & Lists",
+      "file": "src/styles/sortable-loader.js",
+      "lines": 143,
+      "global": "SortableLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 3,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "treeview",
+      "group": "data",
+      "groupLabel": "Data & Lists",
+      "file": "src/styles/treeview-loader.js",
+      "lines": 161,
+      "global": "TreeViewLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 3,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "actionlist",
+      "group": "data",
+      "groupLabel": "Data & Lists",
+      "file": "src/styles/actionlist-loader.js",
+      "lines": 117,
+      "global": "ActionListLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "actionbar",
+      "group": "data",
+      "groupLabel": "Data & Lists",
+      "file": "src/styles/actionbar-loader.js",
+      "lines": 92,
+      "global": "ActionBarLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 3,
+      "reducedMotion": false,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "micro"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "beams",
+      "group": "data",
+      "groupLabel": "Data & Lists",
+      "file": "src/styles/beams-loader.js",
+      "lines": 226,
+      "global": null,
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 9,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "compare",
+      "group": "data",
+      "groupLabel": "Data & Lists",
+      "file": "src/styles/compare-loader.js",
+      "lines": 244,
+      "global": "CompareLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "static"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "orbit",
+      "group": "loaders",
+      "groupLabel": "Loaders",
+      "file": "src/styles/orbit-loader.js",
+      "lines": 280,
+      "global": "OrbitLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 16,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 17,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": true,
+        "ui": false,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "dot",
+      "group": "loaders",
+      "groupLabel": "Loaders",
+      "file": "src/styles/dot-loader.js",
+      "lines": 373,
+      "global": "DotLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 12,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 7,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": true,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "ripple",
+      "group": "loaders",
+      "groupLabel": "Loaders",
+      "file": "src/styles/ripple-loader.js",
+      "lines": 151,
+      "global": "RippleLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 7,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": true,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "pulse",
+      "group": "loaders",
+      "groupLabel": "Loaders",
+      "file": "src/styles/pulse-loader.js",
+      "lines": 239,
+      "global": "PulseLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 9,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 4,
+      "motions": [
+        "showcase",
+        "functional",
+        "micro"
+      ],
+      "docs": {
+        "styles": true,
+        "ui": false,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "chase",
+      "group": "loaders",
+      "groupLabel": "Loaders",
+      "file": "src/styles/chase-loader.js",
+      "lines": 196,
+      "global": "ChaseLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 10,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": false,
+      "cards": 2,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": true,
+        "ui": false,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "typing",
+      "group": "loaders",
+      "groupLabel": "Loaders",
+      "file": "src/styles/typing-loader.js",
+      "lines": 148,
+      "global": "TypingLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 8,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 3,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": true,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "handshake",
+      "group": "loaders",
+      "groupLabel": "Loaders",
+      "file": "src/styles/handshake-loader.js",
+      "lines": 223,
+      "global": "HandshakeLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 9,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": false,
+      "cards": 1,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": true,
+        "ui": false,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "skeleton",
+      "group": "loaders",
+      "groupLabel": "Loaders",
+      "file": "src/styles/skeleton-loader.js",
+      "lines": 149,
+      "global": "SkeletonLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 7,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "functional"
+      ],
+      "docs": {
+        "styles": true,
+        "ui": false,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "marquee",
+      "group": "loaders",
+      "groupLabel": "Loaders",
+      "file": "src/styles/marquee-loader.js",
+      "lines": 185,
+      "global": "MarqueeLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 6,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": true,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "kinetictext",
+      "group": "loaders",
+      "groupLabel": "Loaders",
+      "file": "src/styles/kinetictext-loader.js",
+      "lines": 100,
+      "global": "KineticTextLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 6,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "functional"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "page",
+      "group": "transitions",
+      "groupLabel": "Transitions",
+      "file": "src/styles/page-loader.js",
+      "lines": 381,
+      "global": "PageLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 8,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "route",
+      "group": "transitions",
+      "groupLabel": "Transitions",
+      "file": "src/styles/route-loader.js",
+      "lines": 373,
+      "global": "RouteLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 10,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "pathwipe",
+      "group": "transitions",
+      "groupLabel": "Transitions",
+      "file": "src/styles/pathwipe-loader.js",
+      "lines": 401,
+      "global": "PathWipeLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 8,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "swap",
+      "group": "transitions",
+      "groupLabel": "Transitions",
+      "file": "src/styles/swap-loader.js",
+      "lines": 273,
+      "global": "SwapLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 9,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 5,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": true
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "flipmove",
+      "group": "transitions",
+      "groupLabel": "Transitions",
+      "file": "src/styles/flipmove-loader.js",
+      "lines": 190,
+      "global": "FlipMoveLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "functional"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": true
+    },
+    {
+      "name": "stackcards",
+      "group": "transitions",
+      "groupLabel": "Transitions",
+      "file": "src/styles/stackcards-loader.js",
+      "lines": 103,
+      "global": "StackCardsLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "functional"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "scattersettle",
+      "group": "transitions",
+      "groupLabel": "Transitions",
+      "file": "src/styles/scattersettle-loader.js",
+      "lines": 118,
+      "global": "ScattersettleLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 6,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "state"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "aurora",
+      "group": "scenes",
+      "groupLabel": "Backgrounds & Effects",
+      "file": "src/styles/aurora-loader.js",
+      "lines": 79,
+      "global": "AuroraLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "rays",
+      "group": "scenes",
+      "groupLabel": "Backgrounds & Effects",
+      "file": "src/styles/rays-loader.js",
+      "lines": 63,
+      "global": "RaysLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 5,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "lightlines",
+      "group": "scenes",
+      "groupLabel": "Backgrounds & Effects",
+      "file": "src/styles/lightlines-loader.js",
+      "lines": 76,
+      "global": "LightLinesLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "wavegrid",
+      "group": "scenes",
+      "groupLabel": "Backgrounds & Effects",
+      "file": "src/styles/wavegrid-loader.js",
+      "lines": 67,
+      "global": "WaveGridLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    },
+    {
+      "name": "gridplane",
+      "group": "scenes",
+      "groupLabel": "Backgrounds & Effects",
+      "file": "src/styles/gridplane-loader.js",
+      "lines": 68,
+      "global": "GridPlaneLoader",
+      "docHeader": true,
+      "create": true,
+      "wrap": true,
+      "options": 4,
+      "reducedMotion": true,
+      "cssReducedMotion": true,
+      "destroy": true,
+      "isRunning": true,
+      "css": true,
+      "cards": 1,
+      "motions": [
+        "showcase"
+      ],
+      "docs": {
+        "styles": false,
+        "ui": true,
+        "motion": false
+      },
+      "types": true,
+      "react": true,
+      "entry": true,
+      "test": false
+    }
+  ],
+  "groups": 13,
+  "groupSizes": [
+    {
+      "id": "text",
+      "label": "Text & Typography",
+      "size": 12
+    },
+    {
+      "id": "buttons",
+      "label": "Buttons & Actions",
+      "size": 11
+    },
+    {
+      "id": "forms",
+      "label": "Inputs & Fields",
+      "size": 12
+    },
+    {
+      "id": "controls",
+      "label": "Selection & Controls",
+      "size": 10
+    },
+    {
+      "id": "nav",
+      "label": "Navigation",
+      "size": 10
+    },
+    {
+      "id": "feedback",
+      "label": "Feedback & Status",
+      "size": 14
+    },
+    {
+      "id": "overlays",
+      "label": "Overlays",
+      "size": 10
+    },
+    {
+      "id": "cards",
+      "label": "Cards & Containers",
+      "size": 16
+    },
+    {
+      "id": "media",
+      "label": "Media & Galleries",
+      "size": 12
+    },
+    {
+      "id": "data",
+      "label": "Data & Lists",
+      "size": 8
+    },
+    {
+      "id": "loaders",
+      "label": "Loaders",
+      "size": 10
+    },
+    {
+      "id": "transitions",
+      "label": "Transitions",
+      "size": 7
+    },
+    {
+      "id": "scenes",
+      "label": "Backgrounds & Effects",
+      "size": 5
+    }
+  ],
+  "blocks": 56,
+  "motionCounts": {
+    "micro": 63,
+    "state": 76,
+    "functional": 38,
+    "showcase": 55,
+    "static": 32
+  },
+  "cssFiles": 130,
+  "testFiles": 72
+}

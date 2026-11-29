@@ -101,6 +101,13 @@
 }
 .orbit-loader-otp .totp-box.is-error .totp-input { color: var(--tl-accent); }
 
+/* The input is transparent and covers the box, so the box is what can show
+   the ring — a keyboard user needs to see which cell they are typing into. */
+.orbit-loader-otp .totp-box:focus-within {
+  outline: 2px solid var(--tl-accent);
+  outline-offset: 2px;
+}
+
 /* ---- submit ---- */
 .orbit-loader-otp .totp-foot { display: flex; gap: 8px; }
 .orbit-loader-otp .totp-btn {

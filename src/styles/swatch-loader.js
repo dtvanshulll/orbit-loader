@@ -8,6 +8,8 @@
 (function (global) {
   "use strict";
 
+  var P = (global && global.TraceLoopPalette) || {};
+
   /**
    * options:
    *   colors   (default [])      hex strings or { value, name }
@@ -21,7 +23,7 @@
     if (!el) throw new Error("SwatchLoader.create: container not found");
 
     var doc = global.document;
-    var colors = (options.colors || ["#d97757", "#6a9bcc", "#788c5d", "#d9a757", "#e5484d"]).map(function (c) {
+    var colors = (options.colors || [P.warn || "#d97757", P.blue || "#6a9bcc", P.green || "#788c5d", "#d9a757", P.danger || "#e5484d"]).map(function (c) {
       return typeof c === "string" ? { value: c, name: c } : { value: String(c.value), name: String(c.name || c.value) };
     });
     var value = Math.max(0, Math.min(colors.length - 1, Number(options.value) || 0));

@@ -61,17 +61,47 @@
 
   /* ---- small helpers ---- */
 
+  /* The thing a click is actually for. A single-style card renders its demo
+     straight into the box, so binding the box made the whole stage a button:
+     clicking the empty part of a demo started the animation. What a person
+     means when they click is the control. */
+  var CONTROL_SEL = "button, a[href], input, select, textarea, [role='button'], " +
+    "[role='checkbox'], [role='switch'], [role='tab'], [role='radio'], [data-dismiss]";
+
+  function controlIn(root) {
+    if (!root || !root.querySelectorAll) return null;
+    var found = root.querySelectorAll(CONTROL_SEL);
+    for (var i = 0; i < found.length; i++) {
+      var el = found[i];
+      if (el === root) continue;
+      var r = el.getBoundingClientRect();
+      if (r.width < 8 || r.height < 8) continue;              // a stub is not a target
+      if (el.closest && el.closest("[aria-hidden='true']")) continue;
+      return el;
+    }
+    return null;
+  }
+
   // Make a mockup element genuinely pressable: focusable, announced,
-  // clickable, and keyboard-activatable with Enter or Space.
+  // clickable, and keyboard-activatable with Enter or Space. When the element
+  // is a whole card box, the press lands on the control inside it if there is
+  // one; with no control, the backdrop itself stays inert and only the
+  // component's own content answers.
   function pressable(el, fn, label) {
     if (!el || el.__tlPress) { if (el) el.__tlPress = fn; return; }
     el.__tlPress = fn;
-    el.setAttribute("tabindex", "0");
-    el.setAttribute("role", "button");
-    if (label) el.setAttribute("aria-label", label);
-    el.style.cursor = "pointer";
-    el.addEventListener("click", function (e) { e.stopPropagation(); fn(e); });
-    el.addEventListener("keydown", function (e) {
+    var control = el.__tlWholeBox ? el.__tlControl : null;
+    var target = control || el;
+    target.setAttribute("tabindex", "0");
+    target.setAttribute("role", "button");
+    if (label) target.setAttribute("aria-label", label);
+    target.style.cursor = "pointer";
+    target.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (!control && e.target === el) return;   // the backdrop is not a button
+      fn(e);
+    });
+    target.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
         e.preventDefault(); fn(e);
       }
@@ -212,9 +242,14 @@
     // Static fills (data-table bars, meters) have nothing to trigger.
     if (info.static) return;
     // A part bound to the whole scene container would turn every click
-    // anywhere into an action — too broad; single-style cards bind the
-    // box itself by design, so they pass.
+    // anywhere into an action — too broad; single-style cards bind the box
+    // itself. That case now resolves the box's real control (or leaves the
+    // backdrop inert), so a card stops being one giant button.
     if (card.cfg.parts && info.el === boxEl) return;
+    if (info.el === boxEl) {
+      info.el.__tlWholeBox = true;
+      info.el.__tlControl = controlIn(boxEl);
+    }
     var tables = PG.interactTables || {};
     var h = (tables.HANDLERS && tables.HANDLERS[info.style]) || (tables.GENERIC && tables.GENERIC[info.style]);
     if (!h) return;

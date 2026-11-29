@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>CLICK TARGET: RUNNING</title>
+<style>
+  body { margin: 0; font: 12px/1.5 ui-monospace, monospace; background: #141413; color: #faf9f5; }
+  #host { width: 1100px; height: 700px; border: 0; }
+  #log { padding: 12px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<iframe id="host" src="/playground/index.html"></iframe>
+<pre id="log"></pre>
+<script>
+(function () {
+  "use strict";
+  var out = [];
+  function check(ok, label, detail) {
+    out.push((ok ? "PASS " : "FAIL ") + label + (detail ? "  [" + detail + "]" : ""));
+    return ok;
+  }
+
+  var frame = document.getElementById("host");
+  frame.addEventListener("load", function () {
+    setTimeout(function () {
+      var w = frame.contentWindow, PG = w.PG, doc = w.document;
+      PG.setDest("animations");
+
+      var cards = w.__playgroundDebug.cards;
+      var byName = {};
+      for (var i = 0; i < cards.length; i++) byName[cards[i].cfg.name] = cards[i];
+
+      function render(name) {
+        var card = byName[name];
+        if (!card) return null;
+        try { PG.render(card); } catch (e) { return null; }
+        return card.el.querySelector(".pg-stage .orbit-loader-wrap, .pg-stage > *");
+      }
+
+      function clickOn(el) {
+        el.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
+      }
+
+      /* ---- a demo that ships a real control: the control is the target ---- */
+      PG.setDest("components");
+      var barStage = render("Bulk Action Bar");
+      if (barStage) {
+        var barBox = barStage;
+        var barCtl = barBox.__tlControl;
+        check(!!barCtl, "a demo with a real control resolves one",
+          barCtl ? barCtl.tagName.toLowerCase() : "none");
+        check(barBox.__tlWholeBox === true, "and the box is marked as a whole-card binding");
+        check(!!barCtl && barCtl.tagName === "BUTTON", "the control is the button, not the box",
+          barCtl ? barCtl.className : "none");
+        check(!!barCtl && (barCtl.tabIndex >= 0 || barCtl.hasAttribute("tabindex")), "the control is focusable",
+          barCtl ? "tabIndex=" + barCtl.tabIndex : "none");
+        check(barBox.getAttribute("tabindex") === null, "and the box itself is not a tab stop");
+      } else {
+        check(false, "the bulk-action demo renders");
+      }
+
+      /* ---- a card with no control: the box, but not its backdrop ---- */
+      PG.setDest("components");
+      var accStage = render("Accordion Reveal");
+      if (accStage) {
+        check(accStage.__tlWholeBox === true, "the accordion binds its box");
+        check(!accStage.__tlControl, "and has no native control to prefer",
+          accStage.__tlControl ? accStage.__tlControl.tagName : "none");
+
+        var bodyText = accStage.querySelector("div + div");
+        var before = accStage.innerHTML.length;
+        clickOn(accStage);                           /* the backdrop itself */
+        var afterBackdrop = accStage.innerHTML.length;
+        check(before === afterBackdrop, "clicking the backdrop starts nothing",
+          before + " -> " + afterBackdrop);
+
+        if (bodyText) {
+          clickOn(bodyText);                         /* the component's own content */
+          var afterContent = accStage.innerHTML.length;
+          check(afterContent !== before, "clicking the component's content does act",
+            before + " -> " + afterContent);
+        }
+      } else {
+        check(false, "the accordion demo renders");
+      }
+
+      /* ---- an animation with nothing to click: the stage is inert ---- */
+      var animCards = w.__playgroundDebug.cards;
+      var byName2 = {};
+      for (var j = 0; j < animCards.length; j++) byName2[animCards[j].cfg.name] = animCards[j];
+      var firstAnim = null, firstName = null;
+      for (var k = 0; k < animCards.length; k++) {
+        if (animCards[k].cfg.group === "loaders") { firstAnim = animCards[k]; firstName = animCards[k].cfg.name; break; }
+      }
+      if (firstAnim) {
+        try { PG.render(firstAnim); } catch (e) {}
+        var box = firstAnim.el.querySelector(".pg-stage");
+        if (box) {
+          check(box.__tlControl == null, "a looping animation has no click target on its stage",
+            box.__tlControl ? "unexpected control" : (firstName || "loader"));
+        }
+      }
+
+      var failed = out.filter(function (l) { return l.indexOf("FAIL") === 0; }).length;
+      document.getElementById("log").textContent = out.join("\n");
+      document.title = failed ? "CLICK TARGET: " + failed + " FAILED"
+                              : "CLICK TARGET: " + out.length + "/" + out.length + " PASS";
+    }, 1500);
+  });
+})();
+</script>
+</body>
+</html>

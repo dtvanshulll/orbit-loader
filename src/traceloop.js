@@ -17,6 +17,7 @@
  * Remix, Astro SSR) succeeds — the exports are simply undefined and
  * nothing touches the DOM. Animations only run client-side.
  */
+import './palette.js';
 import './styles/orbit-loader.js';
 import './styles/dot-loader.js';
 import './styles/ripple-loader.js';

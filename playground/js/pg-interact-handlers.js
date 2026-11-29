@@ -60,7 +60,10 @@
         valueEl.className = "orbit-loader-input-value";
         el.appendChild(valueEl);
       }
-      el.addEventListener("click", function () { if (live(x.card)) x.c.focus(); });
+      // The field is the component; the box around it is not. Binding the box
+      // made a click on empty backdrop focus the input.
+      var field = el.querySelector(".orbit-loader-input-field") || el;
+      field.addEventListener("click", function () { if (live(x.card)) x.c.focus(); });
       el.addEventListener("focus", function () { if (live(x.card)) x.c.focus(); });
       el.addEventListener("focusout", function () { if (live(x.card)) x.c.blur(); });
       el.addEventListener("keydown", function (e) {

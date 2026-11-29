@@ -30,6 +30,8 @@
 (function (global) {
   "use strict";
 
+  var P = (global && global.TraceLoopPalette) || {};
+
   var SVG_NS = "http://www.w3.org/2000/svg";
 
   /**
@@ -60,7 +62,7 @@
     var segFrac = options.segmentFraction != null ? options.segmentFraction : 0.22;
     var strokeWidth = options.strokeWidth != null ? options.strokeWidth : 2;
     var color = options.color != null ? options.color : null;
-    var dangerColor = options.dangerColor != null ? options.dangerColor : "#e5484d";
+    var dangerColor = options.dangerColor != null ? options.dangerColor : P.danger || "#e5484d";
     var autoStart = options.autoStart !== false;
     var forcedPosition = global.getComputedStyle(el).position === "static";
     if (forcedPosition) el.style.position = "relative";

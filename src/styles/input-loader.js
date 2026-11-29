@@ -20,6 +20,8 @@
 (function (global) {
   "use strict";
 
+  var P = (global && global.TraceLoopPalette) || {};
+
   var SVG_NS = "http://www.w3.org/2000/svg";
 
   /**
@@ -194,7 +196,7 @@
       if (valueEl) valueEl.classList.remove("is-typing");
       el.classList.add("tl-success");
       el.classList.add("is-active");
-      drawTo(1, durationMs * 0.6, "#788c5d");
+      drawTo(1, durationMs * 0.6, P.green || "#788c5d");
       if (reducedMotion) { status.style.opacity = 1; return; }
       var len = check.getTotalLength ? check.getTotalLength() : 22;
       check.style.strokeDasharray = len + " " + len;
@@ -213,7 +215,7 @@
       state = "error";
       el.classList.add("tl-error");
       el.classList.add("is-active");
-      drawTo(1, durationMs * 0.6, "#d97757");
+      drawTo(1, durationMs * 0.6, P.warn || "#d97757");
       if (reducedMotion) return;
       var a = el.animate(
         [{ transform: "translateX(0)" }, { transform: "translateX(-5px)" },

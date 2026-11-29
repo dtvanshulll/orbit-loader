@@ -10,6 +10,8 @@
 (function (global) {
   "use strict";
 
+  var P = (global && global.TraceLoopPalette) || {};
+
   /**
    * options:
    *   colors    (default warm + cool)  one to three colours
@@ -23,7 +25,7 @@
     if (!el) throw new Error("AuroraLoader.create: container not found");
 
     var doc = global.document;
-    var colors = (options.colors && options.colors.length ? options.colors : ["#d97757", "#6a9bcc"]).slice(0, 3);
+    var colors = (options.colors && options.colors.length ? options.colors : [P.warn || "#d97757", P.blue || "#6a9bcc"]).slice(0, 3);
     var durationMs = Math.max(2000, options.durationMs != null ? options.durationMs : 18000);
     var blur = Math.max(0, options.blur != null ? options.blur : 44);
     var opacity = options.opacity != null ? Number(options.opacity) : 0.5;

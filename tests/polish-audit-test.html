@@ -201,6 +201,7 @@
           var sig = function () {
             var out = [];
             var scope = [ctrl].concat([].slice.call(ctrl.querySelectorAll("*")));
+            if (ctrl.parentNode && ctrl.parentNode.getBoundingClientRect) scope.push(ctrl.parentNode);
             for (var q = 0; q < scope.length; q++) {
               var qs = win.getComputedStyle(scope[q]);
               out.push(qs.outlineStyle + "/" + qs.outlineWidth + "/" + qs.boxShadow);
