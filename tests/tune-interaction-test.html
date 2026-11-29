@@ -39,17 +39,42 @@
       return setTimeout(run, 200);
     }
 
-    /* a card the page is actually rendering, with at least one range control */
-    var card = null, cards = doc.querySelectorAll(".pg-card");
-    for (var i = 0; i < cards.length; i++) {
-      var box = cards[i].getBoundingClientRect();
-      if (box.width > 0 && box.height > 0 && cards[i].querySelector(".pg-controls input[type=range]")) {
-        card = cards[i];
-        break;
+    /* Pick a card by its config, not by what happens to be scrolled into view:
+       the playground renders demos lazily, so hunting for a live slider tests
+       the viewport rather than the panel. The option also has to be one the
+       Usage block actually prints — duration is deliberately omitted from the
+       snippet (it is the one value everyone retunes), so a duration slider
+       would fail this test for the wrong reason. */
+    function norm(t) { return String(t).toLowerCase().replace(/[^a-z]/g, ""); }
+    var record = null, targetKey = null;
+    var dbg = win.__playgroundDebug;
+    var SKIP = { durationMs: 1, restMs: 1, autoStart: 1, box: 1, name: 1, note: 1, style: 1, content: 1, d: 1, viewBox: 1 };
+    if (dbg && dbg.cards) {
+      for (var i = 0; i < dbg.cards.length && !record; i++) {
+        var c = dbg.cards[i];
+        var opts = c.cfg && c.cfg.options;
+        var snipEl = c.el.querySelector(".pg-snippet");
+        if (!opts || !snipEl) continue;
+        var text = snipEl.textContent.toLowerCase();
+        for (var k in opts) {
+          if (SKIP[k] || typeof opts[k] !== "number") continue;
+          if (text.indexOf(k.toLowerCase()) < 0) continue;
+          var field = null, fields = c.el.querySelectorAll(".pg-controls .pg-field");
+          for (var f = 0; f < fields.length; f++) {
+            var lab = fields[f].querySelector("label");
+            if (!lab || !fields[f].querySelector("input[type=range]")) continue;
+            if (norm(lab.textContent) === norm(k) || norm(k).indexOf(norm(lab.textContent)) === 0) { field = fields[f]; break; }
+          }
+          if (!field) continue;
+          record = c; targetKey = k;
+          break;
+        }
       }
     }
-    check(!!card, "found a rendered card with a slider");
-    if (!card) return finish();
+    check(!!record, "found a card whose option is printed in its Usage code");
+    if (!record) return finish();
+    var card = record.el;
+    var cardKey = targetKey;
 
     var tabs = card.querySelectorAll(".pg-tabs .pg-tab");
     var codePanel = card.querySelector(".pg-tabpanel-code");
@@ -74,7 +99,17 @@
     /* ---- 3. editing a control updates the demo and the Usage code ---- */
     tabs[1].click();
     check(tunePanel.hidden === false, "Tune opens");
-    var range = tunePanel.querySelector("input[type=range]");
+    var range = null, fieldsAll = tunePanel.querySelectorAll(".pg-controls .pg-field, .pg-field");
+    for (var fi = 0; fi < fieldsAll.length; fi++) {
+      var l2 = fieldsAll[fi].querySelector("label");
+      if (!l2 || !fieldsAll[fi].querySelector("input[type=range]")) continue;
+      if (norm(l2.textContent) === norm(cardKey) || norm(cardKey).indexOf(norm(l2.textContent)) === 0) {
+        range = fieldsAll[fi].querySelector("input[type=range]");
+        break;
+      }
+    }
+    check(!!range, "the field for '" + cardKey + "' is in the panel");
+    if (!range) return finish();
     var number = range.parentNode.querySelector("input[type=number]");
     var beforeSnippet = snippet.textContent;
     var beforeMin = range.getAttribute("min"), beforeMax = range.getAttribute("max");
@@ -113,11 +148,6 @@
        required to hide on a card whose demo has no state of its own. */
     /* the interaction gate needs the card's config, which lives on the
        playground's own record, not on the element */
-    var record = null;
-    var dbg = win.__playgroundDebug;
-    if (dbg && dbg.cards) {
-      for (var d = 0; d < dbg.cards.length; d++) if (dbg.cards[d].el === card) record = dbg.cards[d];
-    }
     var interactive = !!(record && PG.interact && PG.interact.gates && PG.interact.gates(record.cfg));
     if (interactive) {
       check(!reset.classList.contains("is-hidden"), "Reset stays on an interactive card (by design)");

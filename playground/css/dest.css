@@ -16,15 +16,22 @@ body.pg-dest-components #cards .pg-section:not([data-dest="components"]) { displ
 body.pg-dest-blocks #cards .pg-section:not([data-dest="blocks"]) { display: none; }
 
 /* The sidebar rails scope to the destination too — one map per page,
-   not three stacked groups nobody is browsing. (Scoped to the nav
-   groups and lists so the drawer's own destination buttons — which
-   also carry data-dest — stay visible.) */
+   not three stacked groups nobody is browsing. The grouped navigation
+   lives in `.pg-nav-facets[data-dest]` containers, so those carry the
+   same rule as the rails they replaced: without it every rail's groups
+   rendered together and the page showed the Animations map while the
+   Components tab was active. (Scoped to the nav groups, lists and facet
+   containers so the drawer's own destination buttons — which also carry
+   data-dest — stay visible.) */
 body.pg-dest-animations #pg-sidebar .pg-nav-group[data-dest]:not([data-dest="animations"]),
-body.pg-dest-animations #pg-sidebar .pg-nav-list[data-dest]:not([data-dest="animations"]) { display: none; }
+body.pg-dest-animations #pg-sidebar .pg-nav-list[data-dest]:not([data-dest="animations"]),
+body.pg-dest-animations #pg-sidebar .pg-nav-facets[data-dest]:not([data-dest="animations"]) { display: none; }
 body.pg-dest-components #pg-sidebar .pg-nav-group[data-dest]:not([data-dest="components"]),
-body.pg-dest-components #pg-sidebar .pg-nav-list[data-dest]:not([data-dest="components"]) { display: none; }
+body.pg-dest-components #pg-sidebar .pg-nav-list[data-dest]:not([data-dest="components"]),
+body.pg-dest-components #pg-sidebar .pg-nav-facets[data-dest]:not([data-dest="components"]) { display: none; }
 body.pg-dest-blocks #pg-sidebar .pg-nav-group[data-dest]:not([data-dest="blocks"]),
-body.pg-dest-blocks #pg-sidebar .pg-nav-list[data-dest]:not([data-dest="blocks"]) { display: none; }
+body.pg-dest-blocks #pg-sidebar .pg-nav-list[data-dest]:not([data-dest="blocks"]),
+body.pg-dest-blocks #pg-sidebar .pg-nav-facets[data-dest]:not([data-dest="blocks"]) { display: none; }
 
 /* Search belongs to the section pages, not to home or about. */
 body.pg-intro .pg-search,

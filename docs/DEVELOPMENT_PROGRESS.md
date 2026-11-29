@@ -3257,3 +3257,22 @@ Verified: `tests/groups-test.html` (33, sidebar model), `tests/discovery-test.ht
 shows 11 groups across two rails, 190 rows, 187 tune panels, no in-page
 dropdown, no runtime errors.
 
+#### Three follow-up fixes after a visual check
+
+A screenshot of the Components tab showed the Animations map in the sidebar and
+an empty page. Three separate causes:
+
+1. **The rails were not scoped to the destination.** `dest.css` hid
+   `.pg-nav-group[data-dest]` and `.pg-nav-list[data-dest]`, but the grouped
+   navigation lives in `.pg-nav-facets[data-dest]` containers — so every rail
+   rendered at once and the first one (Animations) was what you saw on any tab.
+2. **Collapsing a group looked broken.** `.pg-nav-list { display: block }`
+   outranked the UA rule for `[hidden]`, so the header toggled a class and an
+   attribute while the rows stayed visible. `[hidden]` now wins.
+3. **Sections were still tagged by position.** `destForSection =
+   ["animations","animations","components"]` was written when the catalog had
+   three sections; once sections became the eleven taxonomy groups it sent Text
+   and Buttons to Animations and everything else to Components. Sections now
+   follow their group (loaders + transitions = Animations), and ordinals count
+   within a destination so Components reads 01…09 instead of starting at 03.
+

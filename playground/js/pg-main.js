@@ -25,13 +25,19 @@
     var cards = [];
     var sections = [];
     var grids = {};
-    // Destination tags: the first two style groups are the Animations
-    // destination, the component styles are Components, and every scene
-    // category is a Block. CSS shows one destination at a time.
-    var destForSection = ["animations", "animations", "components"];
+    /* Destination tags: a section belongs wherever its taxonomy group
+       belongs — loaders and transitions are the Animations tab, every other
+       style group is Components, and each scene category is a Block. CSS
+       shows one destination at a time.
+       (This used to be a positional array ["animations","animations",
+       "components"] written when there were three sections. Once sections
+       became the eleven taxonomy groups, that array silently sent Text and
+       Buttons to Animations and everything else to Components.) */
+    var ANIMATION_GROUPS = { loaders: 1, transitions: 1 };
     for (var s = 0; s < SECTIONS.length; s++) {
       var sec = buildSection(SECTIONS[s], s);
-      sec.el.setAttribute("data-dest", destForSection[s] || "components");
+      sec.el.setAttribute("data-dest",
+        ANIMATION_GROUPS[SECTIONS[s].group] ? "animations" : "components");
       sections.push(sec);
       cardsEl.appendChild(sec.el);
       for (var t = 0; t < sec.styles.length; t++) grids[sec.styles[t]] = sec.grid;
@@ -47,6 +53,17 @@
       grids["cat:" + SCENE_SECTIONS[v].toLowerCase()] = ssec.grid;
       if (!firstSceneGrid) firstSceneGrid = ssec.grid;
     }
+    /* Ordinals count within a destination, not across the whole page: with
+       sections split over three tabs, "01 03 04" on the Components page read
+       as missing sections rather than as the library's order. */
+    var ordinals = {};
+    for (var o = 0; o < sections.length; o++) {
+      var destKey = sections[o].el.getAttribute("data-dest");
+      ordinals[destKey] = (ordinals[destKey] || 0) + 1;
+      var numEl = sections[o].el.querySelector(".pg-section-num");
+      if (numEl) numEl.textContent = (ordinals[destKey] < 10 ? "0" : "") + ordinals[destKey];
+    }
+
     var addGrid = grids.search || cardsEl; // leftover configs land in Components
     for (var i = 0; i < list.length; i++) {
       var card = buildCard(list[i], i);
