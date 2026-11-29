@@ -43,7 +43,41 @@
         el.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
       }
 
-      /* ---- a demo that ships a real control: the control is the target ---- */
+      /* ---- an animation takes the whole box: anywhere in it starts it ---- */
+      PG.setDest("animations");
+      var animCards = w.__playgroundDebug.cards;
+      var firstAnim = null, firstName = null;
+      for (var k = 0; k < animCards.length; k++) {
+        if (animCards[k].cfg.group === "loaders") { firstAnim = animCards[k]; firstName = animCards[k].cfg.name; break; }
+      }
+      if (firstAnim) {
+        firstAnim.el.scrollIntoView({ block: "center" });
+        try { PG.render(firstAnim); } catch (e) {}
+        if (PG.renderPending) { try { PG.renderPending(); } catch (e2) {} }
+        var stageEl = firstAnim.el.querySelector(".pg-stage");
+        var box = stageEl && (stageEl.firstElementChild || stageEl);
+        if (box) {
+          check(box.__tlAllowBackdrop === true,
+            "an animation takes the whole box: clicking anywhere starts it", firstName);
+          check(box.__tlControl == null, "and it resolves no separate control",
+            box.__tlControl ? "unexpected control" : "none");
+          check(box.getAttribute("tabindex") === "0", "the box itself is the keyboard target");
+          check(box.getAttribute("role") === "button", "and it is announced as a button",
+            box.getAttribute("aria-label"));
+          var replayTarget = box;
+          var beforeClicks = replayTarget.__tlReplayCount || 0;
+          clickOn(replayTarget);
+          check((replayTarget.__tlReplayCount || 0) === beforeClicks + 1,
+            "and clicking the middle of the box replays it",
+            beforeClicks + " -> " + (replayTarget.__tlReplayCount || 0));
+        } else {
+          check(false, "the loader card has a stage");
+        }
+      } else {
+        check(false, "a loader card exists");
+      }
+
+      /* ---- a component: the press belongs to its control ---- */
       PG.setDest("components");
       var barStage = render("Bulk Action Bar");
       if (barStage) {
@@ -84,23 +118,6 @@
         }
       } else {
         check(false, "the accordion demo renders");
-      }
-
-      /* ---- an animation with nothing to click: the stage is inert ---- */
-      var animCards = w.__playgroundDebug.cards;
-      var byName2 = {};
-      for (var j = 0; j < animCards.length; j++) byName2[animCards[j].cfg.name] = animCards[j];
-      var firstAnim = null, firstName = null;
-      for (var k = 0; k < animCards.length; k++) {
-        if (animCards[k].cfg.group === "loaders") { firstAnim = animCards[k]; firstName = animCards[k].cfg.name; break; }
-      }
-      if (firstAnim) {
-        try { PG.render(firstAnim); } catch (e) {}
-        var box = firstAnim.el.querySelector(".pg-stage");
-        if (box) {
-          check(box.__tlControl == null, "a looping animation has no click target on its stage",
-            box.__tlControl ? "unexpected control" : (firstName || "loader"));
-        }
       }
 
       var failed = out.filter(function (l) { return l.indexOf("FAIL") === 0; }).length;

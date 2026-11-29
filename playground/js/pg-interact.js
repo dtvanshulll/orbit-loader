@@ -98,7 +98,7 @@
     target.style.cursor = "pointer";
     target.addEventListener("click", function (e) {
       e.stopPropagation();
-      if (!control && e.target === el) return;   // the backdrop is not a button
+      if (!control && e.target === el && !el.__tlAllowBackdrop) return; // a backdrop is not a button
       fn(e);
     });
     target.addEventListener("keydown", function (e) {
@@ -236,6 +236,49 @@
     strip.btn("Submit", submitForm, "Submit the form");
   }
 
+  /* ---- animations: the box is the control ----
+   * A looping demo is the stage itself — there is no button inside it, and a
+   * person who clicks the stage means "show me again". So the whole box
+   * replays it: pointer anywhere inside, Enter or Space when it has focus.
+   * Components never get this; their press belongs to their control.
+   */
+  function replay(card, infos) {
+    var played = false;
+    for (var i = 0; i < infos.length; i++) {
+      var c = infos[i].c;
+      if (!c) continue;
+      if (typeof c.restart === "function") { c.restart(); played = true; }
+      else if (typeof c.play === "function") { c.play(); played = true; }
+      else if (typeof c.start === "function") { c.start(); played = true; }
+    }
+    if (!played && PG.render) PG.render(card);   // nothing to call: start over
+  }
+
+  function wireReplay(card, boxEl, infos) {
+    if (!PG.destOfCard || PG.destOfCard(card.cfg) !== "animations") return;
+    if (controlIn(boxEl)) return;                 // the demo's own control is the target
+    if (boxEl.__tlReplay) return;
+    boxEl.__tlReplay = true;
+    boxEl.__tlWholeBox = true;
+    boxEl.__tlAllowBackdrop = true;
+    boxEl.setAttribute("tabindex", "0");
+    boxEl.setAttribute("role", "button");
+    boxEl.setAttribute("aria-label", "Replay the animation");
+    // The counter is how a test proves the press landed on the box, not on a
+    // child that happened to be under the pointer.
+    boxEl.addEventListener("click", function () {
+      boxEl.__tlReplayCount = (boxEl.__tlReplayCount || 0) + 1;
+      if (live(card)) replay(card, infos);
+    });
+    boxEl.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+        e.preventDefault();
+        boxEl.__tlReplayCount = (boxEl.__tlReplayCount || 0) + 1;
+        if (live(card)) replay(card, infos);
+      }
+    });
+  }
+
   /* ---- arm / disarm ---- */
 
   function wireOne(card, boxEl, info, strip) {
@@ -248,7 +291,12 @@
     if (card.cfg.parts && info.el === boxEl) return;
     if (info.el === boxEl) {
       info.el.__tlWholeBox = true;
-      info.el.__tlControl = controlIn(boxEl);
+      // Animations are the stage: anywhere in the box starts them, which is
+      // what a looping demo promises. A component is a control inside a box —
+      // there the press belongs to the control, and the backdrop is inert.
+      var dest = PG.destOfCard ? PG.destOfCard(card.cfg) : "components";
+      info.el.__tlAllowBackdrop = dest === "animations";
+      info.el.__tlControl = dest === "animations" ? null : controlIn(boxEl);
     }
     var tables = PG.interactTables || {};
     var h = (tables.HANDLERS && tables.HANDLERS[info.style]) || (tables.GENERIC && tables.GENERIC[info.style]);
@@ -273,7 +321,11 @@
       rendered part ({style, el, c, opts, static}); single-style cards
       pass one entry. Called from pg-render after the controllers exist. */
   function arm(card, boxEl, infos) {
-    if (!gates(card.cfg) || !infos || !infos.length) return;
+    if (!infos || !infos.length) return;
+    // Animations are armed before the gates: a looping loader declares no
+    // interaction gate, and the box-wide replay is still theirs to offer.
+    wireReplay(card, boxEl, infos);
+    if (!gates(card.cfg)) return;
     var strip = ensureStrip(card);
     // Form scenes first: the submit button claims the strip and
     // suppresses its own generic handler.

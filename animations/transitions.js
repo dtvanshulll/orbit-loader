@@ -23,7 +23,7 @@
       labels: ["Home", "Files", "Shared", "Settings"],
       durationMs: 700,
       restMs: 1500,
-      color: "#d97757"
+      color: "#faf9f5"
     }
   },
 
@@ -59,7 +59,7 @@
       display: "flex", alignItems: "center", justifyContent: "center",
       html: "<span style='display:inline-flex;align-items:center;gap:8px'><svg viewBox='0 0 24 24' width='15' height='15' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='flex:none'><path d='M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10.2z'/><path d='M17 21v-8H7v8'/><path d='M7 3v5h8'/></svg><span>Save changes</span></span>"
     },
-    options: { variant: "trace", radius: 8, durationMs: 1100, color: "#d97757" }
+    options: { variant: "trace", radius: 8, durationMs: 1100, color: "#faf9f5" }
   },
 
   {
@@ -107,7 +107,7 @@
       d: "M50,10 A40,40 0 1 1 10,50",
       viewBox: "0 0 100 100",
       strokeWidth: 5, headRadius: 4,
-      color: "#d97757", guideOpacity: 0.35
+      color: "#faf9f5", guideOpacity: 0.35
     }
   },
 
@@ -158,7 +158,7 @@
       restMs: 2200,
       items: [
         "<div style='height:100%;display:flex;flex-direction:column;gap:8px;padding:16px'><div style='font:600 13px/1.2 Poppins,Arial,sans-serif;color:#faf9f5'>Workspace</div><div style='height:8px;width: 72%;background:#33312c;border-radius:4px'></div><div style='height:8px;width:52%;background:#33312c;border-radius:4px'></div><div style='height:8px;width: 64%;background:#33312c;border-radius:4px'></div><div style='margin-top:auto;font:400 11px/1.4 Lora,Georgia,serif;color:#8f8d84'>3 members · synced just now</div></div>",
-        "<div style='height:100%;display:flex;flex-direction:column;gap:8px;padding:16px'><div style='font:600 13px/1.2 Poppins,Arial,sans-serif;color:#faf9f5'>Invitations</div><div style='display:flex;align-items:center;gap:8px'><div style='width:22px;height:22px;border-radius:50%;background:#d97757'></div><div style='height:8px;flex:1;background:#33312c;border-radius:4px'></div></div><div style='display:flex;align-items:center;gap:8px'><div style='width:22px;height:22px;border-radius:50%;background:#6a9bcc'></div><div style='height:8px;flex:1;background:#33312c;border-radius:4px'></div></div><div style='margin-top:auto;font:400 11px/1.4 Lora,Georgia,serif;color:#8f8d84'>2 pending invites</div></div>",
+        "<div style='height:100%;display:flex;flex-direction:column;gap:8px;padding:16px'><div style='font:600 13px/1.2 Poppins,Arial,sans-serif;color:#faf9f5'>Invitations</div><div style='display:flex;align-items:center;gap:8px'><div style='width:22px;height:22px;border-radius:50%;background:#faf9f5'></div><div style='height:8px;flex:1;background:#33312c;border-radius:4px'></div></div><div style='display:flex;align-items:center;gap:8px'><div style='width:22px;height:22px;border-radius:50%;background:#6a9bcc'></div><div style='height:8px;flex:1;background:#33312c;border-radius:4px'></div></div><div style='margin-top:auto;font:400 11px/1.4 Lora,Georgia,serif;color:#8f8d84'>2 pending invites</div></div>",
         "<div style='height:100%;display:flex;flex-direction:column;gap:8px;padding:16px'><div style='font:600 13px/1.2 Poppins,Arial,sans-serif;color:#faf9f5'>Activity</div><div style='height:8px;width:84%;background:#33312c;border-radius:4px'></div><div style='height:8px;width: 40%;background:#33312c;border-radius:4px'></div><div style='margin-top:auto;font:400 11px/1.4 Lora,Georgia,serif;color:#788c5d'>All caught up</div></div>"
       ]
     }
@@ -177,7 +177,7 @@
       direction: "right",
       durationMs: 700,
       detail: 4,
-      edgeColor: "#d97757",
+      edgeColor: "#faf9f5",
       restMs: 2200
     }
   }

@@ -51,19 +51,19 @@
     // in it reads as broken until you press the strip button.
     box: {
       width: 260, height: 168, background: "#262420", borderRadius: 8, padding: "18px 16px",
-      color: "#d97757",
+      color: "#faf9f5",
       html: "<div style='font:600 13px/1.3 Poppins,Arial,sans-serif;color:#faf9f5'>Delete this workspace?</div>" +
         "<div style='margin-top:6px;font:400 12px/1.55 Lora,Georgia,serif;color:#b0aea5'>Every board and file inside it goes too. This cannot be undone.</div>" +
         "<div style='display:flex;gap:8px;margin-top:14px'>" +
         "<span class='tl-modal-cancel' style='padding:6px 12px;border:1px solid #45423a;border-radius:6px;font:500 11.5px/1 Poppins,Arial,sans-serif;color:#b0aea5'>Cancel</span>" +
-        "<span class='tl-modal-confirm' style='padding:6px 12px;border-radius:6px;background:#d97757;font:500 11.5px/1 Poppins,Arial,sans-serif;color:#0f0e0d'>Delete</span>" +
+        "<span class='tl-modal-confirm' style='padding:6px 12px;border-radius:6px;background:#faf9f5;font:500 11.5px/1 Poppins,Arial,sans-serif;color:#0f0e0d'>Delete</span>" +
         "</div>"
     },
     options: {
       radius: 12,
       durationMs: 480,
       restMs: 1600,
-      color: "#d97757",
+      color: "#faf9f5",
       backdropPosition: "absolute"
     }
   },
@@ -142,7 +142,7 @@
     motion: "state",
     note: "Click the trigger and the panel rises while its border traces, rows stagger in, and the highlight's accent bar snaps down the list as the arrows walk it — type to filter the rows live",
     tags: ['command','palette','shortcuts','actions','cmd'],
-    box: { width: 300, height: 300, borderRadius: 8, color: "#d97757", position: "relative" },
+    box: { width: 300, height: 300, borderRadius: 8, color: "#faf9f5", position: "relative" },
     options: {
       items: [
         { label: "Add file", hint: "⌘N" },
@@ -152,7 +152,7 @@
       ],
       durationMs: 360,
       restMs: 1400,
-      color: "#d97757",
+      color: "#faf9f5",
       backdropPosition: "absolute"
     }
   },
@@ -234,7 +234,7 @@
     tags: ['highlight','marker','selection','text','sweep'],
     box: { width: 208, height: 52, borderRadius: 8, color: "#faf9f5", display: "flex", alignItems: "center", justifyContent: "center", html: "<span style=\"font-size:14px;color:#faf9f5\">the quick brown fox</span>" },
     options: {
-      color: "rgba(217, 119, 87, 0.4)",
+      color: "rgba(250, 249, 245, 0.4)",
       durationMs: 500,
       restMs: 1500
     }
@@ -368,13 +368,13 @@
     motion: "state",
     note: "The outline draws itself in, the heart fills with a small overshoot and throws a ring of particles while the count bumps — un-liking settles back quietly",
     tags: ['like','heart','favorite','reaction','burst','feedback','button','count'],
-    box: { width: 140, height: 64, borderRadius: 8, color: "#d97757", display: "flex", alignItems: "center", justifyContent: "center" },
+    box: { width: 140, height: 64, borderRadius: 8, color: "#faf9f5", display: "flex", alignItems: "center", justifyContent: "center" },
     options: {
       count: 128,
       size: 26,
       particles: 8,
       durationMs: 420,
-      color: "#d97757",
+      color: "#faf9f5",
       label: "Like this post"
     }
   },
@@ -420,12 +420,12 @@
     note: "A band of light crosses the badge and is gone: the surface never moves, so it reads as premium instead of demanding",
     tags: ['shimmer','shine','badge','premium','highlight','attention'],
     box: {
-      width: 200, height: 88, borderRadius: 8, color: "#d97757",
+      width: 200, height: 88, borderRadius: 8, color: "#faf9f5",
       html: "<span style='padding:9px 18px;border-radius:999px;background:#33241d;border:1px solid #7a4128;" +
         "font:600 12px/1 var(--pg-font-head)'>POPULAR</span>",
       styleCss: "display:flex;align-items:center;justify-content:center"
     },
-    options: { durationMs: 1400, gapMs: 1200, width: 32, intensity: 0.6, color: "#d97757", autoStart: true }
+    options: { durationMs: 1400, gapMs: 1200, width: 32, intensity: 0.6, color: "#faf9f5", autoStart: true }
   },
 
   {
@@ -437,9 +437,9 @@
     tags: ['rating','stars','review','score','feedback','half'],
     box: {
       width: 260, height: 92, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
-      color: "#d97757", styleCss: "display:flex;align-items:center;justify-content:center;gap:12px"
+      color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center;gap:12px"
     },
-    options: { value: 3, max: 5, half: true, size: 26, color: "#d97757", label: "Rate this product" }
+    options: { value: 3, max: 5, half: true, size: 26, color: "#faf9f5", label: "Rate this product" }
   },
 
   {
@@ -491,7 +491,7 @@
       width: 260, height: 132, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center",
       html: "<span class='tm-btn' style='display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:8px;" +
-            "background:#d97757;" + DISPLAY + "font-size:12px;font-weight:600;color:#0f0e0d'>Get started</span>"
+            "background:#faf9f5;" + DISPLAY + "font-size:12px;font-weight:600;color:#0f0e0d'>Get started</span>"
     },
     mount: ".tm-btn",
     options: { strength: 0.4, max: 12, scale: 1.04, spring: 260 }
@@ -507,7 +507,7 @@
     box: {
       width: 300, height: 132, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "display:flex;align-items:flex-end;justify-content:center;padding:18px",
-      html: dockTile("M3 12h18 M12 3v18", "#d97757") +
+      html: dockTile("M3 12h18 M12 3v18", "#faf9f5") +
             dockTile("M4 5h16v14H4z M4 10h16", "#6a9bcc") +
             dockTile("M12 3l9 7-9 11-9-11z", "#788c5d") +
             dockTile("M5 19l7-14 7 14z", "#b0aea5") +
@@ -525,7 +525,7 @@
     tags: ['beams','connect','path','nodes','light','flow','diagram'],
     box: {
       width: 320, height: 168, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
-      color: "#d97757", styleCss: "display:flex;align-items:center;justify-content:space-between;padding:18px 20px",
+      color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:space-between;padding:18px 20px",
       html: "<span class='tb-a' style='padding:9px 12px;border-radius:8px;background:#1c1b19;border:1px solid #33312c;" +
             DISPLAY + "font-size:11px;color:#faf9f5'>API</span>" +
             "<span class='tb-b' style='padding:9px 12px;border-radius:8px;background:#1c1b19;border:1px solid #33312c;" +
@@ -543,7 +543,7 @@
     tags: ['scroll','progress','reading','position','tracking'],
     box: {
       width: 300, height: 168, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
-      color: "#d97757", styleCss: "display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden",
+      color: "#faf9f5", styleCss: "display:flex;flex-direction:column;gap:0;padding:0;overflow:hidden",
       html: "<div class='tb-bar-slot' style='padding:12px 14px 0'></div>" +
             "<div class='tb-scroller' style='flex:1;overflow:auto;padding:10px 14px;" + BODY + "font-size:11px;line-height:1.7;color:#b0aea5'>" +
             "The bar above follows this panel's own scroll position.<br><br>" +
@@ -567,7 +567,7 @@
     tags: ['text','rotate','swap','word','headline','loop'],
     box: {
       width: 300, height: 132, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
-      color: "#d97757", styleCss: "display:flex;align-items:center;justify-content:center",
+      color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center",
       html: "<span style='" + DISPLAY + "font-size:15px;font-weight:600;color:#faf9f5'>TraceLoop for </span>" +
             "<span class='tb-word' style='margin-left:6px'></span>"
     },
@@ -619,14 +619,14 @@
     tags: ['chat','message','bubble','avatar','conversation','row'],
     box: {
       width: 320, height: 132, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
-      color: "#d97757", styleCss: "display:flex;flex-direction:column;justify-content:center;gap:10px;padding:14px 16px",
+      color: "#faf9f5", styleCss: "display:flex;flex-direction:column;justify-content:center;gap:10px;padding:14px 16px",
       html: "<div class='tch-in' style='color:#6a9bcc'></div><div class='tch-out'></div>"
     },
     parts: [
       { style: "chat", el: ".tch-in",
         options: { text: "Does it work without a bundler?", author: "Mara Lindqvist", side: "in", presence: "online", time: "9:41", autoStart: true } },
       { style: "chat", el: ".tch-out",
-        options: { text: "Every style is a plain script tag.", author: "You", side: "out", time: "9:42", color: "#d97757" } }
+        options: { text: "Every style is a plain script tag.", author: "You", side: "out", time: "9:42", color: "#faf9f5" } }
     ]
   },
 
@@ -700,7 +700,7 @@
     // listen:false on purpose — a global Cmd+K listener in a demo page would
     // swallow the browser's own shortcut. The strip presses the caps instead,
     // and the harness covers the real-keystroke path.
-    options: { keys: "Cmd+K", size: "md", listen: false, color: "#d97757", durationMs: 160 }
+    options: { keys: "Cmd+K", size: "md", listen: false, color: "#faf9f5", durationMs: 160 }
   },
 
   {
@@ -813,7 +813,7 @@
     box: {
       width: 260, height: 96, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center",
-      html: "<a class='tl-lu' href='#' onclick='return false' style='font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:13px;color:#d97757;cursor:pointer'>Read the changelog</a>"
+      html: "<a class='tl-lu' href='#' onclick='return false' style='font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:13px;color:#faf9f5;cursor:pointer'>Read the changelog</a>"
     },
     mount: ".tl-lu",
     options: { durationMs: 240, thickness: 1.5, from: "left" }
@@ -826,7 +826,7 @@
     motion: "functional",
     note: "Five bars out of step, reporting a stream that is actually playing — distinct from the typing dots (a wave) and the marquee (content travelling)",
     tags: ['audio','equalizer','bars','playing','stream','ticker'],
-    box: { width: 200, height: 96, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#d97757", styleCss: "display:flex;align-items:center;justify-content:center" },
+    box: { width: 200, height: 96, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center" },
     options: { bars: 5, durationMs: 900, staggerMs: 90 }
   },
 
@@ -1355,7 +1355,7 @@
     box: {
       width: 220, height: 100, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center",
-      html: "<span class='tl-rb' role='button' tabindex='0' style='padding:8px 16px;border-radius:8px;background:#d97757;color:#0f0e0d;" +
+      html: "<span class='tl-rb' role='button' tabindex='0' style='padding:8px 16px;border-radius:8px;background:#faf9f5;color:#0f0e0d;" +
             "font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:11px;font-weight:600;cursor:pointer'>Publish</span>"
     },
     options: { color: "rgba(20,20,19,.28)", durationMs: 520 },
@@ -1392,7 +1392,7 @@
     motion: "state",
     note: "A row of chips with one ring drawn around the choice — radiogroup semantics, arrows to move, names for a screen reader",
     tags: ['swatch','colour','picker','chips','radiogroup','theme'],
-    box: { width: 240, height: 96, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#d97757", styleCss: "display:flex;align-items:center;justify-content:center" },
+    box: { width: 240, height: 96, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center" },
     options: {
       value: 0, size: 22,
       colors: [{ value: "#d97757", name: "Terracotta" }, { value: "#6a9bcc", name: "Sky" },
@@ -1472,7 +1472,7 @@
       width: 240, height: 104, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center",
       html: "<span class='tl-lh' style='display:inline-flex;align-items:center;justify-content:center;padding:9px 18px;border-radius:8px;" +
-            "background:#d97757;color:#0f0e0d;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:11.5px;" +
+            "background:#faf9f5;color:#0f0e0d;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:11.5px;" +
             "font-weight:600;cursor:pointer'>Get started</span>"
     },
     options: { strength: 0.34, size: 1.5, spring: 320, follow: 120 },
@@ -1567,7 +1567,7 @@
     motion: "showcase",
     note: "Each letter turns on its own axis in sequence, like a split-flap board — text arriving in space rather than sliding into it",
     tags: ['flip', 'text', 'character', '3d', 'stagger', 'sign'],
-    box: { width: 260, height: 104, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#d97757", styleCss: "display:flex;align-items:center;justify-content:center" },
+    box: { width: 260, height: 104, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center" },
     options: { text: "TRACELOOP", durationMs: 420, staggerMs: 45, intervalMs: 3200, axis: "x" }
   },
 
@@ -1618,7 +1618,7 @@
     motion: "functional",
     note: "A loader made of type: the letters bob out of step with a slight skew, so the wait reads as a rhythm instead of a spinner",
     tags: ['loader', 'text', 'kinetic', 'typography', 'loop', 'bob'],
-    box: { width: 220, height: 96, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#d97757", styleCss: "display:flex;align-items:center;justify-content:center;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:15px;font-weight:600;letter-spacing:.02em" },
+    box: { width: 220, height: 96, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:15px;font-weight:600;letter-spacing:.02em" },
     options: { text: "Loading", durationMs: 900, staggerMs: 90, lift: 6, skew: 8 }
   },
 
@@ -1644,7 +1644,7 @@
     tags: ['cursor', 'preview', 'card', 'link', 'hover', 'follow'],
     box: { width: 248, height: 116, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center",
-      html: "<span class='tl-cc2' style='color:#d97757;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:12px;cursor:pointer'>Read the case study</span>" },
+      html: "<span class='tl-cc2' style='color:#faf9f5;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:12px;cursor:pointer'>Read the case study</span>" },
     options: { html: "<b style='display:block;margin-bottom:3px;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:10.5px'>Case study</b><span style='color:#b0aea5'>How the catalogue was rebuilt in one pass.</span>",
       offset: 14, delay: 120 },
     mount: ".tl-cc2"

@@ -27,7 +27,7 @@
       durationMs: 1600,
       offset: 6,
       strokeWidth: 3.5,
-      color: "#d97757",
+      color: "#faf9f5",
       guideOpacity: 0.35
     }
   },
@@ -80,7 +80,7 @@
       dots: 3,
       durationMs: 1000,
       staggerMs: 180,
-      color: "#d97757"
+      color: "#faf9f5"
     }
   },
 
@@ -95,7 +95,7 @@
       rings: 3,
       durationMs: 1800,
       strokeWidth: 4,
-      color: "#d97757"
+      color: "#faf9f5"
     }
   },
 
@@ -205,7 +205,7 @@
       dots: 6,
       relay: true,
       dotRadius: 3.5,
-      color: "#d97757",
+      color: "#faf9f5",
       guideOpacity: 0.35
     }
   },
@@ -217,7 +217,7 @@
     note: "A ring that breathes in place \u2014 swell and soften on the spot, with a steady center dot to anchor the eye",
     tags: ['pulse','ring','breathing','halo','avatar'],
     box: { width: 84, height: 84 },
-    options: { rings: 2, durationMs: 2000, color: "#d97757" }
+    options: { rings: 2, durationMs: 2000, color: "#faf9f5" }
   },
   {
     name: "Pulse Badge",
@@ -256,7 +256,7 @@
       d: { shape: "text", args: ["LOOP", 40, 6] },
       segments: 4, segmentFraction: 0.05,
       durationMs: 2600, strokeWidth: 2.5,
-      color: "#d97757", guideOpacity: 0.3
+      color: "#faf9f5", guideOpacity: 0.3
     }
   },
   {

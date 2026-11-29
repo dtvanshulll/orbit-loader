@@ -103,7 +103,7 @@
       viewBox: "0 0 72 72",
       durationMs: 1800,
       strokeWidth: 3,
-      color: "#d97757",
+      color: "#faf9f5",
       guideOpacity: 0.35
     }
   },
@@ -120,7 +120,7 @@
       viewBox: "0 0 72 72",
       durationMs: 2000,
       strokeWidth: 3,
-      color: "#d97757",
+      color: "#faf9f5",
       guideOpacity: 0.35
     }
   },
@@ -172,7 +172,7 @@
       breathe: 0.6,
       breatheMs: 1600,
       strokeWidth: 2.5,
-      color: "#d97757",
+      color: "#faf9f5",
       guideOpacity: 0.35
     }
   },
@@ -224,7 +224,7 @@
       d: { shape: "roundedSquare", args: [72, 12] },
       viewBox: "0 0 72 72",
       durationMs: 2400,
-      color: "#d97757",
+      color: "#faf9f5",
       guideOpacity: 0.35
     }
   }

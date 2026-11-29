@@ -74,7 +74,7 @@ dedicated test page (they are decoration by contract: `aria-hidden`,
 
 | severity | finding | reference |
 |---|---|---|
-| High | a card's whole stage was pressable, so clicking the backdrop started the demo | `playground/js/pg-interact.js` — **fixed in this pass**: the press now binds the resolved control, and with no control the backdrop stays inert (`tests/click-target-test.html`, 10/10) |
+| High | one rule covered two different things: a demo stage that is *the animation* and a demo stage that *contains a component*, so a component's empty backdrop started it too | `playground/js/pg-interact.js` — **fixed**: an animation's whole box replays it (pointer anywhere, Enter/Space when focused, announced as a button), while a component's press binds its resolved control and its backdrop is inert (`tests/click-target-test.html`, 14/14) |
 | Medium | `stepper` and `pathwipe` loaders are 401 lines, one past the ceiling rule | `src/styles/stepper-loader.js`, `src/styles/pathwipe-loader.js` |
 | Medium | 85 of 137 styles have no dedicated test page; coverage is concentrated in loaders and controls | `tests/` |
 | Low | the OTP cell showed focus only through a JS-added class, invisible to a keyboard user's own ring | `src/css/otp.css` — **fixed**: `:focus-within` draws it |
@@ -82,6 +82,11 @@ dedicated test page (they are decoration by contract: `aria-hidden`,
 
 No broken style, no missing `destroy()`, no style without reduced-motion
 handling, no off-palette colour left in the library.
+
+Component demos were still painted in the retired orange accent while the
+library's own CSS had moved to paper. 42 demo accents and one wash now follow
+the accent; scenes keep their warmth (that orange is the picture) and the
+Terracotta swatch keeps its named colour, because there it is the subject.
 
 ## F. Missing components
 
