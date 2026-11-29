@@ -16,6 +16,8 @@ const TOKENS = new Set([
   "#faf9f5", "#b0aea5", "#8f8d84", "#d97757", "#e08b6d", "#6a9bcc", "#788c5d",
   // library tints used by the styles themselves
   "#a9b98c", "#e8a08b", "#e0bd7f", "#e5484d", "#d4a27f", "#3a3831", "#4a473e",
+  // the danger pair: readable as text, deep enough to carry white
+  "#e88f8a", "#b8342f",
   "#e0826a", "#8ab87a",
   // DESIGN.md's brand set: the page dark and the light grey the loaders stroke
   // with. They are documented roles, not drift — #141413 is the page, #e8e6dc

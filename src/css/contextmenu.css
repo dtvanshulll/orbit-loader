@@ -23,6 +23,8 @@
 
 .tcm-item {
   padding: 6px 9px;
+  /* Rows carry secondary text: muted over the menu surface measured 3.96:1. */
+  color: var(--tl-secondary, #b0aea5);
   border: 0;
   border-radius: 5px;
   background: none;
@@ -38,7 +40,8 @@
   outline: none;
 }
 
-.tcm-item.is-danger { color: #e5484d; }
+/* #e5484d as text on the raised surface measures 3.96:1. */
+.tcm-item.is-danger { color: var(--tl-danger-text, #e88f8a); }
 
 .tcm-item:disabled {
   color: var(--tl-muted, #8f8d84);

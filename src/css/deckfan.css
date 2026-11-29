@@ -43,6 +43,9 @@
 
 .tdf-trigger {
   padding: 4px 10px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
   border-radius: 6px;
   border: 1px solid var(--tl-border, #33312c);
   background: var(--tl-raised, #262420);

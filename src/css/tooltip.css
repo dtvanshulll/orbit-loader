@@ -8,8 +8,12 @@
   z-index: 30;
   padding: 5px 9px;
   border-radius: 6px;
-  background: currentColor;
-  color: var(--tl-tooltip-fg, #fff);
+  /* `background: currentColor` painted the bubble in its own text colour, so
+     the label sat on a surface of the same colour (2.93:1). A dark bubble with
+     a hairline is what this design system wants anyway. */
+  background: var(--tl-tooltip-bg, #33312c);
+  border: 1px solid var(--tl-border-hi, #45423a);
+  color: var(--tl-tooltip-fg, #faf9f5);
   font-size: 12px;
   line-height: 1.35;
   white-space: nowrap;

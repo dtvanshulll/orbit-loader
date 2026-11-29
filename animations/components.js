@@ -355,8 +355,8 @@
       width: 200, height: 120, borderRadius: 8, color: '#faf9f5',
       background: '#262420', border: '1px solid #33312c', display: 'flex',
       flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'center', padding: '0 16px', gap: 6,
-      html: "<span style='font:600 22px/1 Poppins,Arial,sans-serif;color:#788c5d'>4,281</span>" +
-        "<span style='font:400 11px/1.3 Poppins,Arial,sans-serif;color:#8f8d84'>Installs this week</span>"
+      html: "<span style='font:600 22px/1 Poppins,Arial,sans-serif;color:#a9b98c'>4,281</span>" +
+        "<span style='font:400 11px/1.3 Poppins,Arial,sans-serif;color:#b0aea5'>Installs this week</span>"
     },
     options: { axis: 'y', direction: 'left', angle: 78, durationMs: 620 }
   },
@@ -386,8 +386,8 @@
     motion: "micro",
     note: "The presence ring draws itself once around the disc — online, busy, away — and the status dot pops in at the foot",
     tags: ['avatar','presence','status','online','profile','user','initials'],
-    box: { width: 200, height: 96, borderRadius: 8, color: "#788c5d", display: "flex", alignItems: "center", justifyContent: "center", gap: 18 },
-    options: { initials: "AS", presence: "online", size: 52, color: "#788c5d", durationMs: 520 }
+    box: { width: 200, height: 96, borderRadius: 8, color: "#a9b98c", display: "flex", alignItems: "center", justifyContent: "center", gap: 18 },
+    options: { initials: "AS", presence: "online", size: 52, color: "#a9b98c", durationMs: 520 }
   },
 
   {

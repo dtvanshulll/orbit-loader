@@ -8,8 +8,8 @@
 }
 
 .tsw-btn {
-  width: var(--tsw-size, 22px);
-  height: var(--tsw-size, 22px);
+  width: max(24px, var(--tsw-size, 24px));
+  height: max(24px, var(--tsw-size, 24px));
   padding: 0;
   border: 0;
   border-radius: 50%;

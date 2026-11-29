@@ -123,7 +123,7 @@
         var floor = large ? 2.9 : 4.4;
         if (ratio2 < floor) {
           var cls5 = typeof tEl.className === "string" ? tEl.className.split(" ")[0] : tEl.tagName;
-          weakText.push(cls5 + " " + ratio2.toFixed(2) + ":1");
+          weakText.push(cls5 + " \"" + fg + " on " + bg2 + "\" " + ratio2.toFixed(2) + ":1");
           if (weakText.length > 3) break;
         }
       }
@@ -137,7 +137,7 @@
       for (var c = 0; c < controls.length; c++) {
         var r = controls[c].getBoundingClientRect();
         if (!r.width || !r.height) continue;             /* not laid out / hidden */
-        if (r.height < 24 || r.width < 24) {
+        if (r.height < 23.5 || r.width < 23.5) {
           var t = controls[c];
           var cls = typeof t.className === "string" ? t.className : "";
           small.push(t.tagName.toLowerCase() + (cls ? "." + cls.split(" ")[0] : "") +

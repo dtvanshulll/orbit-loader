@@ -69,7 +69,10 @@
 .tchat-out .tchat-bubble { border-bottom-right-radius: 4px; }
 
 .tchat-out .tchat-bubble {
-  background: currentColor;
+  /* `background: currentColor` resolved against this element's own colour, so
+     the bubble painted #1c1b19 text on a #1c1b19 surface (1.00:1). The accent
+     is the surface; the sunken colour is the text. */
+  background: var(--tl-accent, #d97757);
   border-color: transparent;
   color: var(--tl-sunken, #1c1b19);
 }

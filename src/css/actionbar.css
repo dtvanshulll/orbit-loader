@@ -25,7 +25,8 @@
 }
 
 .tab-act {
-  padding: 5px 9px;
+  padding: 6px 9px;
+  min-height: 24px;
   border-radius: 6px;
   border: 1px solid var(--tl-border, #33312c);
   background: var(--tl-raised, #262420);
@@ -36,7 +37,7 @@
 
 .tab-act:hover { background: #262420; }
 .tab-act:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: 2px; }
-.tab-act.is-danger { color: #e5484d; border-color: rgba(229, 72, 77, 0.45); }
+.tab-act.is-danger { color: var(--tl-danger-text, #e88f8a); border-color: rgba(229, 72, 77, 0.45); }
 
 @media (prefers-reduced-motion: reduce) {
   .orbit-loader-actionbar { transition: opacity 200ms ease; transform: none; }

@@ -41,6 +41,7 @@
 
 .tal-meta {
   flex: none;
-  color: var(--tl-muted, #8f8d84);
+  /* Muted text over the row's accent tint measured 3.86:1. */
+  color: var(--tl-secondary, #b0aea5);
   font: 400 10px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
 }

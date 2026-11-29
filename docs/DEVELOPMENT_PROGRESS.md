@@ -3393,3 +3393,44 @@ The rule was refined three times before it stopped over-reporting — glyph
 buttons, controls framed by their container, and WCAG's colour-only link
 exception are all accepted — which is the point: a reviewer that cries wolf is
 worse than none.
+
+### Batches 56-75 — contrast, and the 24px bar
+
+The craft audit now reads **every text node** in every rendered demo against
+its real composited background, and measures hit areas at **24px**, the bar the
+accessibility rules use. That raised the count from 0 to 14, and the triage
+separated two failures that repeat across the library from demo states that are
+not defects.
+
+**The repeating failure: an accent used as a surface.** White label text on a
+mid-tone accent fails every time — 2.78:1 on `#6a9bcc`, 2.66:1 on `#d97757`,
+3.71:1 on `#e5484d`. It appeared in the banner (tone filled the whole bar), the
+tooltip (the `color` option filled the bubble) and two library CSS rules that
+had written `background: currentColor` in the same block as a `color`, so the
+bubble painted its text in the colour of its own background — measured at a
+clean 1.00:1.
+
+The rule the library now follows: **an accent tints a surface and marks an
+edge; it does not become the surface under text.** Banner and tooltip keep the
+raised surface, take a 12-18% tint of the accent, and spend the accent on the
+leading edge, the dot and the caret.
+
+**The palette was missing two roles.** `#e5484d` fails as text on the raised
+surface (3.96:1) and fails as a surface under white (3.71:1), so one red could
+not do both jobs. `--tl-danger-text: #e88f8a` (readable) and
+`--tl-danger-deep: #b8342f` (carries white at 5.58:1) were added to `base.css`
+and to the token gate.
+
+**Five more measured fixes:** Action List's meta line was muted over an accent
+tint (3.86:1, now secondary at 5.78:1); the Flip Card stat and the avatar's
+presence green were the status green on the raised surface (4.21:1, now the
+light green at 7.38:1); nine controls sat between 20 and 23px (vote pair,
+bulk-action buttons, share targets, swatches, deck-fan trigger) and are 24px
+now — the swatch keeps its size option but can never render below the bar.
+
+**Left alone, deliberately:** the avatar's dimmed initials are a state, not a
+defect, and the tooltip that the sweep flagged measures 14.7:1 on its own
+surface — the audit had sampled the wrapper.
+
+Result: **0 findings across 119 rendered demos**, with the audit now sharper
+than it was when it last reported zero.

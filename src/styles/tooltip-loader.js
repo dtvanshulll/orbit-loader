@@ -45,7 +45,11 @@
    *   side        (default 'top')         'top'|'bottom'|'left'|'right'
    *   durationMs  (default 150)           one show
    *   restMs      (default 1400)          the demo loop's pause per state
-   *   color       (default null)          bubble background; omit for currentColor
+   *   color       (default null)          a tint for the bubble; omit for the
+   *                                       plain surface. Kept a tint rather
+   *                                       than a fill because white label text
+   *                                       on a mid-tone accent measured 2.78:1
+   *                                       (on #6a9bcc) — the caret follows.
    *   trigger     (default 'hover')       'hover' wires pointer + focus;
    *                                       'none' for fully manual control
    *   autoStart   (default false)         run the demo loop immediately —
@@ -95,14 +99,19 @@
     } else {
       bubble.textContent = label;
     }
-    if (color != null) bubble.style.background = color;
+    var bubbleBg = color != null
+      ? "linear-gradient(0deg, " + color + "2e, " + color + "2e), var(--tl-tooltip-bg, #33312c)"
+      : null;
+    if (bubbleBg != null) bubble.style.background = bubbleBg;
     el.appendChild(bubble);
 
     // The caret: a rotated square, half outside the bubble's edge on
     // the chosen side. Pops in a beat after the bubble starts.
     var caret = document.createElement("div");
     caret.className = "orbit-loader-tooltip-caret";
-    if (color != null) caret.style.background = color;
+    // The caret has to match the bubble exactly, tint and all, or it reads as
+    // a separate chip stuck to the edge.
+    if (bubbleBg != null) caret.style.background = bubbleBg;
     bubble.appendChild(caret);
 
     // Checked once at creation, not live — same reasoning as the core.

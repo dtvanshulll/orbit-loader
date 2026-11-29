@@ -29,7 +29,9 @@
   width: 96px;
   padding: 0;
   border: 0;
-  background: #e5484d;
+  /* White on #e5484d measures 3.71:1; a destructive action still has to be
+     readable, so the red steps down to one that carries white at 5.58:1. */
+  background: var(--tl-danger-deep, #b8342f);
   color: #fff;
   font: 600 10.5px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
   cursor: pointer;
