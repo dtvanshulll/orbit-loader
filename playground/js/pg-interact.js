@@ -91,6 +91,11 @@
     if (!el || el.__tlPress) { if (el) el.__tlPress = fn; return; }
     el.__tlPress = fn;
     var control = el.__tlWholeBox ? el.__tlControl : null;
+    /* The element bound here is the component itself (the renderer passes the
+       mount element), so pressing it is correct as-is: clicks on the stage that
+       surrounds it never reach this listener. Marking an inner span pressable
+       instead only invented controls the design audit then failed for having no
+       chrome of their own. */
     var target = control || el;
     target.setAttribute("tabindex", "0");
     target.setAttribute("role", "button");
@@ -98,7 +103,7 @@
     target.style.cursor = "pointer";
     target.addEventListener("click", function (e) {
       e.stopPropagation();
-      if (!control && e.target === el && !el.__tlAllowBackdrop) return; // a backdrop is not a button
+      if (!control && e.target === el && !el.__tlAllowBackdrop && el.__tlWholeBox) return; // a backdrop is not a button
       fn(e);
     });
     target.addEventListener("keydown", function (e) {

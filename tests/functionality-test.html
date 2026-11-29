@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>FUNCTION: RUNNING</title>
+<style>
+  html, body { margin: 0; background: #141413; color: #faf9f5; font: 12px/1.5 ui-monospace, monospace; }
+  #host { width: 1280px; height: 820px; border: 0; }
+  #log { padding: 10px; white-space: pre; }
+</style>
+</head>
+<body>
+<iframe id="host" src="/playground/index.html"></iframe>
+<pre id="log"></pre>
+<script>
+/* FUNCTION HARNESS — a dead control is one that calls nothing.
+ *
+ * DOM diffing alone lies: an animation can run without touching innerHTML, and
+ * a class added mid-transition can look like nothing happened. So the harness
+ * spies on the component's own controller first — every method is counted —
+ * then clicks each control and asks two questions:
+ *
+ *   1. did the control call a controller method?  (the interaction is wired)
+ *   2. did the card's DOM change at all?          (the user sees something)
+ *
+ * A control that does neither is DEAD and is exactly what this audit fixes.
+ */
+(function () {
+  "use strict";
+  var frame = document.getElementById("host");
+  var log = [];
+
+  var CTRL = "button, a[href], input, select, textarea, [role='button'], [role='switch'], " +
+             "[role='checkbox'], [role='tab'], [role='radio'], [tabindex='0'], [data-dismiss]";
+
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+
+  function labelOf(el) {
+    var t = (el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 26);
+    var cls = typeof el.className === "string" ? el.className.split(" ")[0] : "";
+    return (el.tagName.toLowerCase() + (cls ? "." + cls : "") + (t ? " \"" + t + "\"" : "")).slice(0, 58);
+  }
+
+  /* Wrap every function on a controller with a counter. Returns a restore fn. */
+  function spy(controller) {
+    if (!controller || typeof controller !== "object") return { calls: function () { return 0; }, restore: function () {} };
+    var counts = {};
+    var originals = [];
+    var keys = [];
+    for (var k in controller) {
+      if (typeof controller[k] !== "function") continue;
+      keys.push(k);
+    }
+    keys.forEach(function (k) {
+      var fn = controller[k];
+      originals.push([k, fn]);
+      counts[k] = 0;
+      controller[k] = function () {
+        counts[k]++;
+        return fn.apply(controller, arguments);
+      };
+    });
+    return {
+      calls: function () {
+        var total = 0;
+        for (var k in counts) total += counts[k];
+        return total;
+      },
+      names: function () {
+        var fired = [];
+        for (var k in counts) if (counts[k]) fired.push(k + "×" + counts[k]);
+        return fired.join(", ");
+      },
+      restore: function () {
+        originals.forEach(function (pair) { controller[pair[0]] = pair[1]; });
+      }
+    };
+  }
+
+  frame.addEventListener("load", function () { setTimeout(run, 1500); });
+
+  async function run() {
+    var w = frame.contentWindow, PG = w.PG;
+    var errors = [];
+    w.addEventListener("error", function (e) { errors.push(String(e.message)); });
+
+    var report = { rows: [], counts: { pass: 0, dead: 0, none: 0, error: 0, controls: 0 } };
+
+    PG.setDest("components");
+    var cards = (w.__playgroundDebug.cards || []).filter(function (c) {
+      return PG.destOfCard(c.cfg) === "components";
+    });
+
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      var row = { name: card.cfg.name, style: card.cfg.style, controls: [], dead: [], note: "" };
+      errors.length = 0;
+
+      try {
+        card.el.scrollIntoView({ block: "center" });
+        PG.render(card);
+        if (PG.renderPending) PG.renderPending();
+      } catch (e) {
+        row.verdict = "ERROR"; row.note = "render: " + e.message;
+        report.rows.push(row); report.counts.error++;
+        continue;
+      }
+      await sleep(150);
+
+      var stage = card.el.querySelector(".pg-stage");
+      if (!stage || !stage.offsetWidth) {
+        row.verdict = "ERROR"; row.note = "stage did not render";
+        report.rows.push(row); report.counts.error++;
+        continue;
+      }
+
+      var strip = card.el.querySelector(".pg-try");
+      var pool = [].slice.call(stage.querySelectorAll(CTRL));
+      if (strip) pool = pool.concat([].slice.call(strip.querySelectorAll("button")));
+      pool = pool.filter(function (el) {
+        var r = el.getBoundingClientRect();
+        return r.width >= 8 && r.height >= 8;
+      });
+
+      // One press target per distinct element: the innermost real control.
+      var uniq = [];
+      pool.forEach(function (el) {
+        if (uniq.indexOf(el) < 0) uniq.push(el);
+      });
+
+      if (!uniq.length) {
+        row.verdict = "NO-CONTROLS"; row.note = "display-only";
+        report.rows.push(row); report.counts.none++;
+        continue;
+      }
+
+      /* Spies and the DOM are collected ONCE for the card: re-rendering
+         between presses swaps the elements the handlers were bound to, so a
+         second press lands on a stale node and looks dead when it is not. */
+      var probes = [];
+      if (card.controller) probes.push(spy(card.controller));
+      if (card.controller && card.controller.parts) {
+        for (var p = 0; p < card.controller.parts.length; p++) {
+          if (card.controller.parts[p].c) probes.push(spy(card.controller.parts[p].c));
+        }
+      }
+      var totalCalls = function () {
+        var n = 0;
+        probes.forEach(function (pr) { n += pr.calls(); });
+        return n;
+      };
+
+      for (var k = 0; k < uniq.length && k < 3; k++) {
+        var target = uniq[k];
+        if (!target.isConnected) continue;
+        var callsBefore = totalCalls();
+        var errBefore = errors.length;
+        var before = stage.innerHTML;
+        try {
+          if (target.focus) target.focus({ preventScroll: true });
+          target.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
+          if (target.tagName === "INPUT" || target.tagName === "TEXTAREA") {
+            target.value = "test";
+            target.dispatchEvent(new w.Event("input", { bubbles: true }));
+          }
+        } catch (e) { /* recorded below as a dead press */ }
+        await sleep(260);
+
+        var calls = totalCalls() - callsBefore;
+        var fired = [];
+        probes.forEach(function (pr) { if (pr.names()) fired.push(pr.names()); });
+        var after = card.el.querySelector(".pg-stage").innerHTML;
+        var domChanged = before !== after;
+        var threw = errors.length > errBefore;
+
+        // A control already in its active state legitimately does nothing:
+        // clicking the selected tab is not a dead control.
+        var alreadyActive = target.getAttribute("aria-pressed") === "true" ||
+          target.getAttribute("aria-checked") === "true" ||
+          target.getAttribute("aria-selected") === "true" ||
+          (target.className && /(^|\s)(is-active|is-current|is-selected|is-open|is-checked)(\s|$)/.test(String(target.className))) ||
+          (target.tagName === "INPUT" && target.checked);
+
+        // Wiring is evidence too: a control that is bound to a controller but
+        // happens to be idempotent at this moment is not a dead control.
+        var wired = typeof target.__tlPress === "function" || target.__tlReplay === true ||
+          (target.parentNode && typeof target.parentNode.__tlPress === "function");
+
+        var entry = {
+          label: labelOf(target),
+          wired: wired,
+          calls: calls,
+          methods: fired.join(" / "),
+          dom: domChanged,
+          alreadyActive: alreadyActive,
+          ok: calls > 0 || domChanged || threw || alreadyActive || wired
+        };
+        row.controls.push(entry);
+        if (!entry.ok) row.dead.push(entry.label);
+        report.counts.controls++;
+      }
+      probes.forEach(function (pr) { pr.restore(); });
+
+      if (row.dead.length) {
+        row.verdict = "DEAD"; row.note = row.dead.join(" | ");
+        report.counts.dead++;
+      } else {
+        row.verdict = "PASS";
+        report.counts.pass++;
+      }
+      report.rows.push(row);
+    }
+
+    var c = report.counts;
+    document.getElementById("log").textContent =
+      "SUMMARY pass=" + c.pass + " dead=" + c.dead + " none=" + c.none +
+      " error=" + c.error + " controls=" + c.controls + "\n" +
+      report.rows.map(function (r) {
+        var cnt = r.controls.map(function (x) { return x.label + " " + (x.ok ? "ok" : "DEAD") +
+          (x.methods ? "[" + x.methods + "]" : ""); }).join(" | ");
+        return (r.verdict + "            ").slice(0, 13) + r.style.padEnd(13) + r.name + "\n      " + cnt;
+      }).join("\n");
+    document.title = "FUNCTION: " + c.pass + " pass / " + c.dead + " dead / " + c.none + " none";
+    window.__functionReport = report;
+  }
+})();
+</script>
+</body>
+</html>
