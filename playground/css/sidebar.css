@@ -195,3 +195,52 @@
   color: var(--pg-text);
   box-shadow: inset 2px 0 0 rgba(217, 119, 87, 0.45);
 }
+
+/* ---- grouped navigation (pg-groups.js) ----------------------------
+   The catalog's functional groups are a disclosure list: a header per
+   group with its style rows underneath. The header is a button, so it
+   reads as one thing to press and announces its own state; the rule and
+   the count replace the old static label. */
+.pg-nav-facet { margin: 14px 0 2px; }
+.pg-nav-facet-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 6px 4px 6px 8px;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid rgba(51, 49, 44, 0.6);
+  background: transparent;
+  color: var(--pg-muted);
+  font-family: var(--pg-font-head, system-ui, sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.12s ease, border-color 0.12s ease;
+}
+.pg-nav-facet-head:hover { color: var(--pg-text); }
+.pg-nav-facet-head:focus-visible {
+  outline: 2px solid var(--pg-blue, #6a9bcc);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+.pg-nav-facet-label { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pg-nav-facet-chevron {
+  display: inline-flex;
+  flex: none;
+  color: var(--pg-muted);
+  transform: rotate(0deg);
+  transition: transform 0.16s ease;
+}
+.pg-nav-facet-head[aria-expanded="false"] .pg-nav-facet-chevron { transform: rotate(-90deg); }
+/* A closed group still shows its count — the map stays legible folded. */
+.pg-nav-facet-head[aria-expanded="false"] { color: var(--pg-secondary); }
+.pg-nav-facet .pg-nav-list { padding: 4px 0 2px; }
+.pg-nav-all { margin-bottom: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  .pg-nav-facet-chevron { transition: none; }
+}

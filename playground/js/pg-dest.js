@@ -34,15 +34,27 @@
 
   function currentDest() { return current; }
 
+  /* Which destination a card belongs to.
+   *
+   * The Animations tab promises "loading indicators and one-shot UI
+   * transitions" — precisely the taxonomy's loaders and transitions groups —
+   * and Components promises individual elements, which is every other style
+   * group. Deriving it here keeps one rule instead of a hand-kept array that
+   * had quietly grown to include the whole library (which made the two rails
+   * show the same rows). */
+  var ANIMATION_GROUPS = { loaders: 1, transitions: 1 };
+  function groupOfStyle(style) {
+    if (window.TraceLoopGroups && window.TraceLoopGroups.groupOf) {
+      return window.TraceLoopGroups.groupOf(style) || "";
+    }
+    return "";
+  }
   function destOfCard(cfg) {
     if (cfg.category) return "blocks";
-    // Style demos: the components section's styles are the Components
-    // destination; everything else is an animation.
-    var comp = ["search", "modal", "accordion", "drawer", "dropdown", "input",
-      "stepper", "tooltip", "timeline", "command", "checkbox", "radio", "slider", "switch", "highlight", "compare", "like", "flip", "avatar", "pagination", "shimmer", "otp", "rating", "kbd", "carousel", "reveal", "magnetic", "dock", "beams", "scrollprogress", "textrotate", "combobox", "segment", "contextmenu", "split", "chat", "thread", "statusdot", "alert", "lift", "linkunderline", "ticker", "sparkline", "meter", "progressring", "notificationbadge", "countdown", "quotefade", "tilt", "typewriter",
-      "zoom", "speeddial", "chip", "toggletip", "themeswitch", "copybutton", "bookmark", "iconbutton", "stepperinput", "taginput", "voting", "subscribe", "fab", "charcounter", "tabbar", "menubar", "actionlist", "actionbar", "scrolltop", "coachmark", "breadcrumb", "sortheader", "sortable", "swipe", "treeview", "toaststack", "dropzone", "attachment", "popover", "creditcard", "cookiebar", "sharebar", "blurup", "ripplebutton", "textmask", "maskinput", "swatch", "progresspills", "scrollshadow", "stickyheader", "emptystate", "liquidhover", "glowfollow", "cursortrail", "elasticstack", "cellglide", "flipmove", "charflip", "wordmorph", "letterstagger", "coverflow", "kinetictext", "pixeldissolve", "cursorcard", "hoverpreview", "sharedtooltip", "deckfan", "aurora", "rays", "lightlines", "wavegrid", "gridplane", "gooeymorph", "cornerbrackets", "scattersettle", "stackcards", "banner"];
-    return comp.indexOf(cfg.style) >= 0 ? "components" : "animations";
+    var group = cfg.group || groupOfStyle(cfg.style);
+    return ANIMATION_GROUPS[group] ? "animations" : "components";
   }
+
 
   /** Move the sliding underline under the active tab. Measured, not
       indexed — it stays correct when labels wrap or the viewport

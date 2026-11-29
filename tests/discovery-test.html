@@ -37,9 +37,12 @@
   }
 
   function step() {
+   try { runStep(); } catch (err) { lines.push("THREW: " + err.message); finish(); }
+  }
+  function runStep() {
     var doc = frame.contentDocument, win = frame.contentWindow;
     var PG = win.PG;
-    if (!PG || !PG.groups || !PG.groups.group) {
+    if (!PG || !PG.groups || !PG.groups.build) {
       if (++tries > 100) { lines.push("playground never initialised"); return finish(); }
       return setTimeout(step, 200);
     }
@@ -48,58 +51,54 @@
       return setTimeout(step, 200);
     }
 
-    var bar = doc.getElementById("pg-groupbar");
-    var panel = bar.querySelector(".pg-groupbar-panel");
+    /* The catalog (and with it the sidebar) is built when the reader enters
+       it; a fresh load sits on the intro. */
+    var rail = doc.querySelector('.pg-nav-facets[data-dest="components"]');
+    if (!rail || !rail.querySelector(".pg-nav-facet-head")) {
+      if (PG.setDest) PG.setDest("components");
+      if (++tries > 100) { lines.push("the grouped rail never appeared"); return finish(); }
+      return setTimeout(step, 200);
+    }
+    var heads = rail.querySelectorAll(".pg-nav-facet-head");
     var empty = doc.getElementById("pg-noresults");
     var input = doc.getElementById("pg-search-input");
     var all = visibleCards(doc);
     check(all > 100, "the catalog renders before filtering (" + all + " visible)");
 
-    /* ---- roving tabindex: a menu is one tab stop ---- */
-    var stops = 0;
-    var rows = panel.querySelectorAll(".pg-groupbar-item");
-    for (var i = 0; i < rows.length; i++) if (rows[i].tabIndex === 0) stops++;
-    check(stops === 1, "exactly one row is a tab stop (" + stops + ")");
+    /* ---- the grouping is a sidebar disclosure list ---- */
+    check(heads.length >= 5, "the rail lists the groups that hold cards (" + heads.length + ")");
+    check(doc.getElementById("pg-groupbar") === null, "there is no dropdown inside the page");
+    var firstHead = heads[0];
+    var firstList = doc.getElementById(firstHead.getAttribute("aria-controls"));
+    check(firstHead.getAttribute("aria-expanded") === "true" && firstList.hidden === false,
+      "groups start open");
+    firstHead.click();
+    check(firstList.hidden === true, "a group closes on click");
+    check(visibleCards(doc) === all, "and closing it filters nothing");
+    firstHead.click();
 
-    /* ---- keys ---- */
-    bar.querySelector(".pg-groupbar-trigger").click();
-    check(panel.hidden === false, "the panel opens");
-    rows[0].focus();
-    rows[0].dispatchEvent(new win.KeyboardEvent("keydown", { key: "End", bubbles: true }));
-    check(doc.activeElement === rows[rows.length - 1], "End moves to the last row");
-    doc.activeElement.dispatchEvent(new win.KeyboardEvent("keydown", { key: "Home", bubbles: true }));
-    check(doc.activeElement === rows[0], "Home moves to the first row");
-    doc.activeElement.dispatchEvent(new win.KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }));
-    check(doc.activeElement === rows[rows.length - 1], "ArrowUp wraps to the last row");
-    doc.activeElement.dispatchEvent(new win.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
-    check(panel.hidden === true, "Escape closes it");
-    check(doc.activeElement === bar.querySelector(".pg-groupbar-trigger"), "and focus returns to the trigger");
+    /* ---- a style row narrows the grid and the All row resets it ---- */
+    var chipRow = doc.querySelector('.pg-nav-facets[data-dest="components"] .pg-nav-item[data-style="chip"]');
+    check(!!chipRow, "a style row exists (chip)");
+    chipRow.click();
+    var afterStyle = visibleCards(doc);
+    check(afterStyle > 0 && afterStyle < all, "a style row narrows the grid (" + afterStyle + "/" + all + ")");
+    var allRow = doc.querySelector('.pg-nav-facets[data-dest="components"] .pg-nav-all');
+    allRow.click();
+    check(visibleCards(doc) === all, "All restores the catalog (" + visibleCards(doc) + ")");
 
-    /* ---- pick a category: the grid narrows, the label and count follow ---- */
-    var scenes = null;
-    for (var r = 0; r < rows.length; r++) {
-      if (rows[r].getAttribute("data-group") === "scenes") scenes = rows[r];
-    }
-    check(!!scenes, "the scenes group is offered");
-    scenes.click();
-    var afterCat = visibleCards(doc);
-    check(afterCat > 0 && afterCat < all, "choosing a category narrows the grid (" + afterCat + "/" + all + ")");
-    check(empty.hidden === true, "no empty state while results exist");
-
-    /* ---- a category plus a sidebar style that do not intersect ---- */
-    var navItem = doc.querySelector('.pg-nav-item[data-style="orbit"]');
-    check(!!navItem, "an orbit entry exists in the sidebar");
-    if (navItem) {
-      navItem.click();
-      check(empty.hidden === false, "an empty combination shows the panel");
-      var title = empty.querySelector(".pg-noresults-title").textContent;
-      var action = empty.querySelector(".pg-noresults-clear").textContent;
-      check(title === "Nothing in Backgrounds & Effects for this filter",
-        "the title names the category and the filter (" + title + ")");
-      check(action === "All components", "the button offers the whole catalog (" + action + ")");
+    /* ---- an empty combination still explains itself ---- */
+    chipRow = doc.querySelector('.pg-nav-facets[data-dest="components"] .pg-nav-item[data-style="chip"]');
+    if (chipRow) {
+      /* a query for something that certainly is not a chip */
+      input.value = "zzzqqq";
+      var form = doc.getElementById("pg-search-form") || input.closest("form");
+      if (form) form.dispatchEvent(new win.Event("submit", { bubbles: true, cancelable: true }));
+      check(empty.hidden === false, "a filtered miss shows the empty panel");
+      var fTitle = empty.querySelector(".pg-noresults-title").textContent;
+      check(fTitle.indexOf("zzzqqq") >= 0, "the query is quoted back (" + fTitle + ")");
       empty.querySelector(".pg-noresults-clear").click();
-      check(PG.groups.group() === "all", "that button drops the category");
-      check(visibleCards(doc) > 20, "and the catalog comes back (" + visibleCards(doc) + ")");
+      check(visibleCards(doc) > 20, "and clearing brings the catalog back (" + visibleCards(doc) + ")");
     }
 
     /* ---- a failed query keeps the query wording and its own action ---- */

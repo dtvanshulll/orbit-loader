@@ -76,141 +76,22 @@
     var lists = { animations: document.getElementById("pg-nav-animations"),
                   components: document.getElementById("pg-nav-components") };
 
-    // "All styles" lives at the top of the map — the reset for any filter.
-    // Its badge is the number of cards a style filter can actually reach:
-    // pure style demos only, per the primary-category rule in pg-data.js
-    // (scene cards belong to their own category, never to a style).
-    if (lists.animations) {
-      var allItem = document.createElement("a");
-      allItem.href = "#";
-      allItem.className = "pg-nav-item is-on";
-      allItem.setAttribute("data-style", "all");
-      allItem.appendChild(document.createTextNode("All styles"));
-      var allN = 0;
-      for (var ac = 0; ac < cards.length; ac++) {
-        if (!cards[ac].cfg.category) allN++;
-      }
-      var allBadge = document.createElement("span");
-      allBadge.className = "pg-nav-n";
-      allBadge.textContent = allN;
-      allItem.appendChild(allBadge);
-      allItem.addEventListener("click", function (e) {
-        e.preventDefault();
-        filter.applyFilter("all");
-        exitIntro();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        if (window.matchMedia("(max-width: 999px)").matches) {
-          document.body.classList.remove("pg-sidebar-open");
-          btn.setAttribute("aria-expanded", "false");
+    /* The catalog's grouping lives here, in the sidebar: one collapsible
+       header per functional group with its style rows beneath, and an "All"
+       row above them as the reset. pg-groups owns that build so the order,
+       labels and counts come from catalog/groups.js; this module only hands it
+       the things the page alone can do. */
+    if (PG.groups && PG.groups.build) {
+      PG.groups.build(cards, {
+        filter: filter,
+        exitIntro: exitIntro,
+        jumpTo: scrollToSection,
+        toTop: function () {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          if (window.matchMedia("(max-width: 999px)").matches) closeNav(false);
         }
       });
-      lists.animations.appendChild(allItem);
     }
-  
-    SECTIONS.forEach(function (sec) {
-      var list = lists[sec.label === "Components" ? "components" : "animations"];
-      if (!list) return;
-      // Group label carries its count — the sidebar reads as a map of
-      // the library at a glance. The tally sums the same per-style card
-      // counts the items show (pure style demos only), so the group
-      // number and its rows can never disagree.
-      if (!list.__tlCount) list.__tlCount = { el: null, n: 0 };
-      var tally = list.__tlCount;
-      if (!tally.el) {
-        var labelEl = list.previousElementSibling;
-        if (labelEl) {
-          tally.el = document.createElement("span");
-          tally.el.className = "pg-nav-count";
-          labelEl.appendChild(tally.el);
-        }
-      }
-      sec.styles.forEach(function (style) {
-        var label = style.charAt(0).toUpperCase() + style.slice(1);
-        // Per-style demo count through the primary-category rule: only
-        // cards WITHOUT a category belong to a style. Before this, a
-        // Login scene powered by the input loader was counted — and
-        // shown — under Input.
-        var n = 0;
-        for (var ci = 0; ci < cards.length; ci++) {
-          if (!cards[ci].cfg.category && cards[ci].cfg.style === style) n++;
-        }
-        // A style whose demos all live in scene categories (Zoom and
-        // SpeedDial ship only as Gallery / Application Shell blocks)
-        // has nothing to filter here — a 0-badge row would promise an
-        // empty page.
-        if (n === 0) return;
-        tally.n += n;
-        var a = document.createElement("a");
-        a.href = "#";
-        a.className = "pg-nav-item";
-        a.setAttribute("data-style", style);
-        a.appendChild(document.createTextNode(label));
-        var badge = document.createElement("span");
-        badge.className = "pg-nav-n";
-        badge.textContent = n;
-        a.appendChild(badge);
-        a.addEventListener("click", function (e) {
-          e.preventDefault();
-          filter.applyFilter(style);
-          exitIntro();
-          scrollToSection(style);
-        });
-        list.appendChild(a);
-      });
-      if (tally.el) tally.el.textContent = tally.n;
-    });
-  // The components-library group: one item per scene category. Same
-  // contract as the style items — filter AND jump — but the filter key
-  // is "cat:<category>" and the jump goes straight to the section.
-  var sceneList = document.getElementById("pg-nav-scenes");
-  if (sceneList) {
-    var labelEl = sceneList.previousElementSibling;
-    if (labelEl) {
-      var count = document.createElement("span");
-      count.className = "pg-nav-count";
-      // The group badge counts the cards actually in the library's
-      // component scenes — not the number of category names.
-      var sceneCards = 0;
-      for (var sc = 0; sc < cards.length; sc++) {
-        if (cards[sc].cfg.category) sceneCards++;
-      }
-      count.textContent = sceneCards;
-      labelEl.appendChild(count);
-    }
-    SCENE_SECTIONS.forEach(function (label) {
-      var a = document.createElement("a");
-      a.href = "#";
-      a.className = "pg-nav-item";
-      a.setAttribute("data-style", "cat:" + label.toLowerCase());
-      a.appendChild(document.createTextNode(label));
-      var want = label.toLowerCase();
-      var n = 0;
-      for (var ci = 0; ci < cards.length; ci++) {
-        if ((cards[ci].cfg.category || "").toLowerCase() === want) n++;
-      }
-      var badge = document.createElement("span");
-      badge.className = "pg-nav-n";
-      badge.textContent = n;
-      a.appendChild(badge);
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        filter.applyFilter("cat:" + label.toLowerCase());
-        exitIntro();
-        var el = document.getElementById("sec-" + slugify(label));
-        if (el) el.scrollIntoView({
-          behavior: window.matchMedia &&
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-          block: "start"
-        });
-        if (window.matchMedia("(max-width: 999px)").matches) {
-          document.body.classList.remove("pg-sidebar-open");
-          var menuBtn = document.getElementById("pg-menu-btn");
-          if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
-        }
-      });
-      sceneList.appendChild(a);
-    });
-  }
   }
 
   // Section anchors: clicking a sidebar item filters AND jumps to that

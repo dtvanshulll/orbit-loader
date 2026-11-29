@@ -1,277 +1,245 @@
 /*!
- * pg-groups — the category dropdown.
+ * pg-groups — the sidebar's grouping.
  *
- * One control for the whole catalog: pick a functional group ("Inputs &
- * Forms", "Overlays", …) and the grids narrow to it. It is deliberately a
- * *dropdown* rather than a chip row — the sidebar is already a map of the
- * library and a second row of names in the body was the thing this replaces.
+ * The catalog's functional groups are navigation, not a filter bar: the
+ * sidebar is the map of the library, so that is where the grouping belongs.
+ * Each group is a collapsible header with its style rows underneath, and one
+ * "All" entry sits above them as the reset. Nothing is repeated in the body of
+ * the page — a second copy of the same names under the hero was the thing this
+ * replaces.
  *
- * The taxonomy itself lives in catalog/groups.js so the playground, the audit
- * script and the MCP server all read one list. Blocks are not in it: a block
- * belongs to its own `category` (Dashboard, Pricing, …), so on the Blocks
- * destination the same control lists those instead.
+ * The taxonomy itself lives in catalog/groups.js so the playground (sections +
+ * this sidebar), the audit script and the MCP server all read one list. Blocks
+ * are not in it: a block belongs to its own `category` (Dashboard, Pricing, …),
+ * so the Blocks destination gets one row per category instead.
  */
 (function (global) {
   "use strict";
   var PG = global.PG = global.PG || {};
   var doc = global.document;
 
-  var state = { group: "all" };
-  var bar = null;
-  var trigger = null;
-  var panel = null;
-  var items = [];
-  var cards = [];
-  var mounted = false;
+  /* Which destinations show grouped navigation. "home" and "docs" have no
+     catalog, so nothing is built for them. */
+  var LISTS = { animations: "pg-nav-animations", components: "pg-nav-components", blocks: "pg-nav-scenes" };
+
+  /* Collapse state survives a rebuild (a destination switch rebuilds the
+     lists), so a group the reader closed stays closed. */
+  var collapsed = {};
 
   function taxonomy() {
-    return global.TraceLoopGroups || { GROUPS: [] };
+    return (global.TraceLoopGroups && global.TraceLoopGroups.GROUPS) || [];
   }
 
-  /** Which options apply to the destination being shown. */
-  function optionsFor(dest) {
-    if (dest === "blocks") {
-      var seen = {};
-      var out = [];
-      for (var i = 0; i < cards.length; i++) {
-        var cat = cards[i].cfg && cards[i].cfg.category;
-        if (!cat || seen[cat]) continue;
-        seen[cat] = 1;
-        out.push({ id: "cat:" + cat, label: cat, icon: "square", note: "blocks" });
-      }
-      out.sort(function (a, b) { return a.label.localeCompare(b.label); });
-      return out;
-    }
-    return taxonomy().GROUPS.map(function (g) {
-      return { id: g.id, label: g.label, icon: g.icon, note: g.note };
-    });
-  }
-
-  /** Count of cards a group would show, for the label's trailing number. */
-  function countOf(option, dest) {
+  /** The count badge for a row: cards a filter for `key` can actually reach. */
+  function countFor(cards, key, dest) {
     var n = 0;
     for (var i = 0; i < cards.length; i++) {
       var cfg = cards[i].cfg;
       if (!cfg) continue;
+      /* Every branch is destination-scoped: the three rails are three tabs of
+         one catalog, so a row must never count a card that belongs elsewhere —
+         that is how both rails ended up listing the whole library. */
       if (PG.destOfCard && PG.destOfCard(cfg) !== dest) continue;
-      if (option.id === "all") n += 1;
-      else if (option.id.indexOf("cat:") === 0) {
-        if (cfg.category === option.id.slice(4)) n += 1;
-      } else if (cfg.group === option.id) n += 1;
+      if (key === "all") n++;
+      else if (key.indexOf("cat:") === 0) {
+        if ((cfg.category || "").toLowerCase() === key.slice(4)) n++;
+      } else if (!cfg.category && cfg.style === key) n++;
     }
     return n;
   }
 
-  /**
-   * The predicate pg-filter calls per card.
-   *
-   * A category choice is absolute: with a style group selected a block never
-   * matches (blocks are grouped by their own category), and with a block
-   * category selected a style card never matches. Always returns a boolean, so
-   * a caller can never mistake "no group chosen" for "no card".
-   */
-  PG.groupMatch = function (cfg) {
-    if (!state.group || state.group === "all") return true;
-    if (!cfg) return false;
-    if (state.group.indexOf("cat:") === 0) return cfg.category === state.group.slice(4);
-    if (cfg.category) return false;
-    return cfg.group === state.group;
-  };
-
-  /**
-   * The icon markup for a taxonomy entry.
-   *
-   * `PG.ICONS` entries are already complete `<svg>` elements (see pgIcon in
-   * pg-data.js), so this returns one as it is. Wrapping it again — which is
-   * what this function used to do — puts an `<svg>` inside an `<svg>`, and the
-   * inner one has no viewport of its own, so it paints nothing.
-   */
-  function iconSvg(name) {
-    var icons = PG.ICONS || {};
-    return icons[name] || icons.components || "";
-  }
-
   function currentDest() {
-    return PG.currentDest ? PG.currentDest() : "components";
+    return PG.currentDest ? PG.currentDest() : "animations";
   }
 
-  function setGroup(id, silent) {
-    state.group = id || "all";
-    var chosen = null;
-    for (var i = 0; i < items.length; i++) {
-      var on = items[i].getAttribute("data-group") === state.group;
-      items[i].setAttribute("aria-checked", on ? "true" : "false");
-      items[i].classList.toggle("is-on", on);
-      items[i].tabIndex = on ? 0 : -1;
-      if (on) chosen = items[i];
-    }
-    if (trigger) {
-      trigger.querySelector(".pg-groupbar-label").textContent = chosen
-        ? chosen.getAttribute("data-label")
-        : (currentDest() === "blocks" ? "All blocks" : "All components");
-      trigger.querySelector(".pg-groupbar-count").textContent = chosen
-        ? chosen.getAttribute("data-count") : "";
-      trigger.setAttribute("aria-expanded", "false");
-    }
-    if (panel) panel.hidden = true;
-    close();
-    if (!silent) doc.dispatchEvent(new CustomEvent("pg-group-change", { detail: { group: state.group } }));
-  }
-
-  function open() {
-    if (!panel) return;
-    panel.hidden = false;
-    if (trigger) trigger.setAttribute("aria-expanded", "true");
-    var on = panel.querySelector(".is-on");
-    if (on) on.focus();
-  }
-
-  function close() {
-    if (!panel) return;
-    panel.hidden = true;
-    if (trigger) trigger.setAttribute("aria-expanded", "false");
+  /** A style row: filters AND jumps, exactly like the pre-taxonomy rows. */
+  function styleRow(hooks, style, label, count) {
+    var a = doc.createElement("a");
+    a.href = "#";
+    a.className = "pg-nav-item";
+    a.setAttribute("data-style", style);
+    a.appendChild(doc.createTextNode(label));
+    var badge = doc.createElement("span");
+    badge.className = "pg-nav-n";
+    badge.textContent = count;
+    a.appendChild(badge);
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      hooks.filter.applyFilter(style);
+      hooks.exitIntro();
+      hooks.jumpTo(style);
+    });
+    return a;
   }
 
   /**
-   * One menu row.
+   * One group: a header button that opens and closes, and the list beneath it.
    *
-   * Built from nodes rather than from an HTML string: the icon is our own
-   * static geometry, but the label comes from the taxonomy or from a block's
-   * `category`, and a label is text — it never becomes markup.
+   * The header is a button rather than a label so the disclosure is real —
+   * `aria-expanded`, `aria-controls` and a chevron that matches the state.
+   * Clicking it never filters: the group is a container, the rows are the
+   * choices.
    */
-  function buildRow(option, count) {
-    var btn = doc.createElement("button");
-    btn.type = "button";
-    btn.className = "pg-groupbar-item";
-    btn.setAttribute("role", "menuitemradio");
-    btn.setAttribute("data-group", option.id);
-    btn.setAttribute("data-label", option.label);
-    btn.setAttribute("data-count", String(count));
-    /* Roving tabindex: the menu is one tab stop (the checked row) and the
-       arrow keys move focus among the rest. */
-    btn.tabIndex = -1;
+  function facet(id, label, count, rows) {
+    var wrap = doc.createElement("div");
+    wrap.className = "pg-nav-facet";
+    wrap.setAttribute("data-facet", id);
 
-    var icon = doc.createElement("span");
-    icon.className = "pg-groupbar-item-icon";
-    icon.innerHTML = iconSvg(option.icon);   /* static geometry, never data */
-    var label = doc.createElement("span");
-    label.className = "pg-groupbar-item-label";
-    label.textContent = option.label;
+    var head = doc.createElement("button");
+    head.type = "button";
+    head.className = "pg-nav-facet-head";
+    head.id = "pg-facet-" + id;
+    head.setAttribute("aria-controls", "pg-facet-list-" + id);
+    var open = !collapsed[id];
+    head.setAttribute("aria-expanded", open ? "true" : "false");
+
+    var chevron = doc.createElement("span");
+    chevron.className = "pg-nav-facet-chevron";
+    chevron.setAttribute("aria-hidden", "true");
+    chevron.innerHTML = "<svg viewBox='0 0 24 24' width='12' height='12' fill='none' " +
+      "stroke='currentColor' stroke-width='2' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>";
+    var text = doc.createElement("span");
+    text.className = "pg-nav-facet-label";
+    text.textContent = label;
     var num = doc.createElement("span");
-    num.className = "pg-groupbar-item-count";
-    num.textContent = String(count);
+    num.className = "pg-nav-count";
+    num.textContent = count;
 
-    btn.appendChild(icon);
-    btn.appendChild(label);
-    btn.appendChild(num);
-    return btn;
-  }
+    head.appendChild(chevron);
+    head.appendChild(text);
+    head.appendChild(num);
 
-  /** Rebuild the list for the destination currently on screen. */
-  function build() {
-    if (!bar) return;
-    var dest = currentDest();
-    if (dest === "docs" || dest === "home") { bar.hidden = true; return; }
-    bar.hidden = false;
+    var list = doc.createElement("nav");
+    list.className = "pg-nav-list";
+    list.id = "pg-facet-list-" + id;
+    list.setAttribute("aria-labelledby", head.id);
+    list.hidden = !open;
+    for (var r = 0; r < rows.length; r++) list.appendChild(rows[r]);
 
-    var opts = [{ id: "all", label: dest === "blocks" ? "All blocks" : "All components", icon: "components", note: "everything" }]
-      .concat(optionsFor(dest));
-
-    panel.innerHTML = "";
-    items = [];
-    for (var i = 0; i < opts.length; i++) {
-      var o = opts[i];
-      var n = countOf(o, dest);
-      if (n === 0 && o.id !== "all") continue;
-      var btn = buildRow(o, n);
-      btn.addEventListener("click", function () {
-        setGroup(this.getAttribute("data-group"));
-        if (trigger) trigger.focus();
-      });
-      panel.appendChild(btn);
-      items.push(btn);
-    }
-    // keep the state across a destination switch: a group that does not exist
-    // on this destination falls back to "all" rather than showing nothing
-    var known = false;
-    for (var k = 0; k < items.length; k++) {
-      if (items[k].getAttribute("data-group") === state.group) known = true;
-    }
-    setGroup(known ? state.group : "all", true);
-  }
-
-  function mount(list) {
-    cards = list || [];
-    var host = doc.getElementById("pg-groupbar");
-    if (!host) return;
-
-    bar = host;
-    bar.innerHTML = "";
-    bar.className = "pg-groupbar";
-
-    trigger = doc.createElement("button");
-    trigger.type = "button";
-    trigger.className = "pg-groupbar-trigger";
-    trigger.setAttribute("aria-haspopup", "menu");
-    trigger.setAttribute("aria-controls", "pg-groupbar-panel");
-    trigger.setAttribute("aria-expanded", "false");
-    trigger.innerHTML =
-      "<span class='pg-groupbar-icon'>" + iconSvg("filter") + "</span>" +
-      "<span class='pg-groupbar-label'>All components</span>" +
-      "<span class='pg-groupbar-count'></span>" +
-      "<svg class='pg-groupbar-caret' viewBox='0 0 24 24' width='12' height='12' aria-hidden='true'" +
-      " fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>";
-    trigger.addEventListener("click", function () {
-      if (panel.hidden) open(); else close();
+    head.addEventListener("click", function () {
+      var next = list.hidden;
+      list.hidden = !next;
+      head.setAttribute("aria-expanded", next ? "true" : "false");
+      collapsed[id] = !next;
     });
 
-    panel = doc.createElement("div");
-    panel.className = "pg-groupbar-panel";
-    panel.id = "pg-groupbar-panel";
-    panel.setAttribute("role", "menu");
-    panel.setAttribute("aria-label", "Component categories");
-    panel.hidden = true;
-
-    bar.appendChild(trigger);
-    bar.appendChild(panel);
-
-    trigger.addEventListener("keydown", function (ev) {
-      if (ev.key === "ArrowDown" || ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(); }
-      else if (ev.key === "Escape") close();
-    });
-    panel.addEventListener("keydown", function (ev) {
-      var list = items;
-      if (!list.length) return;
-      /* -1 when focus is not on a row yet: ArrowUp then has to start at the
-         end of the list, not at (length - 2). */
-      var at = list.indexOf(doc.activeElement);
-      var to = null;
-      if (ev.key === "ArrowDown") to = at < 0 ? 0 : (at + 1) % list.length;
-      else if (ev.key === "ArrowUp") to = at < 0 ? list.length - 1 : (at - 1 + list.length) % list.length;
-      else if (ev.key === "Home") to = 0;
-      else if (ev.key === "End") to = list.length - 1;
-      else if (ev.key === "Escape") { ev.preventDefault(); close(); if (trigger) trigger.focus(); return; }
-      else if (ev.key === "Tab") { close(); return; }   /* leaving the menu closes it */
-      if (to !== null) { ev.preventDefault(); list[to].focus(); }
-    });
-    /* mount() runs again whenever the playground rebuilds; document-level
-       listeners are registered exactly once so rebuilds cannot stack them. */
-    if (!mounted) {
-      mounted = true;
-      doc.addEventListener("pointerdown", function (ev) {
-        if (bar && !bar.contains(ev.target)) close();
-      }, true);
-      doc.addEventListener("pg-dest-change", function () { close(); build(); });
-    }
-
-    build();
+    wrap.appendChild(head);
+    wrap.appendChild(list);
+    return wrap;
   }
 
+  /** "All" — one row above the groups, the reset for any filter. */
+  function allRow(hooks, label, count) {
+    var a = doc.createElement("a");
+    a.href = "#";
+    a.className = "pg-nav-item pg-nav-all is-on";
+    a.setAttribute("data-style", "all");
+    a.appendChild(doc.createTextNode(label));
+    var badge = doc.createElement("span");
+    badge.className = "pg-nav-n";
+    badge.textContent = count;
+    a.appendChild(badge);
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      hooks.filter.applyFilter("all");
+      hooks.exitIntro();
+      hooks.toTop();
+    });
+    return a;
+  }
+
+  /**
+   * Build the grouped navigation in the sidebar.
+   *
+   * `hooks` supplies what only the page can do: run the filter, leave the
+   * intro, jump to a section and return to the top. Everything else — order,
+   * labels, counts, collapse — is derived here from the cards and the
+   * taxonomy, so the sidebar cannot drift from the catalog.
+   */
+  function build(cards, hooks) {
+    /* Every rail is built, not only the visible one: the sidebar holds all
+       three destination lists and the page opens on the intro, where none of
+       them is current yet. Building just `currentDest()` left the rail empty
+       until the reader had navigated once. */
+    buildDest(cards, hooks, "animations");
+    buildDest(cards, hooks, "components");
+    buildDest(cards, hooks, "blocks");
+  }
+
+  function buildDest(cards, hooks, dest) {
+    var list = doc.getElementById(LISTS[dest]);
+    if (!list) return;
+
+    var host = list.parentNode;
+    /* The three rails share one parent, so ownership has to be per
+       destination: a shared bag would have each build delete its siblings. */
+    var own = host.querySelector('.pg-nav-facets[data-dest="' + dest + '"]');
+    if (!own) {
+      own = doc.createElement("div");
+      own.className = "pg-nav-facets";
+      own.setAttribute("data-dest", dest);
+      host.insertBefore(own, list);
+    }
+    while (own.firstChild) own.removeChild(own.firstChild);
+    list.hidden = true;                       /* the flat list is superseded */
+
+    var frag = doc.createDocumentFragment();
+
+    if (dest === "blocks") {
+      /* Blocks group by their own category, sorted; each row filters by
+         "cat:<name>". */
+      var seen = {}, cats = [];
+      for (var c = 0; c < cards.length; c++) {
+        var cat = cards[c].cfg && cards[c].cfg.category;
+        if (!cat || seen[cat]) continue;
+        seen[cat] = 1;
+        cats.push(cat);
+      }
+      cats.sort(function (a, b) { return a.localeCompare(b); });
+      var blockTotal = 0;
+      for (var b = 0; b < cards.length; b++) if (cards[b].cfg && cards[b].cfg.category) blockTotal++;
+      frag.appendChild(allRow(hooks, "All blocks", blockTotal));
+      /* Block categories are leaves, not containers: a facet per category
+         would be a disclosure holding exactly one row. They are a plain list
+         under the "All blocks" reset. */
+      for (var k = 0; k < cats.length; k++) {
+        var key = "cat:" + cats[k].toLowerCase();
+        frag.appendChild(styleRow(hooks, key, cats[k], countFor(cards, key, dest)));
+      }
+      own.appendChild(frag);
+      return;
+    }
+
+    var groups = taxonomy();
+    var reachable = 0;
+    for (var g = 0; g < groups.length; g++) {
+      for (var s = 0; s < groups[g].styles.length; s++) {
+        reachable += countFor(cards, groups[g].styles[s], dest);
+      }
+    }
+    frag.appendChild(allRow(hooks, "All " + (dest === "components" ? "components" : "styles"), reachable));
+
+    for (var gi = 0; gi < groups.length; gi++) {
+      var group = groups[gi];
+      var rows = [];
+      var total = 0;
+      for (var si = 0; si < group.styles.length; si++) {
+        var style = group.styles[si];
+        var n = countFor(cards, style, dest);
+        if (!n) continue;             /* a 0-badge row would promise an empty page */
+        total += n;
+        rows.push(styleRow(hooks, style, style.charAt(0).toUpperCase() + style.slice(1), n));
+      }
+      if (!rows.length) continue;     /* a group with nothing on this page */
+      frag.appendChild(facet(group.id, group.label, total, rows));
+    }
+    own.appendChild(frag);
+  }
+
+  /** The taxonomy, for anything that needs the labels (MCP, docs, tests). */
   PG.groups = {
-    mount: mount,
     build: build,
-    set: setGroup,
-    group: function () { return state.group; },
-    options: function () { return optionsFor(currentDest()); }
+    list: function () { return taxonomy(); },
+    collapsed: function (id) { return !!collapsed[id]; }
   };
 })(typeof window !== "undefined" ? window : this);

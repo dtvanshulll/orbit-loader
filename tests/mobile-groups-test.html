@@ -36,10 +36,11 @@
   function measure() {
     var doc = frame.contentDocument, win = frame.contentWindow;
     if (!doc) return finish();
-    var groupbar = doc.getElementById("pg-groupbar");
+    var rail = doc.querySelector('.pg-nav-facets[data-dest="components"]');
     var cards = doc.querySelectorAll(".pg-card");
-    if (!groupbar || !groupbar.children.length || cards.length < 20) {
-      if (++tries > 90) { lines.push("playground did not finish rendering"); return finish(); }
+    if (!rail || !rail.querySelector(".pg-nav-facet-head") || cards.length < 20) {
+      if (win.PG && win.PG.setDest) win.PG.setDest("components");
+      if (++tries > 120) { lines.push("playground did not finish rendering"); return finish(); }
       return setTimeout(measure, 200);
     }
 
@@ -48,27 +49,24 @@
     check(de.scrollWidth <= win.innerWidth + 1,
       "page scrolls sideways at 375px (scrollWidth " + de.scrollWidth + " vs " + win.innerWidth + ")");
 
-    /* ---- the category bar fits and is reachable ---- */
-    var trigger = groupbar.querySelector(".pg-groupbar-trigger");
-    var tr = trigger.getBoundingClientRect();
-    check(tr.left >= 0 && tr.right <= 375, "the group trigger fits (right " + Math.round(tr.right) + ")");
-    check(tr.height >= 28 && tr.height <= 48, "the trigger is a tappable height (" + Math.round(tr.height) + "px)");
-    check(tr.width > 120, "the trigger is wide enough to read (" + Math.round(tr.width) + ")");
-
-    /* ---- opening it does not overflow the viewport ---- */
-    trigger.click();
-    var panel = groupbar.querySelector(".pg-groupbar-panel");
-    check(!!panel && panel.hidden === false, "the panel opens at 375px");
-    if (panel && !panel.hidden) {
-      var pr = panel.getBoundingClientRect();
-      check(pr.left >= 0 && pr.right <= 375,
-        "the open panel stays on screen (left " + Math.round(pr.left) + ", right " + Math.round(pr.right) + ")");
-      check(pr.width >= 200, "the panel is readable (" + Math.round(pr.width) + "px wide)");
-      var item = panel.querySelector(".pg-groupbar-item");
-      var ir = item.getBoundingClientRect();
-      check(ir.height >= 28, "menu rows are tappable (" + Math.round(ir.height) + "px)");
-    }
-    trigger.click();
+    /* ---- the grouped sidebar fits the phone ---- */
+    var heads = rail.querySelectorAll(".pg-nav-facet-head");
+    check(heads.length >= 5, "the rail is grouped (" + heads.length + " groups)");
+    var hostile = 0, widest = 0;
+    Array.prototype.forEach.call(rail.querySelectorAll(".pg-nav-facet-head, .pg-nav-item"), function (n) {
+      var r = n.getBoundingClientRect();
+      if (r.width > widest) widest = r.width;
+      /* the rail lives inside the drawer; nothing may spill past the phone */
+      if (r.right > 375 + 1) hostile++;
+    });
+    check(hostile === 0, "no sidebar row escapes the viewport");
+    check(widest > 90, "rows are readable (" + Math.round(widest) + "px wide)");
+    var head = heads[0];
+    var hr = head.getBoundingClientRect();
+    check(hr.height >= 24 && hr.height <= 52, "a group header is a tappable height (" + Math.round(hr.height) + "px)");
+    var item = rail.querySelector(".pg-nav-item[data-style]");
+    var ir = item.getBoundingClientRect();
+    check(ir.height >= 24, "style rows are tappable (" + Math.round(ir.height) + "px)");
 
     /* ---- a card's Tune panel: fields must not collapse ---- */
     /* Only a card the page is currently rendering can be measured: the

@@ -97,13 +97,23 @@ group, chosen by what a style *does* and never by how it looks. It is the only
 place grouping is authored.
 
 - The playground reads it directly: `pg-sections.js` builds one section per
-  group and `pg-groups.js` builds the category dropdown over the catalog.
+  group and `pg-groups.js` builds the **sidebar's grouped navigation** — one
+  collapsible header per group with its style rows beneath, an "All" row above
+  them as the reset, and one rail per destination. The grouping lives in the
+  sidebar, not in a second control inside the page: the sidebar is already the
+  map of the library.
+- Destination is derived, not listed: the Animations tab promises "loading
+  indicators and one-shot UI transitions", which is the `loaders` +
+  `transitions` groups; everything else is a component and anything with a
+  `category` is a block. Both the playground (`pg-dest.js`) and the MCP server
+  read that rule — they used to keep two different hand-written arrays.
 - Cards in `animations/*.js` are stamped with the same `group` by
   `scripts/annotate-groups.js`, so search, filters and MCP can filter without
   re-deriving the mapping.
 - Blocks are **not** in the taxonomy. A block carries its own `category`
-  (Dashboard, Pricing, …) and the dropdown lists those on the Blocks
-  destination instead.
+  (Dashboard, Pricing, …), and the Blocks rail lists those categories as plain
+  rows under "All blocks" — a facet per category would be a disclosure holding
+  exactly one row.
 - `scripts/check-groups.js` fails `npm test` when a style is in no group, in two
   groups, when a group falls below three styles, or when a card's stamped group
   disagrees with the taxonomy. Never fix a failure by editing the test.

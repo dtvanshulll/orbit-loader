@@ -3225,3 +3225,35 @@ results print `forms (Inputs & Forms)` rather than a bare id. `mcp/npm test`
 now runs smoke + integration + `scripts/groups.ts`; `check-mcp-page.js` joined
 the root `npm test`.
 
+### Grouping moved into the sidebar (correction)
+
+The category dropdown inside the catalog body was the wrong shape: the sidebar
+is already the map of the library, so a second control repeating its names was
+a duplicate, and it made grouping read as a filter rather than as navigation.
+
+- `pg-groups.js` now builds the **sidebar's grouped navigation**: one
+  collapsible header per functional group (real disclosure button with
+  `aria-expanded`/`aria-controls` and a chevron that matches), its style rows
+  beneath, and an **All** row above them as the reset. Collapse state survives a
+  rebuild; a group with nothing on that rail is skipped rather than promised.
+- One rail per destination (Animations / Components / Blocks), each in its own
+  `[data-dest]` container — they share a parent, so a shared bag had every
+  build deleting its siblings.
+- Blocks are a flat list of categories under "All blocks": a facet per category
+  would be a disclosure holding exactly one row.
+- **Destination is derived from the taxonomy** instead of two hand-written
+  arrays: `loaders` + `transitions` are Animations, everything else Components,
+  anything with a `category` is Blocks. The playground's array had grown to
+  nearly the whole library (both rails showed the same rows) and the MCP
+  server's had fifteen names, so the two surfaces disagreed about what an
+  animation was.
+- The in-page dropdown, its CSS and its filter predicate are gone; `pg-main`'s
+  stale `PG.groups.mount()` call — which threw and silently aborted the whole
+  init chain before the sidebar was wired — is gone too.
+
+Verified: `tests/groups-test.html` (33, sidebar model), `tests/discovery-test.html`
+(18, drives the real page), `tests/mobile-groups-test.html` (18 at 375x812),
+`tests/tune-interaction-test.html` (19), `npm test`, `mcp/npm test`; browser dump
+shows 11 groups across two rails, 190 rows, 187 tune panels, no in-page
+dropdown, no runtime errors.
+

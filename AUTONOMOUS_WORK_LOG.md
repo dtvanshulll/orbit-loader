@@ -530,4 +530,8 @@ pattern for the category.
   New gates: `tests/groups-test.html` (41), `tests/discovery-test.html` (23),
   `tests/mobile-groups-test.html` (20), `mcp/scripts/groups.ts`, plus
   `check-mcp-page.js` in `npm test`.
+- Grouping corrected to live in the sidebar (collapsible group headers + an All
+  row, one rail per destination); removed the in-page category dropdown, fixed
+  the stale `PG.groups.mount()` call that aborted init, and derived destination
+  from the taxonomy on both the playground and the MCP server.
 

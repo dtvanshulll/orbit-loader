@@ -2,23 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
-<title>GROUPS: RUNNING</title>
+<title>SIDEBAR: RUNNING</title>
 <link rel="stylesheet" href="../playground/css/base.css">
-<link rel="stylesheet" href="../playground/css/cards.css">
+<link rel="stylesheet" href="../playground/css/sidebar.css">
 <style>
-  body { font: 400 13px/1.5 system-ui, sans-serif; background: #1c1b19; color: #faf9f5; margin: 0; padding: 24px; }
+  body { font: 400 13px/1.5 system-ui, sans-serif; background: #1c1b19; color: #faf9f5; margin: 0; padding: 24px; max-width: 320px; }
   #log { font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; margin-top: 16px; }
   .ok { color: #788c5d; } .bad { color: #d97757; }
-  #pg-groupbar { max-width: 340px; }
 </style>
 </head>
 <body>
-<h1 style="font-size:15px;margin:0 0 14px">Category dropdown</h1>
-<div class="pg-groupbar" id="pg-groupbar" hidden></div>
+<h1 style="font-size:15px;margin:0 0 14px">Grouped sidebar navigation</h1>
+<div class="pg-nav-scroll">
+  <div class="pg-nav-group" data-dest="components">Components</div>
+  <nav class="pg-nav-list" id="pg-nav-components" data-dest="components"></nav>
+</div>
 <div id="log"></div>
 <script src="../catalog/groups.js"></script>
 <script src="../playground/js/pg-data.js"></script>
@@ -26,24 +25,22 @@
 <script>
 window.addEventListener("error", function (e) {
   document.getElementById("log").textContent = "RUNTIME ERROR: " + e.message + " @" + e.lineno;
-  document.title = "GROUPS: ERROR";
+  document.title = "SIDEBAR: ERROR";
 });
 (function () {
   var pass = 0, fail = 0, out = [];
   function check(c, m) { if (c) pass++; else { fail++; out.push("FAIL " + m); } }
   function finish() {
-    var t = fail ? "GROUPS: " + fail + " FAILED" : "GROUPS: " + pass + "/" + pass + " PASS";
+    var t = fail ? "SIDEBAR: " + fail + " FAILED" : "SIDEBAR: " + pass + "/" + pass + " PASS";
     document.title = t;
     document.getElementById("log").innerHTML =
       "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + out.join("\n");
   }
 
-  var PG = window.PG;
-  var taxonomy = window.TraceLoopGroups;
-  function panelEl() { return document.getElementById("pg-groupbar-panel"); }
+  var PG = window.PG, taxonomy = window.TraceLoopGroups;
 
   /* ---- the taxonomy itself ---- */
-  check(taxonomy.GROUPS.length === 11, "eleven functional groups (got " + taxonomy.GROUPS.length + ")");
+  check(taxonomy.GROUPS.length === 11, "eleven functional groups");
   check(taxonomy.groupOf("chip") === "forms", "chip is an input");
   check(taxonomy.groupOf("tabbar") === "nav", "tabbar is navigation");
   check(taxonomy.groupOf("aurora") === "scenes", "aurora is a background");
@@ -51,115 +48,105 @@ window.addEventListener("error", function (e) {
   check(taxonomy.groupOf("nope") === "", "an unknown style has no group");
   var total = 0;
   for (var g = 0; g < taxonomy.GROUPS.length; g++) total += taxonomy.GROUPS[g].styles.length;
-  check(total === 137, "all 137 styles are placed exactly once (got " + total + ")");
+  check(total === 137, "all 137 styles are placed once (" + total + ")");
 
-  /* ---- a fake destination so the dropdown can be exercised ---- */
-  var fakeCards = [
+  /* ---- a fake catalog: two component cards, two loaders, one block ---- */
+  var filters = [];
+  var cards = [
     { cfg: { name: "A", style: "chip", group: "forms" } },
-    { cfg: { name: "B", style: "input", group: "forms" } },
-    { cfg: { name: "C", style: "tabbar", group: "nav" } },
-    { cfg: { name: "D", style: "aurora", group: "scenes" } },
-    { cfg: { name: "F", style: "orbit", group: "loaders" } },
+    { cfg: { name: "B", style: "checkbox", group: "forms" } },
+    { cfg: { name: "C", style: "orbit", group: "loaders" } },
+    { cfg: { name: "D", style: "tabbar", group: "nav" } },
     { cfg: { name: "E", style: "x", category: "Dashboard" } }
   ];
   var dest = "components";
   PG.currentDest = function () { return dest; };
-  PG.destOfCard = function () { return dest === "blocks" ? "blocks" : "components"; };
+  PG.destOfCard = function (cfg) { return cfg.category ? "blocks" : (cfg.group === "loaders" ? "animations" : "components"); };
 
-  PG.groups.mount(fakeCards);
-  var host = document.getElementById("pg-groupbar");
-  check(host.hidden === false, "the bar is visible on a catalog destination");
-
-  var trigger = host.querySelector(".pg-groupbar-trigger");
-  check(!!trigger, "there is one trigger");
-  check(trigger.getAttribute("aria-expanded") === "false", "it starts collapsed");
-  check(trigger.getAttribute("aria-haspopup") === "menu", "it announces that it opens a menu");
-  check(trigger.getAttribute("aria-controls") === panelEl().id, "and points at the panel it controls");
-  check(trigger.querySelector(".pg-groupbar-label").textContent === "All components",
-    "it starts on 'All components' (got " + trigger.querySelector(".pg-groupbar-label").textContent + ")");
-
-  trigger.click();
-  var panel = host.querySelector(".pg-groupbar-panel");
-  check(panel.hidden === false, "clicking opens the panel");
-  check(trigger.getAttribute("aria-expanded") === "true", "the trigger reports expanded");
-
-  var labels = Array.prototype.map.call(panel.querySelectorAll(".pg-groupbar-item-label"),
-    function (n) { return n.textContent; });
-  check(labels.indexOf("Inputs & Forms") >= 0, "the dev-facing group names are used");
-  check(labels.indexOf("All components") >= 0, "there is an 'all' option");
-  check(labels.indexOf("Loaders") >= 0, "loaders are their own group");
-
-  /* ---- one <svg> per row, and every category has a glyph of its own ---- */
-  var glyphs = [];
-  Array.prototype.forEach.call(panel.querySelectorAll(".pg-groupbar-item"), function (b) {
-    check(b.querySelectorAll("svg svg").length === 0, "row icon is a single svg, not a nested pair");
-    var svg = b.querySelector("svg");
-    glyphs.push(svg ? svg.innerHTML : "");
+  PG.groups.build(cards, {
+    filter: { applyFilter: function (k) { filters.push(k); } },
+    exitIntro: function () {},
+    jumpTo: function () {},
+    toTop: function () {}
   });
-  check(glyphs.every(function (g) { return g.length > 0; }), "every row has icon geometry");
-  check(new Set(glyphs).size === glyphs.length, "no two rows share the same glyph (" +
-    new Set(glyphs).size + "/" + glyphs.length + " distinct)");
 
-  /* ---- selecting filters through the shared predicate ---- */
-  var formsBtn = null;
-  Array.prototype.forEach.call(panel.querySelectorAll(".pg-groupbar-item"), function (b) {
-    if (b.getAttribute("data-group") === "forms") formsBtn = b;
-  });
-  check(!!formsBtn, "the forms option exists");
-  formsBtn.click();
+  var own = document.querySelector('.pg-nav-facets[data-dest="components"]');
+  check(!!own, "the components rail gets its own container");
+  var heads = own.querySelectorAll(".pg-nav-facet-head");
+  check(heads.length === 2, "two groups have rows on this rail (" + heads.length + ")");
+  var labels = [].map.call(own.querySelectorAll(".pg-nav-facet-label"), function (n) { return n.textContent; });
+  check(labels.join("|") === "Inputs & Forms|Navigation", "and only the groups that hold cards (" + labels.join(", ") + ")");
 
-  check(PG.groups.group() === "forms", "the state records the choice");
-  check(panel.hidden === true, "choosing closes the panel");
-  check(trigger.querySelector(".pg-groupbar-label").textContent === "Inputs & Forms", "the trigger shows it");
-  check(trigger.querySelector(".pg-groupbar-count").textContent === "2", "and its count (got " +
-    trigger.querySelector(".pg-groupbar-count").textContent + ")");
+  /* ---- "All" comes first and resets ---- */
+  var allRow = own.querySelector(".pg-nav-all");
+  check(!!allRow && allRow.getAttribute("data-style") === "all", "an All row selects the whole catalog");
+  check(allRow.querySelector(".pg-nav-n").textContent === "3", "and counts the rail (" +
+    allRow.querySelector(".pg-nav-n").textContent + ")");
+  allRow.click();
+  check(filters[filters.length - 1] === "all", "clicking it resets the filter");
 
-  check(PG.groupMatch({ style: "chip", group: "forms" }) === true, "a forms card passes");
-  check(PG.groupMatch({ style: "tabbar", group: "nav" }) === false, "a nav card does not");
-  check(PG.groupMatch({ style: "x", category: "Dashboard" }) === false, "a block does not pass a style group");
+  /* ---- a group is a disclosure: it opens and closes, it never filters ---- */
+  var formsHead = heads[0];
+  var formsList = document.getElementById(formsHead.getAttribute("aria-controls"));
+  check(!!formsList, "the header controls a list");
+  check(formsHead.getAttribute("aria-expanded") === "true", "groups start open");
+  check(formsList.hidden === false, "and their rows are visible");
+  var before = filters.length;
+  formsHead.click();
+  check(formsHead.getAttribute("aria-expanded") === "false", "clicking closes it");
+  check(formsList.hidden === true, "the rows are hidden");
+  check(filters.length === before, "and nothing was filtered — the header is a container, not a choice");
+  formsHead.click();
+  check(formsList.hidden === false, "clicking again reopens it");
 
-  /* ---- blocks get their own categories instead of style groups ---- */
+  /* ---- a row filters by its style ---- */
+  var chipRow = formsList.querySelector('.pg-nav-item[data-style="chip"]');
+  check(!!chipRow, "the form rows are the group's styles");
+  chipRow.click();
+  check(filters[filters.length - 1] === "chip", "a row filters by its style");
+  check(chipRow.querySelector(".pg-nav-n").textContent === "1", "with its own count");
+
+  /* ---- rebuilding does not duplicate, and remembers a closed group ---- */
+  formsHead.click();                       /* close it, then rebuild */
+  PG.groups.build(cards, { filter: { applyFilter: function () {} }, exitIntro: function () {}, jumpTo: function () {}, toTop: function () {} });
+  var owns = document.querySelectorAll('.pg-nav-facets[data-dest="components"]');
+  check(owns.length === 1, "a rebuild keeps one container (" + owns.length + ")");
+  check(owns[0].querySelectorAll(".pg-nav-facet").length === 2, "and one facet per group");
+  var reopened = owns[0].querySelectorAll(".pg-nav-facet-head")[0];
+  check(reopened.getAttribute("aria-expanded") === "false", "the collapsed state survives the rebuild");
+  reopened.click();
+
+  /* ---- one <svg> per header, and each group has its own chevron slot ---- */
+  var nested = own.querySelectorAll("svg svg").length;
+  check(nested === 0, "no nested svg in the headers");
+
+  /* ---- blocks: a flat list of categories under one All row ---- */
   dest = "blocks";
-  PG.groups.build();
-  var blockLabels = Array.prototype.map.call(
-    host.querySelectorAll(".pg-groupbar-item-label"), function (n) { return n.textContent; });
-  check(blockLabels.indexOf("Dashboard") >= 0, "on Blocks the dropdown lists block categories");
-  check(blockLabels.indexOf("Inputs & Forms") < 0, "and not the style groups");
-  check(PG.groups.group() === "all", "an out-of-scope group falls back to 'all'");
+  var blockHost = document.createElement("div");
+  blockHost.className = "pg-nav-scroll";
+  var blockHeader = document.createElement("div");
+  blockHeader.className = "pg-nav-group";
+  var blockList = document.createElement("nav");
+  blockList.className = "pg-nav-list";
+  blockList.id = "pg-nav-scenes";
+  blockHost.appendChild(blockHeader);
+  blockHost.appendChild(blockList);
+  document.body.appendChild(blockHost);
 
-  var dash = null;
-  Array.prototype.forEach.call(host.querySelectorAll(".pg-groupbar-item"), function (b) {
-    if (b.getAttribute("data-group") === "cat:Dashboard") dash = b;
-  });
-  dash.click();
-  check(PG.groups.group() === "cat:Dashboard", "a block category is selected");
-  check(PG.groupMatch({ name: "E", category: "Dashboard" }) === true, "and matches its blocks");
-  check(PG.groupMatch({ style: "chip", group: "forms" }) === false, "and nothing else");
+  PG.groups.build(cards, { filter: { applyFilter: function () {} }, exitIntro: function () {}, jumpTo: function () {}, toTop: function () {} });
+  var blockOwn = blockHost.querySelector('.pg-nav-facets[data-dest="blocks"]');
+  check(!!blockOwn, "the blocks rail is built too");
+  check(blockOwn.querySelectorAll(".pg-nav-facet").length === 0,
+    "block categories are leaves, not disclosures (" + blockOwn.querySelectorAll(".pg-nav-facet").length + ")");
+  var dash = blockOwn.querySelector('.pg-nav-item[data-style="cat:dashboard"]');
+  check(!!dash, "a block category is a row");
+  check(dash.textContent.indexOf("Dashboard") === 0, "with its name and count");
 
   /* ---- a category name is text, never markup ---- */
-  dest = "blocks";
-  var hostile = [
-    { cfg: { name: "H", style: "y", category: "<img src=x onerror=alert(1)>Danger" } }
-  ];
-  PG.groups.mount(hostile);
-  var hostileRow = null;
-  Array.prototype.forEach.call(host.querySelectorAll(".pg-groupbar-item"), function (b) {
-    if (b.getAttribute("data-group").indexOf("cat:") === 0) hostileRow = b;
-  });
-  check(!!hostileRow, "a block category row is built");
-  check(!!hostileRow && hostileRow.querySelectorAll("img").length === 0,
-    "markup in a category name is not parsed into an element");
-  check(!!hostileRow && hostileRow.querySelector(".pg-groupbar-item-label").textContent ===
-    "<img src=x onerror=alert(1)>Danger", "it is shown as literal text instead");
-
-  /* ---- escape closes ---- */
-  dest = "blocks";
-  PG.groups.build();
-  trigger = host.querySelector(".pg-groupbar-trigger");
-  panel = host.querySelector(".pg-groupbar-panel");
-  trigger.click();
-  panel.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
-  check(panel.hidden === true, "Escape closes the panel");
+  var hostile = [{ cfg: { name: "H", style: "y", category: "<img src=x onerror=alert(1)>Danger" } }];
+  PG.groups.build(hostile, { filter: { applyFilter: function () {} }, exitIntro: function () {}, jumpTo: function () {}, toTop: function () {} });
+  check(blockOwn.querySelectorAll("img").length === 0, "markup in a category name never becomes an element");
+  check(blockOwn.textContent.indexOf("<img src=x onerror=alert(1)>Danger") >= 0, "it shows as literal text");
 
   finish();
 })();

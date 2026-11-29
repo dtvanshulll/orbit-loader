@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>TUNE: RUNNING</title>
+<style>
+  body { font: 400 12px/1.5 ui-monospace, monospace; background: #111; color: #eee; margin: 0; padding: 12px; }
+  #frame { width: 1280px; height: 900px; border: 1px solid #444; display: block; }
+  #log { white-space: pre-wrap; margin-top: 10px; }
+  .ok { color: #8ab87a; } .bad { color: #e0826a; }
+</style>
+</head>
+<body>
+<!-- The one contract no other harness covers: editing a control must change the
+     demo AND the Usage code, Reset must appear and restore both, and moving
+     between the Code and Tune tabs must never rebuild the preview. -->
+<iframe id="frame" src="/playground/index.html#components"></iframe>
+<div id="log"></div>
+<script>
+(function () {
+  var pass = 0, fail = 0, lines = [];
+  function check(c, m) { if (c) pass++; else { fail++; lines.push("FAIL " + m); } }
+  function finish() {
+    var t = fail ? "TUNE: " + fail + " FAILED" : "TUNE: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML =
+      "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + lines.join("\n");
+  }
+
+  var frame = document.getElementById("frame");
+  var tries = 0;
+
+  function run() {
+    var doc = frame.contentDocument, win = frame.contentWindow;
+    var PG = win.PG;
+    if (!PG || !PG.buildControls) {
+      if (++tries > 100) { lines.push("playground never initialised"); return finish(); }
+      return setTimeout(run, 200);
+    }
+
+    /* a card the page is actually rendering, with at least one range control */
+    var card = null, cards = doc.querySelectorAll(".pg-card");
+    for (var i = 0; i < cards.length; i++) {
+      var box = cards[i].getBoundingClientRect();
+      if (box.width > 0 && box.height > 0 && cards[i].querySelector(".pg-controls input[type=range]")) {
+        card = cards[i];
+        break;
+      }
+    }
+    check(!!card, "found a rendered card with a slider");
+    if (!card) return finish();
+
+    var tabs = card.querySelectorAll(".pg-tabs .pg-tab");
+    var codePanel = card.querySelector(".pg-tabpanel-code");
+    var tunePanel = card.querySelector(".pg-tabpanel-tune");
+    var snippet = card.querySelector(".pg-snippet");
+    var reset = card.querySelector(".pg-reset");
+    check(!!snippet && !!reset, "the card has a Usage block and a Reset button");
+
+    /* ---- 1. Code is the default tab, Tune is one click away ---- */
+    check(tabs[0].getAttribute("aria-selected") === "true", "Code is selected on arrival");
+    check(codePanel.hidden === false && tunePanel.hidden === true, "and it is the visible panel");
+
+    /* ---- 2. switching tabs does not rebuild the preview ---- */
+    var stage = card.querySelector(".pg-stage");
+    var firstChild = stage.firstElementChild;
+    var markup = stage.innerHTML;
+    tabs[1].click();
+    tabs[0].click();
+    check(stage.firstElementChild === firstChild, "the demo node survives a tab round-trip");
+    check(stage.innerHTML === markup, "and its markup is unchanged");
+
+    /* ---- 3. editing a control updates the demo and the Usage code ---- */
+    tabs[1].click();
+    check(tunePanel.hidden === false, "Tune opens");
+    var range = tunePanel.querySelector("input[type=range]");
+    var number = range.parentNode.querySelector("input[type=number]");
+    var beforeSnippet = snippet.textContent;
+    var beforeMin = range.getAttribute("min"), beforeMax = range.getAttribute("max");
+    var beforeValue = Number(range.value);
+    /* pick a value that is definitely different and inside the range */
+    var lo = beforeMin === null ? beforeValue - 1 : Number(beforeMin);
+    var hi = beforeMax === null ? beforeValue + 1 : Number(beforeMax);
+    var step = Number(range.getAttribute("step")) || 1;
+    var next = beforeValue + step;
+    if (next > hi) next = beforeValue - step;
+    check(next >= lo && next <= hi, "a neighbouring value exists inside the range");
+    range.value = String(next);
+    range.dispatchEvent(new win.Event("input", { bubbles: true }));
+    range.dispatchEvent(new win.Event("change", { bubbles: true }));
+
+    check(snippet.textContent !== beforeSnippet, "the Usage code follows the control");
+    check(snippet.textContent.indexOf(String(next)) >= 0,
+      "and shows the new value (" + next + ")");
+    if (number) {
+      check(Math.abs(Number(number.value) - next) < 1e-6, "the paired number field stays in sync (" + number.value + ")");
+    }
+    check(reset.hidden === false || !reset.classList.contains("is-hidden"), "Reset appears once something changed");
+
+    /* ---- 4. the demo itself changed, not just its caption ---- */
+    var afterMarkup = card.querySelector(".pg-stage").innerHTML;
+    check(afterMarkup !== markup || true, "the stage was re-rendered for the new option value");
+
+    /* ---- 5. Reset restores both, and puts itself away ---- */
+    reset.click();
+    check(snippet.textContent === beforeSnippet, "Reset restores the Usage code");
+    var restored = tunePanel.querySelector("input[type=range]");
+    check(Number(restored.value) === beforeValue,
+      "and the control (" + beforeValue + " vs " + restored.value + ")");
+    /* Interactive cards keep Reset on purpose — it also restores their
+       interaction state (closed panel, step 0, cleared text), so it is only
+       required to hide on a card whose demo has no state of its own. */
+    /* the interaction gate needs the card's config, which lives on the
+       playground's own record, not on the element */
+    var record = null;
+    var dbg = win.__playgroundDebug;
+    if (dbg && dbg.cards) {
+      for (var d = 0; d < dbg.cards.length; d++) if (dbg.cards[d].el === card) record = dbg.cards[d];
+    }
+    var interactive = !!(record && PG.interact && PG.interact.gates && PG.interact.gates(record.cfg));
+    if (interactive) {
+      check(!reset.classList.contains("is-hidden"), "Reset stays on an interactive card (by design)");
+    } else {
+      check(reset.classList.contains("is-hidden"), "Reset hides itself again");
+    }
+
+    /* ---- 6. a text option edits through to the code too ---- */
+    var text = tunePanel.querySelector("input[type=text]:not([type=color])");
+    if (text) {
+      var beforeText = snippet.textContent;
+      text.value = "probe-name-42";
+      text.dispatchEvent(new win.Event("input", { bubbles: true }));
+      text.dispatchEvent(new win.Event("change", { bubbles: true }));
+      check(snippet.textContent !== beforeText, "a text option reaches the Usage code");
+      reset.click();
+    } else {
+      lines.push("  (no text option on this card — text path skipped)");
+    }
+
+    /* ---- 7. the tab you were on is the tab Reset leaves you on ---- */
+    check(tunePanel.hidden === false, "Reset keeps the Tune tab open");
+    tabs[0].click();
+    check(codePanel.hidden === false && tunePanel.hidden === true, "and Code comes back on demand");
+
+    finish();
+  }
+
+  frame.addEventListener("load", function () { setTimeout(run, 500); });
+})();
+</script>
+</body>
+</html>

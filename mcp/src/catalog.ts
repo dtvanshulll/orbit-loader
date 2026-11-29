@@ -225,12 +225,14 @@ export function getCatalog(): Catalog {
 }
 
 /** The destination a card lives in — mirrors pg-dest.js's rule. */
+/** Animations are the loading indicators and one-shot transitions; everything
+ *  else is a component, and anything with a category is a block. Derived from
+ *  the taxonomy so the server and the playground cannot disagree — they used
+ *  to keep two different hand-written lists. */
+const ANIMATION_GROUPS = new Set(["loaders", "transitions"]);
 export function destinationOf(card: CardConfig): "animations" | "components" | "blocks" {
   if (card.category) return "blocks";
-  const comp = ["search", "modal", "accordion", "drawer", "dropdown", "input",
-    "stepper", "tooltip", "timeline", "command", "switch", "highlight",
-    "zoom", "speeddial", "banner"];
-  return comp.indexOf(card.style) >= 0 ? "components" : "animations";
+  return card.group && ANIMATION_GROUPS.has(card.group) ? "animations" : "components";
 }
 
 /** Generate real usage code for a card, mirroring the playground's

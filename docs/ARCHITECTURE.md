@@ -251,9 +251,19 @@ filters it was built under).
 ## Categories are a shared catalog, not a page feature
 
 The taxonomy lives in `catalog/groups.js` — eleven groups, one style each — and
-four consumers read that one file: the playground sections, the category
-dropdown, the audit (`scripts/check-groups.js`) and the MCP server. Cards are
-stamped with the resulting `group` so filtering never re-derives it.
+four consumers read that one file: the playground sections, the sidebar's
+grouped navigation, the audit (`scripts/check-groups.js`) and the MCP server.
+Cards are stamped with the resulting `group` so nothing re-derives it.
+
+The grouping is navigation, so it lives in the sidebar: one collapsible header
+per group, an "All" row above them, one rail per destination. An earlier pass
+put a category dropdown inside the catalog body and that was wrong twice over —
+it duplicated names the sidebar already carries, and it made grouping look like
+a filter rather than a map. Destination itself is derived from the same
+taxonomy (loaders + transitions are animations, everything else a component),
+which replaced two hand-written style arrays — one of which had grown to hold
+almost the entire library and the other of which still listed fifteen names, so
+the two surfaces disagreed about what an animation was.
 
 The reason it is a file and not a hardcoded list per consumer is the failure we
 had: sections, sidebar and search each grew their own idea of what belonged
