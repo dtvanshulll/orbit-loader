@@ -15,6 +15,11 @@
 .pg-card {
   /* Keep card tops clear of the sticky header when scrolled to. */
   scroll-margin-top: 136px;
+  /* Skip rendering work for cards the viewport cannot see: the browser
+     holds layout and paint for offscreen cards and restores them on
+     approach. Cheap cousin of lazy mounting — this one line, no JS. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
   position: relative;
   background: linear-gradient(180deg, var(--pg-card-hi), var(--pg-card) 140px);
   border: 1px solid var(--pg-border);

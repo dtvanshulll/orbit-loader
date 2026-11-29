@@ -265,7 +265,10 @@ Use traceloop_get_component when you already know the exact name.`,
 
 Use traceloop_search to find the exact name first. Names are case-insensitive; "toast countdown" and "Toast Countdown" both work.`,
       inputSchema: z.strictObject({
-        name: z.string().min(2).max(80).describe("The demo's name, e.g. 'Toast Countdown' or 'Login Form'")
+        name: z.string().min(2).max(80).describe("The demo's name, e.g. 'Toast Countdown' or 'Login Form'"),
+        fields: z.array(z.enum(["name", "style", "destination", "category", "note", "tags", "options", "example", "loader"]))
+          .optional()
+          .describe("Return only these fields — smaller responses when an agent needs just the usage code or the option list")
       }),
       outputSchema: z.object({
         name: z.string(),
@@ -288,7 +291,7 @@ Use traceloop_search to find the exact name first. Names are case-insensitive; "
       }),
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
     },
-    async ({ name }) => {
+    async ({ name, fields }) => {
       const catalog = getCatalog();
       const wanted = name.toLowerCase();
       const card = catalog.cards.find((c) => c.name.toLowerCase() === wanted) ||
@@ -298,7 +301,7 @@ Use traceloop_search to find the exact name first. Names are case-insensitive; "
         throw new Error(`No demo named '${name}'. Use traceloop_search to list valid names — names are things like 'Toast Countdown', 'Checkout Steps', 'Orbit Ring'.`);
       }
       const doc = catalog.styles.get(card.style) ?? null;
-      const result = {
+      const full = {
         name: card.name,
         style: card.style,
         destination: destinationOf(card),
@@ -315,6 +318,9 @@ Use traceloop_search to find the exact name first. Names are case-insensitive; "
           methods: doc.methods
         } : null
       };
+      const result = fields ? Object.fromEntries(
+        Object.entries(full).filter(([k]) => fields.includes(k as keyof typeof full))
+      ) as typeof full : full;
       const text = [
         `# ${result.name}`,
         result.note ? result.note : "",
