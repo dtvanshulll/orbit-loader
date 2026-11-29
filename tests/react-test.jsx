@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Orbit, Typing, Tab, Stepper, Timeline, Command, Switch, Highlight, Zoom, SpeedDial, Banner, shapes } from '../react/index.js';
+import { Orbit, Typing, Tab, Stepper, Timeline, Command, Switch, Highlight, Zoom, SpeedDial, Banner, Dither, shapes } from '../react/index.js';
 
 function App() {
   const [tab, setTab] = useState(0);
@@ -24,6 +24,7 @@ function App() {
       <Zoom autoStart={false} backdropPosition="absolute"><div style={{width:40,height:28,background:'#2c3a4d'}} /></Zoom>
       <SpeedDial actions={['A']} color="#d97757" width={120} height={120} autoStart={false} />
       <Banner title="Heads up" message="Deploy at 5pm." tone="warning" autoStart={false} />
+      <Dither width={60} height={44} autoStart={false} />
     </div>
   );
 }

@@ -212,9 +212,21 @@
       if (card.updateDirty) card.updateDirty();
       if (card.tabs) card.tabs.refresh();
     });
+    // ---- Pin: drop a live clone into the compare strip (pg-compare.js) ----
+    var pin = document.createElement("button");
+    pin.className = "pg-action pg-pin";
+    pin.textContent = "Pin";
+    pin.setAttribute("aria-pressed", "false");
+    pin.setAttribute("aria-label", "Pin to compare strip");
+    pin.addEventListener("click", function () {
+      var on = PG.compare.toggle(card);
+      pin.setAttribute("aria-pressed", on ? "true" : "false");
+      pin.classList.toggle("is-pinned", on);
+    });
     var actions = document.createElement("div");
     actions.className = "pg-actions";
     actions.appendChild(reset);
+    actions.appendChild(pin);
     el.appendChild(actions);
 
     // Dirty tracking: the Reset button exists only while the current

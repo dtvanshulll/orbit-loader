@@ -19,6 +19,7 @@ export interface CardConfig {
   group?: string;
   category?: string;
   note?: string;
+  motion?: string;
   tags?: string[];
   box?: Record<string, unknown>;
   options?: Record<string, unknown>;

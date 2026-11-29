@@ -241,3 +241,6 @@ body.pg-arriving .pg-cards { animation: pg-catalog-in var(--pg-dur-panel) var(--
 
 
 
+
+/* When the compare strip is up, keep page content clear of it. */
+body.has-compare-strip { padding-bottom: 240px; }

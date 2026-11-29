@@ -308,6 +308,7 @@
   }
 
   PG.resolveD = resolveD;
+  PG.buildScene = buildScene;
   PG.buildBox = buildBox;
   PG.render = render;
   PG.wireLazyRender = wireLazyRender;

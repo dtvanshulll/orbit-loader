@@ -344,6 +344,72 @@ Use traceloop_search to find the exact name first. Names are case-insensitive; "
     }
   );
 
+  // ---- traceloop_get_docs ----
+  server.registerTool(
+    "traceloop_get_docs",
+    {
+      title: "Get one TraceLoop style's documented API",
+      description: `Get one loader style's full documented API in structured form: description, every option with default and meaning, controller methods, motion classification, and the demos that use it.
+
+Use this when you know the style name (e.g. 'knob') and want its full API without a demo's tuned options mixed in. Use traceloop_get_component when you want a concrete tuned example instead.`,
+      inputSchema: z.strictObject({
+        style: z.string().min(2).max(40).describe("The style key, e.g. 'knob', 'orbit', 'floatingpanel'")
+      }),
+      outputSchema: z.object({
+        style: z.string(),
+        global: z.string(),
+        container_based: z.boolean(),
+        description: z.string(),
+        options: z.array(z.object({
+          name: z.string(), default: z.string(), description: z.string()
+        })),
+        methods: z.array(z.string()),
+        motion: z.string().nullable(),
+        destination: z.string().nullable(),
+        demos: z.array(z.string())
+      }),
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+    },
+    async ({ style }) => {
+      const catalog = getCatalog();
+      const wanted = style.toLowerCase();
+      const doc = catalog.styles.get(wanted);
+      if (!doc) {
+        throw new Error(`No style '${style}'. Use traceloop_list_styles for valid style keys.`);
+      }
+      const demos = catalog.cards.filter((c) => c.style === wanted);
+      const primary = demos[0] ?? null;
+      const result = {
+        style: wanted,
+        global: doc.global,
+        container_based: doc.containerBased,
+        description: doc.description,
+        options: doc.options,
+        methods: doc.methods,
+        motion: primary?.motion ?? null,
+        destination: primary ? destinationOf(primary) : null,
+        demos: demos.map((c) => c.name)
+      };
+      const text = [
+        `# ${result.global} (${wanted})`,
+        doc.description,
+        result.motion ? `- Motion class: ${result.motion} · Destination: ${result.destination}` : "",
+        result.demos.length ? `- Demos: ${result.demos.join(", ")}` : "",
+        "",
+        "## Options",
+        result.options.length
+          ? result.options.map((o) => `- \`${o.name}\` (default ${o.default}) — ${o.description}`).join("\n")
+          : "(none documented)",
+        "",
+        `Controller methods: ${result.methods.join(", ")}`
+      ].filter(Boolean).join("\n");
+      return {
+        content: [{ type: "text", text: text.slice(0, CHARACTER_LIMIT) }],
+        structuredContent: result
+      };
+    }
+  );
+
   // ---- traceloop_list_categories ----
   server.registerTool(
     "traceloop_list_categories",
