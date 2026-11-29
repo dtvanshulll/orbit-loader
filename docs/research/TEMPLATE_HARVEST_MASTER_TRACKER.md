@@ -198,3 +198,19 @@ Studied the component inventories of mantine (100+ core components), chakra-ui
   group, pick list, tree, cascader, split button, lightbox, data scroller),
   8 block candidates from unmined pages, infrastructure and research next
   steps.
+
+## Batch 5 — committed
+
+Seven blocks: Forum Thread, Lesson Plan, Order Complete, Customers Table,
+Event Page, Week Schedule, Styleguide Page (roundtable, syllabus, threshold,
+northstar, summit-conf, stonebridge, stratos). New categories: Forum,
+Education, Customers, Events, Schedule, Styleguide — 310 cards / 86 categories.
+
+Frames caught: the customers health column ran tight to the right edge
+(padding added); everything else clean on first render. Vision misread the
+event-page ticket copy ("£11 three days" — actual text "all three days") and
+several names; the configs are the source of truth and were checked directly.
+
+The batch-5 sources complete the distinctive one-off patterns in the two big
+template sets. Remaining unmined material: the 96 landing index pages (hero
+and section variants), juice-shop's app patterns, and the docs sites.
