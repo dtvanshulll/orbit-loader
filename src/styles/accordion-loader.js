@@ -37,6 +37,8 @@
    *                               row's height so it stays visible
    *   color       (default null)  edge color; omit for currentColor
    *   autoStart   (default true)  run the demo loop immediately
+   *   startOpen   (default false) rest in the OPEN state, without playing —
+   *                               a FAQ whose first answer is already showing
    *
    * Reduced motion is checked once at creation: if set, height snaps
    * and the edge never draws.
@@ -54,6 +56,7 @@
     var closedHeight = options.closedHeight != null ? options.closedHeight : 0;
     var color = options.color != null ? options.color : null;
     var autoStart = options.autoStart !== false;
+    var startOpen = !!options.startOpen;
 
     var forcedPosition = global.getComputedStyle(el).position === "static";
     if (forcedPosition) el.style.position = "relative";
@@ -110,17 +113,25 @@
       return h;
     }
 
+    /**
+     * The edge is a FULL-LENGTH dash whose offset slides past the panel, not a
+     * dash whose length changes. A zero-length dash with round caps paints a
+     * dot at the line's start — the closed panel would show a speck of colour
+     * where nothing should be.
+     */
     function drawEdge(toFraction, ms) {
       if (anim) anim.cancel();
       var h = measureEdge();
       if (reducedMotion) return null;
-      var from = toFraction > 0 ? 0 : 1;
+      edge.style.strokeDasharray = h + " " + h;
+      var from = toFraction > 0 ? h : 0;      // fully retracted -> fully drawn
+      var to = toFraction > 0 ? 0 : h;
       anim = edge.animate([
-        { strokeDasharray: (h * from) + " " + h, opacity: 1 },
-        { strokeDasharray: (h * toFraction) + " " + h, opacity: 1 }
+        { strokeDashoffset: from, opacity: 1 },
+        { strokeDashoffset: to, opacity: toFraction > 0 ? 1 : 0 }
       ], { duration: ms, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "forwards" });
       anim.onfinish = function () {
-        if (toFraction === 0) edge.style.opacity = 0;
+        if (toFraction === 0) { edge.style.opacity = 0; edge.style.strokeDashoffset = h + "px"; }
       };
       return anim;
     }
@@ -128,13 +139,21 @@
     /** Open: measure the natural height, grow, draw the edge down.
         The chevron draws itself the first time; after that it only
         rotates, so repeated toggles stay quiet. */
-    function open() {
+    function open(silent) {
       if (isOpen) return;
       isOpen = true;
       el.classList.add("is-active");
       chevron.classList.add("is-open");
       var h = measureEdge();
       el.style.height = h + "px";
+      if (silent) {
+        // Resting open: the edge is simply present, nothing travels.
+        chevPath.style.strokeDasharray = "";
+        edge.style.strokeDasharray = h + " " + h;
+        edge.style.strokeDashoffset = "0";
+        edge.style.opacity = "1";
+        return;
+      }
       drawEdge(1, durationMs);
       if (!reducedMotion && !chevronDrawn) {
         chevronDrawn = true;
@@ -194,7 +213,8 @@
 
     function isRunning() { return running || el.classList.contains("is-active"); }
 
-    if (autoStart) start();
+    if (startOpen) open(true);
+    if (autoStart && !startOpen) start();
 
     return {
       el: el,
@@ -204,6 +224,7 @@
       open: open,
       close: close,
       toggle: toggle,
+      isOpen: function () { return isOpen; },
       start: start,
       stop: stop,
       destroy: destroy,

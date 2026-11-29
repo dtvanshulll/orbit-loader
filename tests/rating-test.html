@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>RATING TESTS: RUNNING</title>
+<link rel="stylesheet" href="../dist/traceloop.css">
+<style>
+  body { font: 13px/1.5 monospace; background: #141413; color: #faf9f5; padding: 20px; }
+  .pass { color: #788c5d; } .fail { color: #d97757; }
+  .host { margin: 14px 0; color: #d97757; }
+</style>
+</head>
+<body>
+<div id="results">running…</div>
+<div class="host" id="r1"></div>
+<div class="host" id="r2"></div>
+
+<script src="../src/styles/rating-loader.js"></script>
+<script>
+"use strict";
+var results = [];
+function check(n, ok, d) { results.push({ n: n, ok: !!ok, d: d || "" }); }
+function host(id) { return document.getElementById(id); }
+function stars(el) { return el.querySelectorAll(".tstar"); }
+function full(el) { return el.querySelectorAll(".tstar.is-full").length; }
+function half(el) { return el.querySelectorAll(".tstar.is-half").length; }
+
+async function run() {
+  var realMM = window.matchMedia;
+
+  /* — guards — */
+  var threw = false;
+  try { RatingLoader.create("#nope", {}); }
+  catch (e) { threw = /container not found/.test(e.message); }
+  check("guard: missing container throws clearly", threw);
+
+  /* — build — */
+  var r = RatingLoader.create("#r1", { value: 3, max: 5, size: 22, label: "Rate this" });
+  var el = host("r1");
+  check("build: host marked", el.classList.contains("orbit-loader-rating"));
+  check("build: five stars", stars(el).length === 5);
+  check("build: star size from options", el.querySelector(".tstar").getAttribute("width") === "22");
+  check("build: interactive rating is a radiogroup", el.getAttribute("role") === "radiogroup");
+  check("build: stars are radio buttons", el.querySelectorAll("[role='radio']").length === 5);
+  check("build: three stars start full", full(el) === 3, "full=" + full(el));
+  check("build: the checked star is announced",
+    el.querySelectorAll("[role='radio'][aria-checked='true']").length === 1);
+  check("build: label carries the value", /3 of 5/.test(el.getAttribute("aria-label")));
+  check("build: star geometry is the Lucide star path",
+    /M11\.525 2\.295/.test(el.querySelector(".tstar-line").getAttribute("d")));
+
+  /* — set — */
+  var seen = [];
+  r.set(4);
+  check("set: value follows", r.value() === 4);
+  check("set: four stars full", full(el) === 4);
+  r.set(4.6);
+  check("set: whole-number mode rounds", r.value() === 5, String(r.value()));
+  r.set(99);
+  check("set: clamps at max", r.value() === 5);
+  r.set(-3);
+  check("set: clamps at zero", r.value() === 0);
+  r.set(0);
+  check("set: no stars full at zero", full(el) === 0);
+
+  /* — clicks + keys — */
+  var btns = el.querySelectorAll(".tstar-btn");
+  btns[1].click();
+  check("click: a star sets its position", r.value() === 2, String(r.value()));
+  btns[1].click();
+  check("click: clicking the same star clears it", r.value() === 0);
+  btns[2].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+  // the click above cleared the rating, so ArrowRight starts from one
+  check("keys: ArrowRight adds a star", r.value() === 1, String(r.value()));
+  btns[2].dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true }));
+  check("keys: Home goes to one star", r.value() === 1);
+  btns[0].dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
+  check("keys: End goes to the last star", r.value() === 5);
+
+  /* — half steps — */
+  var r2 = RatingLoader.create("#r2", { value: 2.5, half: true, max: 5 });
+  var el2 = host("r2");
+  check("half: starts on a half star", r2.value() === 2.5 && half(el2) === 1);
+  check("half: half star is clipped, not a different glyph",
+    /inset/.test(getComputedStyle(el2.querySelector(".tstar.is-half .tstar-fill")).clipPath || ""));
+  r2.set(3.26);
+  check("half: rounds to the nearest half", r2.value() === 3.5, String(r2.value()));
+  var btn2 = el2.querySelectorAll(".tstar-btn")[0];
+  var rect = btn2.getBoundingClientRect();
+  btn2.dispatchEvent(new MouseEvent("click", { bubbles: true, clientX: rect.left + 2 }));
+  check("half: clicking the left half of a star is a half step", r2.value() === 0.5, String(r2.value()));
+
+  /* — read-only — */
+  r2.destroy();
+  var ro = RatingLoader.create("#r2", { value: 4.5, half: true, readOnly: true });
+  var el3 = host("r2");
+  check("readOnly: no buttons", el3.querySelectorAll("button").length === 0);
+  check("readOnly: no radiogroup role", !el3.getAttribute("role"));
+  check("readOnly: still labelled with its value", /4.5 of 5/.test(el3.getAttribute("aria-label")));
+  check("readOnly: renders four and a half", full(el3) === 4 && half(el3) === 1);
+  ro.destroy();
+
+  /* — destroy — */
+  check("destroy: stars removed", el2.querySelectorAll(".tstar").length === 0);
+  check("destroy: host cleaned", !el2.classList.contains("orbit-loader-rating") && !el2.getAttribute("role"));
+
+  /* — reduced motion — */
+  window.matchMedia = function (q) {
+    return { matches: /prefers-reduced-motion/.test(q), addEventListener: function () {}, removeEventListener: function () {} };
+  };
+  var rmHost = document.createElement("div");
+  rmHost.className = "host";
+  rmHost.id = "r9";
+  document.body.appendChild(rmHost);
+  var rm = RatingLoader.create(rmHost, { value: 2 });
+  rm.set(4);
+  check("reduced: value still changes", rm.value() === 4);
+  check("reduced: no animation is left running", !rm.isRunning());
+  rm.destroy();
+  window.matchMedia = realMM;
+
+  r.destroy();
+
+  var pass = results.filter(function (x) { return x.ok; }).length;
+  document.getElementById("results").innerHTML = results.map(function (x) {
+    return '<div class="' + (x.ok ? "pass" : "fail") + '">' + (x.ok ? "PASS" : "FAIL") +
+      " — " + x.n + (x.d ? " (" + x.d + ")" : "") + "</div>";
+  }).join("");
+  var verdict = pass + "/" + results.length;
+  document.title = pass === results.length ? "RATING TESTS: " + verdict + " PASS" : "RATING TESTS: " + verdict + " FAIL";
+}
+run().catch(function (e) {
+  document.getElementById("results").innerHTML = '<div class="fail">HARNESS ERROR — ' + e.message + "</div>";
+  document.title = "RATING TESTS: ERROR";
+});
+</script>
+</body>
+</html>

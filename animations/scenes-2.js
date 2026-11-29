@@ -77,6 +77,7 @@
     name: "Deal Countdown",
     category: "Countdown",
     style: "toast",
+    motion: "state",
     note: "A sale banner whose ring drains clockwise in the corner \u2014 urgency without a ticking number",
     box: {
       width: 320, height: 70,
@@ -93,49 +94,11 @@
   },
 
   {
-    name: "Checkout Stepper",
-    category: "Stepper",
-    style: "orbit",
-    note: "A checkout stepper: the completed check draws itself while the current step breathes",
-    box: {
-      width: 320, height: 200,
-      html: "<div style='padding:16px 18px;display:flex;flex-direction:column;height:100%;box-sizing:border-box'>" +
-            "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:13.5px;font-weight:600;color:#faf9f5'>Checkout</span><span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>Step 2 of 3</span></div>" +
-            "<div style='display:flex;align-items:flex-start;margin-top:14px'>" +
-            "<div style='display:flex;flex-direction:column;align-items:center;gap:5px;width:52px;flex:none'>" +
-            "<span style='position:relative;width:24px;height:24px;border-radius:50%;background:#788c5d;display:flex;align-items:center;justify-content:center'>" +
-            "<span class='tl-check' style='position:relative;width:16px;height:16px;display:flex;align-items:center;justify-content:center'></span></span>" +
-            "<span style='" + DISPLAY + "font-size:9.5px;font-weight:500;color:#788c5d'>Cart</span></div>" +
-            "<div style='flex:1;height:2px;background:#788c5d;margin-top:11px'></div>" +
-            "<div style='display:flex;flex-direction:column;align-items:center;gap:5px;width:60px;flex:none'>" +
-            "<span class='tl-step2' style='position:relative;width:24px;height:24px;border-radius:50%;background:#d97757;display:flex;align-items:center;justify-content:center;" + DISPLAY + "font-size:11px;font-weight:600;color:#141413'>2</span>" +
-            "<span style='" + DISPLAY + "font-size:9.5px;font-weight:500;color:#d97757'>Payment</span></div>" +
-            "<div style='flex:1;height:2px;background:#3f3d34;margin-top:11px'></div>" +
-            "<div style='display:flex;flex-direction:column;align-items:center;gap:5px;width:52px;flex:none'>" +
-            "<span style='width:24px;height:24px;border-radius:50%;background:#262420;border:1px solid #3f3d34;display:flex;align-items:center;justify-content:center;" + DISPLAY + "font-size:11px;font-weight:600;color:#8f8d84'>3</span>" +
-            "<span style='" + DISPLAY + "font-size:9.5px;color:#8f8d84'>Review</span></div>" +
-            "</div>" +
-            "<div style='margin-top:auto;background:#262420;border:1px solid #33312c;border-radius:8px;padding:10px 12px'>" +
-            "<div style='" + DISPLAY + "font-size:9.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#8f8d84'>Payment method</div>" +
-            "<div style='display:flex;align-items:center;gap:8px;margin-top:7px'>" +
-            "<span style='width:28px;height:19px;border-radius:4px;background:linear-gradient(135deg,#6a9bcc,#3a5a7a);flex:none'></span>" +
-            "<span style='" + DISPLAY + "flex:1;font-size:11.5px;font-weight:500;color:#faf9f5'>Visa ending 4242</span>" +
-            "<span style='" + DISPLAY + "font-size:10.5px;font-weight:500;color:#d97757'>Change</span></div></div>" +
-            "</div>",
-      styleCss: CARD
-    },
-    parts: [
-      { style: "orbit", el: ".tl-check",
-        options: { d: "M20 6L9 17l-5-5", durationMs: 1400, restMs: 2200, strokeWidth: 3, color: "#faf9f5", guideOpacity: 0.35 } },
-      { style: "pulse", el: ".tl-step2",
-        options: { rings: 1, durationMs: 2000, strokeWidth: 4, maxOpacity: 0.4, color: "#d97757" } }
-    ]
-  },
-  {
     name: "Feature List",
     category: "Feature Grid",
-    style: "orbit",
-    note: "A feature list where the highlighted row's chip border traces itself",
+    style: "static",
+    motion: "static",
+    note: "A feature grid with check marks, tight labels and a consistent grid — static, because a feature list is read, not watched.",
     box: {
       width: 320, height: 192,
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:11px;height:100%;box-sizing:border-box'>" +
@@ -146,17 +109,16 @@
             "</div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "orbit", el: ".tl-ic-1",
-        options: { d: { shape: "roundRect", args: [30, 30, 8] }, durationMs: 1800, restMs: 1400, strokeWidth: 2, color: "#d97757", guideOpacity: 0.3 } }
-    ]
+    parts: []
   },
 
   {
     name: "Release Banner",
-    category: "Banner",
+    category: "Banners & Toasts",
     style: "toast",
+    motion: "state",
     note: "An announcement bar drops in, counts down and dismisses \u2014 the notes it announces stay",
+    tags: ['banner','announcement','release','update','notice','dismissible','alert'],
     box: {
       width: 320, height: 158,
       html: "<div style='display:flex;flex-direction:column;height:100%;box-sizing:border-box'>" +
@@ -183,8 +145,9 @@
   {
     name: "Footer Rule",
     category: "Footer",
-    style: "orbit",
-    note: "A site footer whose divider draws itself above the legal line",
+    style: "static",
+    motion: "static",
+    note: "A footer with link columns and a hairline rule above the legal row — the rule is a border, not an animation.",
     box: {
       width: 320, height: 186,
       html: "<div style='padding:16px 20px;display:flex;flex-direction:column;height:100%;box-sizing:border-box'>" +
@@ -199,16 +162,14 @@
             "</div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "orbit", el: ".tl-rule",
-        options: { d: { shape: "underline", args: [280, 1.5] }, durationMs: 2000, restMs: 2400, strokeWidth: 1.5, color: "#8f8d84", guideOpacity: 0.4 } }
-    ]
+    parts: []
   },
 
   {
     name: "Usage Table",
     category: "Data Table",
     style: "progress",
+    motion: "functional",
     note: "A project table where each row's bar fills to its progress, summed by an Overall row",
     box: {
       width: 320, height: 226,
@@ -237,8 +198,9 @@
   {
     name: "Plan Compare",
     category: "Pricing",
-    style: "orbit",
-    note: "A two-plan table where the recommended column's header underlines itself",
+    style: "static",
+    motion: "static",
+    note: "Two plan columns compared row by row, with the recommended tier marked by weight and a border — no orbiting dots.",
     box: {
       width: 300, height: 252,
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box'>" +
@@ -259,17 +221,15 @@
             "</div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "orbit", el: ".tl-pro",
-        options: { d: { shape: "underline", args: [52, 3] }, durationMs: 1600, restMs: 1600, strokeWidth: 2, color: "#d97757", guideOpacity: 0.3 } }
-    ]
+    parts: []
   },
 
   {
     name: "Team Presence",
     category: "Team",
-    style: "orbit",
-    note: "Teammate cards whose avatar rings trace themselves \u2014 presence you can see",
+    style: "static",
+    motion: "static",
+    note: "A team roster with role, status dot and last-seen — the status is a static dot, so it stays readable in a screenshot.",
     box: {
       width: 308, height: 96,
       html: "<div style='display:flex;gap:8px;height:100%;padding:12px;box-sizing:border-box'>" +
@@ -278,17 +238,15 @@
             "</div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "orbit", el: ".tl-av-1", options: { d: { shape: "circle", args: [30] }, durationMs: 2000, restMs: 1400, strokeWidth: 2, color: "#d97757", guideOpacity: 0.3 } },
-      { style: "orbit", el: ".tl-av-2", options: { d: { shape: "circle", args: [30] }, durationMs: 2000, restMs: 1400, strokeWidth: 2, color: "#6a9bcc", guideOpacity: 0.3 } }
-    ]
+    parts: []
   },
 
   {
     name: "Video Testimonial",
     category: "Testimonial",
-    style: "orbit",
-    note: "A customer story card: the play button's ring traces itself before the quote",
+    style: "static",
+    motion: "static",
+    note: "A testimonial with a static thumbnail and play control, plus the quote and attribution beside it.",
     box: {
       width: 320, height: 120,
       html: "<div style='display:flex;gap:14px;height:100%;padding:14px 16px;box-sizing:border-box'>" +
@@ -303,15 +261,13 @@
             "<span style='" + DISPLAY + "font-size:10px;color:#8f8d84'>&middot; 2:14</span></div></div></div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "orbit", el: ".tl-play",
-        options: { d: { shape: "circle", args: [40] }, durationMs: 2200, restMs: 1600, strokeWidth: 2, color: "#d97757", guideOpacity: 0.3 } }
-    ]
+    parts: []
   },
   {
     name: "Hero CTA",
     category: "Hero",
     style: "button",
+    motion: "micro",
     note: "A hero CTA whose fill sweeps in and drains \u2014 the button previews its own press",
     box: {
       width: 320, height: 192,
@@ -333,6 +289,7 @@
     name: "Footer Language",
     category: "Footer",
     style: "dropdown",
+    motion: "state",
     note: "A site footer's language selector opening its menu in place",
     box: {
       width: 340, height: 220,
@@ -358,8 +315,9 @@
   {
     name: "Review Highlight",
     category: "Reviews",
-    style: "orbit",
-    note: "A product review where the fifth star draws itself \u2014 the score completing in front of you",
+    style: "static",
+    motion: "static",
+    note: "A review with stars, quote and reviewer — the stars carry the emphasis, so nothing has to move.",
     box: {
       width: 320, height: 168,
       html: "<div style='padding:16px 18px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
@@ -376,10 +334,7 @@
             "</div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "orbit", el: ".tl-star5",
-        options: { d: STAR_D, durationMs: 2400, restMs: 1600, strokeWidth: 2, color: "#d97757", guideOpacity: 0.35 } }
-    ]
+    parts: []
   },
 
   );

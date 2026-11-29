@@ -1,25 +1,39 @@
 /* Playground chrome only — the loaders themselves are styled by
    orbit-loader.css.
 
-   Direction: a dark lab bench. Near-black neutral surfaces and
-   hairlines; the loaders in the stages carry all the color. One accent
-   (#d97757) appears only where it means something: the header mark,
-   the primary action's focus, form selection. */
+   Direction: a dark lab bench with atmosphere. Near-black neutral
+   surfaces and hairlines; the loaders in the stages carry all the
+   color. One accent (#d97757) appears only where it means something:
+   the header mark, the primary action's focus, form selection. Depth
+   comes from two fixed ambient lights (a warm one over the hero, a
+   cool one low in the content column) and a faint drafting grid —
+   both far below the text contrast, so they read as space, not
+   decoration. */
 
 *, *::before, *::after { box-sizing: border-box; }
 
 :root {
   --pg-bg: #141413;
   --pg-card: #1c1b19;
+  --pg-card-hi: #201e1b;
   --pg-raised: #262420;
   --pg-border: #33312c;
+  --pg-border-hi: #45423a;
   --pg-stage: #0f0e0d;
+  --pg-rail: #171614;
   --pg-text: #faf9f5;
   --pg-secondary: #b0aea5;
   --pg-muted: #8f8d84;
   --pg-accent: #d97757;
+  --pg-blue: #6a9bcc;
+  --pg-green: #788c5d;
+  /* Form surfaces: the tuning panel's inputs and selects sit one step
+     above the card so fields read as fields. */
+  --pg-input: #1b1a17;
   /* The hover tint on the accent (the About button's filled hover). */
   --pg-accent-hi: #e08b6d;
+  /* Elevation: one shadow recipe, used where a surface truly floats. */
+  --pg-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 32px -12px rgba(0, 0, 0, 0.42);
   /* Brand typography: Poppins carries headings, Lora carries long-form
      copy; UI chrome and code stay system/mono so controls read as tools. */
   --pg-font-head: "Poppins", Arial, sans-serif;
@@ -36,8 +50,9 @@
   --pg-dur-panel: 280ms;
 }
 
+html { background: var(--pg-bg); }
+
 body {
-  background: var(--pg-bg);
   color: var(--pg-text);
   font: 0.9375rem/1.5 system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -48,7 +63,28 @@ body {
      carries its own gutter. The old 40px right padding here is what made
      the header stop 40px short of the viewport edge. */
   padding: 0 0 56px;
+  background: transparent;
 }
+
+/* The atmosphere layer: fixed, behind everything, cheaper than any
+   animated backdrop — it never repaints on scroll. Two low-contrast
+   radial pools of light (warm over the hero's corner, cool low in the
+   content column) give the black depth; a 56px drafting grid at 1.6%
+   alpha gives near-black surfaces something to sit ON. Both are far
+   under the text contrast and vanish on low-color displays. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(1100px 520px at 72% -8%, rgba(217, 119, 87, 0.075), transparent 62%),
+    radial-gradient(900px 640px at 8% 112%, rgba(106, 155, 204, 0.05), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(250, 249, 245, 0.016) 0 1px, transparent 1px 56px),
+    repeating-linear-gradient(90deg, rgba(250, 249, 245, 0.016) 0 1px, transparent 1px 56px);
+}
+
 /* Reduced motion: the loaders are the product and collapse per their
    own rules in src/css; this guard is for the chrome around them —
    drawer slides, panel rises, hover lifts all become instant. */
@@ -114,4 +150,3 @@ html::-webkit-scrollbar-thumb:hover { background: #4a473e; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
-

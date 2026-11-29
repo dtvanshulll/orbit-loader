@@ -1,0 +1,42 @@
+/* TextRotateLoader — one slot, words stacked inside it. The slot's width is
+   reserved from the widest word so the sentence around it never reflows. */
+
+.orbit-loader-textrotate {
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+  line-height: 1.1;
+}
+
+.ttr-slot {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.ttr-word {
+  display: inline-block;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  /* the arriving word sits on top while the old one leaves underneath */
+}
+
+.ttr-word.is-arriving {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+}
+
+.ttr-measure {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Reduced motion: no slide, no interval — the words just change in place. */
+.orbit-loader-textrotate.ttr-no-anim .ttr-word {
+  will-change: auto;
+}

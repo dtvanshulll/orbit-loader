@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!--
+  TraceLoop — BannerLoader test harness.
+  Covers: guards, build (tone role + accent), demo loop, show/dismiss
+  lifecycle with slide + edge-draw assertions, X draw-once semantics,
+  dismiss button wiring, tones (error = alert role), sides (top and
+  bottom pinning), static host, reduced motion, destroy cleanup,
+  isRunning truthfulness, clamps.
+  Open in a browser; verdict lands in the page body and document.title.
+-->
+<html>
+<head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+<meta charset="utf-8">
+<title>BANNER TESTS: RUNNING</title>
+<link rel="stylesheet" href="../dist/traceloop.css">
+<style>
+  body { font: 13px/1.5 monospace; background: #141413; color: #faf9f5; padding: 20px; }
+  .pass { color: #788c5d; } .fail { color: #d97757; }
+  .bn-host { width: 300px; height: 180px; background: #1c1b19; border: 1px solid #33312c;
+    margin: 10px 0; position: relative; border-radius: 10px; overflow: hidden; }
+</style>
+</head>
+<body>
+<div id="results">running…</div>
+<div class="bn-host" id="b1"></div>
+<div class="bn-host" id="b2" style="position: static"></div>
+<div class="bn-host" id="b3"></div>
+<div class="bn-host" id="b4"></div>
+
+<script src="../src/styles/banner-loader.js"></script>
+<script>
+"use strict";
+var results = [];
+function check(n, ok, d) { results.push({ n: n, ok: !!ok, d: d || "" }); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function barOf(id) { return document.querySelector("#" + id + " .tb-bar"); }
+
+async function run() {
+  var realMM = window.matchMedia;
+
+  /* — guards — */
+  var threw = false;
+  try { BannerLoader.create("#nope", { autoStart: false }); }
+  catch (e) { threw = /container not found/.test(e.message); }
+  check("guard: missing container throws clearly", threw);
+
+  /* — build + demo loop — */
+  var b1 = BannerLoader.create("#b1", { autoStart: true, durationMs: 120, restMs: 100,
+    title: "New version available", message: "Reload to pick up the update.", tone: "info" });
+  var bar = barOf("b1");
+  check("build: bar is a status region", bar.getAttribute("role") === "status");
+  check("build: accent from the tone", bar.style.background === "rgb(106, 155, 204)" || bar.style.background === "#6a9bcc");
+  check("build: dismiss button labeled", bar.querySelector(".tb-x").getAttribute("aria-label") === "Dismiss");
+  var seenShown = false;
+  for (var q = 0; q < 14; q++) { await wait(50); if (bar.classList.contains("tl-shown")) { seenShown = true; break; } }
+  check("demo: banner shown during the loop", seenShown);
+  b1.stop();
+  await wait(400);
+  check("demo: stop settles dismissed", !b1.isRunning() && !bar.classList.contains("tl-shown"));
+
+  /* — show lifecycle — */
+  b1.show();
+  check("show: banner visible", bar.classList.contains("tl-shown"));
+  await wait(400);
+  check("show: pinned to the top edge", bar.classList.contains("tb-top") && bar.getBoundingClientRect().top >= 0);
+  check("show: edge fully drawn (computed dashoffset 0)",
+    getComputedStyle(bar.parentNode.querySelector(".tb-edge-path")).strokeDashoffset === "0px");
+  check("show: X drawn once", (function (p) {
+    return p.style.strokeDashoffset === "0";
+  })(bar.querySelector(".tb-x path")));
+  check("show: isRunning truthful while shown", b1.isRunning());
+
+  /* — dismiss — */
+  b1.dismiss();
+  check("dismiss: isRunning while the edge retracts", b1.isRunning());
+  await wait(400);
+  check("dismiss: banner hidden", !bar.classList.contains("tl-shown"));
+  check("dismiss: settles", !b1.isRunning());
+  b1.show();
+  await wait(300);
+  check("reshow: X stays drawn (no redraw)", (function (p) {
+    return p.style.strokeDashoffset === "0";
+  })(bar.querySelector(".tb-x path")));
+
+  /* — dismiss button click — */
+  bar.querySelector(".tb-x").click();
+  await wait(400);
+  check("x click: dismisses", !bar.classList.contains("tl-shown"));
+  b1.destroy();
+  check("destroy: banner + edge svg removed",
+    !barOf("b1") && !document.querySelector("#b1 .tb-edge-svg"));
+
+  /* — error tone = alert role; bottom side — */
+  var b3 = BannerLoader.create("#b3", { autoStart: false, tone: "error", side: "bottom",
+    title: "Connection lost", durationMs: 120 });
+  var bar3 = barOf("b3");
+  check("tone: error announces as alert", bar3.getAttribute("role") === "alert");
+  check("side: pinned to the bottom edge", bar3.classList.contains("tb-bottom"));
+  b3.show();
+  await wait(300);
+  var hostRect = document.getElementById("b3").getBoundingClientRect();
+  var barRect = bar3.getBoundingClientRect();
+  check("side: banner sits at the container's bottom",
+    Math.abs(barRect.bottom - hostRect.bottom) < 3);
+  b3.destroy();
+
+  /* — non-dismissible — */
+  var b4 = BannerLoader.create("#b4", { autoStart: false, dismissible: false, durationMs: 100 });
+  check("dismissible: no X built", !barOf("b4").querySelector(".tb-x"));
+  b4.show();
+  b4.destroy();
+
+  /* — static host — */
+  var h2 = document.getElementById("b2");
+  var b2 = BannerLoader.create(h2, { autoStart: false });
+  check("fixup: static host forced relative", getComputedStyle(h2).position === "relative");
+  b2.destroy();
+  check("fixup: static host restored on destroy", h2.style.position === "");
+
+  /* — reduced motion — */
+  window.matchMedia = function (q) {
+    return { matches: /prefers-reduced-motion/.test(q), addEventListener: function () {}, removeEventListener: function () {} };
+  };
+  var host5 = document.createElement("div");
+  host5.className = "bn-host"; host5.id = "b9";
+  document.body.appendChild(host5);
+  var b9 = BannerLoader.create(host5, { autoStart: false, durationMs: 100 });
+  b9.show();
+  check("reduced: snaps shown", barOf("b9").classList.contains("tl-shown"));
+  b9.dismiss();
+  check("reduced: snaps dismissed", !barOf("b9").classList.contains("tl-shown"));
+  b9.start();
+  check("reduced: demo loop never starts", !b9.isRunning());
+  b9.destroy();
+  window.matchMedia = realMM;
+
+  /* — clamps — */
+  var ok = true;
+  try { BannerLoader.create(document.createElement("div"), { autoStart: false, durationMs: -5, tone: "nope" }).destroy(); }
+  catch (e) { ok = false; }
+  check("clamp: negative durationMs + unknown tone floored, no throw", ok);
+
+  /* — render — */
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  var out = document.getElementById("results");
+  out.innerHTML = results.map(function (r) {
+    return '<div class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS" : "FAIL") +
+      " — " + r.n + (r.d ? " <span class='fail'>" + r.d + "</span>" : "") + "</div>";
+  }).join("");
+  var verdict = pass + "/" + results.length;
+  document.title = pass === results.length ? "BANNER TESTS: " + verdict + " PASS" : "BANNER TESTS: " + verdict + " FAIL";
+}
+run().catch(function (e) {
+  document.getElementById("results").innerHTML =
+    '<div class="fail">HARNESS ERROR — ' + e.message + "</div>";
+  document.title = "BANNER TESTS: ERROR";
+});
+</script>
+</body>
+</html>

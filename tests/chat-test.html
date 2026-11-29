@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>CHAT TESTS: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/chat.css?v=20261210">
+<style>
+  body { font: 400 13px/1.5 system-ui, sans-serif; background: #141413; color: #faf9f5; margin: 0; padding: 24px; }
+  h1 { font-size: 15px; margin: 0 0 16px; }
+  #log { font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+  .ok { color: #788c5d; } .bad { color: #d97757; }
+  .host { width: 300px; margin-bottom: 14px; padding: 12px; background: #262420; border: 1px solid #33312c; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>CHAT TESTS</h1>
+<div id="host1" class="host"></div>
+<div id="host2" class="host"></div>
+<div id="log"></div>
+<script src="../src/styles/chat-loader.js?v=20261210"></script>
+<script>
+window.addEventListener("error", function (e) {
+  document.getElementById("log").textContent = "RUNTIME ERROR: " + e.message + " @" + e.lineno;
+  document.title = "CHAT TESTS: ERROR";
+});
+(function () {
+  var pass = 0, fail = 0, out = [];
+  function check(c, m) { if (c) pass++; else { fail++; out.push("FAIL " + m); } }
+  function finish() {
+    var t = fail ? "CHAT TESTS: " + fail + " FAILED" : "CHAT TESTS: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML = "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + out.join("\n");
+  }
+
+  var C = window.ChatLoader;
+  var h = document.getElementById("host1");
+  var msg = C.create(h, {
+    text: "Does it work without a bundler?", author: "Mara Lindqvist",
+    time: "9:41", presence: "online", color: "#d97757"
+  });
+  check(h.classList.contains("orbit-loader-chat"), "the host class is set");
+  check(h.classList.contains("tchat-in"), "the side is a class");
+  check(h.querySelector(".tchat-bubble").textContent === "Does it work without a bundler?", "the text is rendered");
+  check(h.querySelector(".tchat-avatar").textContent === "ML",
+    "initials come from the author (got " + h.querySelector(".tchat-avatar").textContent + ")");
+  check(h.querySelector(".tchat-avatar").getAttribute("data-presence") === "online", "presence is exposed");
+  check(h.querySelector(".tchat-author").textContent === "Mara Lindqvist", "the author is in the meta line");
+  check(h.querySelector(".tchat-time").textContent === "9:41", "the time is in the meta line");
+  check(h.getAttribute("role") === "group", "the row is a labelled group");
+  check((h.getAttribute("aria-label") || "").indexOf("Mara Lindqvist") === 0, "the label names the author first");
+  check(msg.isRunning() === true, "the entrance reports as running");
+
+  msg.setText("Every style is a plain script tag.");
+  check(msg.text() === "Every style is a plain script tag.", "setText() replaces the body");
+  check((h.getAttribute("aria-label") || "").indexOf("script tag") > 0, "the label follows the text");
+  msg.setTime("9:42");
+  check(h.querySelector(".tchat-time").textContent === "9:42", "setTime() updates the meta");
+
+  var h2 = document.getElementById("host2");
+  var outMsg = C.create(h2, { text: "Shipped.", author: "You", side: "out", enter: "none" });
+  check(h2.classList.contains("tchat-out"), "an outgoing message carries its own side class");
+  check(outMsg.isRunning() === false, "enter:none never runs");
+  check(h2.querySelector(".tchat-avatar").textContent === "Y", "a one-word author gives one initial");
+
+  check(C.wrap === C.create, "wrap() and create() are the same function");
+
+  setTimeout(function () {
+    check(msg.isRunning() === false, "the entrance finishes");
+    msg.destroy();
+    outMsg.destroy();
+    check(h.children.length === 0, "destroy() empties the row");
+    check(!h.classList.contains("orbit-loader-chat"), "destroy() removes the host class");
+    check(h.getAttribute("aria-label") === null, "destroy() removes the label");
+    finish();
+  }, 500);
+})();
+</script>
+</body>
+</html>

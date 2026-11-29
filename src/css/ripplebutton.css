@@ -1,0 +1,15 @@
+/* RippleButtonLoader — clipped to the button's own radius. */
+
+.orbit-loader-ripplebutton {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.trb-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--trb-color, rgba(255, 255, 255, 0.35));
+  pointer-events: none;
+  transform: scale(0);
+}

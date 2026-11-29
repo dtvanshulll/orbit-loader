@@ -1,0 +1,31 @@
+{
+ "slug": "collapsible",
+ "url": "https://ui.shadcn.com/docs/components/collapsible",
+ "ok": true,
+ "title": "Collapsible",
+ "description": "An interactive component which expands/collapses a panel.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Controlled State #",
+  "Basic #",
+  "Settings Panel #",
+  "File Tree #",
+  "RTL #",
+  "API Reference #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Composition",
+  "Controlled",
+  "Basic",
+  "Settings",
+  "File",
+  "RTL",
+  "API"
+ ],
+ "examples": [],
+ "bytes": 861743
+}

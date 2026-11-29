@@ -1,0 +1,31 @@
+{
+ "slug": "dialog",
+ "url": "https://ui.shadcn.com/docs/components/dialog",
+ "ok": true,
+ "title": "Dialog",
+ "description": "A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Custom Close Button #",
+  "No Close Button #",
+  "Sticky Footer #",
+  "Scrollable Content #",
+  "RTL #",
+  "API Reference #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Composition",
+  "Custom",
+  "No",
+  "Sticky",
+  "Scrollable",
+  "RTL",
+  "API"
+ ],
+ "examples": [],
+ "bytes": 817028
+}

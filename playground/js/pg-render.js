@@ -63,6 +63,13 @@
     if (box.fontWeight) s.push("font-weight:" + box.fontWeight);
     if (box.color) s.push("color:" + box.color);
     if (box.position) s.push("position:" + box.position);
+    // Flex layout keys: demo boxes center their own content (button
+    // labels, icon rows) — without these the label hugs the top edge.
+    if (box.display) s.push("display:" + box.display);
+    if (box.alignItems) s.push("align-items:" + box.alignItems);
+    if (box.justifyContent) s.push("justify-content:" + box.justifyContent);
+    if (box.flexDirection) s.push("flex-direction:" + box.flexDirection);
+    if (box.gap != null) s.push("gap:" + box.gap + "px");
     if (box.top != null) s.push("top:" + box.top + "px");
     if (box.left != null) s.push("left:" + box.left + "px");
     if (box.right != null) s.push("right:" + box.right + "px");
@@ -75,10 +82,32 @@
     return el;
   }
 
+  // Interaction-first gate: Components and Blocks cards render silent
+  // (no demo loop) and get wired for real input by pg-interact. The
+  // gate is re-checked on every render so Tune edits rewire cleanly.
+  //
+  // The gate is destination-scoped, not style-scoped: an Animations card
+  // is something you watch, so a one-shot style there must play its
+  // demo loop on arrival. Applying the gate by style alone silenced
+  // every transition style in the Animations destination — the tab
+  // underline, page bar, button, toast, route and path-wipe cards sat
+  // frozen at their first frame (found by the Phase 24 audit).
+  function gatedStyle(style) {
+    if (!PG.interact) return false;
+    return PG.interact.autoStartFor(style) === false;
+  }
+
+  function interactiveOpts(cfg) {
+    if (!gatedStyle(cfg.style)) return false;
+    if (PG.destOfCard && PG.destOfCard(cfg) === "animations") return false;
+    return true;
+  }
+
   // (Re)draw one animation into its stage. Called on activation and
   // after every edit — cheap, since each style's create() is trivial.
   function render(card) {
     var cfg = card.cfg;
+    if (PG.interact) PG.interact.disarm(card);
     // A card in a hidden subtree would measure a 0x0 box — every
     // loader that sizes itself from the DOM at create time (button's
     // rounded-rect viewBox, textBox shapes, scene paths' getBBox)
@@ -94,29 +123,59 @@
     card.stage.innerHTML = "";
     var boxEl = buildBox(cfg.box || {});
     card.stage.appendChild(boxEl);
+    // Stage sizing: scene stages hug their mockup's height instead of
+    // holding a fixed tall panel — a 60px navbar floating in 300px of
+    // dark space reads as dead weight. Scenes that anchor overlays to
+    // the stage itself (absolute boxes, backdrop-positioned parts)
+    // still need the tall stage, so they opt back in via a class.
+    if (cfg.parts) {
+      var needsTall = (cfg.box && cfg.box.position === "absolute") ||
+        cfg.parts.some(function (p) {
+          return p.options && p.options.backdropPosition === "absolute";
+        });
+      card.stage.classList.toggle("pg-stage-abs", needsTall);
+    }
     // Scene configs animate a whole component mockup: several loaders,
     // each bound to one element inside box.html via part.el.
     if (cfg.parts) {
       card.controller = buildScene(cfg, boxEl);
       card.resolved = null;
       card.live = true; // scenes deactivate too — without this they ran
+      if (PG.interact) {
+        PG.interact.arm(card, boxEl, card.controller.parts);
+      }
+      // The code cap depends on the rendered stage's height — scenes
+      // return early below, so refresh here or their expand toggle
+      // never learns the real overflow.
+      if (card.refreshCodePanel) card.refreshCodePanel();
       return;           // forever offscreen (the lazy-activation leak)
     }
     var opts = {};
     for (var k in cfg.options) {
       if (Object.prototype.hasOwnProperty.call(cfg.options, k)) opts[k] = cfg.options[k];
     }
+    if (interactiveOpts(cfg)) opts.autoStart = false;
+    // Some components own a slot inside the box rather than the box itself
+    // (a scroll bar beside a scrolling panel, a word slot inside a sentence,
+    // a button inside its stage). `mount` names that element; without it the
+    // loader gets the whole box, which is the common case.
+    var mountEl = boxEl;
+    if (cfg.mount) mountEl = boxEl.querySelector(cfg.mount) || boxEl;
     if (CONTAINER_STYLES[cfg.style]) {
-      card.controller = window[GLOBALS[cfg.style]].create(boxEl, opts);
+      card.controller = window[GLOBALS[cfg.style]].create(mountEl, opts);
     } else {
       var resolved = resolveD(opts.d, boxEl);
       opts.d = resolved.d;
       if (resolved.guideD) opts.guideD = resolved.guideD;
       if (resolved.viewBox) opts.viewBox = resolved.viewBox;
       card.resolved = resolved;
-      card.controller = GLOBALS[cfg.style] && window[GLOBALS[cfg.style]].wrap(boxEl, opts);
+      card.controller = GLOBALS[cfg.style] && window[GLOBALS[cfg.style]].wrap(mountEl, opts);
     }
     card.live = true;
+    if (PG.interact) {
+      PG.interact.arm(card, boxEl,
+        [{ style: cfg.style, el: mountEl, c: card.controller, opts: opts }]);
+    }
     // The code cap depends on the rendered stage's height budget —
     // re-measure the expand toggle whenever the card is (re)drawn.
     if (card.refreshCodePanel) card.refreshCodePanel();
@@ -144,6 +203,7 @@
   function deactivate(card) {
     if (!card.live) return;
     var h = card.stage.offsetHeight; // placeholder keeps the layout stable
+    if (PG.interact) PG.interact.disarm(card);
     if (card.controller) card.controller.destroy();
     card.stage.innerHTML = "";
     if (h > 0) card.stage.style.minHeight = h + "px";
@@ -176,6 +236,7 @@
   function buildScene(cfg, boxEl) {
     var parts = cfg.parts || [];
     var controllers = [];
+    var infos = [];
     for (var i = 0; i < parts.length; i++) {
       var part = parts[i];
       var target = part.el ? boxEl.querySelector(part.el) : boxEl;
@@ -187,7 +248,13 @@
       }
       // A part may ask for a static fill (data-table bars, meters):
       // skip the demo loop; the fraction is painted once after create.
+      // In an interaction-first card a progress part with no fraction
+      // gets a believable static one — a frozen 0% bar reads broken.
       if (opts.to != null) opts.autoStart = false;
+      else if (gatedStyle(part.style)) {
+        opts.autoStart = false;
+        if (part.style === "progress") opts.to = 0.65;
+      }
       var c;
       if (CONTAINER_STYLES[part.style]) {
         c = window[GLOBALS[part.style]].create(target, opts);
@@ -200,7 +267,27 @@
         c = window[GLOBALS[part.style]].wrap(target, opts);
       }
       controllers.push(c);
+      infos.push({ style: part.style, el: target, c: c, opts: opts,
+        static: opts.to != null });
       if (opts.to != null && c.setProgress) c.setProgress(opts.to);
+    }
+    // Swap-driven state marks: a part may ask for the swap to toggle
+    // "is-on" across elements it names (a wizard's step dots, a
+    // settings card's tabs) — the indicator follows the panel that is
+    // actually live, event-driven, no timing sync to drift.
+    for (var w = 0; w < parts.length; w++) {
+      var mark = parts[w].options && parts[w].options.onSwapMark;
+      // `onSwap !== undefined` (not truthy): the controller exposes the
+      // property even when no callback was passed to create().
+      if (!mark || controllers[w].onSwap === undefined) continue;
+      var marks = [];
+      try { marks = Array.prototype.slice.call(boxEl.querySelectorAll(mark)); } catch (e) { marks = []; }
+      if (!marks.length) continue;
+      controllers[w].onSwap = function (i) {
+        for (var m = 0; m < marks.length; m++) {
+          marks[m].classList.toggle("is-on", m === i);
+        }
+      };
     }
     return {
       destroy: function () {
@@ -213,7 +300,10 @@
           if (controllers[i].isRunning && controllers[i].isRunning()) return true;
         }
         return false;
-      }
+      },
+      // Part info for pg-interact: what was rendered, where, with which
+      // controller — the raw material for interaction wiring.
+      parts: infos
     };
   }
 

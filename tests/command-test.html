@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<!--
+  TraceLoop — CommandLoader test harness.
+  Covers: guards, build, demo loop, open/close lifecycle, row render +
+  stagger, highlight walk with wrap, keyboard (arrows/enter/escape),
+  live filtering + empty state, choose + onSelect, trigger click,
+  ⌘K/Ctrl+K wiring, focus management, static-host fixup + color
+  restore, reduced motion, destroy cleanup (incl. document listener),
+  isRunning truthfulness.
+  Open in a browser; verdict lands in the page body and document.title.
+-->
+<html>
+<head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+<meta charset="utf-8">
+<title>COMMAND TESTS: RUNNING</title>
+<link rel="stylesheet" href="../dist/traceloop.css">
+<style>
+  body { font: 13px/1.5 monospace; background: #141413; color: #faf9f5; padding: 20px; }
+  .pass { color: #788c5d; } .fail { color: #d97757; }
+  .cmd-host { width: 320px; height: 340px; background: #262420; border: 1px solid #33312c;
+    margin: 10px 0; position: relative; color: #d97757; border-radius: 10px; }
+</style>
+</head>
+<body>
+<div id="results">running…</div>
+<div class="cmd-host" id="c1"></div>
+<div class="cmd-host" id="c2" style="position: static"></div>
+<div class="cmd-host" id="c3"></div>
+<div class="cmd-host" id="c4"></div>
+
+<script src="../src/styles/command-loader.js"></script>
+<script>
+"use strict";
+var results = [];
+function check(n, ok, d) { results.push({ n: n, ok: !!ok, d: d || "" }); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function hostEl(host) { return host.el || host; }   // controller or element
+function rows(host) { return document.querySelectorAll("#" + hostEl(host).id + " .orbit-loader-command-row"); }
+function activeRow(host) { return document.querySelector("#" + hostEl(host).id + " .orbit-loader-command-row.is-active"); }
+function press(input, key) {
+  input.dispatchEvent(new KeyboardEvent("keydown", { key: key, bubbles: true, cancelable: true }));
+}
+
+async function run() {
+  var realMM = window.matchMedia;
+  var picked = [];
+
+  /* — guards — */
+  var threw = false;
+  try { CommandLoader.create("#nope", { autoStart: false }); }
+  catch (e) { threw = /container not found/.test(e.message); }
+  check("guard: missing container throws clearly", threw);
+
+  /* — build + demo loop — */
+  var c1 = CommandLoader.create("#c1", { autoStart: true, durationMs: 120, restMs: 100,
+    items: ["Add file", "New note", "Search docs", "Toggle theme"],
+    onSelect: function (i, item) { picked.push(i); } });
+  check("build: trigger exists", !!document.querySelector("#c1 .orbit-loader-command-trigger"));
+  check("build: panel is a dialog", document.querySelector("#c1 .orbit-loader-command-panel").getAttribute("role") === "dialog");
+  check("build: backdrop present", !!document.querySelector("#c1 .orbit-loader-command-backdrop"));
+  check("demo: isRunning while looping", c1.isRunning());
+  await wait(900);
+  check("demo: selection fired during the loop", picked.length > 0);
+  c1.stop();
+  await wait(300);
+  check("demo: stop settles closed", !c1.isRunning() &&
+    !document.querySelector("#c1 .orbit-loader-command-panel").classList.contains("tl-open"));
+
+  /* — open lifecycle + rows — */
+  c1.open();
+  var panel = document.querySelector("#c1 .orbit-loader-command-panel");
+  check("open: panel open", panel.classList.contains("tl-open"));
+  check("open: 4 rows rendered", rows(c1).length === 4);
+  check("open: first row active + aria-selected",
+    activeRow(c1) === rows(c1)[0] && rows(c1)[0].getAttribute("aria-selected") === "true");
+  check("open: aria-activedescendant set", c1.input.getAttribute("aria-activedescendant") === rows(c1)[0].id);
+  check("open: focus moved into the input", document.activeElement === c1.input);
+  await wait(500);
+
+  /* — keyboard walk + wrap — */
+  press(c1.input, "ArrowDown");
+  check("walk: ArrowDown moves the highlight", activeRow(c1) === rows(c1)[1]);
+  press(c1.input, "ArrowUp"); press(c1.input, "ArrowUp");
+  check("walk: ArrowUp wraps to the last row", activeRow(c1) === rows(c1)[3]);
+  press(c1.input, "ArrowDown");
+  check("walk: ArrowDown wraps back to the first", activeRow(c1) === rows(c1)[0]);
+
+  /* — Enter selects + closes + focus returns — */
+  press(c1.input, "Enter");
+  await wait(80);
+  check("enter: onSelect fired with the highlighted index", picked[picked.length - 1] === 0);
+  check("enter: palette closed", !panel.classList.contains("tl-open"));
+  check("enter: focus returned to the trigger", document.activeElement === c1.trigger);
+
+  /* — Escape — */
+  c1.open();
+  press(c1.input, "Escape");
+  check("escape: closes", !panel.classList.contains("tl-open"));
+
+  /* — filtering + empty state — */
+  c1.open();
+  c1.query("note");
+  await wait(60);
+  check("filter: one row matches 'note'", rows(c1).length === 1 &&
+    rows(c1)[0].textContent.indexOf("New note") >= 0);
+  c1.query("zzz");
+  check("filter: no match shows the empty state",
+    rows(c1).length === 1 && rows(c1)[0].classList.contains("is-empty"));
+  check("filter: empty state has no highlight", c1.highlight() === -1);
+  c1.query("");
+  check("filter: clearing restores all rows", rows(c1).length === 4);
+  c1.close();
+
+  /* — choose(i) + trigger click — */
+  c1.open();
+  c1.choose(2);
+  check("choose: explicit index fired", picked[picked.length - 1] === 2);
+  var trig = document.querySelector("#c1 .orbit-loader-command-trigger");
+  var before = panel.classList.contains("tl-open");
+  trig.click();
+  check("trigger: click toggles", panel.classList.contains("tl-open") !== before);
+  trig.click();
+  check("trigger: click toggles back", panel.classList.contains("tl-open") === before);
+
+  /* — ⌘K / Ctrl+K wiring — */
+  var c3 = CommandLoader.create("#c3", { autoStart: false, triggerKey: true, durationMs: 100 });
+  document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true, cancelable: true }));
+  check("hotkey: Ctrl+K opens", document.querySelector("#c3 .orbit-loader-command-panel").classList.contains("tl-open"));
+  document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true, bubbles: true, cancelable: true }));
+  check("hotkey: ⌘K closes", !document.querySelector("#c3 .orbit-loader-command-panel").classList.contains("tl-open"));
+  c3.destroy();
+  document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true, cancelable: true }));
+  check("hotkey: listener removed on destroy",
+    !document.querySelector("#c3 .orbit-loader-command-panel"));
+
+  /* — static host + color restore — */
+  var h2 = document.getElementById("c2");
+  var c2 = CommandLoader.create(h2, { autoStart: false, color: "#6a9bcc" });
+  check("fixup: static host forced relative", getComputedStyle(h2).position === "relative");
+  check("color: option applied", h2.style.color === "#6a9bcc" || h2.style.color === "rgb(106, 155, 204)");
+  c2.destroy();
+  check("fixup: static host restored on destroy", h2.style.position === "");
+  check("color: restored on destroy", h2.style.color === "");
+
+  /* — reduced motion — */
+  window.matchMedia = function (q) {
+    return { matches: /prefers-reduced-motion/.test(q), addEventListener: function () {}, removeEventListener: function () {} };
+  };
+  var host4 = document.createElement("div");
+  host4.className = "cmd-host";
+  host4.id = "c9";
+  document.body.appendChild(host4);
+  var c9 = CommandLoader.create(host4, { autoStart: false, durationMs: 100 });
+  c9.open();
+  check("reduced: open snaps with rows visible",
+    host4.querySelector(".orbit-loader-command-panel").classList.contains("tl-open") &&
+    rows(host4).length === 4);
+  c9.close();
+  check("reduced: close snaps", !host4.querySelector(".orbit-loader-command-panel").classList.contains("tl-open"));
+  c9.start();
+  check("reduced: demo loop never starts", !c9.isRunning());
+  c9.destroy();
+  window.matchMedia = realMM;
+
+  /* — clamps — */
+  var ok = true;
+  try { CommandLoader.create(document.createElement("div"), { autoStart: false, durationMs: -5 }).destroy(); }
+  catch (e) { ok = false; }
+  check("clamp: negative durationMs floored, no throw", ok);
+
+  /* — render — */
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  var out = document.getElementById("results");
+  out.innerHTML = results.map(function (r) {
+    return '<div class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS" : "FAIL") +
+      " — " + r.n + (r.d ? " <span class='fail'>" + r.d + "</span>" : "") + "</div>";
+  }).join("");
+  var verdict = pass + "/" + results.length;
+  document.title = pass === results.length ? "COMMAND TESTS: " + verdict + " PASS" : "COMMAND TESTS: " + verdict + " FAIL";
+}
+run().catch(function (e) {
+  document.getElementById("results").innerHTML =
+    '<div class="fail">HARNESS ERROR — ' + e.message + "\n" + (e.stack || "").split("\n")[1] + "</div>";
+  document.title = "COMMAND TESTS: ERROR";
+});
+</script>
+</body>
+</html>

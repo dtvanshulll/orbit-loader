@@ -1,7 +1,7 @@
 {
   "name": "traceloop",
   "version": "0.1.0",
-  "description": "TraceLoop — loading and UI-transition animations that trace real SVG paths: crawling segments, traveling dots, ripples, typing waves, plus one-shot tab/page/button/toast/progress transitions, component animations and a sequence API that choreographs them. Import and go. No runtime dependencies.",
+  "description": "TraceLoop — a dependency-free UI component, animation and block library driven by real SVG paths: looping loaders and skeleton states, one-shot tab/page/button/toast/progress transitions, interactive components (inputs, steppers, command palettes, toggles, sliders) and composed real-world blocks, plus a sequence API that choreographs them. Import and go. No runtime dependencies.",
   "main": "dist/traceloop.umd.js",
   "module": "dist/traceloop.esm.js",
   "unpkg": "dist/traceloop.umd.js",
@@ -31,12 +31,13 @@
     "LICENSE"
   ],
   "scripts": {
+    "dev": "npx http-server -p 8123 -s -c-1",
     "build": "npm run build:esm && npm run build:umd && npm run build:react && npm run build:css",
     "build:esm": "esbuild src/traceloop.js --bundle --minify --format=esm --outfile=dist/traceloop.esm.js --legal-comments=none",
     "build:umd": "esbuild src/traceloop.js --bundle --minify --format=iife --global-name=TraceLoop --outfile=dist/traceloop.umd.js --legal-comments=none",
     "build:react": "esbuild react/index.js --bundle --minify --format=esm --external:react --outfile=dist/react.js --legal-comments=none",
     "build:css": "node scripts/build-css.js",
-    "test": "node scripts/smoke.js",
+    "test": "node scripts/smoke.js && node scripts/audit-catalog.js && node tests/playground-registry.js",
     "prepare": "npm run build"
   },
   "keywords": [

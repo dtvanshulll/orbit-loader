@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!--
+  TraceLoop — SkeletonLoader test harness.
+  Covers: guards, build (aria-busy + aria-hidden blocks, avatar,
+  short-last bar), autoStart ambient loop, staggered band animations,
+  stop freezes (bands cancel, blocks remain), restart, rows option,
+  shortLast:false variant, avatar:false variant, reduced motion
+  (static, no sweep, no loop), destroy cleanup + aria-busy removal,
+  isRunning truthfulness, clamps.
+  Open in a browser; verdict lands in the page body and document.title.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>SKELETON TESTS: RUNNING</title>
+<link rel="stylesheet" href="../dist/traceloop.css">
+<style>
+  body { font: 13px/1.5 monospace; background: #141413; color: #faf9f5; padding: 20px; }
+  .pass { color: #788c5d; } .fail { color: #d97757; }
+  .sk-host { display: inline-block; background: #262420; border: 1px solid #33312c;
+    margin: 10px; padding: 14px; position: relative; color: #788c5d; border-radius: 8px; width: 240px; }
+</style>
+</head>
+<body>
+<div id="results">running…</div>
+<div class="sk-host" id="sk1"></div>
+<div class="sk-host" id="sk2"></div>
+<div class="sk-host" id="sk3"></div>
+<div class="sk-host" id="sk4"></div>
+
+<script src="../src/styles/skeleton-loader.js"></script>
+<script>
+"use strict";
+var results = [];
+function check(n, ok, d) { results.push({ n: n, ok: !!ok, d: d || "" }); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function frameOf(id) { return document.querySelector("#" + id + " .tsk-frame"); }
+function barsOf(id) { return Array.from(document.querySelectorAll("#" + id + " .tsk-bar")); }
+
+async function run() {
+  var realMM = window.matchMedia;
+
+  /* — guards — */
+  var threw = false;
+  try { SkeletonLoader.create("#nope", {}); }
+  catch (e) { threw = /container not found/.test(e.message); }
+  check("guard: missing container throws clearly", threw);
+
+  /* — build + ambient loop — */
+  var s1 = SkeletonLoader.create("#sk1", { rows: 3, avatar: true, durationMs: 500, staggerMs: 60, color: "#d97757" });
+  check("build: host marked aria-busy", document.getElementById("sk1").getAttribute("aria-busy") === "true");
+  check("build: avatar rendered round", !!frameOf("sk1").querySelector(".tsk-avatar"));
+  var b1 = barsOf("sk1");
+  check("build: three bars", b1.length === 3);
+  check("build: blocks aria-hidden", b1.every(function (b) { return b.getAttribute("aria-hidden") === "true"; }));
+  check("build: last bar short", b1[2].classList.contains("tsk-short") && !b1[0].classList.contains("tsk-short"));
+  check("loop: starts running", s1.isRunning());
+  await wait(300);
+  var animsLive = b1.filter(function (b) { return b.querySelector(".tsk-band").getAnimations().length > 0; });
+  check("loop: every band has a live animation", animsLive.length === 3);
+  var delays = b1.map(function (b) { var a = b.querySelector(".tsk-band").getAnimations()[0]; return a ? a.effect.getTiming().delay : -1; });
+  check("loop: bands staggered", delays[0] !== delays[1]);
+
+  /* — stop freezes, blocks remain — */
+  s1.stop();
+  check("stop: isRunning clears", !s1.isRunning());
+  await wait(100);
+  var animsAfter = b1.filter(function (b) { return b.querySelector(".tsk-band").getAnimations().length > 0; });
+  check("stop: band animations cancelled", animsAfter.length === 0);
+  check("stop: blocks still render as placeholders", barsOf("sk1").length === 3);
+  s1.start();
+  check("restart: runs again", s1.isRunning());
+  await wait(100);
+  check("restart: bands animate again", barsOf("sk1").filter(function (b) { return b.querySelector(".tsk-band").getAnimations().length > 0; }).length === 3);
+
+  /* — rows + variants — */
+  var s2 = SkeletonLoader.create("#sk2", { rows: 5, avatar: false, shortLast: false, durationMs: 500 });
+  check("rows: five bars, no avatar", barsOf("sk2").length === 5 && !frameOf("sk2").querySelector(".tsk-avatar"));
+  check("rows: shortLast off keeps full bars", barsOf("sk2").every(function (b) { return !b.classList.contains("tsk-short"); }));
+  s2.stop();
+
+  var s3 = SkeletonLoader.create("#sk3", { rows: 1, avatar: true, durationMs: 500 });
+  check("rows: single row is never shortened", !barsOf("sk3")[0].classList.contains("tsk-short"));
+  s3.stop();
+
+  /* — color option — */
+  check("color: option applied to host", document.getElementById("sk1").style.color === "rgb(217, 119, 87)" ||
+    document.getElementById("sk1").style.color === "#d97757");
+
+  /* — destroy — */
+  s1.destroy();
+  check("destroy: frame removed", !frameOf("sk1"));
+  check("destroy: aria-busy removed", document.getElementById("sk1").getAttribute("aria-busy") === null);
+  check("destroy: clears the style class", !document.getElementById("sk1").classList.contains("orbit-loader-skeleton"));
+
+  /* — reduced motion — */
+  window.matchMedia = function (q) {
+    return { matches: /prefers-reduced-motion/.test(q), addEventListener: function () {}, removeEventListener: function () {} };
+  };
+  var host9 = document.createElement("div");
+  host9.className = "sk-host";
+  host9.id = "sk9";
+  document.body.appendChild(host9);
+  var s9 = SkeletonLoader.create(host9, { rows: 2, durationMs: 500 });
+  check("reduced: no-anim class marks the host", host9.classList.contains("tsk-no-anim"));
+  check("reduced: renders static blocks", barsOf("sk9").length === 2);
+  check("reduced: never runs", !s9.isRunning());
+  s9.start();
+  check("reduced: start is a no-op", !s9.isRunning());
+  s9.destroy();
+  window.matchMedia = realMM;
+
+  /* — clamps — */
+  var ok = true;
+  try { SkeletonLoader.create(document.createElement("div"), { rows: -3, durationMs: 10 }).destroy(); }
+  catch (e) { ok = false; }
+  check("clamp: bad rows/durationMs floored, no throw", ok);
+
+  /* — render — */
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  var out = document.getElementById("results");
+  out.innerHTML = results.map(function (r) {
+    return '<div class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS" : "FAIL") +
+      " — " + r.n + (r.d ? " <span class='fail'>" + r.d + "</span>" : "") + "</div>";
+  }).join("");
+  var verdict = pass + "/" + results.length;
+  document.title = pass === results.length ? "SKELETON TESTS: " + verdict + " PASS" : "SKELETON TESTS: " + verdict + " FAIL";
+}
+run().catch(function (e) {
+  document.getElementById("results").innerHTML =
+    '<div class="fail">HARNESS ERROR — ' + e.message + "</div>";
+  document.title = "SKELETON TESTS: ERROR";
+});
+</script>
+</body>
+</html>

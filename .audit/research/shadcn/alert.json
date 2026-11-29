@@ -1,0 +1,39 @@
+{
+ "slug": "alert",
+ "url": "https://ui.shadcn.com/docs/components/alert",
+ "ok": true,
+ "title": "Alert",
+ "description": "Use the following composition to build an Alert :",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Basic #",
+  "Destructive #",
+  "Action #",
+  "Custom Colors #",
+  "RTL #",
+  "API Reference #",
+  "Alert #",
+  "AlertTitle #",
+  "AlertDescription #",
+  "AlertAction #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Composition",
+  "Basic",
+  "Destructive",
+  "Action",
+  "Custom",
+  "RTL",
+  "API",
+  "Alert",
+  "AlertTitle",
+  "AlertDescription",
+  "AlertAction"
+ ],
+ "examples": [],
+ "bytes": 722783
+}

@@ -16,7 +16,9 @@
   {
     name: "Orbit Ring",
     style: "orbit",
+    motion: "showcase",
     note: "A circle with an inset gap, so the segment never touches the edge",
+    tags: ['ring','circle','spinner','orbit'],
     box: { width: 72, height: 72 },
     options: {
       d: { shape: "circle", args: [72] },
@@ -32,6 +34,7 @@
   {
     name: "Underline Sweep",
     style: "orbit",
+    motion: "showcase",
     note: "A progress line sweeping back and forth under content",
     box: { width: 120, height: 16 },
     options: {
@@ -49,6 +52,7 @@
   {
     name: "Gold Dot",
     style: "dot",
+    motion: "showcase",
     note: "A single gold bead orbiting a faint circle",
     box: { width: 72, height: 72 },
     options: {
@@ -64,7 +68,9 @@
   {
     name: "Typing Dots",
     style: "typing",
+    motion: "showcase",
     note: "The chat indicator: dots take turns rising and falling",
+    tags: ['typing','chat','dots','message','indicator'],
     box: { width: 110, height: 44 },
     options: {
       dots: 3,
@@ -77,7 +83,8 @@
   {
     name: "Ripple",
     style: "ripple",
-    note: "Rings are born at the center, grow outward and fade \u2014 calm and sparse",
+    motion: "showcase",
+    note: "Rings are born at the center, grow outward and fade — tune the ring count, tempo and start scale from calm to busy",
     box: { width: 72, height: 72 },
     options: {
       rings: 3,
@@ -88,21 +95,9 @@
   },
 
   {
-    name: "Concentric Pulse",
-    style: "ripple",
-    note: "Dense rings chasing each other outward \u2014 reads as unlimited circles",
-    box: { width: 96, height: 96 },
-    options: {
-      rings: 6,
-      durationMs: 2400,
-      strokeWidth: 3,
-      color: "#6a9bcc"
-    }
-  },
-
-  {
     name: "Radar Tick",
     style: "orbit",
+    motion: "showcase",
     note: "One short bold dash sprinting the circle \u2014 radar sweep energy",
     box: { width: 72, height: 72 },
     options: {
@@ -119,6 +114,7 @@
   {
     name: "Solar System",
     style: "dot",
+    motion: "showcase",
     note: "Three dots in formation on one orbit \u2014 the dots option at work",
     box: { width: 84, height: 84 },
     options: {
@@ -135,6 +131,7 @@
   {
     name: "Bee Line",
     style: "dot",
+    motion: "showcase",
     note: "Four gold dots shuttling back and forth along a line",
     box: { width: 160, height: 16 },
     options: {
@@ -150,35 +147,9 @@
   },
 
   {
-    name: "Slow Pond",
-    style: "ripple",
-    note: "Two wide calm rings \u2014 a stone dropped in water, on loop",
-    box: { width: 96, height: 96 },
-    options: {
-      rings: 2,
-      durationMs: 3200,
-      startScale: 0.2,
-      strokeWidth: 4,
-      color: "#788c5d"
-    }
-  },
-
-  {
-    name: "Typing Crowd",
-    style: "typing",
-    note: "Five dots, tightly staggered \u2014 a busy group chat",
-    box: { width: 130, height: 44 },
-    options: {
-      dots: 5,
-      durationMs: 900,
-      staggerMs: 140,
-      color: "#d97757"
-    }
-  },
-
-  {
     name: "Metronome",
     style: "orbit",
+    motion: "showcase",
     note: "The crawler doesn't glide \u2014 it ticks between twelve positions",
     box: { width: 72, height: 72 },
     options: {
@@ -195,6 +166,7 @@
   {
     name: "Moth",
     style: "dot",
+    motion: "showcase",
     note: "The dot flutters toward and away from the path, along its normal",
     box: { width: 84, height: 84 },
     options: {
@@ -212,6 +184,7 @@
   {
     name: "Relay",
     style: "dot",
+    motion: "showcase",
     note: "Six dots on the track, one baton \u2014 the light passes dot to dot",
     box: { width: 84, height: 84 },
     options: {
@@ -228,21 +201,27 @@
   {
     name: "Pulse Halo",
     style: "pulse",
+    motion: "showcase",
     note: "A ring that breathes in place \u2014 swell and soften on the spot, with a steady center dot to anchor the eye",
+    tags: ['pulse','ring','breathing','halo','avatar'],
     box: { width: 84, height: 84 },
     options: { rings: 2, durationMs: 2000, color: "#d97757" }
   },
   {
     name: "Pulse Badge",
     style: "pulse",
+    motion: "showcase",
     note: "The same breath at badge scale \u2014 rings only, no dot, for status dots and idle markers",
+    tags: ['pulse','badge','halo','ring','notification'],
     box: { width: 48, height: 48 },
     options: { rings: 2, durationMs: 1800, strokeWidth: 6, dot: false, maxOpacity: 0.55, color: "#788c5d" }
   },
   {
     name: "Chase Triple",
     style: "chase",
+    motion: "showcase",
     note: "Three short dashes in formation around a circle \u2014 the multi-runner take on the chasing segment",
+    tags: ['chase','dashes','segments','orbit'],
     box: { width: 84, height: 84 },
     options: {
       d: { shape: "circle", args: [84] },
@@ -254,13 +233,52 @@
   {
     name: "Chase Word",
     style: "chase",
+    motion: "showcase",
     note: "A four-dash formation sweeping a drawn word \u2014 extra runners keep long paths always in motion",
+    tags: ['chase','text','word','dashes'],
     box: { width: 240, height: 76 },
     options: {
       d: { shape: "text", args: ["LOOP", 40, 6] },
       segments: 4, segmentFraction: 0.05,
       durationMs: 2600, strokeWidth: 2.5,
       color: "#d97757", guideOpacity: 0.3
+    }
+  },
+  {
+    name: "Skeleton Shimmer",
+    style: "skeleton",
+    motion: "functional",
+    note: "Gray placeholder blocks stand in for loading content while a highlight band sweeps each one, staggered — the classic content-is-coming state",
+    tags: ['skeleton','shimmer','placeholder','loading','content','facebook'],
+    box: { width: 260, height: 120, padding: 16 },
+    options: {
+      rows: 3,
+      avatar: true,
+      durationMs: 1400,
+      staggerMs: 180
+    }
+  },
+  {
+    name: "Logo Ticker",
+    style: "marquee",
+    motion: "showcase",
+    note: "Content scrolls past endlessly \u2014 the track carries two copies and travels exactly half its width per loop, so the wrap is invisible. Hover pauses it; the edges fade so the loop reads as endless",
+    tags: ['marquee','ticker','scroll','logos','announcement','feed'],
+    box: {
+      width: 320, height: 64, borderRadius: 8, color: '#b0aea5',
+      display: "flex", alignItems: "center", padding: "0 4px",
+      html:
+        "<span class='tmq-item'>Acme</span>" +
+        "<span class='tmq-item'>Vertice</span>" +
+        "<span class='tmq-item'>Northwind</span>" +
+        "<span class='tmq-item'>Sable &amp; Co</span>" +
+        "<span class='tmq-item'>Kite Labs</span>",
+      styleCss: ".tmq-item{font:600 13px/1 Poppins,Arial,sans-serif;letter-spacing:0.02em;color:#8f8d84;white-space:nowrap}"
+    },
+    options: {
+      speed: 70,
+      gap: 34,
+      pauseOnHover: true
     }
   },
   );

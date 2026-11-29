@@ -12,6 +12,7 @@
     name: "Now Playing",
     category: "Audio Player",
     style: "progress",
+    motion: "functional",
     note: "A player whose track bar holds its playhead at 38% \u2014 determinate, like real playback",
     box: {
       width: 320, height: 104,
@@ -38,6 +39,7 @@
     name: "Contact Form",
     category: "Contact",
     style: "input",
+    motion: "micro",
     note: "A contact card where the visitor's details type themselves in before send",
     box: {
       width: 320, height: 214,
@@ -57,9 +59,11 @@
 
   {
     name: "Notification Stack",
-    category: "Toast",
+    category: "Banners & Toasts",
     style: "toast",
+    motion: "state",
     note: "Two notifications on their own clocks: the deploy bar drains while the mention edge counts down",
+    tags: ['toast','notification','stack','alert','snackbar'],
     box: {
       width: 320, height: 128,
       html: "<div style='padding:12px 14px;display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box'>" +
@@ -83,9 +87,11 @@
   },
   {
     name: "Undo Toast",
-    category: "Toast",
+    category: "Banners & Toasts",
     style: "toast",
+    motion: "state",
     note: "A snackbar whose countdown drains along its bottom edge while Undo waits",
+    tags: ['toast','undo','snackbar','action','notification'],
     box: {
       width: 320, height: 88,
       html: "<div style='display:flex;flex-direction:column;justify-content:flex-end;height:100%;box-sizing:border-box;padding:0 14px 14px'>" +

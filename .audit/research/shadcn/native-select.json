@@ -1,0 +1,41 @@
+{
+ "slug": "native-select",
+ "url": "https://ui.shadcn.com/docs/components/native-select",
+ "ok": true,
+ "title": "Native Select",
+ "description": "A styled native HTML select element with consistent design system integration.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Simple #",
+  "With groups #",
+  "Groups #",
+  "Disabled #",
+  "Invalid #",
+  "Native Select vs Select #",
+  "RTL #",
+  "API Reference #",
+  "NativeSelect #",
+  "NativeSelectOption #",
+  "NativeSelectOptGroup #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Composition",
+  "Simple",
+  "With",
+  "Groups",
+  "Disabled",
+  "Invalid",
+  "Native",
+  "RTL",
+  "API",
+  "NativeSelect",
+  "NativeSelectOption",
+  "NativeSelectOptGroup"
+ ],
+ "examples": [],
+ "bytes": 736487
+}

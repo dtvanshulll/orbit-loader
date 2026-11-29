@@ -1,0 +1,17 @@
+/* CountdownLoader — tabular digits so the time never jitters. */
+
+.orbit-loader-countdown {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--tl-text, #faf9f5);
+}
+
+.tcd-value {
+  font: 600 13px/1 var(--tl-font-display, "Poppins", Arial, sans-serif);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.orbit-loader-countdown.is-low .tcd-value { color: #d9a757; }
+.orbit-loader-countdown.is-done .tcd-value { color: #e5484d; }

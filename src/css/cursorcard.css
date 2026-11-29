@@ -1,0 +1,30 @@
+/* CursorCardLoader — the card is fixed to the viewport and moved by transform. */
+
+.orbit-loader-cursorcard {
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(217, 119, 87, 0.5);
+  text-underline-offset: 3px;
+}
+
+.tcc2-card {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: max-content;
+  max-width: 220px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--tl-border, #33312c);
+  background: #1c1b19;
+  color: var(--tl-text, #faf9f5);
+  font: 400 10.5px/1.5 var(--tl-font-body, "Lora", Georgia, serif);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+  will-change: transform;
+}
+
+.tcc2-card.is-shown { opacity: 1; }

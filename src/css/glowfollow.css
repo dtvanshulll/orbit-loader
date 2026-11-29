@@ -1,0 +1,27 @@
+/* GlowFollowLoader — a radial light positioned by two custom properties. */
+
+.orbit-loader-glowfollow {
+  position: relative;
+  isolation: isolate;
+}
+
+.orbit-loader-glowfollow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    var(--tgf-size, 180px) circle at var(--tgf-x, 50%) var(--tgf-y, -20%),
+    var(--tgf-color, rgba(217, 119, 87, 0.2)),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity var(--tgf-fade, 220ms) ease;
+  pointer-events: none;
+}
+
+.orbit-loader-glowfollow.is-lit::after { opacity: 1; }
+
+/* Content above the light, whatever the DOM order. */
+.orbit-loader-glowfollow > * { position: relative; z-index: 1; }

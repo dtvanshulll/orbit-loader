@@ -1,0 +1,31 @@
+{
+ "slug": "tabs",
+ "url": "https://ui.shadcn.com/docs/components/tabs",
+ "ok": true,
+ "title": "Tabs",
+ "description": "A set of layered sections of content\u2014known as tab panels\u2014that are displayed one at a time.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Line #",
+  "Vertical #",
+  "Disabled #",
+  "Icons #",
+  "RTL #",
+  "API Reference #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Composition",
+  "Line",
+  "Vertical",
+  "Disabled",
+  "Icons",
+  "RTL",
+  "API"
+ ],
+ "examples": [],
+ "bytes": 809408
+}

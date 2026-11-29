@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<!--
+  TraceLoop — TimelineLoader test harness.
+  Covers: guards, build, demo loop, reveal/reset lifecycle (spine draw
+  + retract, dot/text reveal), clamps, mid-flight re-target, static
+  host + color restore, resize handler removal, reduced motion (snap +
+  no-anim class + no loop), destroy cleanup, isRunning truthfulness.
+  Open in a browser; verdict lands in the page body and document.title.
+-->
+<html>
+<head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+<meta charset="utf-8">
+<title>TIMELINE TESTS: RUNNING</title>
+<link rel="stylesheet" href="../dist/traceloop.css">
+<style>
+  body { font: 13px/1.5 monospace; background: #141413; color: #faf9f5; padding: 20px; }
+  .pass { color: #788c5d; } .fail { color: #d97757; }
+  .tl-host { width: 240px; height: 190px; background: #262420; border: 1px solid #33312c;
+    margin: 10px 0; position: relative; color: #788c5d; padding: 16px; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<div id="results">running…</div>
+<div class="tl-host" id="tl1"></div>
+<div class="tl-host" id="tl2" style="position: static"></div>
+<div class="tl-host" id="tl3" style="color: #6a9bcc"></div>
+<div class="tl-host" id="tl4"></div>
+
+<script src="../src/styles/timeline-loader.js"></script>
+<script>
+"use strict";
+var results = [];
+function check(n, ok, d) { results.push({ n: n, ok: !!ok, d: d || "" }); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function dash(host) {
+  var segs = host.querySelectorAll(".tlt-segment");
+  return Array.prototype.map.call(segs, function (p) {
+    return p.style.strokeDashoffset;
+  });
+}
+
+async function run() {
+  var realMM = window.matchMedia;
+
+  /* — guards — */
+  var threw = false;
+  try { TimelineLoader.create("#nope", { autoStart: false }); }
+  catch (e) { threw = /container not found/.test(e.message); }
+  check("guard: missing container throws clearly", threw);
+
+  /* — build + demo loop — */
+  var t1 = TimelineLoader.create("#tl1", { autoStart: true,
+    items: ["Order placed", "Shipped", "Delivered"], durationMs: 120, restMs: 100 });
+  check("build: list exists", !!document.querySelector("#tl1 .tlt-list"));
+  check("build: 3 rows", document.querySelectorAll("#tl1 .tlt-item").length === 3);
+  check("build: 2 spine pairs for 3 items (track + fill)",
+    document.querySelectorAll("#tl1 .tlt-track").length === 2 &&
+    document.querySelectorAll("#tl1 .tlt-segment").length === 2);
+  check("build: svg aria-hidden", document.querySelector("#tl1 .tlt-spine").getAttribute("aria-hidden") === "true");
+  check("demo: isRunning while looping", t1.isRunning());
+  await wait(700);
+  var maxSeen = 0;
+  for (var poll = 0; poll < 14; poll++) { await wait(50); if (t1.revealed > maxSeen) maxSeen = t1.revealed; }
+  check("demo: loop revealed past the first item", maxSeen > 1);
+  t1.stop();
+  await wait(500);
+  check("demo: stop settles (isRunning clears)", !t1.isRunning());
+
+  /* — reveal lifecycle — */
+  t1.reset();
+  await wait(600);
+  check("reset: spine retracted", dash(t1.el).every(function (o) { return o !== "0"; }));
+  check("reset: no revealed rows", t1.el.querySelectorAll(".is-revealed").length === 0);
+  t1.reveal(3);
+  check("reveal: isRunning during transition", t1.isRunning());
+  await wait(700);
+  check("reveal: settled", !t1.isRunning());
+  check("reveal: revealed == 3", t1.revealed === 3);
+  var offs = dash(t1.el);
+  check("reveal: segments 0,1 drawn", offs[0] === "0" && offs[1] === "0");
+  check("reveal: exactly 2 segments, both drawn", offs.length === 2 && offs[1] === "0");
+  check("reveal: 3 rows revealed", t1.el.querySelectorAll(".is-revealed").length === 3);
+  check("reveal: dots visible on revealed rows",
+    getComputedStyle(t1.nodes[0].dot).opacity === "1" &&
+    getComputedStyle(t1.nodes[2].dot).opacity === "1");
+  check("reveal: text visible", getComputedStyle(t1.nodes[1].text).opacity !== "0");
+
+  /* — the documented `revealed` option: the resting state of a
+     component card. Before Phase 24 a gated timeline showed a bare
+     spine with invisible labels until something was clicked. — */
+  var host6 = document.createElement("div");
+  host6.style.cssText = "width:220px;display:inline-block";
+  host6.id = "tl6";
+  document.body.appendChild(host6);
+  var t6 = TimelineLoader.create(host6, {
+    items: ["One", "Two", "Three", "Four"], revealed: 2, autoStart: false
+  });
+  check("revealed: renders that many rows at creation", t6.revealed === 2,
+    "revealed=" + t6.revealed);
+  check("revealed: rows are marked visible",
+    host6.querySelectorAll(".is-revealed").length === 2);
+  await wait(300);   // the rows fade in through a CSS transition
+  check("revealed: their text is visible",
+    getComputedStyle(t6.nodes[0].text).opacity !== "0");
+  check("revealed: painted without animating", !t6.isRunning());
+  check("revealed: the connecting spine is drawn, not mid-flight",
+    host6.querySelectorAll(".tlt-segment")[0].style.strokeDashoffset === "0");
+  t6.revealAll();
+  await wait(120);
+  check("revealed: revealAll still works from the resting state", t6.revealed === 4);
+  t6.destroy();
+
+  var host7 = document.createElement("div");
+  host7.style.cssText = "width:220px;display:inline-block";
+  host7.id = "tl7";
+  document.body.appendChild(host7);
+  var t7 = TimelineLoader.create(host7, { items: ["A", "B", "C"], autoStart: false });
+  check("revealed: defaults to the first item", t7.revealed === 1, "revealed=" + t7.revealed);
+  t7.destroy();
+
+  t1.revealAll();
+  await wait(100);
+  check("revealAll: idempotent at full", t1.revealed === 3);
+
+  /* — clamps — */
+  t1.reveal(99);
+  await wait(100);
+  check("clamp: reveal(99) lands on count", t1.revealed === 3);
+  t1.reveal(-2);
+  await wait(700);
+  check("clamp: reveal(-2) lands on 0", t1.revealed === 0);
+  t1.reveal(2);
+  await wait(600);
+  check("partial: reveal(2) shows 2 rows, segment 0 drawn",
+    t1.el.querySelectorAll(".is-revealed").length === 2 && dash(t1.el)[0] === "0" && dash(t1.el)[1] !== "0");
+  t1.destroy();
+  check("destroy: removes list + svg",
+    !document.querySelector("#tl1 .tlt-list") && !document.querySelector("#tl1 svg"));
+  check("destroy: clears the style class", !t1.el.classList.contains("orbit-loader-timeline"));
+  window.dispatchEvent(new Event("resize"));
+  check("destroy: resize after destroy is safe", true);
+
+  /* — static host + color restore — */
+  var h2 = document.getElementById("tl2");
+  var t2 = TimelineLoader.create(h2, { autoStart: false, color: "#d97757" });
+  check("fixup: static host forced relative", getComputedStyle(h2).position === "relative");
+  check("color: option applied", h2.style.color === "#d97757" || h2.style.color === "rgb(217, 119, 87)");
+  t2.destroy();
+  check("fixup: static host restored on destroy", h2.style.position === "");
+  check("color: restored on destroy", h2.style.color === "");
+
+  var h3 = document.getElementById("tl3");
+  h3.style.color = "rgb(106, 155, 204)";
+  var t3 = TimelineLoader.create(h3, { autoStart: false, color: "#788c5d" });
+  t3.destroy();
+  check("color: caller's own inline color preserved", h3.style.color === "rgb(106, 155, 204)");
+
+  /* — mid-flight re-target — */
+  var t4 = TimelineLoader.create("#tl4", { autoStart: false,
+    items: ["A", "B", "C", "D"], durationMs: 150, restMs: 100 });
+  t4.reveal(4);
+  await wait(80);
+  t4.reveal(1);   // re-target mid-flight
+  await wait(900);
+  check("retarget: settles on the new target", t4.revealed === 1);
+  var offsMid = dash(t4.el);
+  check("retarget: no segments drawn (1 node only)", offsMid.every(function (o) { return o !== "0"; }));
+  check("retarget: exactly one revealed row", t4.el.querySelectorAll(".is-revealed").length === 1);
+  t4.reveal(4);
+  await wait(80);
+  t4.reset();   // interrupt a reveal with a reset
+  await wait(900);
+  check("retarget: reset mid-reveal settles empty",
+    t4.revealed === 0 && t4.el.querySelectorAll(".is-revealed").length === 0);
+
+  /* — reduced motion — */
+  window.matchMedia = function (q) {
+    return { matches: /prefers-reduced-motion/.test(q), addEventListener: function () {}, removeEventListener: function () {} };
+  };
+  var host5 = document.createElement("div");
+  host5.className = "tl-host";
+  host5.style.width = "240px";
+  document.body.appendChild(host5);
+  var t5 = TimelineLoader.create(host5, { autoStart: false, items: ["A", "B", "C"], durationMs: 120 });
+  check("reduced: no-anim class marks the list", host5.querySelector(".tlt-list").classList.contains("tlt-no-anim"));
+  t5.reveal(3);
+  check("reduced: snaps to the target", t5.revealed === 3 &&
+    host5.querySelectorAll(".is-revealed").length === 3);
+  check("reduced: spine snaps drawn", dash(host5).slice(0, 2).every(function (o) { return o === "0"; }));
+  t5.start();
+  check("reduced: demo loop never starts", !t5.isRunning());
+  t5.destroy();
+  window.matchMedia = realMM;
+
+  /* — clamps: negative duration — */
+  var ok = true;
+  try { TimelineLoader.create(document.createElement("div"), { autoStart: false, durationMs: -5 }).destroy(); }
+  catch (e) { ok = false; }
+  check("clamp: negative durationMs floored, no throw", ok);
+
+  /* — render — */
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  var out = document.getElementById("results");
+  out.innerHTML = results.map(function (r) {
+    return '<div class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS" : "FAIL") +
+      " — " + r.n + (r.d ? " <span class='fail'>" + r.d + "</span>" : "") + "</div>";
+  }).join("");
+  var verdict = pass + "/" + results.length;
+  document.title = pass === results.length ? "TIMELINE TESTS: " + verdict + " PASS" : "TIMELINE TESTS: " + verdict + " FAIL";
+}
+run();
+</script>
+</body>
+</html>

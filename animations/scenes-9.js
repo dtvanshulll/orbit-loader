@@ -31,9 +31,11 @@
   list.push(
   {
     name: "Login Form",
-    category: "Login",
+    category: "Authentication",
     style: "input",
-    note: "Both fields fill themselves — email types, password dots follow, the button takes the submit",
+    motion: "micro",
+    note: "Type into either field — the label floats and the underline draws — then the button takes the submit",
+    tags: ['auth','login','sign in','signin','log in','password','account','form'],
     box: {
       width: 320, height: 196,
       html: "<div style='padding:16px 18px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
@@ -48,13 +50,16 @@
       { style: "input", el: ".tl-lf-email", options: { label: "Email", value: "••••••••", durationMs: 340, restMs: 1500, delayMs: 2400, color: "#d97757" } },
       { style: "input", el: ".tl-lf-pass", options: { label: "Password", value: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022", durationMs: 340, restMs: 1500, delayMs: 2400, color: "#d97757" } },
       { style: "button", el: ".tl-lf-btn", options: { variant: "fill", durationMs: 1300, color: "#141413" } }
-    ]
+    ],
+    form: { submit: ".tl-lf-btn" }
   },
   {
     name: "Signup Fields",
-    category: "Signup",
+    category: "Authentication",
     style: "input",
+    motion: "micro",
     note: "Onboarding fields in one accent: name types, then the work email",
+    tags: ['signup','sign up','register','form','password','fields'],
     box: {
       width: 320, height: 150,
       html: "<div style='padding:14px 18px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
@@ -74,6 +79,7 @@
     name: "Card Field",
     category: "Checkout",
     style: "input",
+    motion: "micro",
     note: "A payment field that groups its digits as it types, expiry and CVC waiting beside",
     box: {
       width: 320, height: 128,
@@ -94,9 +100,11 @@
   },
   {
     name: "OTP Code",
-    category: "Verification",
+    category: "Authentication",
     style: "input",
+    motion: "micro",
     note: "Four code boxes fill with the one-time pin, each underline drawing as its digit lands",
+    tags: ['otp','verification','code','confirm','2fa','two-factor'],
     box: {
       width: 320, height: 116,
       html: "<div style='padding:14px 18px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
@@ -119,6 +127,7 @@
     name: "Comment Field",
     category: "Contact",
     style: "input",
+    motion: "micro",
     note: "A composer row: the comment types itself, the send button arms beside it",
     box: {
       width: 320, height: 84,
@@ -134,24 +143,27 @@
   },
   {
     name: "Auth Card Flip",
-    category: "Auth",
+    category: "Authentication",
     style: "swap",
-    note: "One card, two states: the log-in panel accelerates out while sign-up decelerates in, then back",
+    motion: "state",
+    note: "One card, two states: the log-in panel accelerates out while sign-up decelerates in — and the card grows to fit the taller panel as it arrives",
+    tags: ['auth','login','signup','sign up','flip','panel','swap'],
     box: {
-      width: 320, height: 250,
-      html: "<div style='padding:16px 18px;display:flex;flex-direction:column;gap:9px;height:100%;box-sizing:border-box'>" +
-            "<div class='tl-auth' style='position:relative;flex:1'>" +
-            "<div style='display:flex;flex-direction:column;gap:9px;height:100%'>" +
+      width: 320,
+      html: "<div style='padding:16px 18px;display:flex;flex-direction:column;gap:9px;box-sizing:border-box'>" +
+            "<div class='tl-auth' style='position:relative'>" +
+            "<div style='display:flex;flex-direction:column;gap:9px'>" +
             "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:13.5px;font-weight:600;color:#faf9f5'>Welcome back</span><span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>No account? <span class='tl-go-signup' style='color:#d97757;font-weight:600;cursor:pointer'>Sign up</span></span></div>" +
             mockField("Email", "hi@traceloop.dev", "#8f8d84") +
             mockField("Password", "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022", "#8f8d84") +
             authBtn("Log in", "#d97757", "#141413") +
             "<div style='" + BODY + "font-size:10px;color:#8f8d84;text-align:center'>Trusted by 40,000 builders</div>" +
             "</div>" +
-            "<div style='display:flex;flex-direction:column;gap:9px;height:100%'>" +
+            "<div style='display:flex;flex-direction:column;gap:9px'>" +
             "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:13.5px;font-weight:600;color:#faf9f5'>Create your account</span><span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>Have one? <span class='tl-go-login' style='color:#d97757;font-weight:600;cursor:pointer'>Log in</span></span></div>" +
             mockField("Full name", "Mara Lindqvist", "#8f8d84") +
             mockField("Work email", "mara@acme.co", "#8f8d84") +
+            mockField("Company", "Acme Inc", "#8f8d84") +
             authBtn("Create account", "#d97757", "#141413") +
             "<div style='" + BODY + "font-size:10px;color:#8f8d84;text-align:center'>Free while you build</div>" +
             "</div>" +
@@ -168,6 +180,7 @@
     name: "App Download",
     category: "Download",
     style: "button",
+    motion: "micro",
     note: "A store listing: the primary store button fills while it \u201Cdownloads\u201D, the rating sits beside",
     box: {
       width: 320, height: 150,
@@ -195,14 +208,22 @@
   },
   {
     name: "Wizard Steps",
-    category: "Auth",
+    category: "Authentication",
     style: "swap",
-    note: "Three panels cycling: account, workspace, done — the step dots track which one is live",
+    motion: "state",
+    note: "Three panels cycling: account, workspace, done — the step dots fill as each panel takes over",
+    tags: ['auth','signup','register','onboarding','wizard','steps'],
     box: {
       width: 320, height: 226,
-      html: "<div style='padding:16px 18px;display:flex;flex-direction:column;gap:9px;height:100%;box-sizing:border-box'>" +
+      html: "<style>" +
+            ".tl-wiz-dot{width:8px;height:8px;border-radius:50%;border:1.5px solid #3f3d34;transition:background-color .25s ease,border-color .25s ease}" +
+            ".tl-wiz-dot.is-on{background:#d97757;border-color:#d97757}" +
+            "</style>" +
+            "<div style='padding:16px 18px;display:flex;flex-direction:column;gap:9px;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;align-items:center;gap:6px'>" +
-            wizardDot(1) + wizardDot(2) + wizardDot(3) +
+            "<span class='tl-wiz-dot is-on'></span>" +
+            "<span class='tl-wiz-dot'></span>" +
+            "<span class='tl-wiz-dot'></span>" +
             "<span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>Workspace setup</span></div>" +
             "<div class='tl-wiz' style='position:relative;flex:1'>" +
             "<div style='display:flex;flex-direction:column;gap:9px;height:100%'>" +
@@ -225,39 +246,49 @@
     },
     parts: [
       { style: "swap", el: ".tl-wiz",
-        options: { axis: "x", exitMs: 170, durationMs: 300, restMs: 2600 } }
+        options: { axis: "x", exitMs: 170, durationMs: 300, restMs: 2600, onSwapMark: ".tl-wiz-dot" } }
     ]
   },
   {
     name: "Settings Flip",
-    category: "Auth",
+    category: "Authentication",
     style: "swap",
-    note: "Settings and profile trading places in one card — vertical this time, so the trade reads as a page turn",
+    motion: "state",
+    note: "Settings and profile trading places in one card — vertical, and the card resizes as the taller page takes over",
+    tags: ['auth','account','settings','profile','tabs','flip'],
     box: {
-      width: 320, height: 226,
-      html: "<div style='padding:14px 18px;display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box'>" +
-            "<div style='display:flex;align-items:center;gap:8px'>" +
-            "<span class='tl-set-tab is-on' style='" + DISPLAY + "font-size:11px;font-weight:600;color:#faf9f5'>Settings</span>" +
-            "<span class='tl-set-tab' style='" + DISPLAY + "font-size:11px;font-weight:500;color:#8f8d84'>Profile</span></div>" +
-            "<div class='tl-set' style='position:relative;flex:1'>" +
-            "<div style='display:flex;flex-direction:column;gap:7px;height:100%'>" +
+      width: 320,
+      html: "<style>" +
+            ".tl-set-tab{" + DISPLAY + "font-size:11px;font-weight:500;color:#8f8d84;padding-bottom:2px;border-bottom:1.5px solid transparent;transition:color .25s ease,border-color .25s ease}" +
+            ".tl-set-tab.is-on{color:#faf9f5;font-weight:600;border-bottom-color:#d97757}" +
+            "</style>" +
+            "<div style='padding:14px 18px;display:flex;flex-direction:column;gap:8px;box-sizing:border-box'>" +
+            "<div style='display:flex;align-items:center;gap:10px'>" +
+            "<span class='tl-set-tab is-on'>Settings</span>" +
+            "<span class='tl-set-tab'>Profile</span></div>" +
+            "<div class='tl-set' style='position:relative'>" +
+            "<div style='display:flex;flex-direction:column;gap:7px'>" +
             setRow("Email notifications", "On") +
             setRow("Weekly digest", "Off") +
             setRow("Two-factor auth", "On") +
             setRow("Public profile", "Off") +
             "</div>" +
-            "<div style='display:flex;flex-direction:column;gap:9px;height:100%;align-items:center'>" +
+            "<div style='display:flex;flex-direction:column;gap:9px;align-items:center'>" +
             "<span style='width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#6a9bcc,#3a5a7a);display:flex;align-items:center;justify-content:center;" + DISPLAY + "font-size:15px;font-weight:600;color:#faf9f5'>ML</span>" +
             "<span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Mara Lindqvist</span>" +
             "<span style='" + BODY + "font-size:11px;color:#8f8d84'>mara@acme.co</span>" +
-            "<div style='width:100%;margin-top:auto'>" + authBtn("Edit profile", "#262420", "#faf9f5") + "</div>" +
+            "<div style='display:flex;gap:14px;margin-top:2px'>" +
+            "<span style='display:flex;flex-direction:column;align-items:center;gap:1px'><span style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>12</span><span style='" + BODY + "font-size:9px;color:#8f8d84'>projects</span></span>" +
+            "<span style='display:flex;flex-direction:column;align-items:center;gap:1px'><span style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>4.9</span><span style='" + BODY + "font-size:9px;color:#8f8d84'>rating</span></span>" +
+            "<span style='display:flex;flex-direction:column;align-items:center;gap:1px'><span style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>2024</span><span style='" + BODY + "font-size:9px;color:#8f8d84'>joined</span></span></div>" +
+            "<div style='width:100%'>" + authBtn("Edit profile", "#262420", "#faf9f5") + "</div>" +
             "</div>" +
             "</div></div>",
       styleCss: CARD
     },
     parts: [
       { style: "swap", el: ".tl-set",
-        options: { axis: "y", exitMs: 170, durationMs: 300, restMs: 2800 } }
+        options: { axis: "y", exitMs: 170, durationMs: 300, restMs: 2800, onSwapMark: ".tl-set-tab" } }
     ]
   },
   );
@@ -280,11 +311,6 @@
   }
 
   // Step dot for the wizard header: filled = visited, ringed = ahead.
-  function wizardDot(n) {
-    var on = n === 1;
-    return "<span style='width:8px;height:8px;border-radius:50%;" +
-      (on ? "background:#d97757;" : "border:1.5px solid #3f3d34;") + "'></span>";
-  }
   function setRow(label, state) {
     var on = state === "On";
     return "<div style='display:flex;align-items:center;background:#262420;border:1px solid #33312c;border-radius:8px;padding:9px 12px'>" +

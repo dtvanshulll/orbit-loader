@@ -36,8 +36,9 @@
   {
     name: "Inbox Unread",
     category: "Inbox",
-    style: "pulse",
-    note: "A mail list where the unread dot breathes \u2014 the eye lands before the brain reads",
+    style: "static",
+    motion: "static",
+    note: "An inbox list with unread rows marked by weight and a dot, and a readable sender/subject/time hierarchy.",
     box: {
       width: 320, height: 190,
       html: "<div style='padding:12px 16px;display:flex;flex-direction:column;height:100%;box-sizing:border-box'>" +
@@ -51,16 +52,14 @@
             "</div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "pulse", el: ".tl-unread",
-        options: { rings: 1, durationMs: 2000, strokeWidth: 4, maxOpacity: 0.4, color: "#d97757" } }
-    ]
+    parts: []
   },
 
   {
     name: "Issue Tracker",
     category: "Issue List",
     style: "progress",
+    motion: "functional",
     note: "A sprint board header whose completion bar holds at 62%",
     box: {
       width: 320, height: 196,
@@ -84,6 +83,7 @@
     name: "Profile Settings",
     category: "Settings",
     style: "input",
+    motion: "micro",
     note: "A settings form where display name and URL type themselves in",
     box: {
       width: 320, height: 212,
@@ -105,8 +105,9 @@
   {
     name: "Notification Toggles",
     category: "Settings",
-    style: "pulse",
-    note: "A preferences list where the enabled toggle breathes softly",
+    style: "static",
+    motion: "static",
+    note: "A settings panel with labelled toggles and descriptive secondary text.",
     box: {
       width: 320, height: 184,
       html: "<div style='padding:12px 16px;display:flex;flex-direction:column;height:100%;box-sizing:border-box'>" +
@@ -118,16 +119,14 @@
             "</div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "pulse", el: ".tl-tog-on",
-        options: { rings: 1, durationMs: 2200, strokeWidth: 4, maxOpacity: 0.35, color: "#788c5d" } }
-    ]
+    parts: []
   },
 
   {
     name: "Order Tracking",
     category: "Order History",
     style: "progress",
+    motion: "functional",
     note: "An order row whose shipment bar holds mid-route between hubs",
     box: {
       width: 320, height: 188,
@@ -156,8 +155,9 @@
   {
     name: "Integrations Grid",
     category: "Integrations",
-    style: "orbit",
-    note: "Integration tiles where the connected app's badge traces itself",
+    style: "static",
+    motion: "static",
+    note: "An integrations grid of provider tiles with connection status shown as a label, not a spinning ring.",
     box: {
       width: 320, height: 216,
       html: "<div style='padding:12px 16px;display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box'>" +
@@ -172,17 +172,15 @@
             "</div></div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "orbit", el: ".tl-int-on",
-        options: { d: { shape: "roundRect", args: [88, 74, 8] }, durationMs: 1800, restMs: 1600, strokeWidth: 2, color: "#788c5d", guideOpacity: 0.3 } }
-    ]
+    parts: []
   },
 
   {
     name: "Activity Timeline",
     category: "Activity",
-    style: "orbit",
-    note: "A changelog feed whose spine draws down through the events",
+    style: "static",
+    motion: "static",
+    note: "An activity feed with timestamps, actors and actions in a single readable spine.",
     box: {
       width: 320, height: 196,
       html: "<div style='padding:12px 16px;display:flex;flex-direction:column;height:100%;box-sizing:border-box'>" +
@@ -196,16 +194,14 @@
             "</div></div></div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "orbit", el: ".tl-spine",
-        options: { d: "M2,0 V150", durationMs: 2400, restMs: 1800, strokeWidth: 2, color: "#6a9bcc", guideOpacity: 0.25 } }
-    ]
+    parts: []
   },
 
   {
     name: "File Uploads",
     category: "File Manager",
     style: "progress",
+    motion: "functional",
     note: "An upload list where one file holds at 80% and the rest sit done",
     box: {
       width: 320, height: 190,
@@ -229,8 +225,9 @@
   {
     name: "Empty State",
     category: "Empty State",
-    style: "orbit",
-    note: "An empty state where the illustration circle keeps tracing \u2014 nothing to show, something to watch",
+    style: "static",
+    motion: "static",
+    note: "An empty state with an icon, a short explanation and one primary action.",
     box: {
       width: 320, height: 190,
       html: "<div style='padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;height:100%;box-sizing:border-box;text-align:center'>" +
@@ -241,16 +238,14 @@
             "</div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "orbit", el: ".tl-orb",
-        options: { d: { shape: "circle", args: [52] }, durationMs: 2600, restMs: 1200, strokeWidth: 2, color: "#d97757", guideOpacity: 0.3 } }
-    ]
+    parts: []
   },
 
   {
     name: "Search Results",
     category: "Search",
     style: "search",
+    motion: "micro",
     note: "A search field that widens while its underline draws, over result rows",
     box: {
       width: 320, height: 200,

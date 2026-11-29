@@ -1,0 +1,42 @@
+/* LinkUnderlineLoader — the underline is a pseudo-element that scales from
+   one edge, so the text never reflows when it appears. */
+
+.orbit-loader-linkunderline {
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+}
+
+.orbit-loader-linkunderline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: var(--tlu-thickness, 1.5px);
+  background: currentColor;
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--tlu-duration, 240ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orbit-loader-linkunderline.tlu-right::after { transform-origin: right center; }
+.orbit-loader-linkunderline.tlu-center::after { transform-origin: center center; }
+
+.orbit-loader-linkunderline:hover::after,
+.orbit-loader-linkunderline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.orbit-loader-linkunderline:focus-visible {
+  outline: 2px solid var(--tl-accent, #d97757);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader-linkunderline::after { transition: none; }
+  .orbit-loader-linkunderline:hover::after,
+  .orbit-loader-linkunderline:focus-visible::after { transform: scaleX(1); }
+}

@@ -11,10 +11,28 @@
   /* Flat at rest; content passing beneath it earns the shadow. */
   transition: box-shadow var(--pg-dur-base) ease;
 }
+/* The brand signature: a 2px accent thread across the very top of the
+   shell — the one place an unearned line of color is allowed, because
+   it marks the product chrome itself. */
+.pg-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    rgba(217, 119, 87, 0.9),
+    rgba(217, 119, 87, 0.25) 34%,
+    rgba(106, 155, 204, 0.18) 70%,
+    transparent);
+  pointer-events: none;
+}
 .pg-header.is-scrolled { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32); }
 .pg-header-inner {
   /* Full width, not a centered column: the brand sits above the rail so
      the header and sidebar read as one shell, not two stacked apps. */
+  position: relative;
   height: var(--pg-header-h);
   display: flex;
   align-items: center;
@@ -73,11 +91,23 @@
 .pg-credit { font-size: 13px; color: var(--pg-secondary); }
 .pg-credit strong { color: var(--pg-text); font-weight: 500; }
 
+/* Tablets (720–999px) keep the full search but lose the wordmark
+   suffix and the credit — the row has to carry menu + mark + wordmark
+   + search + About + GitHub without wrapping. */
+@media (max-width: 999px) {
+  .pg-brand-text h1 span { display: none; }
+  .pg-brand-text h1 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pg-credit { display: none; }
+}
+
 /* Phones: one row has to carry menu, wordmark, search and the repo
    link. About steps aside, GitHub keeps only its mark, gaps tighten. */
 @media (max-width: 719px) {
   .pg-header-links { gap: 10px; }
-  .pg-about-link { display: none; }
   .pg-git { padding: 8px 10px; }
   .pg-git-label { display: none; }
 }

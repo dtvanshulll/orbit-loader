@@ -1,0 +1,35 @@
+/* IconButtonLoader — the press ring expands behind the icon. */
+
+.orbit-loader-iconbutton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tib-size, 30px);
+  height: var(--tib-size, 30px);
+  border-radius: 8px;
+  border: 1px solid var(--tl-border, #33312c);
+  background: var(--tl-raised, #262420);
+  color: var(--tl-muted, #8f8d84);
+  cursor: pointer;
+  overflow: hidden;
+  transition: color 120ms ease, background-color 120ms ease, transform 120ms ease;
+}
+
+.orbit-loader-iconbutton:hover { color: var(--tl-text, #faf9f5); background: #2c2a25; }
+.orbit-loader-iconbutton.is-pressed { transform: scale(0.96); }
+.orbit-loader-iconbutton:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: 2px; }
+
+.orbit-loader-iconbutton svg { position: relative; z-index: 1; }
+
+.tib-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tib-accent { color: var(--tl-accent, #d97757); }
+.tib-danger { color: #e5484d; }

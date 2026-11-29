@@ -1,0 +1,31 @@
+{
+ "slug": "menubar",
+ "url": "https://ui.shadcn.com/docs/components/menubar",
+ "ok": true,
+ "title": "Menubar",
+ "description": "A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Checkbox #",
+  "Radio #",
+  "Submenu #",
+  "With Icons #",
+  "RTL #",
+  "API Reference #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Composition",
+  "Checkbox",
+  "Radio",
+  "Submenu",
+  "With",
+  "RTL",
+  "API"
+ ],
+ "examples": [],
+ "bytes": 997239
+}

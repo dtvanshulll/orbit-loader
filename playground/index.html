@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TraceLoop Playground</title>
-<meta name="description" content="TraceLoop — loading animations and UI transitions that trace real SVG paths. Twenty-four styles, zero dependencies. Tune any animation and copy the code.">
+<!-- Dev surface: never let the browser serve a stale script or css
+     after an edit. The animations already cache-bust per file; this
+     covers the playground's own js/css. -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>TraceLoop Playground — UI components, animations & blocks</title>
+<meta name="description" content="TraceLoop — a dependency-free UI component, animation and block library driven by real SVG paths. Looping loaders, skeleton states, one-shot transitions, interactive components and composed blocks. Tune any demo and copy the code.">
 <meta property="og:title" content="TraceLoop Playground">
 <meta property="og:description" content="Loading animations and UI transitions that trace real SVG paths. Zero dependencies, MIT licensed.">
 <meta property="og:type" content="website">
@@ -17,26 +23,142 @@
 <link rel="stylesheet" href="../src/css/ripple.css">
 <link rel="stylesheet" href="../src/css/dot-ghosts.css">
 <link rel="stylesheet" href="../src/css/typing.css">
+<link rel="stylesheet" href="../src/css/skeleton.css">
+<link rel="stylesheet" href="../src/css/marquee.css">
 <link rel="stylesheet" href="../src/css/transitions.css">
 <link rel="stylesheet" href="../src/css/search.css">
 <link rel="stylesheet" href="../src/css/modal.css">
 <link rel="stylesheet" href="../src/css/drawer.css">
 <link rel="stylesheet" href="../src/css/accordion.css">
+<link rel="stylesheet" href="../src/css/stepper.css">
+<link rel="stylesheet" href="../src/css/tooltip.css">
+<link rel="stylesheet" href="../src/css/timeline.css">
+<link rel="stylesheet" href="../src/css/command.css">
+<link rel="stylesheet" href="../src/css/switch.css">
+<link rel="stylesheet" href="../src/css/checkbox.css">
+<link rel="stylesheet" href="../src/css/radio.css">
+<link rel="stylesheet" href="../src/css/slider.css">
+<link rel="stylesheet" href="../src/css/highlight.css">
+<link rel="stylesheet" href="../src/css/compare.css">
+<link rel="stylesheet" href="../src/css/like.css">
+<link rel="stylesheet" href="../src/css/flip.css">
+<link rel="stylesheet" href="../src/css/avatar.css">
+<link rel="stylesheet" href="../src/css/pagination.css">
+<link rel="stylesheet" href="../src/css/shimmer.css">
+<link rel="stylesheet" href="../src/css/otp.css">
+<link rel="stylesheet" href="../src/css/rating.css">
+<link rel="stylesheet" href="../src/css/kbd.css">
+<link rel="stylesheet" href="../src/css/carousel.css">
+<link rel="stylesheet" href="../src/css/reveal.css">
+<link rel="stylesheet" href="../src/css/magnetic.css">
+<link rel="stylesheet" href="../src/css/dock.css">
+<link rel="stylesheet" href="../src/css/beams.css">
+<link rel="stylesheet" href="../src/css/scrollprogress.css">
+<link rel="stylesheet" href="../src/css/textrotate.css">
+<link rel="stylesheet" href="../src/css/combobox.css">
+<link rel="stylesheet" href="../src/css/segment.css">
+<link rel="stylesheet" href="../src/css/contextmenu.css">
+<link rel="stylesheet" href="../src/css/split.css">
+<link rel="stylesheet" href="../src/css/chat.css">
+<link rel="stylesheet" href="../src/css/thread.css">
+<link rel="stylesheet" href="../src/css/statusdot.css">
+<link rel="stylesheet" href="../src/css/alert.css">
+<link rel="stylesheet" href="../src/css/lift.css">
+<link rel="stylesheet" href="../src/css/linkunderline.css">
+<link rel="stylesheet" href="../src/css/ticker.css">
+<link rel="stylesheet" href="../src/css/sparkline.css">
+<link rel="stylesheet" href="../src/css/meter.css">
+<link rel="stylesheet" href="../src/css/progressring.css">
+<link rel="stylesheet" href="../src/css/notificationbadge.css">
+<link rel="stylesheet" href="../src/css/countdown.css">
+<link rel="stylesheet" href="../src/css/quotefade.css">
+<link rel="stylesheet" href="../src/css/tilt.css">
+<link rel="stylesheet" href="../src/css/zoom.css">
+<link rel="stylesheet" href="../src/css/speeddial.css">
+<link rel="stylesheet" href="../src/css/chip.css">
+<link rel="stylesheet" href="../src/css/toggletip.css">
+<link rel="stylesheet" href="../src/css/themeswitch.css">
+<link rel="stylesheet" href="../src/css/copybutton.css">
+<link rel="stylesheet" href="../src/css/bookmark.css">
+<link rel="stylesheet" href="../src/css/iconbutton.css">
+<link rel="stylesheet" href="../src/css/stepperinput.css">
+<link rel="stylesheet" href="../src/css/taginput.css">
+<link rel="stylesheet" href="../src/css/voting.css">
+<link rel="stylesheet" href="../src/css/subscribe.css">
+<link rel="stylesheet" href="../src/css/fab.css">
+<link rel="stylesheet" href="../src/css/charcounter.css">
+<link rel="stylesheet" href="../src/css/tabbar.css">
+<link rel="stylesheet" href="../src/css/menubar.css">
+<link rel="stylesheet" href="../src/css/actionlist.css">
+<link rel="stylesheet" href="../src/css/actionbar.css">
+<link rel="stylesheet" href="../src/css/scrolltop.css">
+<link rel="stylesheet" href="../src/css/coachmark.css">
+<link rel="stylesheet" href="../src/css/breadcrumb.css">
+<link rel="stylesheet" href="../src/css/sortheader.css">
+<link rel="stylesheet" href="../src/css/sortable.css">
+<link rel="stylesheet" href="../src/css/swipe.css">
+<link rel="stylesheet" href="../src/css/treeview.css">
+<link rel="stylesheet" href="../src/css/toaststack.css">
+<link rel="stylesheet" href="../src/css/dropzone.css">
+<link rel="stylesheet" href="../src/css/attachment.css">
+<link rel="stylesheet" href="../src/css/popover.css">
+<link rel="stylesheet" href="../src/css/creditcard.css">
+<link rel="stylesheet" href="../src/css/cookiebar.css">
+<link rel="stylesheet" href="../src/css/sharebar.css">
+<link rel="stylesheet" href="../src/css/blurup.css">
+<link rel="stylesheet" href="../src/css/ripplebutton.css">
+<link rel="stylesheet" href="../src/css/textmask.css">
+<link rel="stylesheet" href="../src/css/maskinput.css">
+<link rel="stylesheet" href="../src/css/swatch.css">
+<link rel="stylesheet" href="../src/css/progresspills.css">
+<link rel="stylesheet" href="../src/css/scrollshadow.css">
+<link rel="stylesheet" href="../src/css/stickyheader.css">
+<link rel="stylesheet" href="../src/css/emptystate.css">
+<link rel="stylesheet" href="../src/css/liquidhover.css">
+<link rel="stylesheet" href="../src/css/glowfollow.css">
+<link rel="stylesheet" href="../src/css/cursortrail.css">
+<link rel="stylesheet" href="../src/css/elasticstack.css">
+<link rel="stylesheet" href="../src/css/cellglide.css">
+<link rel="stylesheet" href="../src/css/flipmove.css">
+<link rel="stylesheet" href="../src/css/charflip.css">
+<link rel="stylesheet" href="../src/css/wordmorph.css">
+<link rel="stylesheet" href="../src/css/letterstagger.css">
+<link rel="stylesheet" href="../src/css/coverflow.css">
+<link rel="stylesheet" href="../src/css/kinetictext.css">
+<link rel="stylesheet" href="../src/css/pixeldissolve.css">
+<link rel="stylesheet" href="../src/css/cursorcard.css">
+<link rel="stylesheet" href="../src/css/hoverpreview.css">
+<link rel="stylesheet" href="../src/css/sharedtooltip.css">
+<link rel="stylesheet" href="../src/css/deckfan.css">
+<link rel="stylesheet" href="../src/css/aurora.css">
+<link rel="stylesheet" href="../src/css/rays.css">
+<link rel="stylesheet" href="../src/css/lightlines.css">
+<link rel="stylesheet" href="../src/css/wavegrid.css">
+<link rel="stylesheet" href="../src/css/gridplane.css">
+<link rel="stylesheet" href="../src/css/gooeymorph.css">
+<link rel="stylesheet" href="../src/css/cornerbrackets.css">
+<link rel="stylesheet" href="../src/css/scattersettle.css">
+<link rel="stylesheet" href="../src/css/stackcards.css">
+<link rel="stylesheet" href="../src/css/banner.css">
 <link rel="stylesheet" href="../src/css/dropdown.css">
 <link rel="stylesheet" href="../src/css/input.css">
 <link rel="stylesheet" href="../src/css/swap.css">
 <link rel="stylesheet" href="../src/css/page-variants.css">
-<link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/header.css">
-<link rel="stylesheet" href="css/hero.css">
-<link rel="stylesheet" href="css/cards.css">
-<link rel="stylesheet" href="css/controls.css">
-<link rel="stylesheet" href="css/page.css">
-<link rel="stylesheet" href="css/footer.css">
-<link rel="stylesheet" href="css/sidebar.css">
+<link rel="stylesheet" href="../src/css/typewriter.css">
+<link rel="stylesheet" href="css/base.css?v=20261128">
+<link rel="stylesheet" href="css/tabs.css">
+<link rel="stylesheet" href="css/header.css?v=20261128">
+<link rel="stylesheet" href="css/hero.css?v=20261128">
+<link rel="stylesheet" href="css/cards.css?v=20261128">
+<link rel="stylesheet" href="css/controls.css?v=20261128">
+<link rel="stylesheet" href="css/page.css?v=20261128">
+<link rel="stylesheet" href="css/footer.css?v=20261128">
+<link rel="stylesheet" href="css/sidebar.css?v=20261128">
+<link rel="stylesheet" href="css/docs.css?v=20261206">
+<link rel="stylesheet" href="css/dest.css?v=20261128">
 </head>
 <body class="pg-intro">
-<a class="pg-skip" href="#pg-main">Skip to the animations</a>
+<a class="pg-skip" href="#cards">Skip to the catalog</a>
 
 <header class="pg-header">
   <div class="pg-header-inner">
@@ -56,15 +178,15 @@
           <circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
           <path d="M21 21 L16.65 16.65" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
         </svg>
-        <input id="pg-search-input" type="search" placeholder="Search the animations…"
-               autocomplete="off" spellcheck="false" aria-label="Search animations">
+        <input id="pg-search-input" type="search" placeholder="Search animations…"
+               autocomplete="off" spellcheck="false" aria-label="Search the current section">
         <button type="button" class="pg-search-clear" aria-label="Clear search" title="Clear search" hidden>
           <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
         <kbd class="pg-search-kbd">/</kbd>
       </form>
+    <nav class="pg-dest-tabs" id="pg-dest-tabs" role="tablist" aria-label="Library sections"></nav>
     <div class="pg-header-links">
-      <a class="pg-about-link" id="pg-about-link" href="#" title="About TraceLoop">About</a>
       <a class="pg-git" href="https://github.com/dtvanshulll/traceloop" target="_blank" rel="noopener" title="TraceLoop on GitHub">
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
         <span class="pg-git-label">GitHub</span>
@@ -77,14 +199,17 @@
 <section class="pg-hero" id="pg-main">
   <div class="pg-hero-inner">
     <div class="pg-hero-copy">
-      <h2 class="pg-hero-title">Loading animations<br>that trace <em>real</em> paths</h2>
+      <p class="pg-hero-kicker">Path-driven UI motion library</p>
+      <h2 class="pg-hero-title">UI motion that<br>traces <em>real</em> paths</h2>
       <p class="pg-hero-sub">
         <span data-count="styles">24</span> styles, <span data-count="demos">176</span> animations — every one bent through an
         actual SVG path, never a shape rotated to fake it. Tune any of them
         and copy the code.
       </p>
       <div class="pg-hero-actions">
-        <a class="pg-hero-cta" href="#sec-looping-loaders" id="pg-browse">Browse the animations</a>
+        <a class="pg-hero-cta" href="#animations" id="pg-browse">Browse the animations</a>
+        <a class="pg-hero-quiet" href="#components" data-dest-go="components">Components</a>
+        <a class="pg-hero-quiet" href="#blocks" data-dest-go="blocks">Blocks</a>
       </div>
     </div>
     <div class="pg-hero-visual" aria-hidden="true">
@@ -95,43 +220,176 @@
 </section>
 
 
-<aside class="pg-sidebar" id="pg-sidebar" aria-label="Browse animations">
+<section class="pg-home-overview" aria-label="The library at a glance">
+  <div class="pg-home-grid">
+    <button type="button" class="pg-home-card" data-dest-go="animations">
+      <h3>Animations <span data-dest-count="animations"></span></h3>
+      <p>Loaders, skeleton states and one-shot transitions — every one bent through a real SVG path. Tune them, then copy the code.</p>
+    </button>
+    <button type="button" class="pg-home-card" data-dest-go="components">
+      <h3>Components <span data-dest-count="components"></span></h3>
+      <p>Individual UI elements with their motion built in — steppers, tooltips, palettes, drawers. Edit the content live.</p>
+    </button>
+    <button type="button" class="pg-home-card" data-dest-go="blocks">
+      <h3>Blocks <span data-dest-count="blocks"></span></h3>
+      <p>Composed, real-world sections — navbars, auth cards, dashboards — animated by the components working together.</p>
+    </button>
+  </div>
+  <div class="pg-home-strip">
+    <span><strong data-count="styles"></strong> styles</span>
+    <span><strong data-count="demos"></strong> live demos</span>
+    <span><strong>0</strong> runtime dependencies</span>
+    <span><strong>ES5</strong> script-tag friendly</span>
+    <span><strong>MIT</strong> licensed</span>
+    <span>Built by <strong>Anshul</strong></span>
+  </div>
+</section>
+
+
+<section class="pg-mcp-band" aria-labelledby="pg-mcp-title">
+  <div class="pg-mcp-band-copy">
+    <p class="pg-mcp-kicker"><span class="pg-mcp-pip" aria-hidden="true"></span>MCP server included</p>
+    <h2 class="pg-mcp-title" id="pg-mcp-title">Your coding agent can browse this library</h2>
+    <p class="pg-mcp-lede">TraceLoop ships a local <strong>Model Context Protocol</strong> server. Ask your agent for &ldquo;a dismissible banner&rdquo; and it searches every live demo, reads the real option list with defaults, and hands back working code &mdash; no copying from a docs site by hand.</p>
+    <div class="pg-mcp-actions">
+      <a class="pg-mcp-cta" href="mcp.html">Set it up in a minute</a>
+      <a class="pg-mcp-quiet" href="#docs">Read the docs</a>
+    </div>
+  </div>
+  <figure class="pg-mcp-snippet">
+    <figcaption>
+      <span>mcp.json &middot; Claude, Cursor, free-pi</span>
+      <button type="button" class="pg-mcp-copy" data-copy-mcp>Copy</button>
+    </figcaption>
+    <pre><code>{
+  "mcpServers": {
+    "traceloop": {
+      "command": "node",
+      "args": ["&lt;path&gt;/traceloop/mcp/dist/index.js"]
+    }
+  }
+}</code></pre>
+  </figure>
+</section>
+
+<aside class="pg-sidebar" id="pg-sidebar" aria-label="Browse the library">
   <div class="pg-nav-scroll">
-    <div class="pg-nav-group">Animations</div>
-    <nav class="pg-nav-list" id="pg-nav-animations"></nav>
-    <div class="pg-nav-group">Components</div>
-    <nav class="pg-nav-list" id="pg-nav-components"></nav>
-    <div class="pg-nav-group">Components library</div>
-    <nav class="pg-nav-list" id="pg-nav-scenes"></nav>
+    <nav class="pg-nav-dests" id="pg-nav-dests" aria-label="Sections"></nav>
+    <div class="pg-nav-group" data-dest="animations">Animations</div>
+    <nav class="pg-nav-list" id="pg-nav-animations" data-dest="animations"></nav>
+    <div class="pg-nav-group" data-dest="components">Components</div>
+    <nav class="pg-nav-list" id="pg-nav-components" data-dest="components"></nav>
+    <div class="pg-nav-group" data-dest="blocks">Blocks</div>
+    <nav class="pg-nav-list" id="pg-nav-scenes" data-dest="blocks"></nav>
   </div>
   <div class="pg-nav-foot">MIT &middot; zero dependencies</div>
 </aside>
 
 <main id="cards" class="pg-cards">
   <noscript><p>This playground needs JavaScript.</p></noscript>
-  <p class="pg-results" id="pg-results" hidden></p>
+  <div class="pg-dest-head" id="pg-dest-head" hidden>
+    <h2 class="pg-dest-title"></h2>
+    <p class="pg-dest-body"></p>
+  </div>
+  <p class="pg-results" id="pg-results" aria-live="polite" hidden></p>
+  <div class="pg-noresults" id="pg-noresults" hidden>
+    <div class="pg-noresults-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21 L16.65 16.65"/><path d="M8.5 11h5"/></svg>
+    </div>
+    <p class="pg-noresults-title">Nothing matches “<span class="pg-noresults-q"></span>”</p>
+    <p class="pg-noresults-body">Try a shorter fragment — “orbit”, “toast”, “login” — or browse a category from the sidebar.</p>
+    <button type="button" class="pg-noresults-clear">Clear search</button>
+  </div>
 </main>
 
-<section class="pg-about" id="pg-about" hidden>
-  <div class="pg-about-inner">
-    <div class="pg-about-kicker">About</div>
-    <h2 class="pg-about-title">TraceLoop is an animation library that traces real paths.</h2>
-    <p class="pg-about-body">Every loader here is driven by an actual SVG <code>&lt;path&gt;</code> &mdash; a segment crawls your logo, a dot rides your underline, a toast drains along its own edge. Nothing is a shape spun to fake motion, and nothing depends on a framework: vanilla ES5 IIFEs you can load with a script tag, or import from npm with zero runtime dependencies.</p>
-    <div class="pg-about-stats">
-      <div class="pg-about-stat"><strong data-count="styles">24</strong><span>styles</span></div>
-      <div class="pg-about-stat"><strong data-count="demos">176</strong><span>live demos</span></div>
-      <div class="pg-about-stat"><strong>0</strong><span>dependencies</span></div>
-      <div class="pg-about-stat"><strong>MIT</strong><span>license</span></div>
-    </div>
-    <p class="pg-about-body">The <strong>styles</strong> sections demo each loader in isolation. The <strong>Components library</strong> shows the same loaders doing real jobs inside navbar, hero, login, stats, FAQ, feedback, cookie-banner and CTA blocks &mdash; the way you'd actually ship them.</p>
-    <div class="pg-about-actions">
-      <a href="https://github.com/dtvanshulll/traceloop" target="_blank" rel="noopener">github.com/dtvanshulll/traceloop</a>
-      <button type="button" id="pg-about-close">Back to the animations</button>
-    </div>
-  </div>
+<section class="pg-docs" id="pg-docs" aria-labelledby="pg-docs-title">
+  <aside class="pg-docs-rail" id="pg-docs-rail" aria-label="Documentation">
+    <p class="pg-docs-rail-title">TraceLoop docs</p>
+    <p class="pg-docs-rail-sub">Every style, its options and its controller.</p>
+    <button type="button" class="pg-docs-toggle" id="pg-docs-toggle" aria-expanded="false" aria-controls="pg-docs-nav">Contents</button>
+    <nav id="pg-docs-nav" aria-label="Documentation sections"><p class="pg-docs-loading">Loading…</p></nav>
+  </aside>
+
+  <main class="pg-docs-main">
+    <header class="pg-docs-hero">
+      <p class="pg-docs-kicker">Documentation</p>
+      <h2 class="pg-docs-title" id="pg-docs-title">Every style, written down next to its code</h2>
+      <p class="pg-docs-lede">What each style does, when to reach for it, every option with its default, and the controller methods. This page renders the same reference files the repository ships, so it cannot drift from the source.</p>
+    </header>
+
+    <section class="pg-docs-section" id="docs-start">
+      <h3 class="pg-docs-h2">Start here</h3>
+      <p class="pg-docs-p">Install from npm, or drop in a script tag — the library has <strong>zero runtime dependencies</strong> and ships as plain ES5 IIFEs.</p>
+      <pre class="pg-docs-code"><code>npm install traceloop</code></pre>
+      <pre class="pg-docs-code"><code>import { TabLoader } from 'traceloop';
+
+var nav = TabLoader.create(document.querySelector('.tabs'), { color: '#d97757' });
+nav.to(2);          // crawl the underline to the third tab</code></pre>
+      <p class="pg-docs-p">Prefer no bundler? Load the UMD build and use <code class="pg-docs-inline">window.TraceLoop</code>, or include a single style file from <code class="pg-docs-inline">src/styles/</code> directly.</p>
+    </section>
+
+    <section class="pg-docs-section" id="docs-mcp">
+      <h3 class="pg-docs-h2">MCP server</h3>
+      <p class="pg-docs-p">The repository ships a local <strong>Model Context Protocol</strong> server in <code class="pg-docs-inline">mcp/</code>. It reads the catalog from the repository at request time, so an agent always sees what actually exists, and every tool is read-only.</p>
+      <ul class="pg-docs-list">
+        <li><code class="pg-docs-inline">traceloop_search</code> — find components by use case, tag or name.</li>
+        <li><code class="pg-docs-inline">traceloop_get_component</code> — one demo's real usage code and option list.</li>
+        <li><code class="pg-docs-inline">traceloop_get_loader</code> — a style's API: options, defaults, controller methods.</li>
+        <li><code class="pg-docs-inline">traceloop_list_categories</code> — the catalog's categories and counts.</li>
+      </ul>
+      <pre class="pg-docs-code"><code>{
+  "mcpServers": {
+    "traceloop": {
+      "command": "node",
+      "args": ["&lt;path&gt;/traceloop/mcp/dist/index.js"]
+    }
+  }
+}</code></pre>
+      <p class="pg-docs-p"><a href="mcp.html">The full setup guide for each client →</a></p>
+    </section>
+
+    <section class="pg-docs-section" id="docs-motion">
+      <h3 class="pg-docs-h2">Loaders &amp; Motion</h3>
+      <p class="pg-docs-p">Which family a job belongs to, how controllers are driven, and the rules that keep continuous motion from becoming decoration.</p>
+      <div id="pg-docs-motion-body"><p class="pg-docs-loading">Loading the guide…</p></div>
+    </section>
+
+    <section class="pg-docs-section" id="docs-loaders">
+      <h3 class="pg-docs-h2">Loaders</h3>
+      <p class="pg-docs-p">The looping and path-driven styles — the motion primitives everything else composes.</p>
+      <div id="pg-docs-loaders-body"><p class="pg-docs-loading">Loading the reference…</p></div>
+    </section>
+
+    <section class="pg-docs-section" id="docs-ui">
+      <h3 class="pg-docs-h2">UI styles</h3>
+      <p class="pg-docs-p">One-shot transitions and whole-component animations: styles you trigger from a real action.</p>
+      <div id="pg-docs-ui-body"><p class="pg-docs-loading">Loading the reference…</p></div>
+    </section>
+
+    <section class="pg-docs-section" id="docs-links">
+      <h3 class="pg-docs-h2">Elsewhere</h3>
+      <ul class="pg-docs-list">
+        <li><a href="https://github.com/dtvanshulll/traceloop" target="_blank" rel="noopener">github.com/dtvanshulll/traceloop</a> — source, issues, releases.</li>
+        <li><a href="mcp.html">MCP server setup</a> — Claude Desktop, Claude Code, free-pi, generic clients.</li>
+        <li><a href="index.html#animations">The playground</a> — every style running live with generated controls.</li>
+      </ul>
+    </section>
+  </main>
 </section>
 
 <footer class="pg-footer">
+  <nav class="pg-footer-nav" aria-label="Sections">
+    <button type="button" data-dest-go="animations">Animations</button>
+    <span class="pg-dot">&middot;</span>
+    <button type="button" data-dest-go="components">Components</button>
+    <span class="pg-dot">&middot;</span>
+    <button type="button" data-dest-go="blocks">Blocks</button>
+    <span class="pg-dot">&middot;</span>
+    <button type="button" data-dest-go="docs">Docs</button>
+    <span class="pg-dot">&middot;</span>
+    <a href="mcp.html">MCP</a>
+    <span class="pg-dot">&middot;</span>
+  </nav>
   <a href="https://github.com/dtvanshulll/traceloop" target="_blank" rel="noopener">github.com/dtvanshulll/traceloop</a>
   <span class="pg-dot">&middot;</span>
   <span>Built by <strong>Anshul</strong></span>
@@ -145,6 +403,8 @@
 <script src="../src/styles/pulse-loader.js"></script>
 <script src="../src/styles/chase-loader.js"></script>
 <script src="../src/styles/typing-loader.js"></script>
+<script src="../src/styles/skeleton-loader.js"></script>
+<script src="../src/styles/marquee-loader.js"></script>
 <script src="../src/styles/handshake-loader.js"></script>
 <script src="../src/styles/tab-loader.js"></script>
 <script src="../src/styles/page-loader.js"></script>
@@ -154,6 +414,116 @@
 <script src="../src/styles/search-loader.js"></script>
 <script src="../src/styles/modal-loader.js"></script>
 <script src="../src/styles/accordion-loader.js"></script>
+<script src="../src/styles/stepper-loader.js"></script>
+<script src="../src/styles/tooltip-loader.js"></script>
+<script src="../src/styles/timeline-loader.js"></script>
+<script src="../src/styles/command-loader.js"></script>
+<script src="../src/styles/switch-loader.js"></script>
+<script src="../src/styles/checkbox-loader.js"></script>
+<script src="../src/styles/radio-loader.js"></script>
+<script src="../src/styles/slider-loader.js"></script>
+<script src="../src/styles/highlight-loader.js"></script>
+<script src="../src/styles/compare-loader.js"></script>
+<script src="../src/styles/like-loader.js"></script>
+<script src="../src/styles/flip-loader.js"></script>
+<script src="../src/styles/avatar-loader.js"></script>
+<script src="../src/styles/pagination-loader.js"></script>
+<script src="../src/styles/shimmer-loader.js"></script>
+<script src="../src/styles/otp-loader.js"></script>
+<script src="../src/styles/rating-loader.js"></script>
+<script src="../src/styles/kbd-loader.js"></script>
+<script src="../src/styles/carousel-loader.js"></script>
+<script src="../src/styles/reveal-loader.js"></script>
+<script src="../src/styles/magnetic-loader.js"></script>
+<script src="../src/styles/dock-loader.js"></script>
+<script src="../src/styles/beams-loader.js"></script>
+<script src="../src/styles/scrollprogress-loader.js"></script>
+<script src="../src/styles/textrotate-loader.js"></script>
+<script src="../src/styles/combobox-loader.js"></script>
+<script src="../src/styles/segment-loader.js"></script>
+<script src="../src/styles/contextmenu-loader.js"></script>
+<script src="../src/styles/split-loader.js"></script>
+<script src="../src/styles/chat-loader.js"></script>
+<script src="../src/styles/thread-loader.js"></script>
+<script src="../src/styles/statusdot-loader.js"></script>
+<script src="../src/styles/alert-loader.js"></script>
+<script src="../src/styles/lift-loader.js"></script>
+<script src="../src/styles/linkunderline-loader.js"></script>
+<script src="../src/styles/ticker-loader.js"></script>
+<script src="../src/styles/sparkline-loader.js"></script>
+<script src="../src/styles/meter-loader.js"></script>
+<script src="../src/styles/progressring-loader.js"></script>
+<script src="../src/styles/notificationbadge-loader.js"></script>
+<script src="../src/styles/countdown-loader.js"></script>
+<script src="../src/styles/quotefade-loader.js"></script>
+<script src="../src/styles/tilt-loader.js"></script>
+<script src="../src/styles/zoom-loader.js"></script>
+<script src="../src/styles/speeddial-loader.js"></script>
+<script src="../src/styles/chip-loader.js"></script>
+<script src="../src/styles/toggletip-loader.js"></script>
+<script src="../src/styles/themeswitch-loader.js"></script>
+<script src="../src/styles/copybutton-loader.js"></script>
+<script src="../src/styles/bookmark-loader.js"></script>
+<script src="../src/styles/iconbutton-loader.js"></script>
+<script src="../src/styles/stepperinput-loader.js"></script>
+<script src="../src/styles/taginput-loader.js"></script>
+<script src="../src/styles/voting-loader.js"></script>
+<script src="../src/styles/subscribe-loader.js"></script>
+<script src="../src/styles/fab-loader.js"></script>
+<script src="../src/styles/charcounter-loader.js"></script>
+<script src="../src/styles/tabbar-loader.js"></script>
+<script src="../src/styles/menubar-loader.js"></script>
+<script src="../src/styles/actionlist-loader.js"></script>
+<script src="../src/styles/actionbar-loader.js"></script>
+<script src="../src/styles/scrolltop-loader.js"></script>
+<script src="../src/styles/coachmark-loader.js"></script>
+<script src="../src/styles/breadcrumb-loader.js"></script>
+<script src="../src/styles/sortheader-loader.js"></script>
+<script src="../src/styles/sortable-loader.js"></script>
+<script src="../src/styles/swipe-loader.js"></script>
+<script src="../src/styles/treeview-loader.js"></script>
+<script src="../src/styles/toaststack-loader.js"></script>
+<script src="../src/styles/dropzone-loader.js"></script>
+<script src="../src/styles/attachment-loader.js"></script>
+<script src="../src/styles/popover-loader.js"></script>
+<script src="../src/styles/creditcard-loader.js"></script>
+<script src="../src/styles/cookiebar-loader.js"></script>
+<script src="../src/styles/sharebar-loader.js"></script>
+<script src="../src/styles/blurup-loader.js"></script>
+<script src="../src/styles/ripplebutton-loader.js"></script>
+<script src="../src/styles/textmask-loader.js"></script>
+<script src="../src/styles/maskinput-loader.js"></script>
+<script src="../src/styles/swatch-loader.js"></script>
+<script src="../src/styles/progresspills-loader.js"></script>
+<script src="../src/styles/scrollshadow-loader.js"></script>
+<script src="../src/styles/stickyheader-loader.js"></script>
+<script src="../src/styles/emptystate-loader.js"></script>
+<script src="../src/styles/liquidhover-loader.js"></script>
+<script src="../src/styles/glowfollow-loader.js"></script>
+<script src="../src/styles/cursortrail-loader.js"></script>
+<script src="../src/styles/elasticstack-loader.js"></script>
+<script src="../src/styles/cellglide-loader.js"></script>
+<script src="../src/styles/flipmove-loader.js"></script>
+<script src="../src/styles/charflip-loader.js"></script>
+<script src="../src/styles/wordmorph-loader.js"></script>
+<script src="../src/styles/letterstagger-loader.js"></script>
+<script src="../src/styles/coverflow-loader.js"></script>
+<script src="../src/styles/kinetictext-loader.js"></script>
+<script src="../src/styles/pixeldissolve-loader.js"></script>
+<script src="../src/styles/cursorcard-loader.js"></script>
+<script src="../src/styles/hoverpreview-loader.js"></script>
+<script src="../src/styles/sharedtooltip-loader.js"></script>
+<script src="../src/styles/deckfan-loader.js"></script>
+<script src="../src/styles/aurora-loader.js"></script>
+<script src="../src/styles/rays-loader.js"></script>
+<script src="../src/styles/lightlines-loader.js"></script>
+<script src="../src/styles/wavegrid-loader.js"></script>
+<script src="../src/styles/gridplane-loader.js"></script>
+<script src="../src/styles/gooeymorph-loader.js"></script>
+<script src="../src/styles/cornerbrackets-loader.js"></script>
+<script src="../src/styles/scattersettle-loader.js"></script>
+<script src="../src/styles/stackcards-loader.js"></script>
+<script src="../src/styles/banner-loader.js"></script>
 <script src="../src/styles/drawer-loader.js"></script>
 <script src="../src/styles/dropdown-loader.js"></script>
 <script src="../src/styles/input-loader.js"></script>
@@ -163,6 +533,7 @@
 <script src="../src/styles/countup-loader.js"></script>
 <script src="../src/styles/shake-loader.js"></script>
 <script src="../src/styles/shuffle-loader.js"></script>
+<script src="../src/styles/typewriter-loader.js"></script>
 <script src="../src/shapes/shapes-core.js"></script>
 <script src="../src/shapes/shapes-text.js"></script>
 <script src="../src/shapes/shapes-outline.js"></script>
@@ -179,16 +550,22 @@
         }
       })();
     </script>
-<script src="js/pg-data.js"></script>
-<script src="js/pg-sections.js"></script>
-<script src="js/pg-render.js"></script>
-<script src="js/pg-snippet.js"></script>
-<script src="js/pg-controls.js"></script>
-<script src="js/pg-card.js"></script>
-<script src="js/pg-filter.js"></script>
-<script src="js/pg-nav.js"></script>
-<script src="js/pg-mark.js"></script>
-<script src="js/pg-main.js"></script>
+<script src="js/pg-data.js?v=20261210"></script>
+<script src="js/pg-sections.js?v=20261210"></script>
+<script src="js/pg-interact.js?v=20261208"></script>
+<script src="js/pg-interact-handlers.js?v=20261207"></script>
+<script src="js/pg-render.js?v=20261202"></script>
+<script src="js/pg-snippet.js?v=20261128"></script>
+<script src="js/pg-controls.js?v=20261210"></script>
+<script src="js/pg-parts.js?v=20261128"></script>
+<script src="js/pg-tabs.js?v=20261210"></script>
+          <script src="js/pg-card.js?v=20261210"></script>
+<script src="js/pg-filter.js?v=20261128"></script>
+<script src="js/pg-nav.js?v=20261128"></script>
+<script src="js/pg-dest.js?v=20261210"></script>
+<script src="js/pg-mark.js?v=20261128"></script>
+<script src="js/docs-page.js?v=20261210"></script>
+<script src="js/pg-main.js?v=20261201"></script>
 
 </body>
 </html>

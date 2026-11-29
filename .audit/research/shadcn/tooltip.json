@@ -1,0 +1,33 @@
+{
+ "slug": "tooltip",
+ "url": "https://ui.shadcn.com/docs/components/tooltip",
+ "ok": true,
+ "title": "Tooltip",
+ "description": "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
+ "headings": [
+  "Installation #",
+  "Run the following command:",
+  "Add the TooltipProvider to the root of your app.",
+  "Usage #",
+  "Composition #",
+  "Side #",
+  "With Keyboard Shortcut #",
+  "Disabled Button #",
+  "RTL #",
+  "API Reference #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Run",
+  "Add",
+  "Usage",
+  "Composition",
+  "Side",
+  "With",
+  "Disabled",
+  "RTL",
+  "API"
+ ],
+ "examples": [],
+ "bytes": 733181
+}

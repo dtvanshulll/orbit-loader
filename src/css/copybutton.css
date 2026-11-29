@@ -1,0 +1,33 @@
+/* CopyButtonLoader — glyph + word; the confirmation swaps both. */
+
+.orbit-loader-copybutton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--tl-border, #33312c);
+  background: var(--tl-raised, #262420);
+  color: var(--tl-muted, #8f8d84);
+  font: 500 10.5px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.orbit-loader-copybutton:hover {
+  color: var(--tl-text, #faf9f5);
+  border-color: #45423a;
+}
+
+.orbit-loader-copybutton:focus-visible {
+  outline: 2px solid var(--tl-accent, #d97757);
+  outline-offset: 2px;
+}
+
+.orbit-loader-copybutton.is-copied {
+  color: #a9b98c;
+  border-color: rgba(120, 140, 93, 0.6);
+  background: rgba(120, 140, 93, 0.1);
+}
+
+.tcp-glyph { display: inline-flex; }

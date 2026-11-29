@@ -1,0 +1,61 @@
+/* MenuBarLoader — a horizontal bar; the popup hangs under its own button. */
+
+.orbit-loader-menubar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 2px;
+  border-radius: 7px;
+  background: #1c1b19;
+  border: 1px solid var(--tl-border, #33312c);
+}
+
+.tmb-slot { position: relative; }
+
+.tmb-btn {
+  padding: 4px 9px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--tl-muted, #8f8d84);
+  font: 500 11px/1.6 var(--tl-font-head, "Poppins", Arial, sans-serif);
+  cursor: pointer;
+}
+
+.tmb-btn:hover, .tmb-btn[aria-expanded="true"] { background: #2c2a25; color: var(--tl-text, #faf9f5); }
+.tmb-btn:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: -2px; }
+
+.tmb-pop {
+  position: absolute;
+  z-index: 6;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 132px;
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--tl-border, #33312c);
+  background: #1c1b19;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+.tmb-pop[hidden] { display: none; }
+
+.tmb-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 5px 7px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--tl-text, #faf9f5);
+  font: 400 11px/1.5 var(--tl-font-head, "Poppins", Arial, sans-serif);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tmb-item:hover, .tmb-item:focus-visible { background: #2c2a25; outline: none; }
+.tmb-item kbd { font: 400 9.5px/1 ui-monospace, monospace; color: #6f6d65; }

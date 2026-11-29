@@ -34,9 +34,11 @@
   list.push(
   {
     name: "Social Login",
-    category: "Auth",
+    category: "Authentication",
     style: "button",
+    motion: "micro",
     note: "OAuth first: both provider buttons trace their borders while they wait, email sits below the divider",
+    tags: ['login','sign in','social','oauth','sso','auth'],
     box: {
       width: 320, height: 210,
       html: "<div style='padding:16px 18px;display:flex;flex-direction:column;gap:9px;height:100%;box-sizing:border-box'>" +
@@ -63,9 +65,11 @@
   },
   {
     name: "Forgot Password",
-    category: "Auth",
+    category: "Authentication",
     style: "input",
-    note: "The reset flow: one email field types itself, the send button fills, a hint reassures below",
+    motion: "micro",
+    note: "The reset flow: type into the email field, press send, and the button fills while the hint reassures below",
+    tags: ['password','reset','forgot','recovery','email','auth'],
     box: {
       width: 320, height: 176,
       html: "<div style='padding:16px 18px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
@@ -83,7 +87,8 @@
         options: { label: "Email", value: "hi@traceloop.dev", durationMs: 340, restMs: 1500, color: "#6a9bcc" } },
       { style: "button", el: ".tl-fp-btn",
         options: { variant: "fill", durationMs: 1600, restMs: 1800, color: "#141413", delayMs: 2000 } }
-    ]
+    ],
+    form: { submit: ".tl-fp-btn" }
   }
   );
 })(typeof window !== "undefined" ? window : this);

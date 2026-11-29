@@ -1,0 +1,232 @@
+/**
+ * catalog.ts — loads the TraceLoop catalog from the repository itself,
+ * so the server can never serve stale data: the animation configs are
+ * the same plain IIFEs the playground loads, and the loader API docs
+ * are parsed out of each style's real source header.
+ *
+ * Security: every path is resolved against the repo root discovered at
+ * module load (the mcp/ package's parent, or TRACELOOP_ROOT). No tool
+ * accepts a path; nothing outside these two directories is ever read.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+export interface CardConfig {
+  name: string;
+  style: string;
+  category?: string;
+  note?: string;
+  tags?: string[];
+  box?: Record<string, unknown>;
+  options?: Record<string, unknown>;
+  parts?: Array<{ style: string; el?: string; options?: Record<string, unknown> }>;
+}
+
+export interface LoaderDoc {
+  style: string;
+  global: string;
+  containerBased: boolean;
+  description: string;
+  options: Array<{ name: string; default: string; description: string }>;
+  methods: string[];
+}
+
+export interface Catalog {
+  cards: CardConfig[];
+  styles: Map<string, LoaderDoc>;
+  categories: string[];
+}
+
+/** The repo root: mcp/'s parent, or TRACELOOP_ROOT when set. Paths are
+ *  resolved and confined here once; nothing else touches the fs. */
+export function repoRoot(): string {
+  const root = process.env.TRACELOOP_ROOT
+    ? path.resolve(process.env.TRACELOOP_ROOT)
+    // fileURLToPath, not .pathname: on Windows the pathname carries a
+    // leading slash that corrupts path.resolve ("/C:/..." → "C:\C:\...").
+    : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+  return root;
+}
+
+function safeRead(file: string): string {
+  const root = repoRoot();
+  const resolved = path.resolve(file);
+  if (!resolved.startsWith(root)) {
+    throw new Error(`Refusing to read outside the repository: ${resolved}`);
+  }
+  return fs.readFileSync(resolved, "utf8");
+}
+
+/** Animation config files, in the playground's own load order. */
+const ANIM_FILES = [
+  "looping.js", "looping-shapes.js", "transitions.js", "components.js",
+  "scenes.js", "scenes-2.js", "scenes-3.js", "scenes-4.js", "scenes-5.js",
+  "scenes-6.js", "scenes-7.js", "scenes-8.js", "scenes-9.js", "scenes-10.js",
+  "scenes-11.js", "scenes-12.js", "scenes-13.js"
+];
+
+/** The styles whose demos are container-based (create(), not wrap()). */
+const CONTAINER_STYLES = new Set([
+  "search", "modal", "accordion", "drawer", "dropdown", "input",
+  "stepper", "tooltip", "timeline", "command", "switch", "highlight",
+  "zoom", "speeddial", "banner", "swap", "route", "page", "button",
+  "toast", "progress", "pathwipe", "tab", "shake", "shuffle", "countup"
+]);
+
+function loadCards(): CardConfig[] {
+  const root = repoRoot();
+  const stub = { ORBIT_ANIMATIONS: [] as CardConfig[], getElementById: () => null };
+  (globalThis as Record<string, unknown>).window = stub;
+  for (const file of ANIM_FILES) {
+    const full = path.join(root, "animations", file);
+    if (!fs.existsSync(full)) continue;
+    // Indirect eval runs the config IIFE in global scope; it finds the
+    // window stub above and pushes its cards onto the shared list.
+    (0, eval)(safeRead(full));
+  }
+  return stub.ORBIT_ANIMATIONS;
+}
+
+/** Parse one loader's doc comments: the banner block's prose becomes
+ *  the description; every `name (default X)  description` line across
+ *  all comment blocks becomes an option (with its indented continuation
+ *  lines); method mentions survive only from prose — code examples like
+ *  `var orbit = OrbitLoader.create(...)` are excluded so shape helpers
+ *  don't masquerade as controller methods. */
+function parseLoaderDoc(style: string): LoaderDoc | null {
+  const root = repoRoot();
+  const file = path.join(root, "src", "styles", `${style}-loader.js`);
+  if (!fs.existsSync(file)) return null;
+  const src = safeRead(file);
+  const blocks = Array.from(src.matchAll(/\/\*\*?([\s\S]*?)\*\//g)).map((m) => m[1]);
+  if (!blocks.length) return null;
+
+  const descriptionLines: string[] = [];
+  const options: LoaderDoc["options"] = [];
+  const methods = new Set<string>();
+  const optRe = /^([A-Za-z]\w+)\s+\((?:default\s+([^)]*)|required)\)\s+(.*)$/;
+  let inOptions = false;
+  for (const block of blocks) {
+    const lines = block.split("\n").map((l) => l.replace(/^\s*\*\s?/, "").replace(/^\s*!/, "").trimEnd());
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!line) { inOptions = false; continue; }
+      const opt = line.match(optRe);
+      if (opt) {
+        inOptions = true;
+        options.push({ name: opt[1], default: opt[2] != null ? opt[2].trim() : "required", description: opt[3] });
+        continue;
+      }
+      if (inOptions && /^[a-z]/.test(line) && line.indexOf(":") < 0) {
+        // An indented continuation of the previous option's description.
+        if (options.length) options[options.length - 1].description += " " + line;
+        continue;
+      }
+      inOptions = false;
+      if (/^Usage:|^options:|^\*|^var |= |=>|document\.|\.shapes\./.test(line)) continue;
+      // Once the description has started, every prose line belongs to
+      // it — sentences routinely start lowercase.
+      if (descriptionLines.length || /^[A-Z]/.test(line) || line.indexOf("—") >= 0) {
+        descriptionLines.push(line);
+      }
+      for (const m of line.matchAll(/(\w+)\(/g)) methods.add(m[1]);
+    }
+  }
+  // Shape helpers (roundedSquare, letterOutline…) are mentioned in
+  // prose but live on OrbitLoaderShapes, not the controller — drop any
+  // method name the source only ever reaches through .shapes.
+  const shapeMentions = new Set(
+    Array.from(src.matchAll(/\.shapes\.(\w+)\(/g)).map((m) => m[1])
+  );
+  return {
+    style,
+    global: style.charAt(0).toUpperCase() + style.slice(1) + "Loader",
+    containerBased: CONTAINER_STYLES.has(style),
+    description: descriptionLines.join(" ").trim(),
+    options,
+    methods: Array.from(methods).filter((m) => !shapeMentions.has(m)).sort()
+  };
+}
+
+let cached: Catalog | null = null;
+let cachedStamp = "";
+
+/** A cheap change-stamp over everything the catalog reads: the
+ *  animations dir and the styles dir mtimes. If either moves, the
+ *  next getCatalog() rebuilds — the server can stay resident for a
+ *  whole session and still never serve a stale catalog. One or two
+ *  stats per request, no watchers to leak. */
+function catalogStamp(): string {
+  const root = repoRoot();
+  const parts: string[] = [];
+  for (const dir of [path.join(root, "animations"), path.join(root, "src", "styles")]) {
+    try {
+      const st = fs.statSync(dir);
+      parts.push(String(st.mtimeMs));
+    } catch {
+      parts.push("missing");
+    }
+  }
+  return parts.join(":");
+}
+
+export function getCatalog(): Catalog {
+  const stamp = catalogStamp();
+  if (cached && stamp === cachedStamp) return cached;
+  cachedStamp = stamp;
+  const cards = loadCards();
+  const styles = new Map<string, LoaderDoc>();
+  for (const card of cards) {
+    if (styles.has(card.style)) continue;
+    const doc = parseLoaderDoc(card.style);
+    if (doc) styles.set(card.style, doc);
+  }
+  const categories = Array.from(
+    new Set(cards.filter((c) => c.category).map((c) => c.category as string))
+  ).sort();
+  cached = { cards, styles, categories };
+  return cached;
+}
+
+/** The destination a card lives in — mirrors pg-dest.js's rule. */
+export function destinationOf(card: CardConfig): "animations" | "components" | "blocks" {
+  if (card.category) return "blocks";
+  const comp = ["search", "modal", "accordion", "drawer", "dropdown", "input",
+    "stepper", "tooltip", "timeline", "command", "switch", "highlight",
+    "zoom", "speeddial", "banner"];
+  return comp.indexOf(card.style) >= 0 ? "components" : "animations";
+}
+
+/** Generate real usage code for a card, mirroring the playground's
+ *  snippet: the loader's global name, create vs wrap by style kind,
+ *  and the card's actual tuned options. */
+export function exampleFor(card: CardConfig): string {
+  const doc = getCatalog().styles.get(card.style);
+  const global = doc ? doc.global : card.style.charAt(0).toUpperCase() + card.style.slice(1) + "Loader";
+  const method = doc && doc.containerBased ? "create" : "wrap";
+  const lines: string[] = [`import { ${global} } from 'traceloop';`, ""];
+  const clean = (opts: Record<string, unknown> | undefined) => {
+    const o: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(opts || {})) {
+      if (k === "autoStart" || k === "delayMs" || k === "restMs") continue;
+      o[k] = v;
+    }
+    return o;
+  };
+  if (card.parts && card.parts.length) {
+    // A composed scene: each part is one loader bound to one element.
+    lines.push("<!-- The scene composes several loaders on one mockup -->");
+    for (const part of card.parts) {
+      const pdoc = getCatalog().styles.get(part.style);
+      const pglobal = pdoc ? pdoc.global : part.style.charAt(0).toUpperCase() + part.style.slice(1) + "Loader";
+      const pmethod = pdoc && pdoc.containerBased ? "create" : "wrap";
+      const opts = JSON.stringify(clean(part.options));
+      lines.push(`${pglobal}.${pmethod}('${part.el || ".element"}', ${opts});`);
+    }
+  } else {
+    const opts = JSON.stringify(clean(card.options));
+    lines.push(`${global}.${method}('.element', ${opts});`);
+  }
+  return lines.join("\n");
+}

@@ -1,0 +1,27 @@
+{
+ "slug": "textarea",
+ "url": "https://ui.shadcn.com/docs/components/textarea",
+ "ok": true,
+ "title": "Textarea",
+ "description": "Displays a form textarea or a component that looks like a textarea.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Field #",
+  "Disabled #",
+  "Invalid #",
+  "Button #",
+  "RTL #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Field",
+  "Disabled",
+  "Invalid",
+  "Button",
+  "RTL"
+ ],
+ "examples": [],
+ "bytes": 656552
+}

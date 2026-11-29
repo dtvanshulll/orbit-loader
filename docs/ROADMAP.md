@@ -1,30 +1,50 @@
-# OrbitLoader — roadmap
+# TraceLoop — roadmap
 
 Not built yet. Ideas here are things that fit the library's purpose, not a
 promise of when they land — pick one up when a real use case needs it,
-rather than building ahead of need.
+rather than building ahead of need. TraceLoop is a general-purpose UI
+component, animation and block library; loaders are one category in it.
 
-## More loader styles (sibling modules, not branches in the core)
+## Recently shipped (for orientation — details in docs/DEVELOPMENT_PROGRESS.md)
 
-Per the "adding a new loader style" note in `README.md`, each of these
-would be its own file (`pulse-loader.js`, etc.) with its own `create()`,
-never an `if (style === ...)` branch inside `src/styles/orbit-loader.js`. The core
-stays the single-dash-chasing-a-path effect; anything visually different
-is a different module that can reuse `src/shapes/` for its path math.
+- Looping loaders: orbit, dot (+ghost trail), ripple, pulse, chase,
+  typing, handshake, **skeleton shimmer** (the content-is-coming state).
+- One-shot transitions: tab, page, button, toast, progress, route,
+  path-wipe, swap, count-up, shake, shuffle.
+- Interactive components: search, modal, accordion, drawer, dropdown,
+  input, stepper, tooltip, timeline, command palette, **checkbox,
+  radio group, slider**, switch, highlight, zoom, speed dial, banner,
+  **compare**, **like**.
+- Looping additions: **skeleton shimmer**, **marquee/ticker**.
+- Composed blocks (57 categories), the React adapter, the MCP server
+  (`mcp/`), and the interaction-first playground.
 
-- **Pulse ring** — a ring that scales/fades in place instead of a segment
-  that travels. No dasharray needed at all; a plain CSS
-  `@keyframes` scale+opacity animation on a static shape.
-- **Multi-segment "chasing dots"** — several short dashes evenly spaced
-  around the path (a dasharray with more than one dash/gap pair),
-  rotating together. Closest relative of the current effect — likely the
-  easiest to add first if this is ever needed.
-- **Fading trail behind DotLoader's dot** — the dot style itself shipped
-  (`dot-loader.js`); a trail of dimming ghost dots behind it is the
-  natural next step if a use case asks for it.
-- **Varying dot count per lap** — `dots: [3, 8, 1]` growing and
-  shrinking the train as it travels (an idea that was once documented
-  as shipped; it never was — recorded here where it belongs).
+## Genuine gaps (scraping-informed — see docs/COMPONENT-GAPS.md)
+
+- **Flip-in-place entrance** — a 3D flip reveal (SwapLoader trades
+  panels; nothing flips a single element in place).
+- **Animated beams between nodes** — a crawling segment between two
+  connected elements (integration diagrams, flow charts). Note: a beam
+  drawn along a single path would duplicate DotLoader's `trail`
+  option, so this only makes sense as a *component* that links two
+  arbitrary DOM nodes.
+- **Dock magnification** — macOS-style dock with neighbor-aware
+  springy scaling. Worth doing for the interaction quality.
+- **Confetti burst** — would be the first true particle system; only
+  with a concrete use case (the checkout success block is a candidate).
+
+## Shipped from this list
+
+- **Marquee/ticker** (`marquee`), **compare image slider** (`compare`),
+  **like/heart burst** (`like`), **typewriter** (`typewriter`),
+  **skeleton shimmer** (`skeleton`).
+
+## More loader variants (sibling modules, not branches)
+
+Per the "adding a new style" note in `README.md`, each new style is its
+own file in `src/styles/` with its own `create()`, never a branch inside
+an existing module. Configuration axes (bar-vs-dot typing wave, vertical
+shake) belong to the existing style's options, not new files.
 
 ## More shape generators
 
@@ -48,7 +68,7 @@ single-stroke skeletons. Add-only, if a use case shows up:
 - A text-along-a-curve variant (letters placed along an arc instead of a
   baseline).
 
-## Packaging — DONE (was roadmap)
+## Packaging — shipped, two items open
 
 Shipped: npm package `traceloop` with a minimal esbuild build step
 (`npm run build` → `dist/`), no runtime dependencies, shipping the
@@ -57,32 +77,26 @@ tags + a React adapter (`traceloop/react`) + a hand-written
 `index.d.ts`. The source files remain vanilla and script-tag friendly;
 the build only bundles, it doesn't rewrite.
 
-What's still open here:
+Still open:
 
 - Actually `npm publish` once the GitHub rename lands.
 - CI: build + smoke-test `dist/` on push.
 
-## Components and page transitions
+## Component patterns still open
 
-Shipped (no longer open): dropdown, input focus, notification-badge
-and skeleton territory (skeletons were removed as a style — see the
-tracker), simple page transitions (route fade/slide/wipe), the
-path-wipe reveal, and the choreography API (`SequenceLoader`, a
-timeline of one-shot style calls).
-
-Still open in this area:
-
-- Notification badge and skeleton-to-content component patterns, if
-  a real use case shows up.
+- Notification-badge count pop as a standalone micro-component (bell
+  and toast patterns exist as blocks; the badge itself is not a style).
+- Skeleton-to-content swap composition (SkeletonLoader stops, real
+  content crossfades in) — a documented recipe rather than a new style.
 
 **Framework wrappers:** the React adapter ships in-package
 (`traceloop/react`, one component per style — see README). Further
 framework-specific wrapper packages (a Vue directive, a Svelte store,
 etc.) remain explicitly not planned: any framework can call
-`OrbitLoader.wrap()`/`create()` directly inside its own lifecycle
-hooks (`onMounted`, `$effect`, ...) with no wrapper needed;
-maintaining one wrapper per framework is a maintenance cost this
-library doesn't need to take on.
+`create()`/`wrap()` directly inside its own lifecycle hooks
+(`onMounted`, `$effect`, ...) with no wrapper needed; maintaining one
+wrapper per framework is a maintenance cost this library doesn't need
+to take on.
 
 ## Other ideas worth revisiting if a real need comes up
 
@@ -90,10 +104,9 @@ library doesn't need to take on.
   automatically when the tab is backgrounded (browser-native behavior,
   no extra code needed) — noting this here so nobody re-adds a
   `visibilitychange` listener to "fix" something that isn't broken.
-- **A `<style>`-free mode** for Shadow DOM consumers, where
-  `orbit-loader.css` would need to be imported as a constructable
-  stylesheet rather than a global `<link>`. Only worth doing once a
-  Shadow DOM consumer actually exists.
+- **A `<style>`-free mode** for Shadow DOM consumers, where the styles
+  would need to be imported as a constructable stylesheet rather than a
+  global `<link>`. Only worth doing once a Shadow DOM consumer exists.
 - **Direction auto-detection** so `direction: "reverse"` isn't needed for
   paths drawn counter-clockwise — low priority, since it's one option the
   caller can just set correctly once.

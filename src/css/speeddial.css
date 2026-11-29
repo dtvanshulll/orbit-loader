@@ -1,0 +1,67 @@
+/* speeddial: the trigger, the fanned action list, and the actions.
+   Colors ride currentColor so the `color` option (or the consumer's
+   own color) themes the pieces. */
+.orbit-loader-speeddial .tsd-trigger {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--tsd-accent, currentColor);
+  color: var(--tsd-trigger-fg, #fff);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 2;
+}
+.orbit-loader-speeddial .tsd-trigger:hover { transform: scale(1.06); }
+.orbit-loader-speeddial .tsd-trigger:focus-visible {
+  outline: 2px solid var(--tsd-accent, currentColor);
+  outline-offset: 3px;
+}
+.orbit-loader-speeddial .tsd-trigger[aria-expanded="true"] {
+  transform: rotate(45deg);
+}
+
+.orbit-loader-speeddial .tsd-list {
+  position: absolute;
+  inset: 0;   /* the rows position against the HOST's box via this full-size layer */
+  pointer-events: none;
+  z-index: 1;
+}
+.orbit-loader-speeddial .tsd-list.tl-open { pointer-events: auto; }
+.orbit-loader-speeddial .tsd-list.tl-measure { visibility: hidden; }
+.orbit-loader-speeddial .tsd-action {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 22px;
+  background: var(--tsd-bg, #1c1b19);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.orbit-loader-speeddial .tsd-action:hover {
+  border-color: currentColor;
+}
+.orbit-loader-speeddial .tsd-action:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.orbit-loader-speeddial .tsd-list:not(.tl-open) .tsd-action {
+  pointer-events: none;
+  opacity: 0;   /* hidden at rest; WAAPI's fill:forwards overrides while animating */
+}

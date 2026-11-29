@@ -1,0 +1,27 @@
+{
+ "slug": "aspect-ratio",
+ "url": "https://ui.shadcn.com/docs/components/aspect-ratio",
+ "ok": true,
+ "title": "Aspect Ratio",
+ "description": "A square aspect ratio component using the ratio={1 / 1} prop. This is useful for displaying images in a square format.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Square #",
+  "Portrait #",
+  "RTL #",
+  "API Reference #",
+  "AspectRatio #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Square",
+  "Portrait",
+  "RTL",
+  "API",
+  "AspectRatio"
+ ],
+ "examples": [],
+ "bytes": 630048
+}

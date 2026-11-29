@@ -1,0 +1,22 @@
+/* ProgressPillsLoader — segments and the connectors between them. */
+
+.orbit-loader-progresspills {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 0;
+}
+
+.tpp-pill {
+  flex: 1 1 0;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--tl-border, #33312c);
+  transform-origin: left center;
+  transition: background-color 200ms ease;
+}
+
+.tpp-pill.is-done { background: var(--tl-accent, #d97757); }
+.tpp-pill.is-current { background: linear-gradient(90deg, var(--tl-accent, #d97757) 50%, #33312c 50%); }
+
+.tpp-link { width: 4px; flex: none; height: 1px; background: transparent; }

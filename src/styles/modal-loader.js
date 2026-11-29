@@ -76,6 +76,12 @@
       backdrop.className = "orbit-loader-modal-backdrop";
       backdrop.style.position = backdropPosition;
       el.parentNode.insertBefore(backdrop, el.nextSibling);
+      // Clicking the dimmed area dismisses the dialog — the expected
+      // escape hatch next to the X and Escape. Clicks on the panel
+      // itself never reach this: the panel stacks above the backdrop.
+      backdrop.addEventListener("click", function () {
+        if (isOpen) close();
+      });
     }
     // The rise-and-settle entrance lives on this class, and the panel
     // stacks above its backdrop so the backdrop never dims the trace.

@@ -1,0 +1,67 @@
+/* timeline: item rows, dots, and the spine SVG the loader draws
+   between them. Colors ride currentColor so the `color` option (or
+   the consumer's own color) themes the whole component. */
+.orbit-loader-timeline .tlt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+  z-index: 1;
+}
+.orbit-loader-timeline .tlt-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+.orbit-loader-timeline .tlt-dotwrap {
+  flex: 0 0 auto;
+  width: 12px;
+  display: flex;
+  justify-content: center;
+  padding-top: 3px;
+}
+.orbit-loader-timeline .tlt-dot {
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px rgba(128, 128, 128, 0.18);
+  opacity: 0;
+}
+.orbit-loader-timeline .is-revealed .tlt-dot { opacity: 1; }
+.orbit-loader-timeline .tlt-text {
+  font-size: 13px;
+  line-height: 1.45;
+  opacity: 0;
+  transform: translateY(5px);
+}
+.orbit-loader-timeline .is-revealed .tlt-text {
+  opacity: 0.92;
+  transform: translateY(0);
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+
+/* the spine */
+.orbit-loader-timeline .tlt-spine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.orbit-loader-timeline .tlt-track {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+.orbit-loader-timeline .tlt-segment {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+/* reduced motion: the loader checks once at creation and marks the
+   list, so reveals snap instead of transitioning */
+.orbit-loader-timeline .tlt-no-anim .tlt-text,
+.orbit-loader-timeline .tlt-no-anim .tlt-dot {
+  transition: none !important;
+}

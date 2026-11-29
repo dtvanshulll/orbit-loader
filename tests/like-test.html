@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>LIKE TESTS: RUNNING</title>
+<link rel="stylesheet" href="../dist/traceloop.css">
+<style>
+  body { font: 13px/1.5 monospace; background: #141413; color: #faf9f5; padding: 20px; }
+  .pass { color: #788c5d; } .fail { color: #d97757; }
+  .host { display: inline-flex; margin: 8px; color: #d97757; }
+  button.host { border: 1px solid #33312c; border-radius: 8px; background: #262420; color: #d97757; }
+</style>
+</head>
+<body>
+<div id="results">running…</div>
+<div class="host" id="like1"></div>
+<button class="host" id="like2"></button>
+<div class="host" id="like3"></div>
+
+<script src="../src/styles/like-loader.js"></script>
+<script>
+"use strict";
+var results = [];
+function check(n, ok, d) { results.push({ n: n, ok: !!ok, d: d || "" }); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function host(id) { return document.getElementById(id); }
+
+async function run() {
+  var realMM = window.matchMedia;
+
+  /* — guards — */
+  var threw = false;
+  try { LikeLoader.create("#nope", {}); }
+  catch (e) { threw = /container not found/.test(e.message); }
+  check("guard: missing container throws clearly", threw);
+
+  /* — build — */
+  var c = LikeLoader.create("#like1", { count: 12, color: "#d97757", particles: 6 });
+  var el = host("like1");
+  check("build: host marked", el.classList.contains("orbit-loader-like"));
+  check("build: role=button on a div", el.getAttribute("role") === "button");
+  check("build: focusable", el.getAttribute("tabindex") === "0");
+  check("build: heart is a 24-grid svg", !!el.querySelector("svg.tlk-heart") &&
+    el.querySelector("svg.tlk-heart").getAttribute("viewBox") === "0 0 24 24");
+  check("build: heart path uses the Lucide geometry",
+    /M2 9\.5a5\.5/.test(el.querySelector(".tlk-heart-path").getAttribute("d")));
+  check("build: burst has 6 dots", el.querySelectorAll(".tlk-dot").length === 6);
+  check("build: heart and burst are aria-hidden",
+    el.querySelector("svg.tlk-heart").getAttribute("aria-hidden") === "true" &&
+    el.querySelector("svg.tlk-burst").getAttribute("aria-hidden") === "true");
+  check("build: starts un-liked", el.getAttribute("aria-pressed") === "false" && c.isLiked() === false);
+  check("build: count rendered", el.querySelector(".tlk-count").textContent === "12");
+  check("build: count is aria-hidden decoration",
+    el.querySelector(".tlk-count").getAttribute("aria-hidden") === "true");
+  check("build: label defaults to Like", el.getAttribute("aria-label") === "Like");
+
+  /* — like — */
+  c.toggle();
+  check("like: aria-pressed flips", el.getAttribute("aria-pressed") === "true");
+  check("like: isLiked() agrees", c.isLiked() === true);
+  check("like: label switches to Unlike", el.getAttribute("aria-label") === "Unlike");
+  check("like: count bumps", c.count() === 13 && el.querySelector(".tlk-count").textContent === "13");
+  check("like: is-liked class marks the fill", el.classList.contains("is-liked"));
+  check("like: isRunning while the burst plays", c.isRunning());
+  check("like: heart draws (dash applied)",
+    /px/.test(el.querySelector(".tlk-heart-path").style.strokeDasharray || "") ||
+    (el.querySelector(".tlk-heart-path").style.strokeDashoffset !== ""));
+  check("like: particle animation created", el.querySelector(".tlk-dot").getAnimations().length > 0);
+  await wait(700);
+  check("like: settles (isRunning clears)", !c.isRunning());
+
+  /* — unlike — */
+  c.toggle();
+  check("unlike: aria-pressed flips back", el.getAttribute("aria-pressed") === "false");
+  check("unlike: count comes back down", c.count() === 12);
+  check("unlike: label back to Like", el.getAttribute("aria-label") === "Like");
+  check("unlike: no new burst (every dot animation is finished)",
+    el.querySelector(".tlk-dot").getAnimations().every(function (a) { return a.playState === "finished"; }));
+  await wait(400);
+
+  /* — click + keyboard — */
+  el.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  check("click: toggles", c.isLiked() === true);
+  el.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true }));
+  check("keys: Space toggles", c.isLiked() === false);
+  el.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+  check("keys: Enter toggles", c.isLiked() === true);
+  await wait(500);
+
+  /* — like()/unlike() are idempotent — */
+  var before = c.count();
+  c.like();
+  check("like(): already liked is a no-op (count unchanged)", c.count() === before);
+  c.unlike();
+  check("unlike(): drops the count", c.count() === before - 1);
+  c.unlike();
+  check("unlike(): already un-liked is a no-op", c.count() === before - 1);
+
+  /* — count formatting — */
+  var big = LikeLoader.create("#like3", { count: 1240, autoStart: false });
+  var bigEl = host("like3");
+  bigEl.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  check("count: thousands compact to k", bigEl.querySelector(".tlk-count").textContent === "1.2k",
+    "got " + bigEl.querySelector(".tlk-count").textContent);
+  big.destroy();
+
+  /* — trigger:none — */
+  var quiet = LikeLoader.create("#like3", { trigger: "none", count: 0 });
+  host("like3").dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  check("trigger:none ignores clicks", quiet.isLiked() === false);
+  quiet.toggle();
+  check("trigger:none still toggles programmatically", quiet.isLiked() === true);
+  quiet.destroy();
+
+  /* — destroy — */
+  c.destroy();
+  check("destroy: heart removed", !el.querySelector("svg.tlk-heart"));
+  check("destroy: burst removed", !el.querySelector("svg.tlk-burst"));
+  check("destroy: count removed", !el.querySelector(".tlk-count"));
+  check("destroy: host cleaned", !el.classList.contains("orbit-loader-like") && !el.getAttribute("aria-pressed"));
+  el.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  check("destroy: clicks no longer toggle", !el.querySelector(".tlk-heart"));
+
+  /* — a real <button> keeps its own role — */
+  var b = LikeLoader.create("#like2", { liked: true, count: 3 });
+  var bEl = host("like2");
+  check("button: keeps no injected role", !bEl.hasAttribute("role"));
+  check("button: starts liked", bEl.getAttribute("aria-pressed") === "true" && b.isLiked());
+  check("button: liked start does not bump the count", b.count() === 3);
+  await wait(300);
+  b.destroy();
+
+  /* — reduced motion — */
+  window.matchMedia = function (q) {
+    return { matches: /prefers-reduced-motion/.test(q), addEventListener: function () {}, removeEventListener: function () {} };
+  };
+  var rmHost = document.createElement("div");
+  rmHost.className = "host";
+  rmHost.id = "like9";
+  document.body.appendChild(rmHost);
+  var rm = LikeLoader.create(rmHost, { count: 5 });
+  rmHost.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  check("reduced: state still flips", rm.isLiked() && rmHost.getAttribute("aria-pressed") === "true");
+  check("reduced: no draw dash applied", !rmHost.querySelector(".tlk-heart-path").style.strokeDasharray);
+  check("reduced: never reports running", !rm.isRunning());
+  check("reduced: no-anim class present", rmHost.classList.contains("tlk-no-anim"));
+  rm.destroy();
+  window.matchMedia = realMM;
+
+  /* — render — */
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  document.getElementById("results").innerHTML = results.map(function (r) {
+    return '<div class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS" : "FAIL") +
+      " — " + r.n + (r.d ? " (" + r.d + ")" : "") + "</div>";
+  }).join("");
+  var verdict = pass + "/" + results.length;
+  document.title = pass === results.length ? "LIKE TESTS: " + verdict + " PASS" : "LIKE TESTS: " + verdict + " FAIL";
+}
+run().catch(function (e) {
+  document.getElementById("results").innerHTML = '<div class="fail">HARNESS ERROR — ' + e.message + "</div>";
+  document.title = "LIKE TESTS: ERROR";
+});
+</script>
+</body>
+</html>

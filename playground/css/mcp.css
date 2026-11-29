@@ -1,0 +1,290 @@
+/* mcp.css — the MCP documentation page. Reuses the playground's
+   tokens (base.css); adds only the page's own layout. Follows
+   DESIGN.md: warm dark bench, one accent per context, 4px grid,
+   hairline borders, no shadows except true floats. */
+
+.mcp-page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px 96px;
+}
+
+/* ---- hero ---- */
+.mcp-hero {
+  padding: 56px 0 40px;
+  border-bottom: 1px solid var(--pg-border);
+}
+.mcp-kicker {
+  font: 500 13px/1 var(--pg-font-head);
+  color: var(--pg-accent);
+  letter-spacing: 0;
+  margin: 0 0 12px;
+}
+.mcp-title {
+  font: 600 clamp(32px, 5vw, 48px)/1.15 var(--pg-font-head);
+  letter-spacing: -0.02em;
+  color: var(--pg-text);
+  margin: 0 0 16px;
+}
+.mcp-lede {
+  font: 400 17px/1.6 var(--pg-font-body);
+  color: var(--pg-secondary);
+  max-width: 640px;
+  margin: 0;
+}
+.mcp-lede strong { color: var(--pg-text); font-weight: 500; }
+
+/* ---- sections ---- */
+.mcp-section {
+  padding: 40px 0 8px;
+}
+.mcp-h2 {
+  font: 600 24px/1.3 var(--pg-font-head);
+  color: var(--pg-text);
+  margin: 0 0 8px;
+}
+.mcp-sub {
+  font: 400 14px/1.6 var(--pg-font-body);
+  color: var(--pg-secondary);
+  max-width: 620px;
+  margin: 0 0 20px;
+}
+
+/* ---- capability grid ---- */
+.mcp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.mcp-card {
+  background: var(--pg-card);
+  border: 1px solid var(--pg-border);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.mcp-card h3 {
+  font: 600 15px/1.4 var(--pg-font-head);
+  color: var(--pg-text);
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mcp-card p {
+  font: 400 13px/1.6 var(--pg-font-body);
+  color: var(--pg-secondary);
+  margin: 0;
+}
+.mcp-card code {
+  font: 400 12px var(--pg-mono);
+  color: var(--pg-blue);
+}
+.mcp-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pg-green);
+}
+
+/* ---- steps ---- */
+.mcp-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 0 20px;
+}
+.mcp-step {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  /* long code lines must scroll inside the panel, not push the page */
+  min-width: 0;
+}
+.mcp-step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--pg-border-hi);
+  color: var(--pg-secondary);
+  font: 500 13px/26px var(--pg-mono);
+  text-align: center;
+}
+.mcp-step h3 {
+  font: 600 15px/1.4 var(--pg-font-head);
+  color: var(--pg-text);
+  margin: 2px 0 4px;
+}
+.mcp-step p {
+  font: 400 13px/1.6 var(--pg-font-body);
+  color: var(--pg-secondary);
+  margin: 0 0 8px;
+}
+
+/* ---- code panels ---- */
+.mcp-code {
+  position: relative;
+  background: var(--pg-stage);
+  border: 1px solid var(--pg-border);
+  border-radius: 8px;
+  margin: 8px 0 4px;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+.mcp-code pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font: 400 12.5px/1.6 var(--pg-mono);
+  color: var(--pg-text);
+}
+.mcp-code .mcp-cmd { color: var(--pg-green); }
+.mcp-code .mcp-cmt { color: var(--pg-muted); }
+.mcp-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--pg-border);
+  border-radius: 6px;
+  background: var(--pg-raised);
+  color: var(--pg-secondary);
+  font: 500 11px var(--pg-mono);
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+.mcp-copy:hover { color: var(--pg-text); border-color: var(--pg-border-hi); }
+.mcp-copy:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 2px; }
+.mcp-copy.is-copied { color: var(--pg-green); border-color: var(--pg-green); }
+
+/* ---- client tabs ---- */
+.mcp-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--pg-border);
+  margin: 12px 0 0;
+}
+.mcp-tab {
+  padding: 8px 14px;
+  border: none;
+  background: transparent;
+  color: var(--pg-secondary);
+  font: 500 13px var(--pg-font-head);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+.mcp-tab:hover { color: var(--pg-text); }
+.mcp-tab:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: -2px; }
+.mcp-tab[aria-selected="true"] {
+  color: var(--pg-text);
+  border-bottom-color: var(--pg-accent);
+}
+.mcp-panel { padding-top: 12px; }
+.mcp-panel[hidden] { display: none; }
+
+/* ---- tool table ---- */
+.mcp-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mcp-tool {
+  background: var(--pg-card);
+  border: 1px solid var(--pg-border);
+  border-radius: 10px;
+  padding: 14px 18px;
+}
+.mcp-tool-name {
+  font: 500 13px var(--pg-mono);
+  color: var(--pg-blue);
+}
+.mcp-tool-kind {
+  font: 400 11px var(--pg-mono);
+  color: var(--pg-muted);
+  margin-left: 8px;
+}
+.mcp-tool p {
+  font: 400 13px/1.6 var(--pg-font-body);
+  color: var(--pg-secondary);
+  margin: 6px 0 0;
+}
+.mcp-tool .mcp-tool-args {
+  font: 400 12px/1.6 var(--pg-mono);
+  color: var(--pg-muted);
+  margin: 6px 0 0;
+}
+
+/* ---- troubleshooting ---- */
+.mcp-faq {
+  border-top: 1px solid var(--pg-border);
+}
+.mcp-faq details {
+  border-bottom: 1px solid var(--pg-border);
+}
+.mcp-faq summary {
+  padding: 12px 4px;
+  font: 500 14px/1.5 var(--pg-font-head);
+  color: var(--pg-text);
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  padding-right: 28px;
+}
+.mcp-faq summary::-webkit-details-marker { display: none; }
+.mcp-faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 6px;
+  top: 10px;
+  color: var(--pg-muted);
+  font: 400 16px var(--pg-mono);
+}
+.mcp-faq details[open] summary::after { content: "–"; }
+.mcp-faq summary:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 2px; }
+.mcp-faq .mcp-faq-body {
+  padding: 0 4px 14px;
+  font: 400 13px/1.7 var(--pg-font-body);
+  color: var(--pg-secondary);
+  max-width: 680px;
+}
+.mcp-sub code,
+.mcp-faq .mcp-faq-body code {
+  font: 400 12px var(--pg-mono);
+  color: var(--pg-blue);
+  background: var(--pg-raised);
+  border: 1px solid var(--pg-border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  overflow-wrap: anywhere;
+}
+
+/* ---- security list ---- */
+.mcp-security {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mcp-security li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 10px;
+  font: 400 13px/1.6 var(--pg-font-body);
+  color: var(--pg-secondary);
+}
+.mcp-security svg { margin-top: 2px; }
+
+/* ---- responsive ---- */
+@media (max-width: 720px) {
+  .mcp-page { padding: 0 16px 72px; }
+  .mcp-hero { padding: 40px 0 32px; }
+  .mcp-grid { grid-template-columns: 1fr; }
+  .mcp-tabs { overflow-x: auto; }
+  .mcp-lede, .mcp-sub { max-width: none; }
+}

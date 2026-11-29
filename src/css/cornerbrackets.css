@@ -1,0 +1,49 @@
+/* CornerBracketsLoader — four L shapes, grown from a dot on hover/focus. */
+
+.orbit-loader-cornerbrackets {
+  position: relative;
+}
+
+.tcb-corner {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: 0 solid var(--tcb-color, var(--tl-accent, #d97757));
+  opacity: 0;
+  transition: width 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              height 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 140ms ease;
+  pointer-events: none;
+}
+
+.tcb-tl { top: 0; left: 0; border-top-width: var(--tcb-thickness, 1.5px); border-left-width: var(--tcb-thickness, 1.5px); border-top-left-radius: 3px; }
+.tcb-tr { top: 0; right: 0; border-top-width: var(--tcb-thickness, 1.5px); border-right-width: var(--tcb-thickness, 1.5px); border-top-right-radius: 3px; }
+.tcb-bl { bottom: 0; left: 0; border-bottom-width: var(--tcb-thickness, 1.5px); border-left-width: var(--tcb-thickness, 1.5px); border-bottom-left-radius: 3px; }
+.tcb-br { bottom: 0; right: 0; border-bottom-width: var(--tcb-thickness, 1.5px); border-right-width: var(--tcb-thickness, 1.5px); border-bottom-right-radius: 3px; }
+
+/* the dot that the arm grows out of */
+.tcb-corner.has-dot::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--tcb-color, var(--tl-accent, #d97757));
+  transition: opacity 140ms ease;
+}
+
+.tcb-tl.has-dot::after { top: -1.5px; left: -1.5px; }
+.tcb-tr.has-dot::after { top: -1.5px; right: -1.5px; }
+.tcb-bl.has-dot::after { bottom: -1.5px; left: -1.5px; }
+.tcb-br.has-dot::after { bottom: -1.5px; right: -1.5px; }
+
+.orbit-loader-cornerbrackets:hover .tcb-corner,
+.orbit-loader-cornerbrackets:focus-within .tcb-corner {
+  width: var(--tcb-length, 14px);
+  height: var(--tcb-length, 14px);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tcb-corner { transition: opacity 140ms ease; }
+}

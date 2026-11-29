@@ -1,0 +1,35 @@
+{
+ "slug": "kbd",
+ "url": "https://ui.shadcn.com/docs/components/kbd",
+ "ok": true,
+ "title": "Kbd",
+ "description": "Used to display textual user input from keyboard.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Group #",
+  "Button #",
+  "Tooltip #",
+  "Input Group #",
+  "RTL #",
+  "API Reference #",
+  "Kbd #",
+  "KbdGroup #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Composition",
+  "Group",
+  "Button",
+  "Tooltip",
+  "Input",
+  "RTL",
+  "API",
+  "Kbd",
+  "KbdGroup"
+ ],
+ "examples": [],
+ "bytes": 710262
+}

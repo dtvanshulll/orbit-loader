@@ -1,0 +1,107 @@
+/*!
+ * PopoverLoader — an anchored panel that holds real content: press the trigger,
+ * the panel opens under it with an arrow, focus moves inside, Escape closes and
+ * returns focus. Unlike ToggletipLoader it is for a form or a small menu, so it
+ * takes the focus rather than sitting behind it.
+ * Sibling style module, container-based. Needs only popover.css.
+ *
+ *   var p = PopoverLoader.create(triggerEl, { content: "<p>…</p>" });
+ */
+(function (global) {
+  "use strict";
+
+  /**
+   * options:
+   *   content   (default "")    the panel's HTML
+   *   label     (default null)  accessible name for the panel
+   *   placement (default "bottom")  "bottom" | "top"
+   *   onOpen    (default null)
+   */
+  function create(el, options) {
+    options = options || {};
+    if (typeof el === "string") el = global.document.querySelector(el);
+    if (!el) throw new Error("PopoverLoader.create: trigger not found");
+
+    var doc = global.document;
+    var placement = options.placement === "top" ? "top" : "bottom";
+
+    el.classList.add("orbit-loader-popover", "tpv-" + placement);
+    el.setAttribute("role", "button");
+    el.setAttribute("tabindex", "0");
+    el.setAttribute("aria-expanded", "false");
+    el.setAttribute("aria-haspopup", "dialog");
+
+    var panel = doc.createElement("div");
+    panel.className = "tpv-panel";
+    panel.setAttribute("role", "dialog");
+    if (options.label) panel.setAttribute("aria-label", String(options.label));
+    panel.hidden = true;
+    panel.innerHTML = options.content || "";
+    el.appendChild(panel);
+
+    var open = false;
+
+    function show() {
+      if (open) return;
+      open = true;
+      panel.hidden = false;
+      el.setAttribute("aria-expanded", "true");
+      var focusable = panel.querySelector("input, button, a, select, textarea, [tabindex]");
+      if (focusable) focusable.focus();
+      if (typeof options.onOpen === "function") options.onOpen();
+    }
+
+    function hide() {
+      if (!open) return;
+      open = false;
+      panel.hidden = true;
+      el.setAttribute("aria-expanded", "false");
+    }
+
+    el.addEventListener("click", function (ev) {
+      if (panel.contains(ev.target)) return;
+      open ? hide() : show();
+    });
+
+    el.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar") {
+        ev.preventDefault();
+        open ? hide() : show();
+      } else if (ev.key === "Escape" && open) {
+        ev.preventDefault();
+        hide();
+        el.focus();
+      }
+    });
+
+    doc.addEventListener("pointerdown", function (ev) {
+      if (open && !el.contains(ev.target)) hide();
+    }, true);
+
+    return {
+      el: el,
+      panel: panel,
+      open: show,
+      close: hide,
+      toggle: function () { open ? hide() : show(); },
+      isOpen: function () { return open; },
+      isRunning: function () { return false; },
+      destroy: function () {
+        hide();
+        if (panel.parentNode) panel.parentNode.removeChild(panel);
+        el.classList.remove("orbit-loader-popover", "tpv-top", "tpv-bottom");
+        el.removeAttribute("role");
+        el.removeAttribute("tabindex");
+        el.removeAttribute("aria-expanded");
+        el.removeAttribute("aria-haspopup");
+      }
+    };
+  }
+
+  if (global.PopoverLoader) {
+    global.PopoverLoader.create = create;
+    global.PopoverLoader.wrap = create;
+  } else {
+    global.PopoverLoader = { create: create, wrap: create };
+  }
+})(typeof window !== "undefined" ? window : this);

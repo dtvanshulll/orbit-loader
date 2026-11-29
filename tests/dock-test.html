@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>DOCK TESTS: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/dock.css?v=20261210">
+<style>
+  body { font: 400 13px/1.5 system-ui, sans-serif; background: #141413; color: #faf9f5; margin: 0; padding: 24px; }
+  h1 { font-size: 15px; margin: 0 0 16px; }
+  #log { font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+  .ok { color: #788c5d; } .bad { color: #d97757; }
+  .host { width: 320px; margin-bottom: 14px; padding: 12px; background: #262420; border: 1px solid #33312c; border-radius: 8px; }
+  .row { display: block; padding: 8px 10px; margin-bottom: 6px; background: #1c1b19; border: 1px solid #33312c; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>DOCK TESTS</h1>
+<div id="host1" class="host"></div>
+<div id="host2" class="host"></div>
+<div id="log"></div>
+<script src="../src/styles/dock-loader.js?v=20261210"></script>
+<script>
+window.addEventListener("error", function (e) {
+  document.getElementById("log").textContent = "RUNTIME ERROR: " + e.message + " @" + e.lineno;
+  document.title = "DOCK TESTS: ERROR";
+});
+(function () {
+  var pass = 0, fail = 0, out = [];
+  function check(c, m) { if (c) pass++; else { fail++; out.push("FAIL " + m); } }
+  function finish() {
+    var t = fail ? "DOCK TESTS: " + fail + " FAILED" : "DOCK TESTS: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML =
+      "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + out.join("\n");
+  }
+  var D = window.DockLoader;
+  var h1 = document.getElementById("host1");
+  h1.innerHTML = "<span class='row' style='width:40px;height:40px'></span>" +
+                 "<span class='row' style='width:40px;height:40px'></span>" +
+                 "<span class='row' style='width:40px;height:40px'></span>";
+  var d1 = D.create(h1, { magnify: 1.8, range: 90, centerScale: 0.9 });
+  check(h1.classList.contains("orbit-loader-dock"), "the host class is set");
+  var items = h1.querySelectorAll(".tdock-item");
+  check(items.length === 3, "every child becomes an item (got " + items.length + ")");
+  check(/scale\(0\.9\)/.test(items[0].style.transform), "items rest at centerScale");
+
+  var mid = items[1].getBoundingClientRect();
+  h1.dispatchEvent(new PointerEvent("pointerenter", { bubbles: true, clientX: mid.left + mid.width / 2, clientY: mid.top + mid.height / 2 }));
+  h1.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, clientX: mid.left + mid.width / 2, clientY: mid.top + mid.height / 2 }));
+  var midScale = Number(items[1].style.transform.match(/scale\(([\d.]+)\)/)[1]);
+  check(midScale > 1.5, "the item under the pointer is magnified (got " + midScale + ")");
+  var farScale = Number(items[0].style.transform.match(/scale\(([\d.]+)\)/)[1]);
+  check(farScale <= midScale, "a neighbour is never bigger than the item under the pointer");
+
+  h1.dispatchEvent(new PointerEvent("pointerleave", { bubbles: true }));
+  check(/scale\(0\.9\)/.test(items[1].style.transform), "pointerleave() settles the row");
+
+  var h2 = document.getElementById("host2");
+  h2.innerHTML = "<span class='row' style='width:40px;height:40px'></span><span class='row' style='width:40px;height:40px'></span>";
+  var d2 = D.create(h2, { axis: "y", magnify: 1.6, range: 80 });
+  check(h2.querySelectorAll(".tdock-item").length === 2, "a vertical dock mounts its items");
+  check(D.wrap === D.create, "wrap() and create() are the same function");
+
+  d1.destroy();
+  d2.destroy();
+  check(h1.querySelectorAll(".tdock-item").length === 0, "destroy() clears the item classes");
+  check(h1.children[0].style.transform === "", "destroy() restores the inline transform");
+  finish();
+})();
+</script>
+</body>
+</html>

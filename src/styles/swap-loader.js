@@ -22,7 +22,19 @@
  *   durationMs  (default 300)    the arriving panel's slide-and-fade
  *   restMs      (default 2600)   the demo loop's pause on each panel
  *   distance    (default 5)      slide distance, % of the container
+ *   matchHeight (default true)   grow/shrink the container to the
+ *                                arriving panel's natural height as
+ *                                the swap plays — a log-in card
+ *                                flipping to a taller sign-up card
+ *                                resizes instead of clipping or
+ *                                leaving dead space. Set false to
+ *                                keep a fixed-size container.
  *   autoStart   (default true)   run the demo loop immediately
+ *   onSwap      (default null)   called as onSwap(index, previousIndex)
+ *                                after every swapTo — demo loop,
+ *                                triggers and direct calls included.
+ *                                This is how a wizard's step indicator
+ *                                follows the panels.
  *   triggers    (default null)   clickable in-panel links that swap on
  *                                click: [{ sel: '.signup-link', to: 1 }].
  *                                A click pauses the demo loop, swaps,
@@ -49,6 +61,7 @@
     var restMs = Math.max(0, options.restMs != null ? options.restMs : 2600);
     var distance = Math.max(0, options.distance != null ? options.distance : 5);
     var autoStart = options.autoStart !== false;
+    var onSwapCb = typeof options.onSwap === "function" ? options.onSwap : null;
 
     // Panels stack absolutely over the container; a static host would
     // let them escape. Undone on destroy.
@@ -87,6 +100,37 @@
     }
 
     var move = axis === "x" ? "translateX" : "translateY";
+    var matchHeight = options.matchHeight !== false;
+    var heightAnim = null;
+
+    /** The height a panel would have if it sized itself — panels are
+        pinned with inset:0, so auto height needs bottom released too. */
+    function naturalHeight(p) {
+      var h = p.style.height, b = p.style.bottom;
+      p.style.height = "auto";
+      p.style.bottom = "auto";
+      var n = p.offsetHeight;
+      p.style.height = h;
+      p.style.bottom = b;
+      return n;
+    }
+
+    /** Move the container to the arriving panel's height. Panels are
+        absolutely positioned, so without this the container keeps its
+        initial height forever and a taller arriving panel clips while
+        a shorter one leaves dead space. Skipped when the heights
+        already match — most swaps shouldn't pay a reflow. */
+    function growTo(target) {
+      var current = el.offsetHeight;
+      if (Math.abs(target - current) < 2) return;
+      if (heightAnim) { try { heightAnim.cancel(); } catch (e) {} }
+      if (reducedMotion || !el.animate) { el.style.height = target + "px"; return; }
+      el.style.height = current + "px";
+      heightAnim = el.animate(
+        [{ height: current + "px" }, { height: target + "px" }],
+        { duration: durationMs, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "forwards" });
+      heightAnim.onfinish = function () { el.style.height = target + "px"; };
+    }
 
     /**
      * One-shot swap to panel `i`. The leaving panel accelerates out
@@ -109,7 +153,12 @@
         panels[k].classList.remove("is-in");
         panels[k].classList.add("is-out");
       }
-      if (reducedMotion || !from.animate) { settle(i); return; }
+      if (reducedMotion || !from.animate) {
+        settle(i);
+        if (matchHeight) el.style.height = naturalHeight(to) + "px";
+        return;
+      }
+      if (matchHeight) growTo(naturalHeight(to));
       to.style.zIndex = 2;
       from.style.zIndex = 1;
       to.classList.remove("is-out");
@@ -133,6 +182,7 @@
         from.classList.add("is-out");
       };
       index = i;
+      if (onSwapCb) onSwapCb(i, fromIdx);
     }
 
     /** Demo loop: advance to the next panel after each rest. */
@@ -174,6 +224,7 @@
     }
     function destroy() {
       stop();
+      if (heightAnim) { try { heightAnim.cancel(); } catch (e) {} heightAnim = null; }
       // An in-flight trade holds fill:forwards on both panels — cancel
       // it or the leaving panel stays stuck at opacity 0 after the
       // classes are removed.
@@ -193,6 +244,10 @@
     }
 
     settle(0);
+    // With matchHeight the container belongs to the panels: size it to
+    // the first panel's natural height up front, or a taller-than-box
+    // panel would clip until the first swap.
+    if (matchHeight) el.style.height = naturalHeight(panels[0]) + "px";
     if (autoStart) start();
 
     return {
@@ -200,6 +255,11 @@
       panels: panels,
       index: function () { return index; },
       swapTo: swapTo,
+      // Live-writable: the playground (and consumers) can attach a swap
+      // listener after create() — a setter keeps the internal callback
+      // in sync with the property.
+      get onSwap() { return onSwapCb; },
+      set onSwap(fn) { onSwapCb = typeof fn === "function" ? fn : null; },
       next: step,
       start: start,
       stop: stop,

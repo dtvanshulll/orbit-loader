@@ -1,0 +1,66 @@
+/* CoachmarkLoader — a dimmed overlay with a measured hole in it. */
+
+.orbit-loader-coachmark {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(10, 10, 9, 0.72);
+  animation: tcm-fade 180ms ease both;
+}
+
+.orbit-loader-coachmark[hidden] { display: none; }
+
+@keyframes tcm-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.tcm-bubble {
+  position: fixed;
+  width: 220px;
+  padding: 11px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--tl-border, #33312c);
+  background: #1c1b19;
+  color: var(--tl-text, #faf9f5);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+
+.tcm-title {
+  margin: 0 0 4px;
+  font: 600 11.5px/1.4 var(--tl-font-head, "Poppins", Arial, sans-serif);
+}
+
+.tcm-text {
+  margin: 0;
+  font: 400 10.5px/1.55 var(--tl-font-body, "Lora", Georgia, serif);
+  color: #b0aea5;
+}
+
+.tcm-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tcm-count {
+  flex: 1 1 auto;
+  font: 500 9.5px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
+  color: #6f6d65;
+}
+
+.tcm-btn {
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--tl-border, #33312c);
+  background: var(--tl-raised, #262420);
+  color: var(--tl-text, #faf9f5);
+  font: 500 10px/1.3 var(--tl-font-head, "Poppins", Arial, sans-serif);
+  cursor: pointer;
+}
+
+.tcm-btn:disabled { opacity: 0.4; cursor: default; }
+.tcm-btn.is-primary { background: var(--tl-accent, #d97757); border-color: transparent; color: #141413; }
+.tcm-btn:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader-coachmark { animation: none; }
+}

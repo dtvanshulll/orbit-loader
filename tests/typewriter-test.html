@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!--
+  TraceLoop — TypewriterLoader test harness.
+  Covers: guards (container, empty text), build (aria-label + hidden
+  line + caret + char spans), progressive reveal timing, finish(),
+  clear(), demo loop, destroy (restores original text), reduced motion
+  (whole line at once, no blink), clamps.
+  Open in a browser; verdict lands in the page body and document.title.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>TYPEWRITER TESTS: RUNNING</title>
+<link rel="stylesheet" href="../dist/traceloop.css">
+<style>
+  body { font: 13px/1.5 monospace; background: #141413; color: #faf9f5; padding: 20px; }
+  .pass { color: #788c5d; } .fail { color: #d97757; }
+  .tw-host { display: inline-block; background: #262420; border: 1px solid #33312c;
+    margin: 10px; padding: 14px 16px; color: #788c5d; border-radius: 8px; min-width: 200px; }
+</style>
+</head>
+<body>
+<div id="results">running…</div>
+<div class="tw-host" id="tw1">Deploying to production…</div>
+<div class="tw-host" id="tw2" style="position: static"></div>
+<div class="tw-host" id="tw3"></div>
+
+<script src="../src/styles/typewriter-loader.js"></script>
+<script>
+"use strict";
+var results = [];
+function check(n, ok, d) { results.push({ n: n, ok: !!ok, d: d || "" }); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function shownCount(id) {
+  var host = document.getElementById(id);
+  var chars = host.querySelectorAll(".ttw-char");
+  var n = 0;
+  for (var i = 0; i < chars.length; i++) if (chars[i].classList.contains("is-on")) n++;
+  return n;
+}
+
+async function run() {
+  var realMM = window.matchMedia;
+
+  /* — guards — */
+  var threw = false;
+  try { TypewriterLoader.create("#nope", { text: "x" }); }
+  catch (e) { threw = /container not found/.test(e.message); }
+  check("guard: missing container throws clearly", threw);
+  threw = false;
+  try { TypewriterLoader.create("#tw3", { text: "   " }); }
+  catch (e) { threw = /text/.test(e.message); }
+  check("guard: empty text throws clearly", threw);
+
+  /* — build — */
+  var tw = TypewriterLoader.create("#tw1", { typeMs: 20, autoStart: false, restMs: 200 });
+  var host = document.getElementById("tw1");
+  check("build: aria-label carries the full line", host.getAttribute("aria-label") === "Deploying to production…");
+  check("build: animated line is aria-hidden", host.querySelector(".ttw-line").getAttribute("aria-hidden") === "true");
+  var ALL = host.querySelectorAll(".ttw-char").length;
+  check("build: one span per character", ALL === "Deploying to production…".length, "got " + ALL);
+  check("build: caret present and aria-hidden",
+    !!host.querySelector(".ttw-caret") && host.querySelector(".ttw-caret").getAttribute("aria-hidden") === "true");
+  check("build: nothing revealed yet", shownCount("tw1") === 0);
+
+  /* — progressive reveal — */
+  tw.type();
+  check("type: isRunning while writing", tw.isRunning());
+  await wait(120);
+  var mid = shownCount("tw1");
+  check("type: reveals progressively (0 < shown < all)", mid > 0 && mid < ALL);
+  check("type: caret typing class while writing", host.querySelector(".ttw-caret").classList.contains("is-typing"));
+  await wait(600);
+  check("type: finishes the whole line", shownCount("tw1") === ALL);
+  check("type: settled (isRunning clears)", !tw.isRunning());
+  check("type: caret stops blinking at rest", !host.querySelector(".ttw-caret").classList.contains("is-typing"));
+
+  /* — finish + clear — */
+  tw.clear();
+  check("clear: empties the line", shownCount("tw1") === 0);
+  tw.type();
+  await wait(40);
+  tw.finish();
+  check("finish: reveals everything at once", shownCount("tw1") === ALL);
+  check("finish: not running", !tw.isRunning());
+
+  /* — caret:false variant — */
+  var tw2 = TypewriterLoader.create("#tw2", { text: "hi", caret: false, typeMs: 20, autoStart: false });
+  check("caret:false: no caret element", !document.querySelector("#tw2 .ttw-caret"));
+  tw2.finish();
+  check("caret:false: still types the text", shownCount("tw2") === 2);
+  tw2.destroy();
+  check("destroy: restores the original text", document.getElementById("tw2").textContent === "hi");
+
+  /* — demo loop — */
+  var loop = TypewriterLoader.create("#tw3", { text: "abc", typeMs: 20, restMs: 120 });
+  check("loop: starts running", loop.isRunning());
+  await wait(300);
+  var seenCount = shownCount("tw3");
+  check("loop: writes and keeps cycling", loop.isRunning());
+  loop.stop();
+  check("loop: stop clears running", !loop.isRunning());
+
+  /* — reduced motion — */
+  window.matchMedia = function (q) {
+    return { matches: /prefers-reduced-motion/.test(q), addEventListener: function () {}, removeEventListener: function () {} };
+  };
+  var host9 = document.createElement("div");
+  host9.className = "tw-host";
+  host9.id = "tw9";
+  document.body.appendChild(host9);
+  var tw9 = TypewriterLoader.create(host9, { text: "instant line", typeMs: 20 });
+  check("reduced: no-anim class marks the host", host9.classList.contains("twt-no-anim") || host9.classList.contains("ttw-no-anim"));
+  check("reduced: whole line written immediately", shownCount("tw9") === document.querySelectorAll("#tw9 .ttw-char").length && shownCount("tw9") === 12);
+  check("reduced: never reports running", !tw9.isRunning());
+  tw9.start();
+  check("reduced: start is a no-op", !tw9.isRunning());
+  tw9.destroy();
+  window.matchMedia = realMM;
+
+  /* — clamps — */
+  var ok = true;
+  try { TypewriterLoader.create(document.createElement("div"), { text: "x", typeMs: -50 }).destroy(); }
+  catch (e) { ok = false; }
+  check("clamp: negative typeMs floored, no throw", ok);
+
+  tw.destroy();
+
+  /* — render — */
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  var out = document.getElementById("results");
+  out.innerHTML = results.map(function (r) {
+    return '<div class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS" : "FAIL") +
+      " — " + r.n + (r.d ? " <span class='fail'>" + r.d + "</span>" : "") + "</div>";
+  }).join("");
+  var verdict = pass + "/" + results.length;
+  document.title = pass === results.length ? "TYPEWRITER TESTS: " + verdict + " PASS" : "TYPEWRITER TESTS: " + verdict + " FAIL";
+}
+run().catch(function (e) {
+  document.getElementById("results").innerHTML =
+    '<div class="fail">HARNESS ERROR — ' + e.message + "</div>";
+  document.title = "TYPEWRITER TESTS: ERROR";
+});
+</script>
+</body>
+</html>

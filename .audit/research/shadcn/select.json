@@ -1,0 +1,33 @@
+{
+ "slug": "select",
+ "url": "https://ui.shadcn.com/docs/components/select",
+ "ok": true,
+ "title": "Select",
+ "description": "Displays a list of options for the user to pick from\u2014triggered by a button.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Align Item With Trigger #",
+  "Groups #",
+  "Scrollable #",
+  "Disabled #",
+  "Invalid #",
+  "RTL #",
+  "API Reference #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Composition",
+  "Align",
+  "Groups",
+  "Scrollable",
+  "Disabled",
+  "Invalid",
+  "RTL",
+  "API"
+ ],
+ "examples": [],
+ "bytes": 915204
+}

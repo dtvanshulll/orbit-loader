@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>NAV KIT: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/tabbar.css">
+<link rel="stylesheet" href="../src/css/menubar.css">
+<link rel="stylesheet" href="../src/css/actionlist.css">
+<link rel="stylesheet" href="../src/css/actionbar.css">
+<link rel="stylesheet" href="../src/css/scrolltop.css">
+<link rel="stylesheet" href="../src/css/coachmark.css">
+<link rel="stylesheet" href="../src/css/breadcrumb.css">
+<link rel="stylesheet" href="../src/css/sortheader.css">
+<link rel="stylesheet" href="../src/css/sortable.css">
+<link rel="stylesheet" href="../src/css/swipe.css">
+<link rel="stylesheet" href="../src/css/treeview.css">
+<link rel="stylesheet" href="../src/css/toaststack.css">
+<style>
+  body { font: 400 13px/1.5 system-ui, sans-serif; background: #141413; color: #faf9f5; margin: 0; padding: 24px; }
+  h1 { font-size: 15px; margin: 0 0 16px; }
+  #log { font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+  .ok { color: #788c5d; } .bad { color: #d97757; }
+  .host { width: 300px; margin-bottom: 10px; padding: 10px; background: #262420; border: 1px solid #33312c; border-radius: 8px; }
+  #scroll-box { height: 80px; overflow: auto; }
+  #scroll-box div { height: 400px; }
+  .target { height: 26px; border: 1px dashed #45423a; border-radius: 5px; }
+</style>
+</head>
+<body>
+<h1>Nav kit — twelve navigation and selection components</h1>
+<div id="h-tab" class="host"></div>
+<div id="h-menu" class="host"></div>
+<div id="h-list" class="host"></div>
+<div id="h-bar" class="host"></div>
+<div id="scroll-box" class="host"><div></div></div>
+<div id="h-top"></div>
+<div id="h-cm" class="host"><span class="target" id="cm-target"></span></div>
+<div id="h-bc" class="host"></div>
+<div id="h-sort" class="host"></div>
+<div id="h-order" class="host"></div>
+<div id="h-swipe" class="host"><div style="padding:8px">Quarterly invoice</div></div>
+<div id="h-tree" class="host"></div>
+<div id="h-toast" class="host"></div>
+<div id="log"></div>
+<script src="../src/styles/tabbar-loader.js"></script>
+<script src="../src/styles/menubar-loader.js"></script>
+<script src="../src/styles/actionlist-loader.js"></script>
+<script src="../src/styles/actionbar-loader.js"></script>
+<script src="../src/styles/scrolltop-loader.js"></script>
+<script src="../src/styles/coachmark-loader.js"></script>
+<script src="../src/styles/breadcrumb-loader.js"></script>
+<script src="../src/styles/sortheader-loader.js"></script>
+<script src="../src/styles/sortable-loader.js"></script>
+<script src="../src/styles/swipe-loader.js"></script>
+<script src="../src/styles/treeview-loader.js"></script>
+<script src="../src/styles/toaststack-loader.js"></script>
+<script>
+window.addEventListener("error", function (e) {
+  document.getElementById("log").textContent = "RUNTIME ERROR: " + e.message + " @" + e.lineno;
+  document.title = "NAV KIT: ERROR";
+});
+(function () {
+  var pass = 0, fail = 0, out = [];
+  function check(c, m) { if (c) pass++; else { fail++; out.push("FAIL " + m); } }
+  function $(s) { return document.querySelector(s); }
+  function finish() {
+    var t = fail ? "NAV KIT: " + fail + " FAILED" : "NAV KIT: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML =
+      "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + out.join("\n");
+  }
+
+  /* ---- tab bar ---- */
+  var tab = TabBarLoader.create($("#h-tab"), {
+    value: 0,
+    items: [{ label: "Home", icon: "M3 10l9-7 9 7v10H3z" }, { label: "Search", icon: "" }, { label: "You", icon: "" }]
+  });
+  check(tab.buttons.length === 3, "three destinations");
+  check($("#h-tab").querySelectorAll('[aria-selected="true"]').length === 1, "exactly one selected");
+  check(parseFloat($("#h-tab").querySelector(".ttb-ink").style.width) > 0, "the ink bar has a measured width");
+  tab.select(2);
+  check(tab.value() === 2, "select() moves the value");
+  check(tab.label() === "You", "label() reports the destination");
+
+  /* ---- menubar ---- */
+  var menu = MenuBarLoader.create($("#h-menu"), {
+    menus: [{ label: "File", items: [{ label: "New", shortcut: "\u2318N" }] },
+            { label: "Edit", items: [{ label: "Undo" }] },
+            { label: "View", items: [{ label: "Zoom" }] }]
+  });
+  check(menu.isOpen() === false, "nothing is open at rest");
+  menu.open(1);
+  check(menu.isOpen() === true, "open() opens a menu");
+  check($("#h-menu").querySelectorAll(".tmb-pop:not([hidden])").length === 1, "exactly one popup is visible");
+  check(menu.buttons[1].getAttribute("aria-expanded") === "true", "the owner reports expanded");
+  menu.open(2);
+  check($("#h-menu").querySelectorAll(".tmb-pop:not([hidden])").length === 1, "opening another closes the first");
+  menu.close();
+  check(menu.isOpen() === false, "close() closes");
+
+  /* ---- action list ---- */
+  var list = ActionListLoader.create($("#h-list"), {
+    multiple: true, selected: [0],
+    items: [{ label: "a.txt", meta: "1 KB" }, { label: "b.txt", meta: "2 KB" }, { label: "c.txt", meta: "3 KB" }]
+  });
+  check(list.selected().join() === "0", "the starting selection holds");
+  list.toggle(1, true);
+  check(list.selected().join() === "0,1", "Cmd-click adds (got " + list.selected().join() + ")");
+  list.toggle(0, true);
+  check(list.selected().join() === "1", "clicking a selected row removes it");
+  check($("#h-list").querySelectorAll('[aria-selected="true"]').length === 1, "the marks follow the state");
+  list.clear();
+  check(list.selected().length === 0, "clear() empties the selection");
+
+  /* ---- action bar ---- */
+  var bar = ActionBarLoader.create($("#h-bar"), { items: [{ label: "Archive" }] });
+  check(bar.isVisible() === false, "it starts hidden");
+  check($("#h-bar").hidden === true, "and hidden from the layout");
+  bar.show(3);
+  check(bar.isVisible() === true && $("#h-bar").hidden === false, "show() reveals it");
+  check($("#h-bar").textContent.indexOf("3 selected") >= 0, "the count is written");
+  bar.hide();
+  check(bar.isVisible() === false, "hide() puts it away");
+
+  /* ---- scroll to top ---- */
+  var box = $("#scroll-box");
+  var top = ScrollTopLoader.create($("#h-top"), { target: box, after: 40 });
+  check(top.visible() === false, "it is absent before any scroll");
+  check($("#h-top").tabIndex === -1, "and out of the tab order while absent");
+  box.scrollTop = 200;
+  box.dispatchEvent(new Event("scroll"));
+
+  /* ---- coachmark ---- */
+  var cm = CoachmarkLoader.create($("#h-cm"), {
+    steps: [{ target: "#cm-target", title: "Step one", text: "Look here." }]
+  });
+  check(cm.isOpen() === false, "the tour starts closed");
+  cm.show(0);
+  check(cm.isOpen() === true, "show() opens it");
+  check($("#h-cm").style.clipPath.indexOf("polygon") === 0, "the hole is a measured clip-path");
+  cm.finish();
+  check(cm.isOpen() === false, "finish() closes it");
+  check($("#h-cm").style.clipPath === "", "and clears the hole");
+
+  /* ---- breadcrumb ---- */
+  var bc = BreadcrumbLoader.create($("#h-bc"), { items: ["Home", "Boards", "Q3"], durationMs: 80 });
+  check($("#h-bc").querySelectorAll(".tbc-item").length === 3, "three steps");
+  check($("#h-bc").querySelectorAll('[aria-current="page"]').length === 1, "one current page");
+  check($("#h-bc").querySelector('[aria-current="page"]').textContent === "Q3", "the last step is current");
+
+  /* ---- sort header ---- */
+  var sh = SortHeaderLoader.create($("#h-sort"), { label: "Updated", direction: "none" });
+  check(sh.direction() === "none", "it starts unsorted");
+  check($("#h-sort").getAttribute("aria-sort") === "none", "aria-sort says so");
+  $("#h-sort").click();
+  check(sh.direction() === "asc", "the first press sorts ascending");
+  $("#h-sort").click();
+  check($("#h-sort").getAttribute("aria-sort") === "descending", "the second press is descending");
+  $("#h-sort").click();
+  check(sh.direction() === "none", "the third press clears it");
+
+  /* ---- sortable ---- */
+  var so = SortableLoader.create($("#h-order"), { items: ["One", "Two", "Three"] });
+  check(so.order().join() === "One,Two,Three", "the order starts as given");
+  so.move(0, 2);
+  check(so.order().join() === "Two,Three,One", "move() reorders (got " + so.order().join() + ")");
+  check(so.rows[2].getAttribute("aria-label").indexOf("position 3") > 0, "the row announces its position");
+
+  /* ---- swipe ---- */
+  var sw = SwipeLoader.create($("#h-swipe"), { actionLabel: "Archive" });
+  check(sw.isOpen() === false, "it starts closed");
+  sw.open();
+  check(sw.isOpen() === true, "open() reveals the action");
+  check($("#h-swipe").querySelector(".tsw-content").style.transform.indexOf("translateX") === 0,
+    "the content is translated");
+  sw.close();
+  check(sw.offset() === 0, "close() returns it");
+
+  /* ---- tree view ---- */
+  var tree = TreeViewLoader.create($("#h-tree"), {
+    nodes: [{ label: "src", children: [{ label: "styles" }] }, { label: "docs", children: [{ label: "a.md" }] }]
+  });
+  check(tree.items.length === 4, "every node is built (got " + tree.items.length + ")");
+  check($("#h-tree").querySelectorAll('[aria-expanded="true"]').length === 2, "parents start expanded");
+  tree.collapseAll();
+  check($("#h-tree").querySelectorAll('[aria-expanded="true"]').length === 0, "collapseAll() closes them");
+  check($("#h-tree").querySelectorAll('[role="group"][hidden]').length === 2, "and hides the groups");
+  tree.expandAll();
+  check($("#h-tree").querySelectorAll('[role="group"][hidden]').length === 0, "expandAll() shows them");
+
+  /* ---- toast stack ---- */
+  var stack = ToastStackLoader.create($("#h-toast"), { max: 2, durationMs: 400 });
+  var id1 = stack.push({ text: "Saved", tone: "success" });
+  stack.push({ text: "Uploaded" });
+  check(stack.count() === 2, "two toasts are up");
+  check(stack.isRunning() === true, "their timers are live");
+  stack.push({ text: "Third" });
+  check(stack.count() <= 2, "past max the oldest leaves (got " + stack.count() + ")");
+  stack.dismiss(id1);
+  check(stack.ids().indexOf(id1) < 0, "dismiss() removes it by id");
+
+  /* async: the scroll check runs on a rAF, toasts expire on timers */
+  setTimeout(function () {
+    check(top.visible() === true, "scrolling past the threshold reveals it");
+    check($("#h-top").tabIndex === 0, "and it joins the tab order");
+    check(stack.count() === 0, "timers clear the stack (got " + stack.count() + ")");
+    check(stack.isRunning() === false, "and nothing is left running");
+    finish();
+  }, 700);
+})();
+</script>
+</body>
+</html>

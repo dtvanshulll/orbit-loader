@@ -1,0 +1,80 @@
+/* banner: the announcement bar, its accent edge, and the dismiss X.
+   The accent comes from the tone, set inline by the loader. */
+.orbit-loader-banner .tb-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px 12px 16px;
+  color: #faf9f5;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease, transform 320ms cubic-bezier(0.2, 0, 0.2, 1);
+}
+.orbit-loader-banner .tb-bar.tb-top { top: 0; transform: translateY(-100%); }
+.orbit-loader-banner .tb-bar.tb-bottom { bottom: 0; transform: translateY(100%); }
+.orbit-loader-banner .tb-bar.tl-shown {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.orbit-loader-banner .tb-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+}
+.orbit-loader-banner .tb-body { flex: 1 1 auto; min-width: 0; }
+.orbit-loader-banner .tb-title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.orbit-loader-banner .tb-text {
+  font-size: 12px;
+  line-height: 1.45;
+  opacity: 0.85;
+}
+.orbit-loader-banner .tb-x {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  padding: 4px;
+  border: none;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+}
+.orbit-loader-banner .tb-x:hover { background: rgba(255, 255, 255, 0.22); }
+.orbit-loader-banner .tb-x:focus-visible {
+  outline: 2px solid #faf9f5;
+  outline-offset: 1px;
+}
+.orbit-loader-banner .tb-x svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #faf9f5;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* the accent edge, drawn over the banner's left border */
+.orbit-loader-banner .tb-edge-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 21;
+}
+.orbit-loader-banner .tb-edge-path {
+  fill: none;
+  stroke-linecap: round;
+}

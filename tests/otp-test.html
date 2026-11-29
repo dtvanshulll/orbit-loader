@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>OTP TESTS: RUNNING</title>
+<link rel="stylesheet" href="../dist/traceloop.css">
+<style>
+  body { font: 13px/1.5 monospace; background: #141413; color: #faf9f5; padding: 20px; }
+  .pass { color: #788c5d; } .fail { color: #d97757; }
+  .host { margin: 16px 0; color: #788c5d; }
+</style>
+</head>
+<body>
+<div id="results">running…</div>
+<div class="host" id="otp1"></div>
+<div class="host" id="otp2"></div>
+
+<script src="../src/styles/otp-loader.js"></script>
+<script>
+"use strict";
+var results = [];
+function check(n, ok, d) { results.push({ n: n, ok: !!ok, d: d || "" }); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function host(id) { return document.getElementById(id); }
+function inputs(el) { return el.querySelectorAll(".totp-input"); }
+function type(el, i, ch) {
+  var box = inputs(el)[i];
+  box.value = ch;
+  box.dispatchEvent(new Event("input", { bubbles: true }));
+}
+function boxes(el) { return el.querySelectorAll(".totp-box"); }
+
+async function run() {
+  var realMM = window.matchMedia;
+
+  /* — guards — */
+  var threw = false;
+  try { OtpLoader.create("#nope", {}); }
+  catch (e) { threw = /container not found/.test(e.message); }
+  check("guard: missing container throws clearly", threw);
+
+  /* — build — */
+  var otp = OtpLoader.create("#otp1", { length: 4, code: "4816", hint: "Sent to you", button: "Verify" });
+  var el = host("otp1");
+  check("build: host marked", el.classList.contains("orbit-loader-otp"));
+  check("build: one input per digit", inputs(el).length === 4);
+  check("build: boxes labelled by position",
+    inputs(el)[2].getAttribute("aria-label") === "Digit 3 of 4");
+  check("build: row is a group", el.querySelector(".totp-row").getAttribute("role") === "group");
+  check("build: verify button present", el.querySelector(".totp-btn").textContent === "Verify");
+  check("build: hint rendered into the live region", el.querySelector(".totp-note").textContent === "Sent to you");
+  check("build: starts idle", otp.state() === "idle");
+
+  /* — typing — */
+  type(el, 0, "9");
+  check("typing: a digit lands in its box", otp.value().startsWith("9"));
+  check("typing: typing a letter is rejected", (function () {
+    var b = inputs(el)[1];
+    b.value = "x";
+    b.dispatchEvent(new Event("input", { bubbles: true }));
+    return b.value === "";
+  })());
+  check("typing: filled box is marked", boxes(el)[0].classList.contains("is-filled"));
+
+  /* — backspace walks back — */
+  inputs(el)[1].dispatchEvent(new KeyboardEvent("keydown", { key: "Backspace", bubbles: true }));
+  check("backspace: clears the previous box when empty", inputs(el)[0].value === "", otp.value());
+
+  /* — paste fills every box — */
+  var paste = new Event("paste", { bubbles: true });
+  paste.clipboardData = { getData: function () { return "48-16"; } };
+  inputs(el)[0].dispatchEvent(paste);
+  check("paste: distributes the digits", otp.value() === "4816", otp.value());
+
+  /* — incomplete submit — */
+  otp.reset();
+  otp.setValue("48");
+  otp.verify();
+  await wait(60);
+  check("incomplete: reports the missing digits", otp.state() === "error" &&
+    /all 4 digits/i.test(el.querySelector(".totp-note").textContent),
+    el.querySelector(".totp-note").textContent);
+  check("incomplete: empty boxes flagged, filled ones not",
+    boxes(el)[0].classList.contains("is-error") === false &&
+    boxes(el)[3].classList.contains("is-error") === true);
+  check("incomplete: aria-invalid set", boxes(el)[3].getAttribute("aria-invalid") === "true");
+
+  /* — a wrong code: rings, then red + shake — */
+  otp.setValue("1111");
+  check("edit: the error clears as soon as the code is edited", otp.state() === "idle" &&
+    el.querySelectorAll(".totp-box.is-error").length === 0);
+  otp.verify();
+  check("verify: enters the checking state", otp.state() === "checking");
+  check("verify: inputs are disabled while checking", inputs(el)[0].disabled === true);
+  check("verify: a ring is drawn around the boxes",
+    el.querySelectorAll(".totp-box.is-checking").length === 4);
+  check("verify: reports running while checking", otp.isRunning());
+  await wait(1400);
+  check("wrong: lands in the error state", otp.state() === "error");
+  check("wrong: every box glows red", el.querySelectorAll(".totp-box.is-error").length === 4);
+  check("wrong: the message explains it", /not right/i.test(el.querySelector(".totp-note").textContent));
+  check("wrong: inputs are re-enabled", inputs(el)[0].disabled === false);
+
+  /* — backspace clears the red — */
+  var b0 = inputs(el)[3];
+  b0.value = "";
+  b0.dispatchEvent(new Event("input", { bubbles: true }));
+  check("error clears on editing", el.querySelectorAll(".totp-box.is-error").length === 0 &&
+    otp.state() === "idle");
+
+  /* — a correct code: ticks — */
+  otp.setValue("4816");
+  otp.verify();
+  await wait(1400);
+  check("correct: lands in the success state", otp.state() === "success");
+  check("correct: a tick is shown in every box",
+    el.querySelectorAll(".totp-box.is-success").length === 4);
+  check("correct: ticks are visible", getComputedStyle(el.querySelector(".totp-tick")).display !== "none");
+  check("correct: the message confirms", /verified/i.test(el.querySelector(".totp-note").textContent));
+
+  /* — reset — */
+  otp.reset();
+  check("reset: boxes cleared", otp.value() === "");
+  check("reset: state back to idle", otp.state() === "idle");
+  check("reset: no ticks or red left", el.querySelectorAll(".totp-box.is-success, .totp-box.is-error").length === 0);
+
+  /* — no expected code accepts any full entry — */
+  var free = OtpLoader.create("#otp2", { length: 3 });
+  var el2 = host("otp2");
+  free.setValue("999");
+  free.verify();
+  await wait(1300);
+  check("no code set: any complete entry passes", free.state() === "success", free.state());
+
+  /* — destroy — */
+  free.destroy();
+  check("destroy: markup removed", el2.querySelectorAll(".totp-input").length === 0);
+  check("destroy: host cleaned", !el2.classList.contains("orbit-loader-otp"));
+
+  /* — reduced motion — */
+  window.matchMedia = function (q) {
+    return { matches: /prefers-reduced-motion/.test(q), addEventListener: function () {}, removeEventListener: function () {} };
+  };
+  var rmHost = document.createElement("div");
+  rmHost.className = "host";
+  rmHost.id = "otp9";
+  document.body.appendChild(rmHost);
+  var rm = OtpLoader.create(rmHost, { length: 4, code: "1234" });
+  check("reduced: marked", rmHost.classList.contains("totp-no-anim"));
+  rm.setValue("1234");
+  rm.verify();
+  await wait(300);
+  check("reduced: still verifies", rm.state() === "success", rm.state());
+  check("reduced: rings are not animated", rmHost.querySelectorAll(".totp-box.is-checking").length === 0);
+  rm.destroy();
+  window.matchMedia = realMM;
+
+  otp.destroy();
+
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  document.getElementById("results").innerHTML = results.map(function (r) {
+    return '<div class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS" : "FAIL") +
+      " — " + r.n + (r.d ? " (" + r.d + ")" : "") + "</div>";
+  }).join("");
+  var verdict = pass + "/" + results.length;
+  document.title = pass === results.length ? "OTP TESTS: " + verdict + " PASS" : "OTP TESTS: " + verdict + " FAIL";
+}
+run().catch(function (e) {
+  document.getElementById("results").innerHTML = '<div class="fail">HARNESS ERROR — ' + e.message + "</div>";
+  document.title = "OTP TESTS: ERROR";
+});
+</script>
+</body>
+</html>

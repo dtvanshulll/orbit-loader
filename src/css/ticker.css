@@ -1,0 +1,23 @@
+/* TickerLoader — bars that stand on a shared baseline and stretch upward. */
+
+.orbit-loader-ticker {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 22px;
+}
+
+.ttk-bar {
+  display: block;
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleY(0.32);
+  transform-origin: bottom center;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ttk-bar { will-change: auto; }
+}

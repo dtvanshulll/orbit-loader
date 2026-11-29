@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>CONTEXTMENU TESTS: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/contextmenu.css?v=20261210">
+<style>
+  body { font: 400 13px/1.5 system-ui, sans-serif; background: #141413; color: #faf9f5; margin: 0; padding: 24px; }
+  h1 { font-size: 15px; margin: 0 0 16px; }
+  #log { font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+  .ok { color: #788c5d; } .bad { color: #d97757; }
+  .host { width: 320px; margin-bottom: 14px; padding: 12px; background: #262420; border: 1px solid #33312c; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>CONTEXTMENU TESTS</h1>
+<div id="host1" class="host"></div>
+<div id="host2" class="host"></div>
+<div id="log"></div>
+<script src="../src/styles/contextmenu-loader.js?v=20261210"></script>
+<script>
+window.addEventListener("error", function (e) {
+  document.getElementById("log").textContent = "RUNTIME ERROR: " + e.message + " @" + e.lineno;
+  document.title = "CONTEXTMENU TESTS: ERROR";
+});
+(function () {
+  var pass = 0, fail = 0, out = [];
+  function check(c, m) { if (c) pass++; else { fail++; out.push("FAIL " + m); } }
+  function finish() {
+    var t = fail ? "CONTEXTMENU TESTS: " + fail + " FAILED" : "CONTEXTMENU TESTS: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML = "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + out.join("\n");
+  }
+
+  var C = window.ContextMenuLoader;
+  var h = document.getElementById("host1");
+  h.innerHTML = "<span class='target' style='display:block;height:100px'></span>";
+  var target = h.querySelector(".target");
+  var picked = null;
+  var cm = C.create(target, {
+    items: ["Copy", "Paste", { label: "Delete", danger: true }],
+    onSelect: function (it, i) { picked = it.label + "@" + i; }
+  });
+
+  var menu = h.querySelector(".tcm-menu");
+  check(menu !== null, "a menu element is injected");
+  check(menu.getAttribute("role") === "menu", "the menu has role=menu");
+  check(menu.hidden === true, "it starts hidden");
+  check(h.querySelectorAll('.tcm-item[role="menuitem"]').length === 3, "one menuitem per item");
+  check(h.querySelectorAll(".tcm-item.is-danger").length === 1, "danger items are marked");
+
+  target.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: 40, clientY: 30 }));
+  check(cm.isOpen() === true, "right-click opens it");
+  check(menu.hidden === false, "the menu is shown");
+  check(document.activeElement === h.querySelectorAll(".tcm-item")[0], "focus enters the first item");
+
+  var items = h.querySelectorAll(".tcm-item");
+  items[0].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+  check(document.activeElement === items[1], "ArrowDown walks the menu");
+  items[1].dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
+  check(document.activeElement === items[2], "End jumps to the last item");
+
+  document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  check(cm.isOpen() === false, "Escape closes it");
+  check(menu.hidden === true, "the menu is hidden again");
+
+  cm.openAtCenter();
+  check(cm.isOpen() === true, "openAtCenter() opens it for touch users");
+  h.querySelectorAll(".tcm-item")[2].click();
+  check(picked === "Delete@2", "clicking an item reports it (got " + picked + ")");
+  check(cm.isOpen() === false, "choosing closes the menu");
+
+  cm.openAtCenter();
+  document.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+  check(cm.isOpen() === false, "a click outside closes it");
+
+  /* the menu is clamped inside its own container */
+  cm.open(h.getBoundingClientRect().right + 400, h.getBoundingClientRect().bottom + 400);
+  var box = h.getBoundingClientRect(), mbox = menu.getBoundingClientRect();
+  check(mbox.right <= box.right + 1 && mbox.bottom <= box.bottom + 1,
+    "a menu opened past the edge is clamped inside the box");
+  cm.close();
+
+  check(C.wrap === C.create, "wrap() and create() are the same function");
+  cm.destroy();
+  check(h.querySelector(".tcm-menu") === null, "destroy() removes the menu");
+  check(!target.classList.contains("orbit-loader-contextmenu"), "destroy() removes the host class");
+  finish();
+})();
+</script>
+</body>
+</html>

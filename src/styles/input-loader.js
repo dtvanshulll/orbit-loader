@@ -130,20 +130,41 @@
     var onResize = function () { measure(); };
     global.addEventListener("resize", onResize);
 
+    /**
+     * Draw the underline to `fraction` (0–1).
+     *
+     * The line grows by sliding the dash OFFSET, not by animating the dash
+     * length: a zero-length dash with round caps still paints a dot, so the
+     * old "0 → drawn" animation left a visible speck at the field's left
+     * edge whenever a draw was retracted or cancelled mid-flight (four such
+     * specks showed up in the OTP code block, and every field that had been
+     * focused and blurred kept one). With a full-length dash and a moving
+     * offset, no frame ever contains a zero-length dash, so no dot can exist.
+     */
     function drawTo(fraction, ms, lineColor) {
       if (anim) anim.cancel();
       if (lineColor != null) line.style.stroke = lineColor;
+      measure();
+      var shown = Math.max(0, Math.min(1, fraction)) * total;
+      line.style.strokeDasharray = total + " " + total;
+      // offset = total − shown → the dash covers the first `shown` pixels.
+      var target = total - shown;
+
       if (reducedMotion) {
-        line.style.strokeDasharray = (total * fraction) + " " + (total - total * fraction);
-        line.style.strokeDashoffset = 0;
+        line.style.strokeDashoffset = String(target);
         line.style.opacity = fraction > 0 ? 1 : 0;
         return null;
       }
-      anim = line.animate([
-        { strokeDasharray: "0 " + total, opacity: 1 },
-        { strokeDasharray: (total * fraction) + " " + (total - total * fraction), opacity: 1 }
-      ], { duration: ms, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "forwards" });
+
+      var from = parseFloat(global.getComputedStyle(line).strokeDashoffset);
+      if (!isFinite(from)) from = total;
+      line.style.opacity = 1;
+      anim = line.animate(
+        [{ strokeDashoffset: from }, { strokeDashoffset: target }],
+        { duration: ms, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "forwards" }
+      );
       anim.onfinish = function () {
+        line.style.strokeDashoffset = String(target);
         if (fraction === 0) line.style.opacity = 0;
       };
       return anim;
@@ -161,15 +182,16 @@
     /** Blur: the underline retracts, the label settles back. */
     function blur() {
       state = "idle";
-      el.classList.remove("tl-focused", "tl-success", "tl-error");
+      el.classList.remove("tl-focused", "tl-success", "tl-error", "is-active");
       status.style.opacity = 0;
-      if (valueEl) valueEl.textContent = "";
+      if (valueEl) { valueEl.classList.remove("is-typing"); valueEl.textContent = ""; }
       drawTo(0, durationMs);
     }
 
     /** Success: hand the line to mint and draw the check. */
     function success() {
       state = "success";
+      if (valueEl) valueEl.classList.remove("is-typing");
       el.classList.add("tl-success");
       el.classList.add("is-active");
       drawTo(1, durationMs * 0.6, "#788c5d");
@@ -211,6 +233,7 @@
 
     function typeValue() {
       if (!valueEl) { success(); return; }
+      valueEl.classList.add("is-typing");
       var i = 0;
       typeTimer = global.setInterval(function () {
         i++;
@@ -265,6 +288,18 @@
       }, delayMs);
     } else if (autoStart) {
       start();
+    } else if (valueText) {
+      // The resting state of a filled field IS the value: a component card
+      // that waits for you must not show an empty box when its config has
+      // one. Painted statically (no typing, no underline draw), so the demo
+      // loop can still type it later from the same starting point.
+      valueEl.textContent = valueText;
+      if (label) {
+        el.classList.add("tl-focused");
+        label.style.top = "0";
+        label.style.fontSize = "11px";
+        if (color != null) label.style.color = color;
+      }
     }
 
     return {

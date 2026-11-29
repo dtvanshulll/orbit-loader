@@ -1,0 +1,27 @@
+{
+ "slug": "separator",
+ "url": "https://ui.shadcn.com/docs/components/separator",
+ "ok": true,
+ "title": "Separator",
+ "description": "Visually or semantically separates content.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Vertical #",
+  "Menu #",
+  "List #",
+  "RTL #",
+  "API Reference #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Vertical",
+  "Menu",
+  "List",
+  "RTL",
+  "API"
+ ],
+ "examples": [],
+ "bytes": 652176
+}

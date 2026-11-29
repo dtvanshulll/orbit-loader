@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>POINTER KIT: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/liquidhover.css">
+<link rel="stylesheet" href="../src/css/glowfollow.css">
+<link rel="stylesheet" href="../src/css/cursortrail.css">
+<link rel="stylesheet" href="../src/css/elasticstack.css">
+<link rel="stylesheet" href="../src/css/cellglide.css">
+<style>
+  body { font: 400 13px/1.5 system-ui, sans-serif; background: #141413; color: #faf9f5; margin: 0; padding: 24px; }
+  h1 { font-size: 15px; margin: 0 0 16px; }
+  #log { font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+  .ok { color: #788c5d; } .bad { color: #d97757; }
+  .host { width: 280px; height: 110px; margin-bottom: 12px; padding: 10px; background: #262420; border: 1px solid #33312c; border-radius: 8px; }
+  #btn { display: inline-flex; align-items: center; justify-content: center; padding: 9px 16px; border-radius: 8px; background: #d97757; color: #141413; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Pointer kit — liquid hover, glow follow, cursor trail, elastic panels, cell glide</h1>
+<div id="h-liquid" class="host"><button id="btn">Get started</button></div>
+<div id="h-glow" class="host">Card</div>
+<div id="h-trail" class="host"></div>
+<div id="h-stack" class="host"></div>
+<div id="h-cells" class="host"></div>
+<div id="log"></div>
+<script src="../src/styles/liquidhover-loader.js"></script>
+<script src="../src/styles/glowfollow-loader.js"></script>
+<script src="../src/styles/cursortrail-loader.js"></script>
+<script src="../src/styles/elasticstack-loader.js"></script>
+<script src="../src/styles/cellglide-loader.js"></script>
+<script>
+window.addEventListener("error", function (e) {
+  document.getElementById("log").textContent = "RUNTIME ERROR: " + e.message + " @" + e.lineno;
+  document.title = "POINTER KIT: ERROR";
+});
+(function () {
+  var pass = 0, fail = 0, out = [];
+  function check(c, m) { if (c) pass++; else { fail++; out.push("FAIL " + m); } }
+  function $(s) { return document.querySelector(s); }
+  function pointer(el, type, x, y) {
+    el.dispatchEvent(new PointerEvent(type, { clientX: x || 0, clientY: y || 0, bubbles: false }));
+  }
+  function finish() {
+    var t = fail ? "POINTER KIT: " + fail + " FAILED" : "POINTER KIT: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML =
+      "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + out.join("\n");
+  }
+
+  /* ---- liquid hover ---- */
+  var lq = LiquidHoverLoader.create($("#btn"), { strength: 0.5 });
+  check(!!lq.blob && lq.blob.classList.contains("tlq-blob"), "the ink blob is created inside the button");
+  check($("#btn").classList.contains("orbit-loader-liquidhover"), "the button gets the style");
+  var rect = $("#btn").getBoundingClientRect();
+  pointer($("#btn"), "pointerenter", rect.left + rect.width, rect.top + rect.height);
+  check(lq.isTracking() === true, "entering starts tracking");
+  check($("#btn").classList.contains("is-tracking"), "and is visible");
+  check(/translate\(/.test(lq.blob.style.transform), "the blob is translated toward the pointer");
+  check(lq.blob.style.transform !== "translate(0px,0px)", "the translation is not zero at the far corner");
+  pointer($("#btn"), "pointerleave", 0, 0);
+  check(lq.isTracking() === false, "leaving stops tracking");
+  // Chrome normalises `translate(0,0)` to `translate(0px, 0px)` — compare values
+  check(/^translate\(0(px)?,\s*0(px)?\)$/.test(lq.blob.style.transform),
+    "and the blob returns to the centre (got " + lq.blob.style.transform + ")");
+
+  /* ---- glow follow ---- */
+  var gf = GlowFollowLoader.create($("#h-glow"), { size: 150 });
+  var grect = $("#h-glow").getBoundingClientRect();
+  pointer($("#h-glow"), "pointerenter", grect.left + 40, grect.top + 30);
+  check(gf.lit() === true, "the glow lights on entry");
+  check($("#h-glow").style.getPropertyValue("--tgf-x") !== "", "it records the pointer's x");
+  check($("#h-glow").style.getPropertyValue("--tgf-size") === "150px", "the size reaches CSS");
+  pointer($("#h-glow"), "pointerleave", 0, 0);
+  check(gf.lit() === false, "and fades on leave");
+
+  /* ---- cursor trail ---- */
+  var ct = CursorTrailLoader.create($("#h-trail"), { count: 6, spread: 20 });
+  check(ct.nodes.length === 6, "six trail nodes (got " + ct.nodes.length + ")");
+  check($("#h-trail").querySelectorAll(".tct-node").length === 6, "they are in the DOM");
+  ct.start();
+  check($("#h-trail").classList.contains("is-trailing"), "start() reveals the trail");
+  var trect = $("#h-trail").getBoundingClientRect();
+  pointer($("#h-trail"), "pointermove", trect.left + 60, trect.top + 40);
+  ct.stop();
+  check($("#h-trail").classList.contains("is-trailing") === false, "stop() hides it");
+
+  /* ---- elastic stack ---- */
+  var es = ElasticStackLoader.create($("#h-stack"), {
+    grow: 2.2,
+    items: [{ title: "Design", text: "Tokens." }, { title: "Build", text: "No deps." }, { title: "Ship", text: "One import." }]
+  });
+  check(es.panels.length === 3, "three panels are built");
+  check(es.value() === 0, "the first is active");
+  check($("#h-stack").querySelectorAll(".is-active").length === 1, "exactly one panel is active");
+  check($("#h-stack").getAttribute("data-active") === "0", "the active index is reported");
+  es.set(2);
+  check(es.value() === 2, "set() moves the active panel");
+  check(es.panels[2].getAttribute("aria-expanded") === "true", "and says so to a screen reader");
+  check(es.panels[0].getAttribute("aria-expanded") === "false", "the others are collapsed");
+  es.panels[0].focus();
+  check(es.value() === 0, "focusing a panel activates it (keyboard path)");
+
+  /* ---- cell glide ---- */
+  var cg = CellGlideLoader.create($("#h-cells"), {
+    columns: 3,
+    cells: [{ title: "A" }, { title: "B" }, { title: "C" }, { title: "D" }, { title: "E" }, { title: "F" }]
+  });
+  check(cg.cells.length === 6, "six cells");
+  check($("#h-cells").style.getPropertyValue("--tcg-columns") === "3", "the column count reaches CSS");
+  var ink = $("#h-cells").querySelector(".tcg-ink");
+  check(!!ink, "one highlight element exists, not one per cell");
+  check(parseFloat(ink.style.width) > 0, "the highlight is measured from a cell");
+  var before = ink.style.transform;
+  cg.set(4);
+  check(cg.value() === 4, "set() moves the highlight");
+  check(ink.style.transform !== before, "the transform changed with the cell");
+  check(cg.cells[4].getAttribute("aria-pressed") === "true", "the cell is marked pressed");
+  cg.cells[4].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+  check(cg.value() === 5, "ArrowRight moves one cell");
+  cg.cells[5].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+  check(cg.value() === 5, "ArrowDown past the last cell stays put");
+
+  /* ---- teardown ---- */
+  ct.destroy();
+  check($("#h-trail").children.length === 0, "destroy() removes the trail nodes");
+  lq.destroy();
+  check($("#btn").querySelectorAll(".tlq-blob").length === 0, "destroy() removes the blob");
+
+  finish();
+})();
+</script>
+</body>
+</html>

@@ -49,6 +49,12 @@
   // Scenes copy as a short recipe: one create/wrap call per animated
   // part, selectors matching the mockup's own class names.
   function sceneSnippet(cfg) {
+    // A static block has no loader to import: it is finished markup, so the
+    // code panel says that instead of emitting an empty import statement.
+    if (!cfg.parts || !cfg.parts.length) {
+      return "/* " + cfg.name + " is static UI — no loader to import. " +
+        "It is plain markup: copy the structure from the preview. */";
+    }
     var globals = [];
     for (var i = 0; i < cfg.parts.length; i++) {
       var g = GLOBALS[cfg.parts[i].style];
@@ -65,13 +71,14 @@
       var argLines = [];
       for (var k in opts) {
         if (!Object.prototype.hasOwnProperty.call(opts, k)) continue;
+        if (SNIPPET_SKIP[k] || k === "to") continue;   // playground-internal
         if (k === "d" || k === "guideD" || k === "viewBox") {
           if (k === "d" && typeof opts.d === "string") argLines.push("  d: " + JSON.stringify(opts.d) + ",");
           if (k === "viewBox") argLines.push("  viewBox: " + JSON.stringify(opts.viewBox) + ",");
           continue;
         }
         var v = opts[k];
-        argLines.push("  " + k + ": " + (typeof v === "number" || typeof v === "boolean" ? v : JSON.stringify(v)) + ",");
+        argLines.push("  " + k + ": " + valueCode(v) + ",");
       }
       if (argLines.length) {
         var last = argLines[argLines.length - 1];
@@ -82,6 +89,23 @@
       if (p < cfg.parts.length - 1) lines.push("");
     }
     return lines.join("\n");
+  }
+
+  // Serialize one option value as code the user can actually paste:
+  // strings quoted, string arrays as quoted lists, object arrays
+  // (command palette items, stepper/timeline items with metadata) as
+  // real JSON lines — never JavaScript's implicit "[object Object]".
+  function valueCode(v) {
+    if (typeof v === "string") return JSON.stringify(v);
+    if (Array.isArray(v)) {
+      var allStrings = v.every(function (x) { return typeof x === "string"; });
+      if (allStrings) {
+        return "[" + v.map(function (x) { return JSON.stringify(x); }).join(", ") + "]";
+      }
+      return "[\n    " + v.map(function (x) { return JSON.stringify(x); }).join(",\n    ") + "\n  ]";
+    }
+    if (v && typeof v === "object") return JSON.stringify(v);
+    return String(v);
   }
 
   function buildSnippet(card) {
@@ -108,17 +132,18 @@
         if (k === "viewBox") argLines.push("  viewBox: " + JSON.stringify(v) + ",");
         continue;
       }
-      argLines.push("  " + k + ": " + (typeof v === "string" ? JSON.stringify(v) : v) + ",");
+      argLines.push("  " + k + ": " + valueCode(v) + ",");
     }
+    var targetSel = cfg.mount ? "'" + cfg.mount + "'" : "'#your-element'";
     if (argLines.length) {
       // trim trailing comma
       var last = argLines[argLines.length - 1];
       argLines[argLines.length - 1] = last.replace(/,\s*$/, "");
-      lines.push(g + ".wrap('#your-element', {");
+      lines.push(g + ".wrap(" + targetSel + ", {");
       for (var li = 0; li < argLines.length; li++) lines.push(argLines[li]);
       lines.push("});");
     } else {
-      lines.push(g + ".wrap('#your-element');");
+      lines.push(g + ".wrap(" + targetSel + ");");
     }
     return lines.join("\n");
   }

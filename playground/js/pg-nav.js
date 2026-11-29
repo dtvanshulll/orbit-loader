@@ -77,12 +77,23 @@
                   components: document.getElementById("pg-nav-components") };
 
     // "All styles" lives at the top of the map — the reset for any filter.
+    // Its badge is the number of cards a style filter can actually reach:
+    // pure style demos only, per the primary-category rule in pg-data.js
+    // (scene cards belong to their own category, never to a style).
     if (lists.animations) {
       var allItem = document.createElement("a");
       allItem.href = "#";
       allItem.className = "pg-nav-item is-on";
       allItem.setAttribute("data-style", "all");
-      allItem.textContent = "All styles";
+      allItem.appendChild(document.createTextNode("All styles"));
+      var allN = 0;
+      for (var ac = 0; ac < cards.length; ac++) {
+        if (!cards[ac].cfg.category) allN++;
+      }
+      var allBadge = document.createElement("span");
+      allBadge.className = "pg-nav-n";
+      allBadge.textContent = allN;
+      allItem.appendChild(allBadge);
       allItem.addEventListener("click", function (e) {
         e.preventDefault();
         filter.applyFilter("all");
@@ -100,12 +111,11 @@
       var list = lists[sec.label === "Components" ? "components" : "animations"];
       if (!list) return;
       // Group label carries its count — the sidebar reads as a map of
-      // the library at a glance.
-      // "Animations" carries two sections (looping + transitions), so the
-      // count accumulates per group label instead of being appended twice.
+      // the library at a glance. The tally sums the same per-style card
+      // counts the items show (pure style demos only), so the group
+      // number and its rows can never disagree.
       if (!list.__tlCount) list.__tlCount = { el: null, n: 0 };
       var tally = list.__tlCount;
-      tally.n += sec.styles.length;
       if (!tally.el) {
         var labelEl = list.previousElementSibling;
         if (labelEl) {
@@ -114,20 +124,27 @@
           labelEl.appendChild(tally.el);
         }
       }
-      if (tally.el) tally.el.textContent = tally.n;
       sec.styles.forEach(function (style) {
         var label = style.charAt(0).toUpperCase() + style.slice(1);
+        // Per-style demo count through the primary-category rule: only
+        // cards WITHOUT a category belong to a style. Before this, a
+        // Login scene powered by the input loader was counted — and
+        // shown — under Input.
+        var n = 0;
+        for (var ci = 0; ci < cards.length; ci++) {
+          if (!cards[ci].cfg.category && cards[ci].cfg.style === style) n++;
+        }
+        // A style whose demos all live in scene categories (Zoom and
+        // SpeedDial ship only as Gallery / Application Shell blocks)
+        // has nothing to filter here — a 0-badge row would promise an
+        // empty page.
+        if (n === 0) return;
+        tally.n += n;
         var a = document.createElement("a");
         a.href = "#";
         a.className = "pg-nav-item";
         a.setAttribute("data-style", style);
         a.appendChild(document.createTextNode(label));
-        // Per-style demo count, derived from the loaded cards — the same
-        // number the section header shows, as a quiet pill on the row.
-        var n = 0;
-        for (var ci = 0; ci < cards.length; ci++) {
-          if (cards[ci].cfg.style === style) n++;
-        }
         var badge = document.createElement("span");
         badge.className = "pg-nav-n";
         badge.textContent = n;
@@ -140,6 +157,7 @@
         });
         list.appendChild(a);
       });
+      if (tally.el) tally.el.textContent = tally.n;
     });
   // The components-library group: one item per scene category. Same
   // contract as the style items — filter AND jump — but the filter key
@@ -150,7 +168,13 @@
     if (labelEl) {
       var count = document.createElement("span");
       count.className = "pg-nav-count";
-      count.textContent = SCENE_SECTIONS.length;
+      // The group badge counts the cards actually in the library's
+      // component scenes — not the number of category names.
+      var sceneCards = 0;
+      for (var sc = 0; sc < cards.length; sc++) {
+        if (cards[sc].cfg.category) sceneCards++;
+      }
+      count.textContent = sceneCards;
       labelEl.appendChild(count);
     }
     SCENE_SECTIONS.forEach(function (label) {
@@ -205,9 +229,17 @@
 
   // Scrollspy: the sidebar marks whichever section owns the top of the
   // viewport, so the reader always knows where they are in the library.
+  // Two layers agree at all times:
+  //   is-current — the coarse group heading (Animations / Components …)
+  //   is-here    — the individual nav item whose cards sit at the reading
+  //                line right now. Scrolling is navigation here: the rail
+  //                must follow the viewport, or the sidebar lies about
+  //                where the reader is. The active FILTER stays is-on —
+  //                a different state, styled separately.
   function wireSectionSpy(sections, cards) {
     var groups = document.querySelectorAll(".pg-nav-group");
     if (!groups.length) return;
+    var SPY_LINE = 180;
     // Sections map onto sidebar groups by name: everything that isn't the
     // Components section lives under the Animations heading.
     function groupFor(sec) {
@@ -218,10 +250,22 @@
       return null;
     }
     var raf = 0;
+    var lastKey = null;
+    function itemFor(key) {
+      // The key arrives as "style:x" or "cat:y"; nav items store bare
+      // style names or "cat:y". Only an item in a VISIBLE rail counts —
+      // other destinations' rails hold the same DOM but are hidden.
+      var bare = key.indexOf("style:") === 0 ? key.slice(6) : key;
+      var items = document.querySelectorAll('.pg-nav-item[data-style="' + bare + '"]');
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].offsetParent) return items[i];
+      }
+      return null;
+    }
     function paint() {
       raf = 0;
       var best = null;
-      // The section that most recently crossed the 120px line — i.e. the one
+      // The section that most recently crossed the spy line — i.e. the one
       // with the LARGEST top that is still above it. (Picking the smallest
       // top would report the very first section no matter how far you've
       // scrolled, because every earlier top is a bigger negative.)
@@ -234,14 +278,55 @@
         if (!el.offsetHeight) continue;
         var top = el.getBoundingClientRect().top;
         if (!firstVisible) firstVisible = sections[i];
-        if (top <= 120 && top > bestTop) { best = sections[i]; bestTop = top; }
+        if (top <= SPY_LINE && top > bestTop) { best = sections[i]; bestTop = top; }
       }
       // Nothing has crossed the line yet (page top): the first section is it.
       if (!best) best = firstVisible;
-      if (!best) return;
-      var cur = groupFor(best);
-      for (var j = 0; j < groups.length; j++) {
-        groups[j].classList.toggle("is-current", groups[j] === cur);
+      if (best) {
+        var cur = groupFor(best);
+        for (var j = 0; j < groups.length; j++) {
+          groups[j].classList.toggle("is-current", groups[j] === cur);
+        }
+      }
+      // Per-item spy, resolved section first: the section owning the
+      // reading line decides which part of the library the reader is in,
+      // then its first card names the nav item. Jumping to a section puts
+      // its head just under the sticky header (scroll-margin), so the
+      // line must sit below that head or the previous section keeps
+      // winning.
+      var SEC_LINE = 240;
+      var curSec = null, curSecTop = -Infinity;
+      for (var s2 = 0; s2 < sections.length; s2++) {
+        var sel = sections[s2].el;
+        if (!sel.offsetHeight) continue;
+        var stop = sel.getBoundingClientRect().top;
+        if (stop <= SEC_LINE && stop > curSecTop) { curSec = sections[s2]; curSecTop = stop; }
+      }
+      if (!curSec) curSec = firstVisible;
+      var lineCard = null;
+      for (var c = 0; c < cards.length; c++) {
+        var card = cards[c];
+        if (!card.el.style || card.el.style.display === "none") continue;
+        if (!card.el.offsetHeight) continue;
+        if (curSec && curSec.el && !curSec.el.contains(card.el)) continue;
+        lineCard = card;
+        // The first card still below the reading line — anything earlier
+        // in the section has scrolled past.
+        if (card.el.getBoundingClientRect().bottom > SEC_LINE) break;
+      }
+      if (!lineCard) {
+        for (var c2 = 0; c2 < cards.length; c2++) {
+          if (cards[c2].el.style.display !== "none" && cards[c2].el.offsetHeight) { lineCard = cards[c2]; break; }
+        }
+      }
+      var key = lineCard ? PG.primaryKeyOf(lineCard.cfg) : null;
+      if (key === lastKey) return;
+      lastKey = key;
+      var items = document.querySelectorAll(".pg-nav-item");
+      for (var n = 0; n < items.length; n++) {
+        var mine = key && items[n].getAttribute("data-style") ===
+          (key.indexOf("style:") === 0 ? key.slice(6) : key);
+        items[n].classList.toggle("is-here", !!mine && items[n] === itemFor(key));
       }
     }
     function onScroll() {
@@ -249,6 +334,10 @@
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    // A destination switch or filter change rewrites which cards are
+    // visible — the spy must re-read the page immediately, not wait for
+    // the next scroll tick.
+    document.addEventListener("pg-dest-change", onScroll);
     window.__pgSpyPaint = paint;
     paint();
 

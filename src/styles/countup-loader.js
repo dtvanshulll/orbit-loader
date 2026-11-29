@@ -155,6 +155,15 @@
       running = false;
     }
 
+    /** Snap to the final value — for consumers that render the settled
+        number and animate the count only on demand (a click, a scroll
+        into view). Without it, an unstarted counter reads as a zeroed
+        stat, which reads as broken data rather than pending motion. */
+    function finish() {
+      stop();
+      print(to);
+    }
+
     function destroy() {
       stop();
       print(to);
@@ -166,6 +175,7 @@
       el: el,
       start: start,
       stop: stop,
+      finish: finish,
       destroy: destroy,
       isRunning: function () { return running; },
       value: function () { return to; }

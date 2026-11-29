@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>COMPARE TESTS: RUNNING</title>
+<link rel="stylesheet" href="../dist/traceloop.css">
+<style>
+  body { font: 13px/1.5 monospace; background: #141413; color: #faf9f5; padding: 20px; }
+  .pass { color: #788c5d; } .fail { color: #d97757; }
+  .cmp-host { width: 260px; height: 140px; margin: 10px; border-radius: 8px;
+    background: #262420; color: #faf9f5; }
+  .cmp-host > div { display: flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+<div id="results">running…</div>
+<div class="cmp-host" id="cmp1"><div>before</div><div>after</div></div>
+<div class="cmp-host" id="cmp2" style="position: static"><div>a</div><div>b</div></div>
+<div class="cmp-host" id="cmp3"></div>
+
+<script src="../src/styles/compare-loader.js"></script>
+<script>
+"use strict";
+var results = [];
+function check(n, ok, d) { results.push({ n: n, ok: !!ok, d: d || "" }); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function hostOf(id) { return document.getElementById(id); }
+function clipOf(id, n) { return hostOf(id).children[n].style.clipPath; }
+function pctOf(id) { return parseFloat(hostOf(id).getAttribute("aria-valuenow")); }
+
+async function run() {
+  var realMM = window.matchMedia;
+
+  /* — guards — */
+  var threw = false;
+  try { CompareLoader.create("#nope", {}); }
+  catch (e) { threw = /container not found/.test(e.message); }
+  check("guard: missing container throws clearly", threw);
+  threw = false;
+  try { CompareLoader.create("#cmp3", {}); }
+  catch (e) { threw = /needs two children/.test(e.message); }
+  check("guard: missing layers throws clearly", threw);
+
+  /* — build — */
+  var cmp = CompareLoader.create("#cmp1", { start: 40, durationMs: 200 });
+  var h = hostOf("cmp1");
+  check("build: frame is a slider", h.getAttribute("role") === "slider");
+  check("build: aria bounds", h.getAttribute("aria-valuemin") === "0" && h.getAttribute("aria-valuemax") === "100");
+  check("build: layers marked", h.children[0].classList.contains("tcmp-before") && h.children[1].classList.contains("tcmp-after"));
+  check("build: handle appended and aria-hidden",
+    !!h.querySelector(".tcmp-handle") && h.querySelector(".tcmp-handle").getAttribute("aria-hidden") === "true");
+  check("build: handle has line + knob + two chevrons",
+    h.querySelectorAll(".tcmp-line").length === 1 && h.querySelectorAll(".tcmp-knob").length === 1 &&
+    h.querySelectorAll(".tcmp-chev").length === 2);
+
+  /* — entrance sweep — */
+  check("entrance: isRunning during the sweep", cmp.isRunning());
+  await wait(320);
+  check("entrance: settles (isRunning clears)", !cmp.isRunning());
+  check("entrance: lands on the start value", Math.abs(pctOf("cmp1") - 40) < 1.5, "aria=" + pctOf("cmp1"));
+  check("entrance: after layer clipped", /inset/.test(clipOf("cmp1", 1)));
+  check("entrance: handle positioned", Math.abs(parseFloat(h.querySelector(".tcmp-handle").style.left) - 40) < 1.5);
+
+  /* — set() — */
+  cmp.set(75);
+  check("set: aria follows", Math.abs(pctOf("cmp1") - 75) < 1);
+  check("set: after clip inset follows", clipOf("cmp1", 1).indexOf("75") >= 0);
+  cmp.set(-10);
+  check("set: clamps below 0", pctOf("cmp1") === 0);
+  cmp.set(250);
+  check("set: clamps above 100", pctOf("cmp1") === 100);
+  check("api: value() reports state", cmp.value() === 100);
+
+  /* — drag — */
+  var r = h.getBoundingClientRect();
+  function xAt(frac) { return r.left + r.width * frac; }
+  h.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, clientX: xAt(0.25) }));
+  check("drag: pointerdown moves the divider", Math.abs(pctOf("cmp1") - 25) < 3);
+  window.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, clientX: xAt(0.6) }));
+  check("drag: pointermove follows", Math.abs(pctOf("cmp1") - 60) < 3);
+  window.dispatchEvent(new PointerEvent("pointerup", { bubbles: true }));
+  var held = pctOf("cmp1");
+  window.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, clientX: xAt(0.9) }));
+  check("drag: release stops dragging", pctOf("cmp1") === held);
+
+  /* — keyboard — */
+  h.focus();
+  h.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+  check("keys: ArrowRight nudges +2", Math.abs(pctOf("cmp1") - (held + 2)) < 1);
+  h.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+  check("keys: ArrowLeft nudges -2", Math.abs(pctOf("cmp1") - held) < 1);
+  h.dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true }));
+  check("keys: Home jumps to 0", pctOf("cmp1") === 0);
+  h.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
+  check("keys: End jumps to 100", pctOf("cmp1") === 100);
+  h.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", shiftKey: true, bubbles: true }));
+  check("keys: Shift+arrow nudges 10", Math.abs(pctOf("cmp1") - 90) < 1);
+
+  /* — static host + destroy — */
+  var h2 = hostOf("cmp2");
+  var cmp2 = CompareLoader.create(h2, { start: 30, autoStart: false });
+  check("fixup: static host forced relative", getComputedStyle(h2).position === "relative");
+  check("autoStart:false places the divider without a sweep", Math.abs(pctOf("cmp2") - 30) < 1 && !cmp2.isRunning());
+  cmp2.destroy();
+  check("destroy: handle removed", !h2.querySelector(".tcmp-handle"));
+  check("destroy: clips cleared", h2.children[0].style.clipPath === "" && h2.children[1].style.clipPath === "");
+  check("destroy: slider semantics removed", !h2.getAttribute("role") && !h2.getAttribute("aria-valuenow"));
+  check("destroy: clears the style class", !h2.classList.contains("orbit-loader-compare"));
+
+  /* — reduced motion — */
+  window.matchMedia = function (q) {
+    return { matches: /prefers-reduced-motion/.test(q), addEventListener: function () {}, removeEventListener: function () {} };
+  };
+  var host9 = document.createElement("div");
+  host9.className = "cmp-host";
+  host9.id = "cmp9";
+  host9.innerHTML = "<div>a</div><div>b</div>";
+  document.body.appendChild(host9);
+  var cmp9 = CompareLoader.create(host9, { start: 65, durationMs: 200 });
+  check("reduced: no-anim class marks the host", host9.classList.contains("tcmp-no-anim"));
+  check("reduced: lands immediately at start", Math.abs(pctOf("cmp9") - 65) < 1 && !cmp9.isRunning());
+  cmp9.destroy();
+  window.matchMedia = realMM;
+
+  cmp.destroy();
+
+  /* — render — */
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  var out = document.getElementById("results");
+  out.innerHTML = results.map(function (r) {
+    return '<div class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS" : "FAIL") +
+      " — " + r.n + (r.d ? " <span class='fail'>" + r.d + "</span>" : "") + "</div>";
+  }).join("");
+  var verdict = pass + "/" + results.length;
+  document.title = pass === results.length ? "COMPARE TESTS: " + verdict + " PASS" : "COMPARE TESTS: " + verdict + " FAIL";
+}
+run().catch(function (e) {
+  document.getElementById("results").innerHTML =
+    '<div class="fail">HARNESS ERROR — ' + e.message + "</div>";
+  document.title = "COMPARE TESTS: ERROR";
+});
+</script>
+</body>
+</html>

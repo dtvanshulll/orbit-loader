@@ -1,0 +1,149 @@
+/* command: the palette trigger, backdrop, panel, input and rows.
+   Colors ride currentColor so the `color` option (or the consumer's
+   own color) themes the accent pieces. */
+.orbit-loader-command-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  opacity: 0.85;
+  cursor: pointer;
+}
+.orbit-loader-command-trigger:hover,
+.orbit-loader-command-trigger.tl-open { opacity: 1; }
+.orbit-loader-command-kbd {
+  font-size: 10px;
+  line-height: 1;
+  padding: 3px 5px;
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  border-radius: 4px;
+  opacity: 0.7;
+}
+
+.orbit-loader-command-backdrop {
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+  z-index: 40;
+}
+.orbit-loader-command-backdrop.tl-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.orbit-loader-command-panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -46%);
+  width: min(320px, calc(100% - 24px));
+  background: var(--tl-cmd-bg, #1c1b19);
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease, transform 240ms cubic-bezier(0.2, 0, 0.2, 1);
+  z-index: 41;
+  overflow: hidden;
+}
+.orbit-loader-command-panel.tl-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+}
+
+.orbit-loader-command-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: none;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+.orbit-loader-command-input::placeholder { opacity: 0.5; }
+
+.orbit-loader-command-list {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 6px;
+}
+.orbit-loader-command-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.orbit-loader-command-row:hover { background: rgba(128, 128, 128, 0.12); }
+.orbit-loader-command-row.is-active { background: rgba(128, 128, 128, 0.16); }
+.orbit-loader-command-row.is-empty {
+  cursor: default;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.orbit-loader-command-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.orbit-loader-command-hint {
+  flex: 0 0 auto;
+  font-size: 10px;
+  opacity: 0.6;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 4px;
+  padding: 2px 5px;
+}
+/* the highlight's accent bar: snaps in from the row's left edge */
+.orbit-loader-command-bar {
+  position: absolute;
+  left: 4px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 180ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.orbit-loader-command-row.is-active .orbit-loader-command-bar {
+  transform: scaleY(1);
+}
+
+/* the border trace, drawn over the panel's edge on open */
+.orbit-loader-command-trace {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.orbit-loader-command-frame {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  opacity: 0;
+}

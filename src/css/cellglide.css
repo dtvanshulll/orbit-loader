@@ -1,0 +1,45 @@
+/* CellGlideLoader — one absolutely-positioned pane behind a real grid. */
+
+.orbit-loader-cellglide {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--tcg-columns, 3), 1fr);
+  gap: 5px;
+  padding: 5px;
+}
+
+.tcg-ink {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: 7px;
+  background: rgba(217, 119, 87, 0.16);
+  border: 1px solid rgba(217, 119, 87, 0.34);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform var(--tcg-duration, 260ms) cubic-bezier(0.22, 1, 0.36, 1),
+              width var(--tcg-duration, 260ms) cubic-bezier(0.22, 1, 0.36, 1),
+              height var(--tcg-duration, 260ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tcg-cell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  color: var(--tl-text, #faf9f5);
+  font: 500 10px/1.3 var(--tl-font-head, "Poppins", Arial, sans-serif);
+  text-align: center;
+  cursor: pointer;
+}
+
+.tcg-cell:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: -2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tcg-ink { transition: none; }
+}

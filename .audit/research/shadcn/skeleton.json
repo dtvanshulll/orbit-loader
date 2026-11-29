@@ -1,0 +1,29 @@
+{
+ "slug": "skeleton",
+ "url": "https://ui.shadcn.com/docs/components/skeleton",
+ "ok": true,
+ "title": "Skeleton",
+ "description": "Use to show a placeholder while content is loading.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Avatar #",
+  "Card #",
+  "Text #",
+  "Form #",
+  "Table #",
+  "RTL #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Avatar",
+  "Card",
+  "Text",
+  "Form",
+  "Table",
+  "RTL"
+ ],
+ "examples": [],
+ "bytes": 661480
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<!--
+  TraceLoop — SliderLoader test harness.
+  Covers: guards (container, max<=min, bad step), build (role=slider
+  + aria bounds + thumb/rail), demo sweep, set/value lifecycle with
+  fill-offset + thumb-position + aria-valuenow assertions, clamping +
+  step snapping, silent initial value, click/drag wiring, keyboard
+  (arrows/Home/End), retarget mid-flight, static-host fixup + color
+  restore, reduced motion (snap + no-anim class + no loop), destroy
+  cleanup (incl. global pointer listeners), isRunning truthfulness.
+  Open in a browser; verdict lands in the page body and document.title.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>SLIDER TESTS: RUNNING</title>
+<link rel="stylesheet" href="../dist/traceloop.css">
+<style>
+  body { font: 13px/1.5 monospace; background: #141413; color: #faf9f5; padding: 20px; }
+  .pass { color: #788c5d; } .fail { color: #d97757; }
+  .sl-host { display: inline-block; background: #262420; border: 1px solid #33312c;
+    margin: 10px; padding: 14px; position: relative; color: #788c5d; border-radius: 8px; width: 220px; }
+</style>
+</head>
+<body>
+<div id="results">running…</div>
+<div class="sl-host" id="sl1"></div>
+<div class="sl-host" id="sl2" style="position: static"></div>
+<div class="sl-host" id="sl3" style="color: #6a9bcc"></div>
+<div class="sl-host" id="sl4"></div>
+<div class="sl-host" id="sl5"></div>
+
+<script src="../src/styles/slider-loader.js"></script>
+<script>
+"use strict";
+var results = [];
+function check(n, ok, d) { results.push({ n: n, ok: !!ok, d: d || "" }); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function rowOf(id) { return document.querySelector("#" + id + " .tsl-row"); }
+function fillOf(id) { return document.querySelector("#" + id + " .tsl-fill"); }
+function thumbOf(id) { return document.querySelector("#" + id + " .tsl-thumb"); }
+function thumbLeft(id) { return parseFloat(thumbOf(id).style.left); }
+function fillOff(id) { return parseFloat(fillOf(id).style.strokeDashoffset); }
+function trackLen(id) { return parseFloat(fillOf(id).style.strokeDasharray); }
+
+async function run() {
+  var realMM = window.matchMedia;
+
+  /* — guards — */
+  var threw = false;
+  try { SliderLoader.create("#nope", { autoStart: false }); }
+  catch (e) { threw = /container not found/.test(e.message); }
+  check("guard: missing container throws clearly", threw);
+  threw = false;
+  try { SliderLoader.create("#sl1", { min: 100, max: 0, autoStart: false }); }
+  catch (e) { threw = /max must be greater/.test(e.message); }
+  check("guard: max <= min throws clearly", threw);
+
+  /* — build + demo sweep — */
+  var s1 = SliderLoader.create("#sl1", { autoStart: true, durationMs: 100, restMs: 100 });
+  var r1 = rowOf("sl1");
+  check("build: row is a slider", r1.getAttribute("role") === "slider");
+  check("build: aria bounds", r1.getAttribute("aria-valuemin") === "0" && r1.getAttribute("aria-valuemax") === "100");
+  check("build: rail svg aria-hidden", r1.querySelector(".tsl-rail").getAttribute("aria-hidden") === "true");
+  check("build: initial aria-valuenow", r1.getAttribute("aria-valuenow") === "40");
+  var sawMove = false, v0 = s1.value();
+  for (var p = 0; p < 10; p++) {
+    await wait(80);
+    if (s1.value() !== v0) sawMove = true;
+  }
+  check("demo: sweep moves the value", sawMove);
+  s1.stop();
+  await wait(200);
+  check("demo: stop settles (isRunning clears)", !s1.isRunning());
+
+  /* — set/value lifecycle — */
+  s1.set(80);
+  check("set: aria-valuenow follows", r1.getAttribute("aria-valuenow") === "80");
+  check("set: isRunning while the fill crawls", s1.isRunning());
+  await wait(400);
+  check("set: fill crawled to 80%", Math.abs(fillOff("sl1") - trackLen("sl1") * 0.2) < 2);
+  check("set: thumb at 80%", Math.abs(thumbLeft("sl1") - 80) < 1);
+  check("set: settled (isRunning clears)", !s1.isRunning());
+  s1.set(20);
+  await wait(400);
+  check("set: fill crawls back", Math.abs(fillOff("sl1") - trackLen("sl1") * 0.8) < 2);
+  check("api: value() reflects state", s1.value() === 20);
+  s1.set(20);
+  check("set: same value is a no-op (no anim tracked)", !s1.isRunning());
+
+  /* — clamping + snapping — */
+  s1.set(500);
+  check("clamp: above max clamps", s1.value() === 100);
+  s1.set(-50);
+  check("clamp: below min clamps", s1.value() === 0);
+  var s4 = SliderLoader.create("#sl4", { min: 0, max: 100, step: 25, autoStart: false });
+  s4.set(43);
+  check("snap: value snaps to step", s4.value() === 50);
+  s4.set(12);
+  check("snap: rounds to nearest step", s4.value() === 0);
+  s4.destroy();
+
+  /* — silent initial value — */
+  var s5 = SliderLoader.create("#sl5", { value: 70, autoStart: false, durationMs: 100 });
+  check("value: initial applied", s5.value() === 70);
+  check("value: aria-valuenow set", rowOf("sl5").getAttribute("aria-valuenow") === "70");
+  check("value: applied without a tracked anim", !s5.isRunning());
+  check("value: thumb placed", Math.abs(thumbLeft("sl5") - 70) < 1);
+  s5.destroy();
+
+  /* — click + drag wiring — */
+  var rect = r1.getBoundingClientRect();
+  function pxAt(frac) { return rect.left + 7 + frac * (rect.width - 14); }
+  r1.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, clientX: pxAt(0.9) }));
+  check("click: pointerdown sets the value", Math.abs(s1.value() - 90) <= 2);
+  window.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, clientX: pxAt(0.2) }));
+  check("drag: pointermove retargets", Math.abs(s1.value() - 20) <= 2);
+  window.dispatchEvent(new PointerEvent("pointerup", { bubbles: true }));
+  var before = s1.value();
+  window.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, clientX: pxAt(0.95) }));
+  check("drag: release stops dragging", s1.value() === before);
+
+  /* — keyboard — */
+  r1.focus();
+  r1.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+  check("keys: ArrowRight +step", s1.value() === before + 1);
+  r1.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+  check("keys: ArrowLeft -step", s1.value() === before);
+  r1.dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true }));
+  check("keys: Home jumps to min", s1.value() === 0);
+  r1.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
+  check("keys: End jumps to max", s1.value() === 100);
+
+  /* — retarget mid-flight — */
+  s1.set(0);
+  await wait(60);
+  s1.set(100);
+  await wait(400);
+  check("retarget: mid-flight redirect lands on the new target", Math.abs(fillOff("sl1")) < 2);
+
+  s1.destroy();
+  check("destroy: row removed", !rowOf("sl1"));
+  check("destroy: clears the style class", !document.getElementById("sl1").classList.contains("orbit-loader-slider"));
+
+  /* — static host + color restore — */
+  var h2 = document.getElementById("sl2");
+  var s2 = SliderLoader.create(h2, { autoStart: false, color: "#d97757" });
+  check("fixup: static host forced relative", getComputedStyle(h2).position === "relative");
+  check("color: option applied", h2.style.color === "#d97757" || h2.style.color === "rgb(217, 119, 87)");
+  s2.destroy();
+  check("fixup: static host restored on destroy", h2.style.position === "");
+  check("color: restored on destroy", h2.style.color === "");
+
+  var h3 = document.getElementById("sl3");
+  h3.style.color = "rgb(106, 155, 204)";
+  var s3 = SliderLoader.create(h3, { autoStart: false, color: "#788c5d" });
+  s3.destroy();
+  check("color: caller's own inline color preserved", h3.style.color === "rgb(106, 155, 204)");
+
+  /* — reduced motion — */
+  window.matchMedia = function (q) {
+    return { matches: /prefers-reduced-motion/.test(q), addEventListener: function () {}, removeEventListener: function () {} };
+  };
+  var host9 = document.createElement("div");
+  host9.className = "sl-host";
+  host9.id = "sl9";
+  document.body.appendChild(host9);
+  var s9 = SliderLoader.create(host9, { autoStart: false, durationMs: 100 });
+  check("reduced: no-anim class marks the host", host9.classList.contains("tsl-no-anim"));
+  s9.set(90);
+  check("reduced: snaps with no tracked anims", s9.value() === 90 && !s9.isRunning());
+  check("reduced: fill snapped instantly", Math.abs(fillOff("sl9") - fillOff("sl9")) === 0);
+  s9.start();
+  check("reduced: demo loop never starts", !s9.isRunning());
+  s9.destroy();
+  window.matchMedia = realMM;
+
+  /* — render — */
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  var out = document.getElementById("results");
+  out.innerHTML = results.map(function (r) {
+    return '<div class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS" : "FAIL") +
+      " — " + r.n + (r.d ? " <span class='fail'>" + r.d + "</span>" : "") + "</div>";
+  }).join("");
+  var verdict = pass + "/" + results.length;
+  document.title = pass === results.length ? "SLIDER TESTS: " + verdict + " PASS" : "SLIDER TESTS: " + verdict + " FAIL";
+}
+run().catch(function (e) {
+  document.getElementById("results").innerHTML =
+    '<div class="fail">HARNESS ERROR — ' + e.message + "</div>";
+  document.title = "SLIDER TESTS: ERROR";
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+/* CharFlipLoader — glyphs on a shared baseline, each with its own perspective. */
+
+.orbit-loader-charflip {
+  display: inline-flex;
+  align-items: baseline;
+  perspective: 500px;
+  font: inherit;
+  color: inherit;
+}
+
+.tcf-char {
+  display: inline-block;
+  transform-origin: center 60%;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tcf-char { will-change: auto; }
+}

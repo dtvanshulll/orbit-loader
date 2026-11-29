@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>MAGNETIC TESTS: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/magnetic.css?v=20261210">
+<style>
+  body { font: 400 13px/1.5 system-ui, sans-serif; background: #141413; color: #faf9f5; margin: 0; padding: 24px; }
+  h1 { font-size: 15px; margin: 0 0 16px; }
+  #log { font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+  .ok { color: #788c5d; } .bad { color: #d97757; }
+  .host { width: 320px; margin-bottom: 14px; padding: 12px; background: #262420; border: 1px solid #33312c; border-radius: 8px; }
+  .row { display: block; padding: 8px 10px; margin-bottom: 6px; background: #1c1b19; border: 1px solid #33312c; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>MAGNETIC TESTS</h1>
+<div id="host1" class="host"></div>
+<div id="host2" class="host"></div>
+<div id="log"></div>
+<script src="../src/styles/magnetic-loader.js?v=20261210"></script>
+<script>
+window.addEventListener("error", function (e) {
+  document.getElementById("log").textContent = "RUNTIME ERROR: " + e.message + " @" + e.lineno;
+  document.title = "MAGNETIC TESTS: ERROR";
+});
+(function () {
+  var pass = 0, fail = 0, out = [];
+  function check(c, m) { if (c) pass++; else { fail++; out.push("FAIL " + m); } }
+  function finish() {
+    var t = fail ? "MAGNETIC TESTS: " + fail + " FAILED" : "MAGNETIC TESTS: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML =
+      "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + out.join("\n");
+  }
+  var M = window.MagneticLoader;
+  var h1 = document.getElementById("host1");
+  h1.innerHTML = "<button class='row' id='btn'>Get started</button>";
+  var btn = h1.querySelector("#btn");
+  var m1 = M.create(btn, { strength: 0.4, max: 12, spring: 80 });
+  check(btn.classList.contains("orbit-loader-magnetic"), "the host class is set");
+
+  m1.pull(400, -400);
+  var t = btn.style.transform;
+  check(/translate3d/.test(t), "pull() writes a translate3d transform (got " + t + ")");
+  check(m1.isPulled() === true, "isPulled() reports the state");
+
+  var nums = t.match(/-?[\d.]+/g).map(Number);
+  check(Math.abs(nums[0]) <= 12.001 && Math.abs(nums[1]) <= 12.001,
+    "the pull is capped at max=12 (got " + nums[0] + "," + nums[1] + ")");
+
+  var h2 = document.getElementById("host2");
+  h2.innerHTML = "<span class='row' id='chip'>chip</span>";
+  var chip = h2.querySelector("#chip");
+  var m2 = M.create(chip, { axis: "x", max: 9, spring: 60 });
+  m2.pull(5, 30);
+  var n2 = chip.style.transform.match(/-?[\d.]+/g).map(Number);
+  check(n2[1] === 0, "axis:'x' keeps the vertical offset at 0 (got " + n2[1] + ")");
+
+  m1.release();
+  check(m1.isPulled() === false, "release() clears the state");
+  check(m1.isRunning() === true, "the spring back reports as running");
+
+  setTimeout(function () {
+    check(m1.isRunning() === false, "the spring finishes");
+    check(btn.style.transform === "", "release() hands the transform back to CSS");
+    check(M.wrap === M.create, "wrap() and create() are the same function");
+    m1.destroy();
+    m2.destroy();
+    check(!btn.classList.contains("orbit-loader-magnetic"), "destroy() removes the host class");
+    finish();
+  }, 300);
+})();
+</script>
+</body>
+</html>

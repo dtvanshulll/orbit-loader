@@ -49,6 +49,12 @@ means alive/success. Never invent a fourth hue.
 2. One accent per component. Two accents means one is decoration.
 3. No gradients, no glows on containers, no radial washes. Glow belongs
    to the loaders themselves.
+   Playground exception: the page chrome may carry ONE fixed atmosphere
+   layer (`body::before` in `playground/css/base.css`) — two ambient
+   radial pools far below text contrast plus a faint drafting grid —
+   and the hero instrument gets a single soft light behind it. These
+   exist to give near-black depth, never to decorate a component;
+   cards, controls and stages stay flat.
 4. Off-white (`--tl-text`) is the primary button color on dark. Accent
    buttons are for the single most important action on a screen.
 

@@ -1,0 +1,79 @@
+/* SplitLoader — two panes and a divider, sized from one custom property so
+   dragging never re-reads layout for the panes themselves. */
+
+.orbit-loader-split {
+  --tsplit-size: 40%;
+  --tsplit-rest: 60%;
+  --tsplit-gap: 8px;
+  display: grid;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.orbit-loader-split.tsplit-h {
+  grid-template-columns: var(--tsplit-size) var(--tsplit-gap) var(--tsplit-rest);
+  grid-template-rows: 1fr;
+}
+
+.orbit-loader-split.tsplit-v {
+  grid-template-rows: var(--tsplit-size) var(--tsplit-gap) var(--tsplit-rest);
+  grid-template-columns: 1fr;
+}
+
+.tsplit-pane {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tsplit-divider {
+  position: relative;
+  border-radius: 3px;
+  background: var(--tl-border, #33312c);
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.tsplit-v .tsplit-divider { cursor: row-resize; }
+
+/* The grip: three dots in the middle, so the divider reads as draggable. */
+.tsplit-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--tl-muted, #8f8d84) 0 2px,
+    transparent 2px 5px
+  );
+  opacity: 0.7;
+}
+
+.tsplit-v .tsplit-divider::after {
+  width: 18px;
+  height: 2px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--tl-muted, #8f8d84) 0 2px,
+    transparent 2px 5px
+  );
+}
+
+.orbit-loader-split.is-dragging .tsplit-divider,
+.orbit-loader-split.is-dragging { user-select: none; }
+
+.tsplit-divider:hover,
+.tsplit-divider:focus-visible {
+  background: var(--tl-raised-hi, #33312c);
+  outline: none;
+}
+
+.tsplit-divider:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--tl-accent, #d97757);
+}

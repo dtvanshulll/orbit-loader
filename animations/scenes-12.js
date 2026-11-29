@@ -52,7 +52,8 @@
     name: "Task Queue",
     category: "List",
     style: "shuffle",
-    note: "A priority queue that keeps reshuffling itself — rows glide to their new spots, FLIP-style",
+    motion: "showcase",
+    note: "A priority queue that reshuffles when you click it — rows glide to their new spots, FLIP-style",
     box: {
       width: 320, height: 208,
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:7px;height:100%;box-sizing:border-box'>" +
@@ -75,9 +76,10 @@
     name: "Race Standings",
     category: "List",
     style: "shuffle",
-    note: "Between rounds the standings reshuffle — every row glides one slot, the leader drops back",
+    motion: "showcase",
+    note: "Click the standings between rounds — every row glides one slot, the leader drops back",
     box: {
-      width: 320, height: 190,
+      width: 320, height: 200,
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:7px;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Standings</span>" +
             "<span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>after lap 42</span></div>" +
@@ -98,6 +100,7 @@
     name: "Search Suggestions",
     category: "Search",
     style: "input",
+    motion: "micro",
     note: "The field types its query while the suggestion list waits below, top match highlighted",
     box: {
       width: 320, height: 190,
@@ -118,8 +121,9 @@
   {
     name: "Rating Stars",
     category: "Rating",
-    style: "orbit",
-    note: "Five sourced star outlines fill one after another — the rating drawing itself in",
+    style: "static",
+    motion: "static",
+    note: "A rating row of filled and empty stars with the numeric score beside it.",
     box: {
       width: 320, height: 110,
       html: "<div style='padding:14px 18px;display:flex;flex-direction:column;gap:9px;height:100%;box-sizing:border-box;justify-content:center'>" +
@@ -129,18 +133,13 @@
             "</div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "orbit", el: ".tl-star-1", options: { d: STAR, viewBox: "0 0 24 24", durationMs: 700, restMs: 2400, strokeWidth: 1.8, color: "#d97757", guideOpacity: 0.25 } },
-      { style: "orbit", el: ".tl-star-2", options: { d: STAR, viewBox: "0 0 24 24", durationMs: 700, restMs: 2400, strokeWidth: 1.8, color: "#d97757", guideOpacity: 0.25, delayMs: 350 } },
-      { style: "orbit", el: ".tl-star-3", options: { d: STAR, viewBox: "0 0 24 24", durationMs: 700, restMs: 2400, strokeWidth: 1.8, color: "#d97757", guideOpacity: 0.25, delayMs: 700 } },
-      { style: "orbit", el: ".tl-star-4", options: { d: STAR, viewBox: "0 0 24 24", durationMs: 700, restMs: 2400, strokeWidth: 1.8, color: "#d97757", guideOpacity: 0.25, delayMs: 1050 } },
-      { style: "orbit", el: ".tl-star-5", options: { d: STAR, viewBox: "0 0 24 24", durationMs: 700, restMs: 2400, strokeWidth: 1.8, color: "#d97757", guideOpacity: 0.25, delayMs: 1400 } }
-    ]
+    parts: []
   },
   {
     name: "Download Manager",
     category: "Download",
     style: "progress",
+    motion: "functional",
     note: "Three files, three states: one done with a check, one filling, one still waiting",
     box: {
       width: 320, height: 180,
@@ -163,9 +162,11 @@
   },
   {
     name: "Notification Bell",
-    category: "Notification",
+    category: "Banners & Toasts",
     style: "shake",
+    motion: "micro",
     note: "Something arrived: the bell gives a polite damped judder while the badge breathes",
+    tags: ['notification','bell','badge','alert','ping'],
     box: {
       width: 320, height: 100,
       html: "<div style='display:flex;align-items:center;gap:13px;height:100%;padding:0 18px;box-sizing:border-box'>" +
@@ -189,6 +190,7 @@
     name: "Checkout Stepper",
     category: "Checkout",
     style: "swap",
+    motion: "state",
     note: "Cart, payment, confirmation — three panels cycling through the checkout, dots tracking the step",
     box: {
       width: 320, height: 236,
@@ -228,6 +230,7 @@
     name: "Follow Button",
     category: "Social",
     style: "button",
+    motion: "micro",
     note: "The follow button fills, then the check draws itself inside — followed, quietly",
     box: {
       width: 320, height: 110,

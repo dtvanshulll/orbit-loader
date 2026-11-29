@@ -1,0 +1,81 @@
+/* avatar: a disc with a monogram, an optional presence ring drawn as a
+   stroke, and a group stack that overlaps at rest and fans out on hover.
+   The ring lives in an SVG so it can draw with the same dash language as
+   every other TraceLoop path. */
+.orbit-loader-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.orbit-loader-avatar .tav-disc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--pg-raised, #262420);
+  color: currentColor;
+  border: 2px solid var(--pg-bg, #141413);
+  box-sizing: border-box;
+  font: 600 1em/1 var(--pg-font-head, Poppins, Arial, sans-serif);
+  letter-spacing: 0.01em;
+  transition: margin-left 240ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.orbit-loader-avatar.tav-group .tav-disc + .tav-disc { position: relative; }
+
+/* Fan out on hover/focus: pull each disc back to a slight gap so the
+   faces are readable, without leaving the stack's footprint. */
+.orbit-loader-avatar.tav-spread .tav-disc { margin-left: 3px !important; }
+.orbit-loader-avatar.tav-spread .tav-disc:first-child { margin-left: 0 !important; }
+
+.orbit-loader-avatar .tav-spill {
+  background: var(--pg-card, #1c1b19);
+  color: var(--pg-secondary, #b0aea5);
+  font-weight: 500;
+}
+
+/* ---- presence ring ---- */
+.orbit-loader-avatar .tav-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  overflow: visible;
+}
+.orbit-loader-avatar .tav-ring-path {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.orbit-loader-avatar .tav-ring-path[data-presence="online"] { stroke: var(--pg-green, #788c5d); }
+.orbit-loader-avatar .tav-ring-path[data-presence="busy"] { stroke: var(--pg-accent, #d97757); }
+.orbit-loader-avatar .tav-ring-path[data-presence="away"] { stroke: #c9a227; }
+.orbit-loader-avatar .tav-ring-path[data-presence="offline"] { stroke: var(--pg-muted, #8f8d84); }
+
+.orbit-loader-avatar .tav-dot {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--pg-bg, #141413);
+  background: var(--pg-muted, #8f8d84);
+  box-sizing: content-box;
+  pointer-events: none;
+}
+.orbit-loader-avatar .tav-dot[data-presence="online"] { background: var(--pg-green, #788c5d); }
+.orbit-loader-avatar .tav-dot[data-presence="busy"] { background: var(--pg-accent, #d97757); }
+.orbit-loader-avatar .tav-dot[data-presence="away"] { background: #c9a227; }
+.orbit-loader-avatar .tav-dot[data-presence="offline"] { background: var(--pg-muted, #8f8d84); }
+
+/* reduced motion: no spreading, no transitions */
+.orbit-loader-avatar.tav-no-anim .tav-disc { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader-avatar .tav-disc { transition: none; }
+}

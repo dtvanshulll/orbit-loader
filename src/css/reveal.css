@@ -1,0 +1,19 @@
+/* RevealLoader — hidden until revealed, and the reveal is the only motion.
+   Items start transparent and are brought in by the stagger; the class is
+   the resting state so a reduced-motion user (or a script that reveals
+   before paint) never sees a blank box. */
+
+.orbit-loader-reveal > * {
+  opacity: 0;
+}
+
+.orbit-loader-reveal > .is-revealed {
+  opacity: 1;
+}
+
+/* Reduced motion: the stagger is skipped, so the items must not sit
+   invisible waiting for an animation that will not run. */
+.orbit-loader-reveal.treveal-no-anim > *,
+.orbit-loader-reveal.treveal-no-anim > .is-revealed {
+  opacity: 1;
+}

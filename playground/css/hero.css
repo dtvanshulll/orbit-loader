@@ -7,6 +7,10 @@
   max-width: 1336px;
   margin: 0 auto 32px 0;
   padding: 0 32px;
+  /* The instrument's ambient glow bleeds 70px past the visual; without
+     this clip it widens the document and adds a horizontal scrollbar
+     on every viewport narrower than the hero's natural run. */
+  overflow: hidden;
 }
 .pg-hero-inner {
   display: flex;
@@ -17,6 +21,26 @@
   padding: 32px 0 8px;
 }
 .pg-hero-copy { max-width: 560px; }
+/* The kicker: one quiet line of provenance above the headline — the
+   only new element in the hero, and the thing that makes it read as a
+   product page instead of a bare H1. */
+.pg-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pg-secondary);
+}
+.pg-hero-kicker::before {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: var(--pg-accent);
+}
 .pg-hero-title {
   margin: 0;
   font-family: var(--pg-font-head);
@@ -73,12 +97,21 @@
 .pg-hero-ghost:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 2px; }
 
 /* The instrument: a large ring crawler with a dot train orbiting inside
-   it — the product demonstrating itself, carrying all the color. */
+   it — the product demonstrating itself, carrying all the color. One
+   ambient pool of light sits behind it: the page's single glow, tied
+   to the one element that performs. */
 .pg-hero-visual {
   position: relative;
   width: 260px;
   height: 260px;
   flex: none;
+}
+.pg-hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: -70px;
+  background: radial-gradient(closest-side, rgba(217, 119, 87, 0.12), transparent 72%);
+  pointer-events: none;
 }
 .pg-hero-ring {
   position: absolute;
@@ -103,13 +136,17 @@
 @keyframes pg-rise {
   to { opacity: 1; transform: none; }
 }
-/* Cards reveal on scroll. The hidden state only applies under .pg-reveal,
-   which playground.js adds — with no JS, cards are simply visible. */
+/* Cards reveal on scroll: hidden slightly below their resting spot
+   until the observer marks them .pg-in, then they rise once. The
+   hidden state only applies under .pg-reveal, which pg-mark adds —
+   with no JS, cards are simply visible. (An earlier version of this
+   rule set padding on every card and no hidden state at all, so the
+   reveal silently did nothing while shrinking every card.) */
 .pg-cards.pg-reveal .pg-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 16px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s var(--pg-ease-out), transform 0.5s var(--pg-ease-out),
+    border-color 0.15s ease, box-shadow 0.2s ease;
 }
 .pg-cards.pg-reveal .pg-card.pg-in {
   opacity: 1;
@@ -128,3 +165,16 @@
   .pg-copy:active, .pg-tune:active, .pg-hero-cta:active { transform: none; }
 }
 
+
+/* The hero's quiet secondary links: Components and Blocks sit beside
+   the primary CTA as plain text links — same row, no competing pills. */
+.pg-hero-quiet {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13.5px;
+  color: var(--pg-secondary);
+  text-decoration: none;
+  padding: 10px 6px;
+}
+.pg-hero-quiet:hover { color: var(--pg-text); }
+.pg-hero-quiet:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 2px; }

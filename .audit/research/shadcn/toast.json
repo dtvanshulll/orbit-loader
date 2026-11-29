@@ -1,0 +1,29 @@
+{
+ "slug": "toast",
+ "url": "https://ui.shadcn.com/docs/components/toast",
+ "ok": true,
+ "title": "Toast",
+ "description": "A succinct message that is displayed temporarily.",
+ "headings": [
+  "Installation #",
+  "Run the following command:",
+  "Add the Toaster component.",
+  "Usage #",
+  "Types #",
+  "Action #",
+  "Promise #",
+  "API Reference #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Run",
+  "Add",
+  "Usage",
+  "Types",
+  "Action",
+  "Promise",
+  "API"
+ ],
+ "examples": [],
+ "bytes": 724608
+}

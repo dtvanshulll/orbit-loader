@@ -1,0 +1,43 @@
+{
+ "slug": "dropdown-menu",
+ "url": "https://ui.shadcn.com/docs/components/dropdown-menu",
+ "ok": true,
+ "title": "Dropdown Menu",
+ "description": "Displays a menu to the user \u2014 such as a set of actions or functions \u2014 triggered by a button.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Basic #",
+  "Submenu #",
+  "Shortcuts #",
+  "Icons #",
+  "Checkboxes #",
+  "Checkboxes Icons #",
+  "Radio Group #",
+  "Radio Icons #",
+  "Destructive #",
+  "Avatar #",
+  "Complex #",
+  "RTL #",
+  "API Reference #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Composition",
+  "Basic",
+  "Submenu",
+  "Shortcuts",
+  "Icons",
+  "Checkboxes",
+  "Radio",
+  "Destructive",
+  "Avatar",
+  "Complex",
+  "RTL",
+  "API"
+ ],
+ "examples": [],
+ "bytes": 1187765
+}

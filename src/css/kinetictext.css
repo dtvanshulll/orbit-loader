@@ -1,0 +1,18 @@
+/* KineticTextLoader — letters on a baseline, each in its own rhythm. */
+
+.orbit-loader-kinetictext {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 1px;
+  color: inherit;
+}
+
+.tkt-letter {
+  display: inline-block;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tkt-letter { will-change: auto; }
+}

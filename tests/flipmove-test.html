@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>FLIPMOVE: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/flipmove.css">
+<style>
+  body { font: 400 13px/1.5 system-ui, sans-serif; background: #141413; color: #faf9f5; margin: 0; padding: 24px; }
+  #log { font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+  .ok { color: #788c5d; } .bad { color: #d97757; }
+  #list { width: 260px; display: flex; flex-direction: column; gap: 6px; }
+  #list > div { padding: 8px 10px; background: #2c2a25; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>FlipMove — any list, animated on change</h1>
+<div id="list">
+  <div id="a">Alpha</div>
+  <div id="b">Beta</div>
+  <div id="c">Gamma</div>
+</div>
+<div id="log"></div>
+<script src="../src/styles/flipmove-loader.js"></script>
+<script>
+window.addEventListener("error", function (e) {
+  document.getElementById("log").textContent = "RUNTIME ERROR: " + e.message + " @" + e.lineno;
+  document.title = "FLIPMOVE: ERROR";
+});
+(function () {
+  var pass = 0, fail = 0, out = [];
+  function check(c, m) { if (c) pass++; else { fail++; out.push("FAIL " + m); } }
+  function $(s) { return document.querySelector(s); }
+  function done() {
+    var t = fail ? "FLIPMOVE: " + fail + " FAILED" : "FLIPMOVE: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML =
+      "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + out.join("\n");
+  }
+
+  var list = $("#list");
+  var fm = FlipMoveLoader.create(list, { durationMs: 180, enterMs: 120 });
+  check(list.classList.contains("orbit-loader-flipmove"), "the container gets the style");
+  check(fm.isRunning() === false, "nothing runs at rest");
+
+  /* snapshot -> mutate -> play: the reordered rows must be mid-flight */
+  fm.takeSnapshot();
+  list.insertBefore($("#c"), $("#a"));
+  fm.play();
+  check(fm.isRunning() === true, "play() starts a move for the survivors");
+  // WAAPI keeps its animations out of the inline style, so ask the elements
+  var moved = 0;
+  Array.prototype.forEach.call(list.children, function (n) { moved += n.getAnimations().length; });
+  check(moved >= 1, "the moved rows carry an animation (got " + moved + ")");
+
+  /* a new child enters rather than travels */
+  var extra = document.createElement("div");
+  extra.textContent = "Delta";
+  fm.takeSnapshot();
+  list.appendChild(extra);
+  fm.play();
+  check(fm.isRunning() === true, "an insert is animated too");
+
+  /* mutate() is the one-call form */
+  fm.mutate(function () { list.removeChild($("#b")); });
+  check(list.children.length === 3, "the removal happened");
+
+  setTimeout(function () {
+    var states = list.getAnimations().map(function (a) { return a.playState + "/" + a.currentTime; });
+    check(fm.isRunning() === false, "the moves finish and the flag clears (got " + fm.isRunning() +
+      " anims: " + states.join(",") + ")");
+    check(list.children.length === 3, "the list is still the right length");
+    check($("#a").style.transform === "" || $("#a").style.transform === "none",
+      "WAAPI leaves inline transform alone");
+    fm.destroy();
+    check(!list.classList.contains("orbit-loader-flipmove"), "destroy() removes the style");
+    done();
+  }, 600);
+})();
+</script>
+</body>
+</html>

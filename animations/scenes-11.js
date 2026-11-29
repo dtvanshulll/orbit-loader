@@ -33,6 +33,7 @@
     name: "File Upload",
     category: "Upload",
     style: "progress",
+    motion: "functional",
     note: "A dropzone: the upload arrow draws while the file's bar fills to 70%",
     box: {
       width: 320, height: 150,
@@ -61,6 +62,7 @@
     name: "Chat Conversation",
     category: "Chat",
     style: "typing",
+    motion: "showcase",
     note: "A thread with the typing indicator alive at the bottom — three dots taking turns",
     box: {
       width: 320, height: 170,
@@ -80,8 +82,9 @@
   {
     name: "Onboarding Checklist",
     category: "Checklist",
-    style: "orbit",
-    note: "Setup steps: the first two are done, the third row's check draws itself right now",
+    style: "static",
+    motion: "static",
+    note: "An onboarding checklist with done/current/todo rows and a progress count.",
     box: {
       width: 320, height: 160,
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box'>" +
@@ -93,15 +96,13 @@
             "</div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "orbit", el: ".tl-check-live",
-        options: { d: "M4,12 L9,17 L20,7", viewBox: "0 0 24 24", durationMs: 1400, restMs: 1800, strokeWidth: 2.5, color: "#788c5d", guideOpacity: 0.3 } }
-    ]
+    parts: []
   },
   {
     name: "Sparkline Stat",
     category: "Chart Card",
     style: "progress",
+    motion: "functional",
     note: "A stat card whose trend line plots itself up to the current number",
     box: {
       width: 320, height: 130,
@@ -123,6 +124,7 @@
     name: "Rec Indicator",
     category: "Audio Player",
     style: "pulse",
+    motion: "functional",
     note: "A recording badge: the red dot breathes while the timer runs beside it",
     box: {
       width: 320, height: 76,
@@ -143,6 +145,7 @@
     name: "Handwritten Annotation",
     category: "Annotation",
     style: "orbit",
+    motion: "showcase",
     note: "A note that annotates itself — a rough circle loops a phrase, a hand underline stamps the deadline",
     box: {
       width: 320, height: 150,
@@ -151,7 +154,7 @@
             "<p style='" + BODY + "font-size:12px;line-height:1.6;color:#b0aea5;margin:0'>Ship the trace loop " +
             "<span class='tl-ann-circle' style='position:relative;padding:3px 6px;color:#faf9f5;font-weight:600'>before Friday</span>" +
             " — the launch " +
-            "<span class='tl-ann-line' style='position:relative;padding:1px 2px;color:#faf9f5;font-weight:600'>demo needs it</span>" +
+            "<span class='tl-ann-line' style='position:relative;padding:1px 2px 4px;color:#faf9f5;font-weight:600'>demo needs it</span>" +
             ".</p>" +
             "<span style='" + DISPLAY + "margin-top:auto;font-size:10px;color:#8f8d84'>reviewed &middot; 2 comments</span>" +
             "</div>",
@@ -161,22 +164,23 @@
       { style: "orbit", el: ".tl-ann-circle",
         options: { d: "M50,2 C74,1 96,5 97,12 C98,19 76,22 50,23 C24,23 3,20 2,12 C1,5 24,2 50,2", viewBox: "0 0 100 24", durationMs: 2400, restMs: 2600, strokeWidth: 2, color: "#d97757", guideOpacity: 0.25 } },
       { style: "orbit", el: ".tl-ann-line",
-        options: { d: "M2,6 C20,2 40,8 60,4 C75,2 88,7 98,5", viewBox: "0 0 100 10", durationMs: 1300, restMs: 3700, strokeWidth: 2, color: "#6a9bcc", guideOpacity: 0.25, delayMs: 1400 } }
+        options: { d: "M2,8.6 C20,6.2 40,9.2 60,6.8 C75,5.8 88,8.4 98,7.2", viewBox: "0 0 100 10", durationMs: 1300, restMs: 3700, strokeWidth: 2, color: "#6a9bcc", guideOpacity: 0.25, delayMs: 1400 } }
     ]
   },
   {
     name: "Burst Confirm",
     category: "Confirmation",
     style: "orbit",
+    motion: "showcase",
     note: "The check draws while two rings burst from the tile behind it — done, loudly",
     box: {
-      width: 320, height: 140,
-      html: "<div style='display:flex;align-items:center;gap:14px;height:100%;padding:0 20px;box-sizing:border-box'>" +
+      width: 344,
+      html: "<div style='display:flex;align-items:center;gap:14px;padding:22px 20px;box-sizing:border-box'>" +
             "<div class='tl-burst-tile' style='position:relative;width:56px;height:56px;border-radius:50%;background:#262420;border:1px solid #33312c;display:flex;align-items:center;justify-content:center;flex:none;color:#788c5d'></div>" +
-            "<div style='display:flex;flex-direction:column;gap:3px'>" +
+            "<div style='display:flex;flex-direction:column;gap:3px;white-space:nowrap'>" +
             "<span style='" + DISPLAY + "font-size:13.5px;font-weight:600;color:#faf9f5'>Payment confirmed</span>" +
             "<span style='" + DISPLAY + "font-size:11px;color:#8f8d84'>$49.00 &middot; just now</span></div>" +
-            "<span style='" + DISPLAY + "margin-left:auto;" + BODY + "font-style:italic;font-size:10.5px;color:#788c5d'>receipt sent</span>" +
+            "<span style='" + DISPLAY + "margin-left:auto;white-space:nowrap;" + BODY + "font-style:italic;font-size:10.5px;color:#788c5d'>receipt sent</span>" +
             "</div>",
       styleCss: CARD
     },
@@ -190,21 +194,20 @@
   {
     name: "Price Strike",
     category: "Pricing",
-    style: "orbit",
-    note: "The old price is struck out in reverse — the stroke starts at the far end, like a hand crossing it off",
+    style: "static",
+    motion: "static",
+    note: "A struck original price beside a sale price and a quiet discount badge — no motion; the typography does the selling.",
     box: {
       width: 320, height: 110,
       html: "<div style='display:flex;align-items:center;gap:12px;height:100%;padding:0 20px;box-sizing:border-box'>" +
-            "<span class='tl-strike' style='position:relative;padding:2px 6px;" + DISPLAY + "font-size:17px;font-weight:600;color:#8f8d84;text-decoration:none'>$99</span>" +
+            "<span style='" + DISPLAY + "font-size:17px;font-weight:600;color:#8f8d84;" +
+            "text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:#6a655c'>$99</span>" +
             "<span style='" + DISPLAY + "font-size:26px;font-weight:600;color:#d97757'>$49</span>" +
             "<span style='" + DISPLAY + "padding:4px 9px;background:#262420;border:1px solid #3f3d34;border-radius:99px;font-size:10px;font-weight:500;color:#b0aea5'>launch week</span>" +
             "</div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "orbit", el: ".tl-strike",
-        options: { d: "M3,8 C22,4 48,10 97,6", viewBox: "0 0 100 12", durationMs: 900, restMs: 3200, strokeWidth: 2.4, color: "#d97757", direction: "reverse" } }
-    ]
+    parts: []
   }
 
   ,
@@ -212,6 +215,7 @@
     name: "Live Counter",
     category: "Chart Card",
     style: "countup",
+    motion: "showcase",
     note: "The number counts itself up with an expo tail while the trend line plots beneath it",
     box: {
       width: 320, height: 140,
@@ -231,6 +235,7 @@
     name: "Invalid Field",
     category: "Form",
     style: "shake",
+    motion: "micro",
     note: "The field judders and settles while the reason underlines itself — a no that decays into stillness",
     box: {
       width: 320, height: 160,
@@ -239,7 +244,7 @@
             "<div class='tl-bad-field' style='position:relative;background:#262420;border:1px solid #d97757;border-radius:8px;padding:13px 12px 11px;height:40px;box-sizing:border-box'>" +
             "<span style='position:absolute;top:0;left:8px;transform:translateY(-50%);background:#262420;padding:0 5px;" + DISPLAY + "font-size:11px;font-weight:500;color:#d97757'>Work email</span>" +
             "<span style='position:absolute;left:13px;top:50%;transform:translateY(-50%);" + BODY + "font-size:12.5px;color:#faf9f5'>hi@traceloop</span></div>" +
-            "<span class='tl-why' style='position:relative;" + DISPLAY + "font-size:11px;color:#d97757;align-self:flex-start'>Missing a domain — add .com</span>" +
+            "<span class='tl-why' style='" + DISPLAY + "font-size:11px;color:#d97757;align-self:flex-start;text-decoration:underline;text-decoration-color:#d97757;text-decoration-thickness:1.5px;text-underline-offset:3px'>Missing a domain — add .com</span>" +
             "</div>",
       styleCss: CARD
     },
@@ -256,6 +261,7 @@
     name: "Milestone Counter",
     category: "Chart Card",
     style: "countup",
+    motion: "showcase",
     note: "The count lands and bounces — the Penner bounce easing lets the number settle like a dropped ball",
     box: {
       width: 320, height: 130,
@@ -280,6 +286,7 @@
     name: "Rough Chart",
     category: "Chart Card",
     style: "progress",
+    motion: "functional",
     note: "Hand-drawn bars: each wobbly stroke fills up its own amount, staggered left to right",
     box: {
       width: 320, height: 170,
@@ -308,6 +315,7 @@
     name: "Save Spinner",
     category: "Form",
     style: "button",
+    motion: "micro",
     note: "A Ladda-style save: the button's own border traces the wait while the label holds",
     box: {
       width: 320, height: 110,

@@ -1,0 +1,38 @@
+/* AuroraLoader — soft fields of colour drifting behind content.
+   Two transforms per blob, both on the compositor. */
+
+.orbit-loader-aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: var(--tau-opacity, 0.5);
+  filter: blur(var(--tau-blur, 44px));
+  contain: strict;
+}
+
+.tau-blob {
+  position: absolute;
+  width: 65%;
+  height: 65%;
+  border-radius: 50%;
+  will-change: transform;
+  animation: tau-drift var(--tau-duration, 18000ms) ease-in-out infinite alternate;
+}
+
+.tau-blob:nth-child(1) { top: -12%; left: -8%; animation-delay: 0ms; }
+.tau-blob:nth-child(2) { top: 20%; right: -14%; animation-delay: -6000ms; }
+.tau-blob:nth-child(3) { bottom: -18%; left: 18%; animation-delay: -11000ms; }
+
+@keyframes tau-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(9%, 6%, 0) scale(1.12); }
+  100% { transform: translate3d(-7%, -5%, 0) scale(0.95); }
+}
+
+/* Reduced motion: one still arrangement, the colour stays, the drift goes. */
+.orbit-loader-aurora.is-still .tau-blob { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tau-blob { animation: none; }
+}

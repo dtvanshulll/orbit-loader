@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>THREAD TESTS: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/thread.css?v=20261210">
+<style>
+  body { font: 400 13px/1.5 system-ui, sans-serif; background: #141413; color: #faf9f5; margin: 0; padding: 24px; }
+  h1 { font-size: 15px; margin: 0 0 16px; }
+  #log { font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+  .ok { color: #788c5d; } .bad { color: #d97757; }
+  .host { width: 320px; margin-bottom: 14px; padding: 12px; background: #262420; border: 1px solid #33312c; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>THREAD TESTS</h1>
+<div id="host1" class="host"></div>
+<div id="host2" class="host"></div>
+<div id="log"></div>
+<script src="../src/styles/thread-loader.js?v=20261210"></script>
+<script>
+window.addEventListener("error", function (e) {
+  document.getElementById("log").textContent = "RUNTIME ERROR: " + e.message + " @" + e.lineno;
+  document.title = "THREAD TESTS: ERROR";
+});
+(function () {
+  var pass = 0, fail = 0, out = [];
+  function check(c, m) { if (c) pass++; else { fail++; out.push("FAIL " + m); } }
+  function finish() {
+    var t = fail ? "THREAD TESTS: " + fail + " FAILED" : "THREAD TESTS: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML = "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + out.join("\n");
+  }
+
+  var T = window.ThreadLoader;
+  var h = document.getElementById("host1");
+  h.innerHTML = "<div id='sc' style='height:80px;overflow-y:auto'></div>";
+  var sc = h.querySelector("#sc");
+  for (var i = 0; i < 12; i++) {
+    var row = document.createElement("div");
+    row.style.height = "28px";
+    row.textContent = "message " + i;
+    sc.appendChild(row);
+  }
+  var th = T.create(h, { target: "#sc", threshold: 24 });
+  check(h.classList.contains("orbit-loader-thread"), "the host class is set");
+  check(h.querySelector(".tth-jump") !== null, "a jump button exists");
+
+  sc.scrollTop = sc.scrollHeight;
+  sc.dispatchEvent(new Event("scroll"));
+  check(th.atBottom() === true, "atBottom() reads the bottom");
+  check(th.isSticky() === true, "it follows while you are at the bottom");
+
+  var before = sc.scrollHeight;
+  th.append("<div style='height:28px'>new</div>");
+  check(sc.scrollHeight > before, "append() adds the message");
+  check(th.atBottom() === true, "appending at the bottom keeps it pinned");
+
+  sc.scrollTop = 0;
+  sc.dispatchEvent(new Event("scroll"));
+  check(th.atBottom() === false, "scrolling up leaves the bottom");
+  check(h.querySelector(".tth-jump").hidden === false, "the jump button appears when reading history");
+
+  var heightBefore = sc.scrollHeight;
+  th.append("<div style='height:28px'>another</div>");
+  check(sc.scrollHeight > heightBefore, "the message is still appended");
+  check(sc.scrollTop < 20, "but the reader is NOT yanked to the bottom (scrollTop=" + Math.round(sc.scrollTop) + ")");
+
+  th.stick();
+  check(th.atBottom() === true, "stick() jumps to the newest message");
+  th.stop();
+  check(th.isSticky() === false, "stop() ends following");
+
+  /* an element target and a node append both work */
+  var h2 = document.getElementById("host2");
+  var inner = document.createElement("div");
+  inner.style.cssText = "height:60px;overflow-y:auto";
+  for (var j = 0; j < 8; j++) {
+    var r2 = document.createElement("div");
+    r2.style.height = "28px";
+    r2.textContent = "row " + j;
+    inner.appendChild(r2);
+  }
+  h2.appendChild(inner);
+  var th2 = T.create(h2, { target: inner, threshold: 10 });
+  var node = document.createElement("div");
+  node.style.height = "28px";
+  node.textContent = "appended node";
+  th2.append(node);
+  check(inner.textContent.indexOf("appended node") >= 0, "append() accepts a node");
+
+  check(T.wrap === T.create, "wrap() and create() are the same function");
+  th.destroy();
+  th2.destroy();
+  check(h.querySelector(".tth-jump") === null, "destroy() removes the jump button");
+  check(!h.classList.contains("orbit-loader-thread"), "destroy() removes the host class");
+  finish();
+})();
+</script>
+</body>
+</html>

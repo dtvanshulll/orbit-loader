@@ -64,6 +64,9 @@
 .orbit-loader-dropdown-row:hover {
   background: color-mix(in srgb, currentColor 10%, transparent);
 }
+.orbit-loader-dropdown-row.is-active {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
 .orbit-loader-dropdown-row.is-selected { color: inherit; }
 .orbit-loader-dropdown-check {
   width: 14px;

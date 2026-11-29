@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>SCROLLPROGRESS TESTS: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/scrollprogress.css?v=20261210">
+<style>
+  body { font: 400 13px/1.5 system-ui, sans-serif; background: #141413; color: #faf9f5; margin: 0; padding: 24px; }
+  h1 { font-size: 15px; margin: 0 0 16px; }
+  #log { font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+  .ok { color: #788c5d; } .bad { color: #d97757; }
+  .host { width: 320px; margin-bottom: 14px; padding: 12px; background: #262420; border: 1px solid #33312c; border-radius: 8px; }
+  .row { display: block; padding: 8px 10px; margin-bottom: 6px; background: #1c1b19; border: 1px solid #33312c; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>SCROLLPROGRESS TESTS</h1>
+<div id="host1" class="host"></div>
+<div id="host2" class="host"></div>
+<div id="log"></div>
+<script src="../src/styles/scrollprogress-loader.js?v=20261210"></script>
+<script>
+window.addEventListener("error", function (e) {
+  document.getElementById("log").textContent = "RUNTIME ERROR: " + e.message + " @" + e.lineno;
+  document.title = "SCROLLPROGRESS TESTS: ERROR";
+});
+(function () {
+  var pass = 0, fail = 0, out = [];
+  function check(c, m) { if (c) pass++; else { fail++; out.push("FAIL " + m); } }
+  function finish() {
+    var t = fail ? "SCROLLPROGRESS TESTS: " + fail + " FAILED" : "SCROLLPROGRESS TESTS: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML =
+      "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + out.join("\n");
+  }
+  var S = window.ScrollProgressLoader;
+  var h1 = document.getElementById("host1");
+  h1.innerHTML = "<div id='sc' style='height:60px;overflow:auto'>" +
+    "<div style='height:200px'>tall content</div><div style='height:200px'>more</div></div>";
+  var sc = h1.querySelector("#sc");
+  var bar = document.createElement("div");
+  h1.insertBefore(bar, sc);
+  var s1 = S.create(bar, { target: "#sc", smooth: false });
+  check(bar.classList.contains("orbit-loader-scrollprogress"), "the host class is set");
+  check(bar.querySelector(".tsp-fill") !== null, "a fill is injected");
+  check(bar.getAttribute("role") === "progressbar", "the bar is a progressbar");
+  check(s1.value() === 0, "it starts at the top");
+
+  sc.scrollTop = sc.scrollHeight;
+  s1.update();
+  check(Math.abs(s1.value() - 1) < 0.02, "a fully scrolled panel reads 1 (got " + s1.value().toFixed(3) + ")");
+  check(/scaleX\(0\.9|scaleX\(1/.test(s1.fill.style.transform), "the fill is scaled to match");
+  check(bar.getAttribute("aria-valuenow") === "100", "aria-valuenow follows (got " + bar.getAttribute("aria-valuenow") + ")");
+
+  sc.scrollTop = 0;
+  s1.update();
+  check(s1.value() === 0, "back at the top it reads 0");
+
+  var bar2 = document.createElement("div");
+  h1.appendChild(bar2);
+  var s2 = S.create(bar2, { target: "#sc", smooth: true, ease: 0.5 });
+  sc.scrollTop = sc.scrollHeight;
+  s2.update();
+  check(s2.value() < 1, "smooth mode starts behind the target (got " + s2.value().toFixed(2) + ")");
+  check(s2.isRunning() === true, "smooth mode reports that it is running");
+
+  var bar3 = document.createElement("div");
+  h1.appendChild(bar3);
+  var s3 = S.create(bar3, { target: "#sc", orientation: "y", smooth: false });
+  check(bar3.classList.contains("tsp-vertical"), "orientation:'y' switches the axis");
+  sc.scrollTop = sc.scrollHeight;
+  s3.update();
+  check(/scaleY\(/.test(s3.fill.style.transform), "the vertical fill scales on Y");
+
+  var lone = document.createElement("div");
+  h1.appendChild(lone);
+  var s4 = S.create(lone, { smooth: false });
+  check(s4.value() >= 0 && s4.value() <= 1, "a window target reports a value in range");
+
+  check(S.wrap === S.create, "wrap() and create() are the same function");
+  s1.destroy();
+  s2.destroy();
+  s3.destroy();
+  s4.destroy();
+  check(bar.querySelector(".tsp-fill") === null, "destroy() removes the fill");
+  check(bar.getAttribute("role") === null, "destroy() removes the role");
+  finish();
+})();
+</script>
+</body>
+</html>

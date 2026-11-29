@@ -1,0 +1,34 @@
+{
+ "slug": "typography",
+ "url": "https://ui.shadcn.com/docs/components/typography",
+ "ok": true,
+ "title": "Typeset",
+ "description": "A styling system for HTML and rendered markdown, from blog posts to streaming chat. One CSS file you own.",
+ "headings": [
+  "Principles #",
+  "Features #",
+  "Building Your Typeset #",
+  "Custom Typesets #",
+  "Custom Themes #",
+  "Accessibility and Dark Mode #",
+  "Responsive Table #",
+  "Overrides #",
+  "Opting Out #",
+  "Streaming #",
+  "Prior Art #"
+ ],
+ "subcomponents": [
+  "Principles",
+  "Features",
+  "Building",
+  "Custom",
+  "Accessibility",
+  "Responsive",
+  "Overrides",
+  "Opting",
+  "Streaming",
+  "Prior"
+ ],
+ "examples": [],
+ "bytes": 635948
+}

@@ -1,0 +1,18 @@
+/* MagneticLoader — the element leans, so it must not fight the caller's own
+   transform-based styles. The transform is inline (JS owns it) and the class
+   only marks the state; nothing here moves on its own. */
+
+.orbit-loader-magnetic {
+  /* a lean is a transform: keep it off the layout thread */
+  backface-visibility: hidden;
+}
+
+.orbit-loader-magnetic.is-magnetic {
+  cursor: pointer;
+}
+
+/* Reduced motion: the lean is refused in JS, and the cursor hint stays so the
+   element still reads as interactive. */
+.orbit-loader-magnetic.tmagnetic-no-anim {
+  transition: none;
+}

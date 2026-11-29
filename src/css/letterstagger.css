@@ -1,0 +1,14 @@
+/* LetterStaggerLoader — inline glyphs, each lifted on entrance. */
+
+.orbit-loader-letterstagger {
+  display: inline-block;
+}
+
+.tls-unit {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tls-unit { will-change: auto; }
+}

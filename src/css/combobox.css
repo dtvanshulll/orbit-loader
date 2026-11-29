@@ -1,0 +1,91 @@
+/* ComboboxLoader — input plus a listbox that filters as you type. The list
+   is absolutely positioned so opening it never moves the page. */
+
+.orbit-loader-combobox {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.tcb-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.tcb-input {
+  width: 100%;
+  padding: 7px 26px 7px 10px;
+  border: 1px solid var(--tl-border, #33312c);
+  border-radius: 7px;
+  background: var(--tl-raised, #262420);
+  color: var(--tl-text, #faf9f5);
+  font: 400 11.5px/1.4 var(--tl-font-body, "Lora", Georgia, serif);
+  outline: none;
+  transition: border-color 120ms ease;
+}
+
+.tcb-input::placeholder { color: var(--tl-muted, #8f8d84); }
+
+.tcb-input:focus,
+.orbit-loader-combobox.is-open .tcb-input {
+  border-color: var(--tl-accent, #d97757);
+}
+
+.tcb-caret {
+  position: absolute;
+  right: 8px;
+  width: 13px;
+  height: 13px;
+  color: var(--tl-muted, #8f8d84);
+  pointer-events: none;
+  transition: transform 140ms ease;
+}
+
+.orbit-loader-combobox.is-open .tcb-caret { transform: rotate(180deg); }
+
+.tcb-list {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--tl-raised, #262420);
+  border: 1px solid var(--tl-border, #33312c);
+  border-radius: 7px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+  max-height: 208px;
+  overflow: auto;
+}
+
+.tcb-list[hidden] { display: none; }
+
+.tcb-option {
+  padding: 6px 8px;
+  border-radius: 5px;
+  font: 400 11.5px/1.4 var(--tl-font-body, "Lora", Georgia, serif);
+  color: var(--tl-text, #faf9f5);
+  cursor: pointer;
+}
+
+.tcb-option.is-active,
+.tcb-option:hover {
+  background: var(--tl-raised-hi, #33312c);
+}
+
+.tcb-option[aria-selected="true"] {
+  color: var(--tl-accent, #d97757);
+}
+
+.tcb-empty {
+  padding: 7px 8px;
+  font: 400 11px/1.4 var(--tl-font-body, "Lora", Georgia, serif);
+  color: var(--tl-muted, #8f8d84);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tcb-input, .tcb-caret { transition: none; }
+}

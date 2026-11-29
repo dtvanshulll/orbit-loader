@@ -1,0 +1,33 @@
+{
+ "slug": "alert-dialog",
+ "url": "https://ui.shadcn.com/docs/components/alert-dialog",
+ "ok": true,
+ "title": "Alert Dialog",
+ "description": "A modal dialog that interrupts the user with important content and expects a response.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Basic #",
+  "Small #",
+  "Media #",
+  "Small with Media #",
+  "Destructive #",
+  "RTL #",
+  "API Reference #",
+  "size #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Composition",
+  "Basic",
+  "Small",
+  "Media",
+  "Destructive",
+  "RTL",
+  "API"
+ ],
+ "examples": [],
+ "bytes": 839827
+}

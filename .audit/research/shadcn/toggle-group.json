@@ -1,0 +1,38 @@
+{
+ "slug": "toggle-group",
+ "url": "https://ui.shadcn.com/docs/components/toggle-group",
+ "ok": true,
+ "title": "Toggle Group",
+ "description": "A set of two-state buttons that can be toggled on or off.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Outline #",
+  "Size #",
+  "Spacing #",
+  "Vertical #",
+  "Disabled #",
+  "Custom #",
+  "RTL #",
+  "API Reference #",
+  "Changelog #",
+  "2026-05-17 Default Spacing #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Composition",
+  "Outline",
+  "Size",
+  "Spacing",
+  "Vertical",
+  "Disabled",
+  "Custom",
+  "RTL",
+  "API",
+  "Changelog"
+ ],
+ "examples": [],
+ "bytes": 834477
+}

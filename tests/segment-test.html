@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>SEGMENT TESTS: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/segment.css?v=20261210">
+<style>
+  body { font: 400 13px/1.5 system-ui, sans-serif; background: #141413; color: #faf9f5; margin: 0; padding: 24px; }
+  h1 { font-size: 15px; margin: 0 0 16px; }
+  #log { font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+  .ok { color: #788c5d; } .bad { color: #d97757; }
+  .host { width: 320px; margin-bottom: 14px; padding: 12px; background: #262420; border: 1px solid #33312c; border-radius: 8px; }
+  .row { display: block; padding: 8px 10px; margin-bottom: 6px; background: #1c1b19; border: 1px solid #33312c; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>SEGMENT TESTS</h1>
+<div id="host1" class="host"></div>
+<div id="host2" class="host"></div>
+<div id="log"></div>
+<script src="../src/styles/segment-loader.js?v=20261210"></script>
+<script>
+window.addEventListener("error", function (e) {
+  document.getElementById("log").textContent = "RUNTIME ERROR: " + e.message + " @" + e.lineno;
+  document.title = "SEGMENT TESTS: ERROR";
+});
+(function () {
+  var pass = 0, fail = 0, out = [];
+  function check(c, m) { if (c) pass++; else { fail++; out.push("FAIL " + m); } }
+  function finish() {
+    var t = fail ? "SEGMENT TESTS: " + fail + " FAILED" : "SEGMENT TESTS: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML =
+      "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + out.join("\n");
+  }
+  var S = window.SegmentLoader;
+  var h1 = document.getElementById("host1");
+  var s1 = S.create(h1, { items: ["Day", "Week", "Month"], value: 0, label: "Range" });
+  var btns = h1.querySelectorAll(".tsg-btn");
+  check(btns.length === 3, "one button per item (got " + btns.length + ")");
+  check(h1.getAttribute("role") === "radiogroup", "single select is a radiogroup");
+  check(h1.getAttribute("aria-label") === "Range", "the group is named");
+  check(btns[0].getAttribute("aria-checked") === "true", "the first item starts checked");
+  check(h1.querySelectorAll('.tsg-btn[aria-checked="true"]').length === 1, "exactly one is checked");
+  var ind = h1.querySelector(".tsg-ind");
+  check(ind !== null, "an indicator is injected");
+  check(parseFloat(ind.style.width) > 0, "the indicator is measured, not zero (got " + ind.style.width + ")");
+
+  s1.select(2);
+  check(s1.value() === 2, "select() moves the value");
+  check(btns[2].getAttribute("aria-checked") === "true", "the new option is checked");
+  check(h1.querySelectorAll('.tsg-btn[aria-checked="true"]').length === 1, "still exactly one checked");
+  check(s1.isRunning() === true, "the travel reports as running");
+  check(s1.label() === "Month", "label() names the selection");
+
+  btns[0].click();
+  check(s1.value() === 0, "clicking a segment selects it");
+
+  btns[0].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }));
+  check(s1.value() === 1, "ArrowRight moves the selection");
+  btns[1].dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true, cancelable: true }));
+  check(s1.value() === 2, "End jumps to the last option");
+
+  var h2 = document.getElementById("host2");
+  var s2 = S.create(h2, { items: ["Bold", "Italic", "Underline"], multiple: true, value: [0, 2] });
+  check(h2.getAttribute("role") === "group", "multiple select is a group, not a radiogroup");
+  check(h2.getAttribute("aria-multiselectable") === "true", "it declares multiselectability");
+  check(h2.querySelector(".tsg-ind") === null, "no travelling indicator for several answers");
+  check(h2.querySelectorAll('.tsg-btn[aria-pressed="true"]').length === 2, "two initial presses");
+  s2.toggle(1);
+  check(h2.querySelectorAll('.tsg-btn[aria-pressed="true"]').length === 3, "toggle() adds a press");
+  s2.toggle(1);
+  check(h2.querySelectorAll('.tsg-btn[aria-pressed="true"]').length === 2, "toggle() removes it again");
+
+  check(S.wrap === S.create, "wrap() and create() are the same function");
+
+  setTimeout(function () {
+    check(s1.isRunning() === false, "the travel finishes");
+    s1.destroy();
+    s2.destroy();
+    check(h1.children.length === 0, "destroy() empties the track");
+    check(!h1.classList.contains("orbit-loader-segment"), "destroy() removes the host class");
+    check(h1.getAttribute("role") === null, "destroy() removes the role");
+    finish();
+  }, 400);
+})();
+</script>
+</body>
+</html>

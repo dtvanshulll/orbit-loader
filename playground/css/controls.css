@@ -1,41 +1,117 @@
 /* ---------- controls ---------- */
 
-/* Pinned to the card floor: snippets differ in line count, so a Tune row
-   that follows the code drifts up or down from card to card. */
-.pg-tune-row { display: flex; margin-top: auto; }
-.pg-tune {
-  font: 12px/1.4 system-ui, sans-serif;
-  padding: 6px 12px;
-  margin-left: -12px;
+/* The action row beneath the showcase: Reset left, Tune right. Quiet
+   pill buttons — bordered, rounded, secondary-colored; they read as
+   actions without shouting. Reset only exists while an option differs
+   from the config the card arrived with. */
+.pg-action {
+  display: inline-flex;
+  align-items: center;
+  font: 500 12px/1 var(--pg-font-head), system-ui, sans-serif;
+  padding: 5px 13px;
   background: transparent;
-  color: var(--pg-muted);
-  border: 0;
+  color: var(--pg-secondary);
+  border: 1px solid var(--pg-border);
+  border-radius: 999px;
   cursor: pointer;
-  text-align: left;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
-.pg-tune:hover { color: var(--pg-text); }
-.pg-tune:active { transform: translateY(1px); }
-.pg-tune:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 2px; }
-/* Reset sits beside Tune as the quieter sibling: same row rhythm, no
-   negative margin (that belongs to the row's first button only). */
-.pg-reset { margin-left: 0; }
-.pg-reset:hover { color: var(--pg-secondary); }
+.pg-action:hover { color: var(--pg-text); border-color: var(--pg-muted); }
+.pg-action:active { transform: translateY(1px); }
+/* Touch screens need real targets: the compact desktop pill is ~24px,
+   which passes WCAG's 24px floor but is tight under a thumb. */
+@media (pointer: coarse) {
+  .pg-action {
+    font-size: 13px;
+    padding: 8px 15px;
+  }
+  .pg-field input, .pg-field select {
+    font-size: 13px;
+    padding: 9px 10px;
+  }
+}
+.pg-action:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 2px; }
+
+/* The "try it" strip: an interaction-first card's primary actions plus
+   Reset, sitting between the showcase and the Tune row. Same pill
+   language as the action row — one quiet row, no new component. */
+.pg-try {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 2px 0 10px;
+}
+.pg-try:empty { display: none; }
+/* Tune flips to Close while its panel is open — the state is in the
+   label and the filled pill, no separate open/close pair to keep in
+   sync. */
+.pg-tune[aria-expanded="true"] {
+  color: var(--pg-text);
+  border-color: var(--pg-muted);
+  background: rgba(250, 249, 245, 0.05);
+}
+/* Reset appears only on the first edit — hidden until then. */
+.pg-reset.is-hidden { display: none; }
+
+/* The tuning panel: a flat inspector below the action row. Groups sit
+   side by side in two columns — one group per row left the right half
+   of every card empty. Groups flow into the next row as they fill;
+   the hint line spans both columns. Narrow cards fall back to one
+   column. */
 .pg-controls {
   display: none;
-  gap: 12px 16px;
-  padding-top: 12px;
-  grid-template-columns: 1fr 1fr;
+  padding: 12px 0 4px;
+  border-top: 1px solid var(--pg-border);
 }
 .pg-controls.is-open {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 32px;
+  align-items: start;
   /* Opening a panel gets a short rise so the card doesn't jump. */
   animation: pg-panel-in var(--pg-dur-base) var(--pg-ease-out);
 }
+.pg-controls.pg-one { grid-template-columns: 1fr; }
+.pg-controls-hint { grid-column: 1 / -1; }
 @keyframes pg-panel-in {
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: none; }
 }
-.pg-field { display: flex; flex-direction: column; gap: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .pg-controls.is-open { animation: none; }
+}
+
+/* The one-line hint that names what editing here does. */
+.pg-controls-hint {
+  font-family: var(--pg-font-body);
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--pg-muted);
+}
+
+.pg-group { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.pg-group-head {
+  font-family: var(--pg-font-head);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pg-secondary);
+}
+.pg-group-fields {
+  display: grid;
+  /* auto-fit, not auto-fill: a group with one field stretches it
+     across the column instead of stranding dead space beside it. */
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px 14px;
+}
+.pg-group-fields.pg-solo { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+
+@media (max-width: 700px) {
+  .pg-controls.is-open { grid-template-columns: 1fr; }
+}
+
+.pg-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .pg-field.pg-wide { grid-column: 1 / -1; }
 .pg-field label {
   font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -43,49 +119,169 @@
   color: var(--pg-muted);
 }
 .pg-field input, .pg-field select {
-  font: 13px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font: 12.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
   font-variant-numeric: tabular-nums;
-  padding: 6px 8px;
+  padding: 6px 9px;
   border: 1px solid var(--pg-border);
   border-radius: 8px;
-  background: #171614;
+  background: var(--pg-input);
   color: var(--pg-text);
   width: 100%;
   box-sizing: border-box;
   accent-color: var(--pg-accent);
+  transition: border-color 0.15s ease;
 }
+.pg-field input:hover, .pg-field select:hover { border-color: var(--pg-muted); }
 .pg-field input:focus, .pg-field select:focus {
   outline: none;
   border-color: var(--pg-accent);
 }
-.pg-field input[type="color"] { padding: 2px; height: 30px; }
-.pg-field input[type="range"] { padding: 0; height: 22px; }
-.pg-field input[type="range"]::-webkit-slider-thumb {
+/* Selects lose the native chrome: the control matches the text inputs
+   (same surface, radius, mono type) and carries the site's own chevron
+   — a masked pseudo-element on the wrapper, so its color rides the
+   --pg-muted/--pg-secondary tokens. Keyboard and mobile behavior stay
+   native; the option list is styled where engines allow it. */
+.pg-select { position: relative; display: flex; width: 100%; }
+.pg-select select {
   -webkit-appearance: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--pg-accent);
-  border: 2px solid var(--pg-bg);
-  margin-top: -2px;
+  -moz-appearance: none;
+  appearance: none;
+  padding-right: 28px;
   cursor: pointer;
 }
-.pg-field input[type="range"]::-webkit-slider-runnable-track {
-  height: 4px;
-  border-radius: 2px;
-  background: var(--pg-border);
-}
-.pg-field input[type="range"]::-moz-range-thumb {
+.pg-select::after {
+  content: "";
+  position: absolute;
+  right: 9px;
+  top: 50%;
   width: 14px;
   height: 14px;
-  border-radius: 50%;
-  background: var(--pg-accent);
-  border: 2px solid var(--pg-bg);
-  cursor: pointer;
+  transform: translateY(-50%);
+  background-color: var(--pg-muted);
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  pointer-events: none;
 }
-.pg-field input[type="range"]::-moz-range-track {
-  height: 4px;
-  border-radius: 2px;
-  background: var(--pg-border);
+.pg-select:hover::after { background-color: var(--pg-secondary); }
+.pg-field select option {
+  background: var(--pg-input);
+  color: var(--pg-text);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 12.5px;
+}
+.pg-field input[type="color"] { padding: 2px; height: 28px; border-radius: 8px; }
+/* Native range with accent-color: the browser draws the filled
+   track in the accent, which reads clearly against the empty track —
+   cleaner than a custom thumb that loses the fill distinction. */
+.pg-field input[type="range"] {
+  -webkit-appearance: auto;
+  appearance: auto;
+  padding: 0;
+  height: 20px;
+  border: 0;
+  background: transparent;
+  accent-color: var(--pg-accent);
+}
+.pg-field input[type="range"]:hover { border: 0; }
+/* The range+number pair: slider takes the room, the number pins its
+   natural width for typing exact values. */
+.pg-pair { display: flex; gap: 7px; align-items: center; min-width: 0; }
+.pg-pair input[type="number"] {
+  width: 62px;
+  flex: none;
+  text-align: right;
 }
 
+/* Kill the native number spinners everywhere: the tiny up/down
+   chevrons overlap the value text in a 62px box and get in the way of
+   typing. The sliders are the click control; the field is for typing. */
+.pg-field input[type="number"],
+.pg-pair input[type="number"],
+.pg-item-row input[type="number"] {
+  -webkit-appearance: none;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.pg-field input[type="number"]::-webkit-outer-spin-button,
+.pg-field input[type="number"]::-webkit-inner-spin-button,
+.pg-pair input[type="number"]::-webkit-outer-spin-button,
+.pg-pair input[type="number"]::-webkit-inner-spin-button,
+.pg-item-row input[type="number"]::-webkit-outer-spin-button,
+.pg-item-row input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Boolean options: one row, checkbox + key label — native, compact,
+   no fake toggle chrome. */
+.pg-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 12.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color: var(--pg-secondary);
+  cursor: pointer;
+  padding: 3px 0;
+}
+.pg-check input {
+  accent-color: var(--pg-accent);
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.pg-check:hover { color: var(--pg-text); }
+
+/* List content editor (stepper steps, timeline entries, dropdown and
+   command items): one row per entry — a text field and a quiet remove
+   button — with an add button at the end. Flat rows, no boxes. */
+.pg-items { display: flex; flex-direction: column; gap: 6px; }
+.pg-item-row { display: flex; gap: 6px; align-items: center; }
+.pg-item-row input {
+  font: 12.5px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  padding: 5px 9px;
+  border: 1px solid var(--pg-border);
+  border-radius: 8px;
+  background: var(--pg-input);
+  color: var(--pg-text);
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.pg-item-row input.pg-item-hint { flex: 0 0 64px; text-align: center; }
+.pg-item-row input:focus { outline: none; border-color: var(--pg-accent); }
+.pg-item-remove {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--pg-muted);
+  font: 14px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.pg-item-remove:hover { color: var(--pg-text); background: rgba(250, 249, 245, 0.06); }
+.pg-item-actions { display: flex; }
+.pg-item-add {
+  font: 500 11.5px/1 var(--pg-font-head), system-ui, sans-serif;
+  padding: 4px 10px;
+  background: transparent;
+  color: var(--pg-muted);
+  border: 1px dashed var(--pg-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.pg-item-add:hover { color: var(--pg-text); border-color: var(--pg-muted); }
+
+/* Scene part groups carry the loader name in their header; the two-
+   column grid still applies, one part group per cell. */
+.pg-controls .pg-group-head.pg-part-head { color: var(--pg-secondary); }

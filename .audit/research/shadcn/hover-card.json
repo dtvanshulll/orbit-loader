@@ -1,0 +1,31 @@
+{
+ "slug": "hover-card",
+ "url": "https://ui.shadcn.com/docs/components/hover-card",
+ "ok": true,
+ "title": "Hover Card",
+ "description": "For sighted users to preview content available behind a link.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Trigger Delays #",
+  "Positioning #",
+  "Basic #",
+  "Sides #",
+  "RTL #",
+  "API Reference #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Composition",
+  "Trigger",
+  "Positioning",
+  "Basic",
+  "Sides",
+  "RTL",
+  "API"
+ ],
+ "examples": [],
+ "bytes": 720569
+}

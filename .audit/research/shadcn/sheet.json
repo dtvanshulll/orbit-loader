@@ -1,0 +1,27 @@
+{
+ "slug": "sheet",
+ "url": "https://ui.shadcn.com/docs/components/sheet",
+ "ok": true,
+ "title": "Sheet",
+ "description": "Extends the Dialog component to display content that complements the main content of the screen.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Side #",
+  "No Close Button #",
+  "RTL #",
+  "API Reference #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Composition",
+  "Side",
+  "No",
+  "RTL",
+  "API"
+ ],
+ "examples": [],
+ "bytes": 786790
+}

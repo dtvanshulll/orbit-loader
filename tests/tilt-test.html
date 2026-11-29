@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>TILT TESTS: RUNNING</title>
+<link rel="stylesheet" href="../dist/traceloop.css">
+<style>
+  body { font: 13px/1.5 monospace; background: #141413; color: #faf9f5; padding: 20px; }
+  .pass { color: #788c5d; } .fail { color: #d97757; }
+  .card { width: 200px; height: 120px; margin: 14px 0; border-radius: 12px;
+    background: #262420; border: 1px solid #33312c; position: relative; color: #faf9f5;
+    display: flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+<div id="results">running…</div>
+<div class="card" id="t1">hover</div>
+<div class="card" id="t2">y only</div>
+
+<script src="../src/styles/tilt-loader.js"></script>
+<script>
+"use strict";
+var results = [];
+function check(n, ok, d) { results.push({ n: n, ok: !!ok, d: d || "" }); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function card(id) { return document.getElementById(id); }
+function at(el, fx, fy) {
+  var r = el.getBoundingClientRect();
+  return { clientX: r.left + r.width * fx, clientY: r.top + r.height * fy };
+}
+
+async function run() {
+  var realMM = window.matchMedia;
+
+  /* — guards — */
+  var threw = false;
+  try { TiltLoader.create("#nope", {}); }
+  catch (e) { threw = /container not found/.test(e.message); }
+  check("guard: missing container throws clearly", threw);
+
+  /* — build — */
+  var t = TiltLoader.create("#t1", { max: 10, glare: true, scale: 1.03, spring: 120 });
+  var el = card("t1");
+  check("build: host marked", el.classList.contains("orbit-loader-tilt"));
+  check("build: glare layer added", !!el.querySelector(".ttilt-glare"));
+  check("build: glare is decoration",
+    el.querySelector(".ttilt-glare").getAttribute("aria-hidden") === "true");
+  check("build: no transform before hovering", !el.style.transform);
+
+  /* — hover leans — */
+  el.dispatchEvent(new PointerEvent("pointerenter", { bubbles: false }));
+  var p = at(el, 0.9, 0.1);
+  el.dispatchEvent(new PointerEvent("pointermove", { bubbles: false, clientX: p.clientX, clientY: p.clientY }));
+  await wait(120);
+  check("hover: transform written", /rotateX/.test(el.style.transform), el.style.transform.slice(0, 46));
+  check("hover: leans toward the pointer (rotateY sign)",
+    /rotateY\((-?\d+(\.\d+)?)deg\)/.test(el.style.transform) &&
+    Math.abs(parseFloat(el.style.transform.match(/rotateY\((-?[\d.]+)/)[1])) > 1);
+  var ryTop = parseFloat(el.style.transform.match(/rotateY\((-?[\d.]+)/)[1]);
+  var p2 = at(el, 0.1, 0.9);
+  el.dispatchEvent(new PointerEvent("pointermove", { bubbles: false, clientX: p2.clientX, clientY: p2.clientY }));
+  await wait(120);
+  var ryOther = parseFloat(el.style.transform.match(/rotateY\((-?[\d.]+)/)[1]);
+  check("hover: opposite edges lean opposite ways", ryTop * ryOther < 0, ryTop + " vs " + ryOther);
+
+  var clampOk = true;
+  for (var i = 0; i < 3; i++) {
+    var rx = parseFloat(el.style.transform.match(/rotateX\((-?[\d.]+)/)[1]);
+    var ry = parseFloat(el.style.transform.match(/rotateY\((-?[\d.]+)/)[1]);
+    if (Math.abs(rx) > 10.01 || Math.abs(ry) > 10.01) clampOk = false;
+  }
+  check("hover: the angle is clamped to max", clampOk);
+  check("hover: scale applied from options", /scale\(1\.03\)/.test(el.style.transform), el.style.transform.slice(0, 40));
+  check("hover: glare follows the pointer",
+    getComputedStyle(el.querySelector(".ttilt-glare")).opacity !== "0");
+
+  /* — leave flattens — */
+  el.dispatchEvent(new PointerEvent("pointerleave", { bubbles: false }));
+  await wait(300);
+  check("leave: transform cleared", el.style.transform === "", el.style.transform);
+  check("leave: glare hidden", getComputedStyle(el.querySelector(".ttilt-glare")).opacity === "0");
+
+  /* — programmatic + axis — */
+  t.tilt(4, 5);
+  check("tilt(): applies an explicit lean", /rotateX\(4(\.0+)?deg\)/.test(el.style.transform), el.style.transform.slice(0, 70));
+  t.flatten();
+  check("flatten(): clears it", el.style.transform === "");
+
+  var ty = TiltLoader.create("#t2", { axis: "y", max: 12 });
+  var el2 = card("t2");
+  el2.dispatchEvent(new PointerEvent("pointerenter", { bubbles: false }));
+  var p3 = at(el2, 0.5, 0.95);
+  el2.dispatchEvent(new PointerEvent("pointermove", { bubbles: false, clientX: p3.clientX, clientY: p3.clientY }));
+  await wait(120);
+  var rx2 = parseFloat(el2.style.transform.match(/rotateX\((-?[\d.]+)/)[1]);
+  check("axis y: no rotateX at all", rx2 === 0, String(rx2));
+
+  /* — destroy — */
+  ty.destroy();
+  check("destroy: glare removed", !el2.querySelector(".ttilt-glare"));
+  check("destroy: host cleaned", !el2.classList.contains("orbit-loader-tilt"));
+  check("destroy: transform restored", el2.style.transform === "");
+  el2.dispatchEvent(new PointerEvent("pointermove", { bubbles: false, clientX: 10, clientY: 10 }));
+  await wait(60);
+  check("destroy: no longer reacts to the pointer", el2.style.transform === "");
+
+  t.destroy();
+
+  /* — reduced motion — */
+  window.matchMedia = function (q) {
+    return { matches: /prefers-reduced-motion/.test(q), addEventListener: function () {}, removeEventListener: function () {} };
+  };
+  var rmEl = document.createElement("div");
+  rmEl.className = "card";
+  rmEl.id = "t9";
+  document.body.appendChild(rmEl);
+  var rm = TiltLoader.create(rmEl, { max: 10 });
+  rmEl.dispatchEvent(new PointerEvent("pointerenter", { bubbles: false }));
+  var p4 = at(rmEl, 0.9, 0.1);
+  rmEl.dispatchEvent(new PointerEvent("pointermove", { bubbles: false, clientX: p4.clientX, clientY: p4.clientY }));
+  await wait(80);
+  check("reduced: marked inert", rmEl.classList.contains("ttilt-no-anim"));
+  check("reduced: never tilts", rmEl.style.transform === "");
+  rm.destroy();
+  window.matchMedia = realMM;
+
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  document.getElementById("results").innerHTML = results.map(function (r) {
+    return '<div class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS" : "FAIL") +
+      " — " + r.n + (r.d ? " (" + r.d + ")" : "") + "</div>";
+  }).join("");
+  var verdict = pass + "/" + results.length;
+  document.title = pass === results.length ? "TILT TESTS: " + verdict + " PASS" : "TILT TESTS: " + verdict + " FAIL";
+}
+run().catch(function (e) {
+  document.getElementById("results").innerHTML = '<div class="fail">HARNESS ERROR — ' + e.message + "</div>";
+  document.title = "TILT TESTS: ERROR";
+});
+</script>
+</body>
+</html>

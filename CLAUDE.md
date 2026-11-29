@@ -16,9 +16,14 @@ change.
 
 ## Identity
 
-- A standalone, dependency-free animation library: loading indicators
-  and one-shot UI transitions driven by SVG paths, growing into general
-  component and page-transition animations (see PRD.md).
+- A standalone, dependency-free **general-purpose UI component,
+  interaction, animation and UI-block library** — loaders and loading
+  indicators are one category inside it, not the whole identity.
+  The catalog spans looping loaders, skeleton loading states, one-shot
+  UI transitions, interactive components (forms, menus, dialogs,
+  steppers, command palettes…), feedback/attention motion, and
+  composed real-world blocks (navbars, auth cards, dashboards,
+  pricing, checkout flows) — see PRD.md.
 - **Import and go**: consumers install from npm, import the style they
   need, pass a color and options. They never assemble components.
 - Source stays plain vanilla ES5 IIFEs (`<script>`-tag friendly). The
@@ -27,6 +32,29 @@ change.
 - No runtime dependencies, ever. Dev dependencies (esbuild, react for
   the adapter build) exist only to produce `dist/`.
 - License: MIT (`LICENSE`).
+
+## Component discovery for AI agents
+
+Before deciding TraceLoop lacks something, search the full catalog —
+components, animations, blocks, variants, aliases and tags — and think
+in use cases, not exact names:
+
+1. Inspect the catalog first (playground search, `animations/*.js`
+   configs, or the MCP server's `traceloop_search`).
+2. Search by concept and use case: "sign in", "dismissible",
+   "checkout steps", "pricing" — tags carry these aliases.
+3. Prefer an existing component or a configurable variant over
+   creating a duplicate; variant selects exist for page, button,
+   route, toast and banner already.
+4. Compose: a login form is InputLoader + ButtonLoader + a block; a
+   dashboard is cards + charts + navigation blocks.
+5. Only propose something new after confirming a genuine gap — and a
+   new UI element is a new sibling file in `src/styles/`, never a
+   branch inside an existing one.
+6. Never default to OrbitLoader for unrelated UI requests; pick by
+   actual function (loading state → loaders/skeleton/progress;
+   notification → toast/banner; navigation → tabs/dropdown/drawer;
+   form → input/checkbox/radio/slider/switch/stepper).
 
 ## Standing rules (always follow)
 
@@ -43,6 +71,24 @@ change.
   half-finished to start another; never start a category before the
   previous one passes its completion gate. Track progress in
   `docs/DEVELOPMENT_PROGRESS.md`.
+- **Always use Scrapling + the Scrapling skill/MCP together for web
+  research and scraping.** Whenever a task involves fetching external
+  websites, extracting data from pages, studying other libraries, or
+  researching UI patterns online, use Scrapling (the Python library,
+  `pip install "scrapling[ai]"`) and the `scrapling-official` agent
+  skill (`~/.agents/skills/scrapling-official/`) together — read the
+  skill's `SKILL.md` and `references/` for the current API, and prefer
+  the Scrapling MCP server (`scrapling-mcp`, connected in
+  `~/.free-pi/agent/mcp.json`) for browser inspection, dynamic
+  rendering, and anti-bot bypass. Plain `curl`/`fetch` is a last
+  resort for simple static pages only.
+- **Scrape for inventory, never for code.** When researching other
+  libraries or websites, extract names, behaviors, options and
+  metadata only. Every TraceLoop implementation stays original —
+  TraceLoop's ES5 IIFE architecture, `create()`/`wrap()` API,
+  reduced-motion handling and DESIGN.md tokens. Copying other sites'
+  code verbatim is copyright infringement and wouldn't fit the
+  architecture anyway.
 
 ## Files
 
@@ -91,12 +137,25 @@ change.
   the panel slides in while its leading edge draws; `side` picks
   `'left'` / `'right'` / `'bottom'` (bottom sheet with grab handle).
 - `src/styles/search-loader.js`, `modal-loader.js`, `accordion-loader.js`,
-  `dropdown-loader.js`, `input-loader.js` — the component styles
+  `dropdown-loader.js`, `input-loader.js`, `stepper-loader.js`,
+  `tooltip-loader.js`, `timeline-loader.js`, `command-loader.js`,
+  `switch-loader.js`, `highlight-loader.js`, `zoom-loader.js`,
+  `speeddial-loader.js`, `banner-loader.js` — the component styles
   (`SearchLoader`, `ModalLoader`, `AccordionLoader`, `DropdownLoader`,
-  `InputLoader`):
+  `InputLoader`, `StepperLoader`, `TooltipLoader`, `TimelineLoader`,
+  `CommandLoader`, `SwitchLoader`, `HighlightLoader`, `ZoomLoader`,
+  `SpeedDialLoader`, `BannerLoader`):
   one-shot animations for whole UI components — a search field that
   widens while its underline draws out, a dialog whose border traces
-  itself on arrival, a section whose left edge draws as it expands.
+  itself on arrival, a section whose left edge draws as it expands, a
+  step flow whose connector draws between steps, a tooltip bubble
+  that scales out of its anchor's edge, a timeline whose spine draws
+  down node to node, a command palette whose rows stagger and whose
+  highlight walks the list, a switch whose thumb slides while a check
+  draws inside it, a highlighter band that sweeps across text, an
+  image that zooms out of its own thumbnail and flies back into
+  place, a speed dial whose actions fan out with staggered scale-in,
+  an announcement banner whose accent edge draws as it slides in.
   All container-based; demo loops for previews.
 - `src/styles/route-loader.js` — the route style (`RouteLoader`): the
   route/page content transition — it mounts the page you hand it
@@ -229,7 +288,10 @@ Where things go — new work must land in the right layer:
   DESIGN.md tokens. The playground is `index.html` + `js/pg-*.js`
   modules + `css/` partials, plain scripts sharing `window.PG`.
 - `docs/` — ARCHITECTURE (how/why), ROADMAP (not-yet), STYLES.md
-  (consumer API reference, verified against source doc comments).
+  (looping loaders' API reference) + STYLES-UI.md (transitions,
+  components and feedback styles — same conventions, verified against
+  source doc comments), COMPONENT-GAPS.md (scraped gap inventory),
+  research/UI_INSPIRATION.md (external research log).
 - Root docs: `README.md` (consumer landing), `PRD.md` (what/why),
   `DESIGN.md` (tokens/rules). AGENTS.md and CLAUDE.md stay identical
   (`cp AGENTS.md CLAUDE.md` after any edit).
@@ -252,3 +314,54 @@ or component animation, use the tokens — no ad-hoc hex values.
   other path. Source icons with the `better-icons` skill
   (`npx better-icons get lucide:<name>`) rather than hand-inventing
   geometry.
+
+## Playground surface rules (binding)
+
+- **Cards have two tabs, not a Tune button.** `playground/js/pg-tabs.js` is
+  the one tab strip (measured sliding underline, keyboard, roving tabindex,
+  `ResizeObserver`); `pg-card.js` mounts Code + Tune on every card. Code is
+  the default. The demo is never rebuilt by a tab switch — if a change makes
+  the preview restart when tabs move, that change is wrong.
+- **Tune shows the existing controls.** `PG.buildControls` /
+  `PG.buildSceneControls` are the only tuning system; a card with no options
+  shows the empty state, never invented controls. Reset lives alone in the
+  action row and stays on the tab you are on.
+- **Docs are rendered from the repo's own markdown.** A new documentation
+  source is a markdown file in `docs/` added to `SOURCES` in
+  `playground/js/docs-page.js` (target → a `pg-docs-*-body` element in
+  `playground/index.html`). `## ` headings become sidebar links, so write
+  them as section names. `demo: false` suppresses the "see it running" button
+  for guide pages (`docs/STYLES-MOTION.md`).
+- **Icons come from `PG.ICONS`** (`pg-data.js`, Lucide stroke geometry). Never
+  hand-roll a second icon set, never use emoji or unicode glyphs as icons.
+
+## Motion and component quality (binding)
+
+Full policy: [docs/design/MOTION_AND_COMPONENT_QUALITY_RULES.md](docs/design/MOTION_AND_COMPONENT_QUALITY_RULES.md).
+This is the short version every agent must follow — it exists because the
+library drifted into orbiting dots and pulsing rings everywhere.
+
+- **Three sections, three motion budgets.** Animations may loop. Components get
+  state changes and feedback. Blocks are judged on layout, hierarchy, density
+  and realism — a block that reads as an animation showcase is broken.
+- **Motion is not a default.** Add it only when it improves usability,
+  communicates state, gives feedback, explains a process, or *is* the feature.
+  If you cannot finish "this animates because the user needs to see ___", stop.
+- **Never reach for pulse/orbit/glow as the answer.** Looping circular styles
+  must stay under 10% of Components+Blocks; the audit fails above it, and two
+  items in one category may not share a looping motif.
+- **Every config declares `motion:`** — `static`, `micro`, `state`,
+  `functional` or `showcase`. A finished block is `static` with `parts: []`
+  and `style: "static"`. There is no excuse for a missing classification.
+- **Static is a valid, complete design.** Better spacing, type hierarchy, a real
+  state, a restrained 120–220 ms transition, or a static visual device (rule,
+  inset panel, tinted band, icon, sparkline) beats decorative motion.
+- **Performance:** one loop per element, nothing animating offscreen, animate
+  transform/opacity only, clean up timers and listeners in `destroy()`.
+- **Accessibility:** reduced motion read once at creation (and never left
+  blank), keyboard reachable, visible focus, truthful ARIA state, motion never
+  carrying meaning alone.
+
+Before building: what is the purpose, is motion needed, which class, is this
+effect already overused, is an existing item better improved? Before shipping:
+the pre-ship checklist in the policy doc, plus `npm test` and a browser look.

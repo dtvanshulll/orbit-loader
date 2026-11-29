@@ -1,0 +1,23 @@
+{
+ "slug": "label",
+ "url": "https://ui.shadcn.com/docs/components/label",
+ "ok": true,
+ "title": "Label",
+ "description": "Renders an accessible label associated with controls.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Label in Field #",
+  "RTL #",
+  "API Reference #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Label",
+  "RTL",
+  "API"
+ ],
+ "examples": [],
+ "bytes": 718880
+}

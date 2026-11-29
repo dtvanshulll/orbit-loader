@@ -1,0 +1,26 @@
+/* StackCardsLoader — sticky cards that scale back as the next one covers them. */
+
+.orbit-loader-stackcards {
+  display: block;
+  width: 100%;
+}
+
+.tsc-card {
+  position: sticky;
+  top: calc(var(--tsc-sticky, 24px) + var(--tsc-i, 0) * 6px);
+  border-radius: 10px;
+  border: 1px solid var(--tl-border, #33312c);
+  background: var(--tl-raised, #262420);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  /* p goes 0 → 1 as the card passes the pin line */
+  transform: scale(calc(1 - var(--tsc-p, 0) * var(--tsc-scale-step, 0.04)));
+  opacity: calc(1 - var(--tsc-p, 0) * var(--tsc-fade-step, 0.12));
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+
+.tsc-card + .tsc-card { margin-top: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tsc-card { position: static; transform: none; opacity: 1; will-change: auto; }
+}

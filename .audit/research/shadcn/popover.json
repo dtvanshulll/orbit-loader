@@ -1,0 +1,29 @@
+{
+ "slug": "popover",
+ "url": "https://ui.shadcn.com/docs/components/popover",
+ "ok": true,
+ "title": "Popover",
+ "description": "Displays rich content in a portal, triggered by a button.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Basic #",
+  "Align #",
+  "With Form #",
+  "RTL #",
+  "API Reference #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Composition",
+  "Basic",
+  "Align",
+  "With",
+  "RTL",
+  "API"
+ ],
+ "examples": [],
+ "bytes": 775710
+}

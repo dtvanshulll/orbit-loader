@@ -1,0 +1,71 @@
+/* compare: two stacked layers, a clipped pair and the divider handle.
+   Both layers sit on the same box; the inset clip on each decides
+   which half of the frame each owns, so the seam is always exact
+   regardless of the handle's own width. */
+.orbit-loader-compare {
+  position: relative;
+  overflow: hidden;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+.orbit-loader-compare > .tcmp-before,
+.orbit-loader-compare > .tcmp-after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.orbit-loader-compare > .tcmp-after {
+  /* Sits above; the clip runs the same direction as the divider. */
+  z-index: 1;
+}
+.orbit-loader-compare .tcmp-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40px;
+  margin-left: -20px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 200ms ease, transform 260ms cubic-bezier(0.2, 0, 0.2, 1);
+}
+.orbit-loader-compare .tcmp-handle.is-in {
+  opacity: 1;
+  transform: none;
+}
+.orbit-loader-compare .tcmp-handle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.orbit-loader-compare .tcmp-line {
+  stroke: var(--tcmp-line, rgba(250, 249, 245, 0.9));
+  stroke-width: 2;
+  fill: none;
+}
+.orbit-loader-compare .tcmp-knob {
+  fill: var(--tcmp-knob, #141413);
+  stroke: var(--tcmp-line, rgba(250, 249, 245, 0.9));
+  stroke-width: 2;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+}
+.orbit-loader-compare .tcmp-chev {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.orbit-loader-compare:focus-visible {
+  outline: 2px solid var(--pg-accent, #d97757);
+  outline-offset: -2px;
+}
+
+/* reduced motion: the divider simply sits at its start position */
+.orbit-loader-compare.tcmp-no-anim .tcmp-handle {
+  transition: none !important;
+}

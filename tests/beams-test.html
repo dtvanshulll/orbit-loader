@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>BEAMS TESTS: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/beams.css?v=20261210">
+<style>
+  body { font: 400 13px/1.5 system-ui, sans-serif; background: #141413; color: #faf9f5; margin: 0; padding: 24px; }
+  h1 { font-size: 15px; margin: 0 0 16px; }
+  #log { font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+  .ok { color: #788c5d; } .bad { color: #d97757; }
+  .host { width: 320px; margin-bottom: 14px; padding: 12px; background: #262420; border: 1px solid #33312c; border-radius: 8px; }
+  .row { display: block; padding: 8px 10px; margin-bottom: 6px; background: #1c1b19; border: 1px solid #33312c; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>BEAMS TESTS</h1>
+<div id="host1" class="host"></div>
+<div id="host2" class="host"></div>
+<div id="log"></div>
+<script src="../src/styles/beams-loader.js?v=20261210"></script>
+<script>
+window.addEventListener("error", function (e) {
+  document.getElementById("log").textContent = "RUNTIME ERROR: " + e.message + " @" + e.lineno;
+  document.title = "BEAMS TESTS: ERROR";
+});
+(function () {
+  var pass = 0, fail = 0, out = [];
+  function check(c, m) { if (c) pass++; else { fail++; out.push("FAIL " + m); } }
+  function finish() {
+    var t = fail ? "BEAMS TESTS: " + fail + " FAILED" : "BEAMS TESTS: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML =
+      "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + out.join("\n");
+  }
+  var B = window.BeamsLoader;
+  var h1 = document.getElementById("host1");
+  h1.style.position = "relative";
+  h1.style.height = "120px";
+  h1.innerHTML = "<span class='a' style='position:absolute;left:0;top:20px;width:40px;height:24px;background:#33312c'></span>" +
+                 "<span class='b' style='position:absolute;right:0;bottom:20px;width:40px;height:24px;background:#33312c'></span>";
+  var b1 = B.create(h1, { pairs: [{ from: ".a", to: ".b" }], durationMs: 400, delayMs: 100, autoStart: false });
+  var paths = h1.querySelectorAll(".tbeam-layer path");
+  check(paths.length === 2, "a guide plus a light are drawn (got " + paths.length + ")");
+  var d = paths[0].getAttribute("d");
+  check(/^M[\d.]+,[\d.]+ Q[\d.]+,[\d.]+ [\d.]+,[\d.]+$/.test(d), "the path is a measured quadratic (got " + d + ")");
+  check(h1.querySelector(".tbeam-layer").getAttribute("aria-hidden") === "true", "the layer is hidden from assistive tech");
+  check(Math.abs(Number(h1.querySelector(".tbeam-layer").getAttribute("width")) - h1.clientWidth) <= 1,
+    "the layer matches the container width");
+
+  b1.start();
+  check(b1.isRunning() === true, "start() begins the cycle");
+  b1.stop();
+  check(b1.isRunning() === false, "stop() ends it");
+
+  var h2 = document.getElementById("host2");
+  h2.style.position = "relative";
+  h2.innerHTML = "<span class='a' style='width:20px;height:20px;display:block'></span><span class='b' style='width:20px;height:20px;display:block'></span>";
+  var b2 = B.create(h2, { from: ".a", to: ".b", autoStart: false });
+  check(h2.querySelectorAll(".tbeam-layer path").length === 2, "from/to shorthand builds one pair");
+
+  var naked = document.createElement("div");
+  var b3 = B.create(naked, { pairs: [{ from: ".nope", to: ".also-nope" }], autoStart: false });
+  check(b3.beams.length === 0, "an unresolvable pair draws nothing");
+
+  check(B.wrap === B.create, "wrap() and create() are the same function");
+  b1.destroy();
+  b2.destroy();
+  b3.destroy();
+  check(h1.querySelector(".tbeam-layer") === null, "destroy() removes the layer");
+  check(!h1.classList.contains("orbit-loader-beams"), "destroy() removes the host class");
+  finish();
+})();
+</script>
+</body>
+</html>

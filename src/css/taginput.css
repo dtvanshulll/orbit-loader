@@ -1,0 +1,61 @@
+/* TagInputLoader — tags wrap, the field takes whatever is left. */
+
+.orbit-loader-taginput {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 30px;
+  padding: 3px 6px;
+  border: 1px solid var(--tl-border, #33312c);
+  border-radius: 8px;
+  background: var(--tl-raised, #262420);
+}
+
+.orbit-loader-taginput:focus-within { border-color: #45423a; }
+
+.tti-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: rgba(217, 119, 87, 0.14);
+  color: #e8a08b;
+  font: 500 10px/1.6 var(--tl-font-head, "Poppins", Arial, sans-serif);
+}
+
+.tti-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  opacity: 0.65;
+  cursor: pointer;
+}
+
+.tti-remove:hover { opacity: 1; background: rgba(255, 255, 255, 0.1); }
+.tti-remove:focus-visible { outline: 1px solid var(--tl-accent, #d97757); opacity: 1; }
+
+.tti-field {
+  flex: 1 1 60px;
+  min-width: 60px;
+  height: 22px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--tl-text, #faf9f5);
+  font: 400 11px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
+}
+
+.tti-field:focus { outline: none; }
+.tti-field::placeholder { color: #6f6d65; }
+
+.orbit-loader-taginput.is-full .tti-field { opacity: 0.4; }

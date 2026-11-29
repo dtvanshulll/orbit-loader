@@ -1,0 +1,25 @@
+{
+ "slug": "scroll-area",
+ "url": "https://ui.shadcn.com/docs/components/scroll-area",
+ "ok": true,
+ "title": "Scroll Area",
+ "description": "Augments native scroll functionality for custom, cross-browser styling.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Horizontal #",
+  "RTL #",
+  "API Reference #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Composition",
+  "Horizontal",
+  "RTL",
+  "API"
+ ],
+ "examples": [],
+ "bytes": 689278
+}

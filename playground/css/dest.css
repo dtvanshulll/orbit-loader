@@ -1,0 +1,208 @@
+/* ---------- destinations ---------- */
+
+/* One page, four destinations: home (hero + overview), animations,
+   components, blocks, about. The state lives on <body>; sections are
+   tagged data-dest at build time and CSS does the showing and hiding,
+   so lazy activation, scrollspy and filters keep working untouched. */
+
+/* Catalog destinations show only their own sections — and hide the
+   homepage hero, which belongs to home alone. */
+body.pg-dest-animations .pg-hero,
+body.pg-dest-components .pg-hero,
+body.pg-dest-blocks .pg-hero { display: none; }
+
+body.pg-dest-animations #cards .pg-section:not([data-dest="animations"]) { display: none; }
+body.pg-dest-components #cards .pg-section:not([data-dest="components"]) { display: none; }
+body.pg-dest-blocks #cards .pg-section:not([data-dest="blocks"]) { display: none; }
+
+/* The sidebar rails scope to the destination too — one map per page,
+   not three stacked groups nobody is browsing. (Scoped to the nav
+   groups and lists so the drawer's own destination buttons — which
+   also carry data-dest — stay visible.) */
+body.pg-dest-animations #pg-sidebar .pg-nav-group[data-dest]:not([data-dest="animations"]),
+body.pg-dest-animations #pg-sidebar .pg-nav-list[data-dest]:not([data-dest="animations"]) { display: none; }
+body.pg-dest-components #pg-sidebar .pg-nav-group[data-dest]:not([data-dest="components"]),
+body.pg-dest-components #pg-sidebar .pg-nav-list[data-dest]:not([data-dest="components"]) { display: none; }
+body.pg-dest-blocks #pg-sidebar .pg-nav-group[data-dest]:not([data-dest="blocks"]),
+body.pg-dest-blocks #pg-sidebar .pg-nav-list[data-dest]:not([data-dest="blocks"]) { display: none; }
+
+/* Search belongs to the section pages, not to home or about. */
+body.pg-intro .pg-search,
+body.pg-docs-open .pg-search { display: none; }
+
+/* Home is hero + overview only — the browse rail belongs to the
+   catalog destinations. On narrow screens the drawer must still open
+   (it's the only way to reach a destination), so an open drawer wins
+   over the intro hiding. */
+body.pg-intro .pg-sidebar,
+body.pg-docs-open .pg-sidebar { display: none; }
+body.pg-intro.pg-sidebar-open .pg-sidebar,
+body.pg-docs-open.pg-sidebar-open .pg-sidebar { display: flex; }
+
+/* The destination's intro line: heading + one sentence of context
+   above the sections. Hidden on home/about by the router (hidden attr). */
+.pg-dest-head {
+  max-width: 1336px;
+  padding: 28px 32px 0;
+  margin: 0;
+}
+.pg-dest-title {
+  font-family: var(--pg-font-head);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 6px;
+}
+.pg-dest-body {
+  font-family: var(--pg-font-body);
+  font-size: 13.5px;
+  color: var(--pg-secondary);
+  max-width: 68ch;
+  margin: 0;
+}
+
+/* ---------- header destination tabs ---------- */
+
+.pg-dest-tabs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 8px;
+}
+.pg-dest-tab {
+  font: 500 12.5px/1 var(--pg-font-head), system-ui, sans-serif;
+  padding: 8px 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--pg-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.pg-dest-tab:hover { color: var(--pg-text); }
+.pg-dest-tab.is-on { color: var(--pg-text); }
+.pg-dest-tab:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 2px; }
+/* The sliding indicator: one underline moved with a transform, so it
+   travels between tabs instead of jumping. Reduced motion snaps it. */
+.pg-dest-indicator {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  width: 0;
+  border-radius: 2px;
+  background: var(--pg-accent);
+  transition: transform 0.28s cubic-bezier(0.65, 0, 0.35, 1), width 0.28s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.15s ease;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg-dest-indicator { transition: none; }
+}
+/* Phones: the tabs yield to the hamburger drawer, which carries the
+   same destinations (no duplicate navigation on either form factor). */
+@media (max-width: 899px) {
+  .pg-dest-tabs { display: none; }
+}
+
+/* ---------- homepage overview ---------- */
+
+.pg-home-overview { display: none; }
+body.pg-intro .pg-home-overview {
+  display: block;
+  max-width: 1336px;
+  margin: 0 auto;
+  padding: 0 32px 48px;
+}
+.pg-home-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.pg-home-card {
+  text-align: left;
+  background: var(--pg-card);
+  border: 1px solid var(--pg-border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+  font: inherit;
+  color: inherit;
+}
+.pg-home-card:hover { border-color: var(--pg-border-hi); transform: translateY(-2px); }
+.pg-home-card:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 2px; }
+.pg-home-card h3 {
+  font-family: var(--pg-font-head);
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.pg-home-card h3 span {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--pg-muted);
+}
+.pg-home-card p {
+  font-family: var(--pg-font-body);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--pg-secondary);
+  margin: 0;
+}
+.pg-home-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--pg-border);
+  font-family: var(--pg-font-body);
+  font-size: 12px;
+  color: var(--pg-muted);
+}
+.pg-home-strip strong { color: var(--pg-secondary); font-weight: 500; }
+@media (max-width: 860px) {
+  .pg-home-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- about ---------- */
+
+/* The About panel is destination-driven now: visible only in the about
+   state, no hidden attribute to fight. */
+.pg-docs { display: none; }
+body.pg-docs-open .pg-docs { display: grid; }
+
+/* ---------- mobile drawer destinations ---------- */
+
+/* The hamburger drawer carries the destination switch on phones —
+   the header tabs are hidden there, so this is the same navigation,
+   not a duplicate. */
+.pg-nav-dests { display: none; }
+@media (max-width: 899px) {
+  .pg-nav-dests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 4px 0 12px;
+  }
+  .pg-nav-dests button {
+    font: 500 12px/1 var(--pg-font-head), system-ui, sans-serif;
+    padding: 7px 12px;
+    background: transparent;
+    border: 1px solid var(--pg-border);
+    border-radius: 999px;
+    color: var(--pg-secondary);
+    cursor: pointer;
+  }
+  .pg-nav-dests button.is-on {
+    color: var(--pg-text);
+    border-color: var(--pg-muted);
+    background: rgba(250, 249, 245, 0.05);
+  }
+}

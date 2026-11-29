@@ -1,0 +1,12 @@
+/* TextMaskLoader — a clip-path wipe over text that is already in place. */
+
+.orbit-loader-textmask {
+  display: block;
+  will-change: clip-path;
+}
+
+.orbit-loader-textmask.is-shown { clip-path: inset(0 0 0 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader-textmask { will-change: auto; clip-path: none; }
+}

@@ -1,0 +1,32 @@
+{
+ "slug": "pagination",
+ "url": "https://ui.shadcn.com/docs/components/pagination",
+ "ok": true,
+ "title": "Pagination",
+ "description": "Pagination with page navigation, next and previous links.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Simple #",
+  "Icons Only #",
+  "Next.js #",
+  "RTL #",
+  "Changelog #",
+  "RTL Support #",
+  "Update PaginationPrevious .",
+  "Update PaginationNext ."
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Composition",
+  "Simple",
+  "Icons",
+  "RTL",
+  "Changelog",
+  "Update"
+ ],
+ "examples": [],
+ "bytes": 814602
+}

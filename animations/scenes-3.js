@@ -30,8 +30,9 @@
   {
     name: "Sidebar Active",
     category: "Sidebar",
-    style: "orbit",
-    note: "A nav rail whose active item's accent bar draws itself top to bottom",
+    style: "static",
+    motion: "static",
+    note: "An application sidebar with one active row marked by an accent bar and a tinted background.",
     box: {
       width: 320, height: 180,
       html: "<div style='display:flex;height:100%;box-sizing:border-box'>" +
@@ -46,25 +47,23 @@
             "</div>" +
             "<div style='flex:1;padding:16px;display:flex;flex-direction:column;gap:8px'>" +
             "<div style='" + DISPLAY + "font-size:12px;font-weight:600;color:#faf9f5'>Overview</div>" +
-            "<div style='height:8px;width:70%;background:#262420;border-radius:4px'></div>" +
-            "<div style='height:8px;width:55%;background:#262420;border-radius:4px'></div>" +
-            "<div style='height:8px;width:62%;background:#262420;border-radius:4px'></div>" +
+            "<div style='" + DISPLAY + "font-size:10px;line-height:1.9;color:#8f8d84'>api-gateway — deployed 2m ago<br>" +
+            "web-client — deployed 1h ago<br>" +
+            "docs-site — deployed yesterday</div>" +
             "<div style='margin-top:auto;display:flex;gap:6px'>" +
             "<span style='background:#262420;border:1px solid #33312c;border-radius:6px;padding:4px 8px;font-size:9.5px;color:#8f8d84;" + DISPLAY + "'>4 synced</span>" +
             "<span style='background:#262420;border:1px solid #33312c;border-radius:6px;padding:4px 8px;font-size:9.5px;color:#8f8d84;" + DISPLAY + "'>2 building</span></div>" +
             "</div></div>",
       styleCss: "position:relative;background:#141413;border:1px solid #33312c;border-radius:10px;box-shadow:" + SHADOW + ";overflow:hidden;"
     },
-    parts: [
-      { style: "orbit", el: ".tl-nav-ind",
-        options: { d: "M2,0 V30", durationMs: 1400, restMs: 1800, strokeWidth: 2.5, color: "#d97757", guideOpacity: 0.3 } }
-    ]
+    parts: []
   },
 
   {
     name: "Dashboard Mini",
     category: "Dashboard",
     style: "progress",
+    motion: "functional",
     note: "An admin overview: stat tiles over a revenue line plotting itself",
     box: {
       width: 320, height: 208,
@@ -91,7 +90,8 @@
     name: "Revenue Chart",
     category: "Chart Card",
     style: "progress",
-    note: "A chart card whose data line plots itself � the guide is the rest of the series",
+    motion: "functional",
+    note: "A chart card whose data line plots itself � the guide is the rest of the series",
     box: {
       width: 320, height: 212,
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
@@ -115,28 +115,27 @@
   {
     name: "Kanban Board",
     category: "Kanban",
-    style: "orbit",
-    note: "A board where the active column's header underlines itself",
+    style: "static",
+    motion: "static",
+    note: "A kanban board with three columns, card counts and tickets — density and alignment carry it.",
     box: {
-      width: 320, height: 190,
+      width: 330, height: 208,
       html: "<div style='display:flex;gap:8px;height:100%;padding:12px;box-sizing:border-box'>" +
-            kanCol("To do", 3, false) +
-            kanCol("In progress", 2, true) +
-            kanCol("Done", 5, false) +
+            kanCol("To do", ["Bulk import CSV", "Drawer focus trap", "Empty-state copy"], false) +
+            kanCol("Doing", ["Design tokens", "Checkout step"], true) +
+            kanCol("Done", ["Auth panel swap", "Command palette", "Release notes"], false) +
             "</div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "orbit", el: ".tl-kan-ind",
-        options: { d: { shape: "underline", args: [72, 2] }, durationMs: 1600, restMs: 1800, strokeWidth: 2, color: "#6a9bcc", guideOpacity: 0.3 } }
-    ]
+    parts: []
   },
 
   {
     name: "Month Calendar",
     category: "Calendar",
-    style: "pulse",
-    note: "A month grid where today's cell breathes — you never hunt for the date",
+    style: "static",
+    motion: "static",
+    note: "A month grid with the selected day filled and today marked by a ring — static, like every real calendar.",
     box: {
       width: 320, height: 224,
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box'>" +
@@ -151,30 +150,27 @@
             "</div></div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "pulse", el: ".tl-today",
-        options: { rings: 1, durationMs: 2000, strokeWidth: 5, maxOpacity: 0.4, color: "#d97757" } }
-    ]
+    parts: []
   },
   );
 
-  function kanCol(name, count, active) {
+  function kanCol(name, tickets, active) {
     var cards = "";
-    var n = Math.min(count, 3);
-    for (var i = 0; i < n; i++) {
-      cards += "<div style='background:#262420;border:1px solid #33312c;border-radius:6px;padding:8px;margin-top:6px'>" +
-        "<div style='height:6px;width:" + (i ? "70%" : "85%") + ";background:#3f3d34;border-radius:3px'></div>" +
-        "<div style='display:flex;align-items:center;gap:5px;margin-top:7px'><span style='width:6px;height:6px;border-radius:50%;background:" +
-        (active ? "#6a9bcc" : "#4a483f") + "'></span><span style='" + DISPLAY + "font-size:9px;color:#8f8d84'>" +
-        (active ? "Design" : "Queue") + "</span></div></div>";
+    for (var i = 0; i < tickets.length; i++) {
+      cards += "<div style='background:#262420;border:1px solid #33312c;border-radius:6px;padding:7px 8px;margin-top:6px'>" +
+        "<div style='font-size:9.5px;font-weight:500;line-height:1.3;color:#faf9f5;" +
+        "white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>" + tickets[i] + "</div>" +
+        "<div style='display:flex;align-items:center;gap:5px;margin-top:5px'><span style='width:5px;height:5px;border-radius:50%;background:" +
+        (active ? "#6a9bcc" : "#4a483f") + "'></span><span style='" + DISPLAY + "font-size:8.5px;color:#8f8d84'>" +
+        (active ? "Design" : "Dev") + "</span></div></div>";
     }
     return "<div style='flex:1;background:#1c1b19;border:1px solid #33312c;border-radius:8px;padding:8px;min-width:0'>" +
-      "<div style='display:flex;align-items:center;position:relative;" + (active ? "" : "opacity:0.7") + "'>" +
-      (active ? "<span class='tl-kan-ind' style='position:relative;height:8px;width:72px;margin-right:6px'></span>" : "") +
-      "<span style='" + DISPLAY + "font-size:10.5px;font-weight:600;color:#faf9f5'>" + name + "</span>" +
-      "<span style='" + DISPLAY + "margin-left:auto;font-size:9px;color:#8f8d84'>" + count + "</span></div>" +
-      cards + "</div>";
+      "<div style='display:flex;align-items:center;position:relative;" + (active ? "" : "opacity:0.75") + "'>" +
+      "<span style='" + DISPLAY + "font-size:10px;font-weight:600;color:#faf9f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>" + name + "</span>" +
+      "<span style='" + DISPLAY + "margin-left:auto;padding-left:6px;font-size:9px;color:#8f8d84;flex:none'>" + tickets.length + "</span>" +
+      "</div>" + cards + "</div>";
   }
+
   function dow() {
     return "<span style='" + DISPLAY + "font-size:9px;color:#8f8d84'>S</span><span style='" + DISPLAY + "font-size:9px;color:#8f8d84'>M</span><span style='" + DISPLAY + "font-size:9px;color:#8f8d84'>T</span><span style='" + DISPLAY + "font-size:9px;color:#8f8d84'>W</span><span style='" + DISPLAY + "font-size:9px;color:#8f8d84'>T</span><span style='" + DISPLAY + "font-size:9px;color:#8f8d84'>F</span><span style='" + DISPLAY + "font-size:9px;color:#8f8d84'>S</span>";
   }

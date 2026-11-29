@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraceLoop MCP server — connect AI agents to the library</title>
+<meta name="description" content="TraceLoop ships a local Model Context Protocol server: four read-only tools, a catalog resource and a recommendation prompt that let AI clients search 160+ demos, get real usage code and the loader API.">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/mcp.css">
+</head>
+<body>
+
+<header class="pg-header">
+  <div class="pg-header-inner">
+    <a class="pg-brand" href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#d97757" stroke-width="2.5" stroke-dasharray="42 14" stroke-linecap="round"/></svg>
+      <div class="pg-brand-text">
+        <h1 style="margin:0;">TraceLoop <span>MCP</span></h1>
+      </div>
+    </a>
+    <div class="pg-header-links">
+      <a class="pg-git" href="index.html#docs" style="text-decoration:none;">
+        <span class="pg-git-label">Docs</span>
+      </a>
+      <a class="pg-git" href="index.html" style="text-decoration:none;">
+        <span class="pg-git-label">Playground</span>
+      </a>
+      <a class="pg-git" href="https://github.com/dtvanshulll/traceloop" target="_blank" rel="noopener">
+        <span class="pg-git-label">GitHub</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="mcp-page">
+
+  <section class="mcp-hero">
+    <p class="mcp-kicker">For AI agents and MCP clients</p>
+    <h2 class="mcp-title">TraceLoop MCP server</h2>
+    <p class="mcp-lede">A local <strong>Model Context Protocol</strong> server that gives coding agents the whole TraceLoop catalog — <strong>166 demos across 33 styles</strong>: looping loaders, skeleton states, one-shot transitions, interactive components and composed blocks. Search it, get real usage code and the loader API, and paste it into your project without leaving the editor.</p>
+  </section>
+
+  <section class="mcp-section">
+    <h3 class="mcp-h2">What it enables</h3>
+    <p class="mcp-sub">The server reads the catalog straight from the repository at request time — it can never go stale — and every tool is strictly read-only.</p>
+    <div class="mcp-grid">
+      <div class="mcp-card">
+        <h3><span class="mcp-dot" aria-hidden="true"></span>Search by use case, not just name</h3>
+        <p>Tags carry natural-language aliases: <code>sign in</code> finds the login blocks, <code>dismissible</code> finds the banners, <code>stepper checkout</code> finds the checkout flow.</p>
+      </div>
+      <div class="mcp-card">
+        <h3><span class="mcp-dot" aria-hidden="true"></span>Real usage code, not summaries</h3>
+        <p><code>traceloop_get_component</code> returns a ready-to-paste snippet plus the loader's documented options with defaults and controller methods.</p>
+      </div>
+      <div class="mcp-card">
+        <h3><span class="mcp-dot" aria-hidden="true"></span>Always current</h3>
+        <p>The catalog is parsed from the repo's own loader sources and animation configs on each request — document the code once and the server knows it.</p>
+      </div>
+      <div class="mcp-card">
+        <h3><span class="mcp-dot" aria-hidden="true"></span>Safe by construction</h3>
+        <p>All four tools are annotated <code>readOnlyHint</code>; every file read is confined to the repository root; nothing leaves your machine over stdio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mcp-section">
+    <h3 class="mcp-h2">Install</h3>
+    <p class="mcp-sub">The server lives in the repository's <code style="font-size:12px;color:var(--pg-blue);">mcp/</code> folder with its own package.json — the library itself keeps zero runtime dependencies.</p>
+    <div class="mcp-steps">
+      <div class="mcp-step">
+        <span class="mcp-step-num" aria-hidden="true">1</span>
+        <div>
+          <h3>Build the server</h3>
+          <p>Node 20.3 or newer. TypeScript compiles to <code style="font-size:12px;color:var(--pg-blue);">dist/index.js</code>.</p>
+          <div class="mcp-code">
+            <pre><span class="mcp-cmd">$</span> git clone https://github.com/dtvanshulll/traceloop.git
+<span class="mcp-cmd">$</span> cd traceloop/mcp
+<span class="mcp-cmd">$</span> npm install
+<span class="mcp-cmd">$</span> npm run build</pre>
+            <button class="mcp-copy" type="button" data-copy="git clone https://github.com/dtvanshulll/traceloop.git&#10;cd traceloop/mcp&#10;npm install&#10;npm run build">copy</button>
+          </div>
+        </div>
+      </div>
+      <div class="mcp-step">
+        <span class="mcp-step-num" aria-hidden="true">2</span>
+        <div>
+          <h3>Point your MCP client at it</h3>
+          <p>The server speaks stdio. Pick your client below — the command is always <code style="font-size:12px;color:var(--pg-blue);">node &lt;path&gt;/mcp/dist/index.js</code> with an absolute path.</p>
+        </div>
+      </div>
+      <div class="mcp-step">
+        <span class="mcp-step-num" aria-hidden="true">3</span>
+        <div>
+          <h3>Verify</h3>
+          <p>Ask your client to call <code style="font-size:12px;color:var(--pg-blue);">traceloop_search</code> with <code style="font-size:12px;color:var(--pg-blue);">"checkbox"</code> — it should return the Task Checkbox demo. The repo also ships a smoke test (<code style="font-size:12px;color:var(--pg-blue);">npm run smoke</code>) and integration checks (<code style="font-size:12px;color:var(--pg-blue);">npx tsx scripts/integration.ts</code>) in <code style="font-size:12px;color:var(--pg-blue);">mcp/</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mcp-section">
+    <h3 class="mcp-h2">Connect your client</h3>
+    <p class="mcp-sub">Use the absolute path to your checkout — Windows paths use forward slashes in JSON. After editing a config, restart the client.</p>
+
+    <div class="mcp-tabs" role="tablist" aria-label="MCP client configuration">
+      <button class="mcp-tab" role="tab" id="tab-claude" aria-selected="true" aria-controls="panel-claude">Claude Desktop</button>
+      <button class="mcp-tab" role="tab" id="tab-code" aria-selected="false" aria-controls="panel-code">Claude Code</button>
+      <button class="mcp-tab" role="tab" id="tab-freepi" aria-selected="false" aria-controls="panel-freepi">free-pi</button>
+      <button class="mcp-tab" role="tab" id="tab-generic" aria-selected="false" aria-controls="panel-generic">Any MCP client</button>
+    </div>
+
+    <div class="mcp-panel" role="tabpanel" id="panel-claude" aria-labelledby="tab-claude">
+      <p class="mcp-sub" style="margin-bottom:4px;">Settings → Developer → Edit Config, then add — the file lives at <code style="font-size:12px;color:var(--pg-blue);">%APPDATA%\Claude\claude_desktop_config.json</code> on Windows:</p>
+      <div class="mcp-code">
+        <pre>{
+  "mcpServers": {
+    "traceloop": {
+      "command": "node",
+      "args": ["C:/Users/you/traceloop/mcp/dist/index.js"]
+    }
+  }
+}</pre>
+        <button class="mcp-copy" type="button" data-copy='{
+  "mcpServers": {
+    "traceloop": {
+      "command": "node",
+      "args": ["C:/Users/you/traceloop/mcp/dist/index.js"]
+    }
+  }
+}'>copy</button>
+      </div>
+    </div>
+
+    <div class="mcp-panel" role="tabpanel" id="panel-code" aria-labelledby="tab-code" hidden>
+      <div class="mcp-code">
+        <pre><span class="mcp-cmd">$</span> claude mcp add traceloop -- node C:/Users/you/traceloop/mcp/dist/index.js</pre>
+        <button class="mcp-copy" type="button" data-copy="claude mcp add traceloop -- node C:/Users/you/traceloop/mcp/dist/index.js">copy</button>
+      </div>
+    </div>
+
+    <div class="mcp-panel" role="tabpanel" id="panel-freepi" aria-labelledby="tab-freepi" hidden>
+      <div class="mcp-code">
+        <pre><span class="mcp-cmd">$</span> npx -y free-pi-cli@latest mcp add traceloop -- node C:/Users/you/traceloop/mcp/dist/index.js</pre>
+        <button class="mcp-copy" type="button" data-copy="npx -y free-pi-cli@latest mcp add traceloop -- node C:/Users/you/traceloop/mcp/dist/index.js">copy</button>
+      </div>
+      <p class="mcp-sub" style="margin-top:8px;">Then run <code style="font-size:12px;color:var(--pg-blue);">/mcp</code> in the session to see the tools.</p>
+    </div>
+
+    <div class="mcp-panel" role="tabpanel" id="panel-generic" aria-labelledby="tab-generic" hidden>
+      <p class="mcp-sub" style="margin-bottom:4px;">Any client that speaks stdio takes the same shape — Cursor, Windsurf, Zed and others all accept:</p>
+      <div class="mcp-code">
+        <pre>{
+  "mcpServers": {
+    "traceloop": {
+      "command": "node",
+      "args": ["&lt;absolute path&gt;/mcp/dist/index.js"]
+    }
+  }
+}</pre>
+        <button class="mcp-copy" type="button" data-copy='{
+  "mcpServers": {
+    "traceloop": {
+      "command": "node",
+      "args": ["<absolute path>/mcp/dist/index.js"]
+    }
+  }
+}'>copy</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mcp-section">
+    <h3 class="mcp-h2">Tools</h3>
+    <p class="mcp-sub">Four tools, one resource, one prompt — exactly what the server registers, verified against <code style="font-size:12px;color:var(--pg-blue);">mcp/src/index.ts</code>.</p>
+    <div class="mcp-tools">
+      <div class="mcp-tool">
+        <span class="mcp-tool-name">traceloop_list_styles</span><span class="mcp-tool-kind">tool · read-only</span>
+        <p>Every animation style with its loader global name, one-line purpose and controller methods. The starting point when exploring, or when you know the kind of motion but not the style name.</p>
+        <p class="mcp-tool-args">arguments: none</p>
+      </div>
+      <div class="mcp-tool">
+        <span class="mcp-tool-name">traceloop_search</span><span class="mcp-tool-kind">tool · read-only</span>
+        <p>Search all demos — loaders, transitions, components and blocks — by name, style, category, note text or tag. Words AND together; tags carry natural-language aliases ("sign in", "dismissible"). Ranked results, additive scoring with a strong-hit floor.</p>
+        <p class="mcp-tool-args">arguments: query (2–200 chars, required) · destination "animations|components|blocks|all" (default all) · limit 1–50 (default 20) · response_format "markdown|json"</p>
+      </div>
+      <div class="mcp-tool">
+        <span class="mcp-tool-name">traceloop_get_component</span><span class="mcp-tool-kind">tool · read-only</span>
+        <p>One demo in full: destination, category, note, tags, the loader it uses, its tuned options, real usage code, and the loader's documented API — options with defaults and controller methods. Names are case-insensitive.</p>
+        <p class="mcp-tool-args">arguments: name (2–80 chars, required) — e.g. "Toast Countdown" or "Login Form"</p>
+      </div>
+      <div class="mcp-tool">
+        <span class="mcp-tool-name">traceloop_list_categories</span><span class="mcp-tool-kind">tool · read-only</span>
+        <p>Every block category with its demo count — Navbar, Authentication, Banners &amp; Toasts, Pricing, Chart Card and the rest — to browse the composed blocks by theme.</p>
+        <p class="mcp-tool-args">arguments: none</p>
+      </div>
+      <div class="mcp-tool">
+        <span class="mcp-tool-name">traceloop://catalog</span><span class="mcp-tool-kind">resource · application/json</span>
+        <p>Every demo indexed: name, style, category, destination. Sized to fit client limits by showing fewer entries rather than truncating mid-JSON; full detail per demo via traceloop_get_component.</p>
+      </div>
+      <div class="mcp-tool">
+        <span class="mcp-tool-name">traceloop_recommend</span><span class="mcp-tool-kind">prompt</span>
+        <p>Give it a UI moment ("a file upload finishing") and it walks the agent through searching, then recommending a primary demo and an alternative with usage code.</p>
+        <p class="mcp-tool-args">arguments: moment (string, required)</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mcp-section">
+    <h3 class="mcp-h2">A typical agent flow</h3>
+    <p class="mcp-sub">What a well-behaved client does with the tools — search first, then fetch the code:</p>
+    <div class="mcp-code">
+      <pre><span class="mcp-cmt">// 1. find candidates by use case</span>
+traceloop_search { query: "sign in", destination: "blocks" }
+<span class="mcp-cmt">//    -> Login Form, Signup Form, Auth Card, Verification Code …</span>
+
+<span class="mcp-cmt">// 2. get the code and the loader API for the best match</span>
+traceloop_get_component { name: "Login Form" }
+<span class="mcp-cmt">//    -> usage snippet naming InputLoader + ButtonLoader,</span>
+<span class="mcp-cmt">//       each loader's options with defaults, controller methods</span>
+
+<span class="mcp-cmt">// 3. paste into the project — no assembling required</span></pre>
+    </div>
+  </section>
+
+  <section class="mcp-section">
+    <h3 class="mcp-h2">Troubleshooting</h3>
+    <div class="mcp-faq">
+      <details>
+        <summary>The client shows no tools after adding the config</summary>
+        <div class="mcp-faq-body">Restart the client completely — configs are read at launch. Then confirm the build exists: <code>mcp/dist/index.js</code> after <code>npm run build</code>. If the path is relative, make it absolute.</div>
+      </details>
+      <details>
+        <summary>The server starts but every tool returns an empty catalog</summary>
+        <div class="mcp-faq-body">The server resolves the repository root from its own location, so <code>dist/index.js</code> must stay inside the checkout's <code>mcp/</code> folder. If you moved the file, either move it back or set the <code>TRACELOOP_ROOT</code> environment variable to the repo root.</div>
+      </details>
+      <details>
+        <summary>Windows: the command is not found</summary>
+        <div class="mcp-faq-body">Use <code>node</code> as the command with the absolute path to <code>dist/index.js</code> in <code>args</code> (forward slashes in JSON), rather than pointing at a <code>.cmd</code> shim.</div>
+      </details>
+      <details>
+        <summary>Search returns nothing for a word I can see on the site</summary>
+        <div class="mcp-faq-body">Every word must hit somewhere strong (name, style, category or tag — at least one strong hit). Notes alone never qualify. Try fewer words, or the alias tags listed on the demo cards.</div>
+      </details>
+      <details>
+        <summary>Node version error on install or start</summary>
+        <div class="mcp-faq-body">The server needs Node 20.3 or newer (<code>node --version</code> to check).</div>
+      </details>
+    </div>
+  </section>
+
+  <section class="mcp-section">
+    <h3 class="mcp-h2">Security notes</h3>
+    <ul class="mcp-security">
+      <li>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" fill="none" stroke="#788c5d" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span><strong style="color:var(--pg-text);font-weight:500;">Read-only by declaration.</strong> All four tools carry <code style="font-size:12px;color:var(--pg-blue);">readOnlyHint: true</code> plus idempotent/non-destructive annotations, so cautious clients can call them without approval prompts.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" fill="none" stroke="#788c5d" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span><strong style="color:var(--pg-text);font-weight:500;">Filesystem access is confined.</strong> The server resolves the repository root once and refuses paths that escape it; it only ever reads loader sources and animation configs.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" fill="none" stroke="#788c5d" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span><strong style="color:var(--pg-text);font-weight:500;">Local stdio, no network.</strong> The server speaks stdio to the client that launched it and opens no connections; nothing is uploaded.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" fill="none" stroke="#788c5d" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span><strong style="color:var(--pg-text);font-weight:500;">No secrets involved.</strong> There is nothing to authenticate — no API keys, no accounts. Responses are capped in size to protect client context windows.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="mcp-section">
+    <h3 class="mcp-h2">Compatibility</h3>
+    <p class="mcp-sub">Node 20.3+ · stdio transport · any MCP client (Claude Desktop, Claude Code, Cursor, Windsurf, Zed, free-pi and others) · the catalog is read live from the repo, so updating the library updates the server with no catalog rebuild — only <code style="font-size:12px;color:var(--pg-blue);">npm run build</code> after changing the server's own TypeScript.</p>
+  </section>
+
+</main>
+
+<footer class="pg-footer">
+  <div class="pg-footer-inner">
+    <a href="index.html">playground</a>
+    <span class="pg-dot">&middot;</span>
+    <a href="https://github.com/dtvanshulll/traceloop" target="_blank" rel="noopener">github.com/dtvanshulll/traceloop</a>
+    <span class="pg-dot">&middot;</span>
+    <span>Built by <strong>Anshul</strong></span>
+    <span class="pg-dot">&middot;</span>
+    <span>MIT license &middot; zero runtime dependencies</span>
+  </div>
+</footer>
+
+<script src="js/mcp-page.js"></script>
+</body>
+</html>

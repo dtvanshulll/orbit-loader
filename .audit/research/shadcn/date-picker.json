@@ -1,0 +1,33 @@
+{
+ "slug": "date-picker",
+ "url": "https://ui.shadcn.com/docs/components/date-picker",
+ "ok": true,
+ "title": "Date Picker",
+ "description": "A date picker component with range and presets.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Basic #",
+  "Range Picker #",
+  "Date of Birth #",
+  "Input #",
+  "Time Picker #",
+  "Natural Language Picker #",
+  "RTL #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Composition",
+  "Basic",
+  "Range",
+  "Date",
+  "Input",
+  "Time",
+  "Natural",
+  "RTL"
+ ],
+ "examples": [],
+ "bytes": 845810
+}

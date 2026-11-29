@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>PAGINATION TESTS: RUNNING</title>
+<link rel="stylesheet" href="../dist/traceloop.css">
+<style>
+  body { font: 13px/1.5 monospace; background: #141413; color: #faf9f5; padding: 20px; }
+  .pass { color: #788c5d; } .fail { color: #d97757; }
+  .host { margin: 14px 0; color: #6a9bcc; }
+</style>
+</head>
+<body>
+<div id="results">running…</div>
+<div class="host" id="pg1"></div>
+<div class="host" id="pg2"></div>
+
+<script src="../src/styles/pagination-loader.js"></script>
+<script>
+"use strict";
+var results = [];
+function check(n, ok, d) { results.push({ n: n, ok: !!ok, d: d || "" }); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function host(id) { return document.getElementById(id); }
+function barX(el) {
+  var b = el.querySelector(".tpg-bar");
+  var t = b.style.transform || "";
+  var m = t.match(/translate\(([-\d.]+)px/);
+  return m ? parseFloat(m[1]) : null;
+}
+
+async function run() {
+  var realMM = window.matchMedia;
+
+  /* — guards — */
+  var threw = false;
+  try { PaginationLoader.create("#nope", {}); }
+  catch (e) { threw = /container not found/.test(e.message); }
+  check("guard: missing container throws clearly", threw);
+
+  /* — build — */
+  var p = PaginationLoader.create("#pg1", { pages: 6, current: 2, color: "#6a9bcc" });
+  var el = host("pg1");
+  check("build: host marked", el.classList.contains("orbit-loader-pagination"));
+  check("build: announced as navigation", el.getAttribute("role") === "navigation");
+  check("build: default label", el.getAttribute("aria-label") === "Pagination");
+  check("build: one button per page", el.querySelectorAll(".tpg-num").length === 6);
+  check("build: numbers read 1..6",
+    Array.prototype.map.call(el.querySelectorAll(".tpg-num"), function (b) { return b.textContent; }).join(",") === "1,2,3,4,5,6");
+  check("build: arrows present", el.querySelectorAll(".tpg-arrow").length === 2);
+  check("build: active page carries aria-current",
+    el.querySelector(".tpg-num[aria-current='page']").textContent === "3");
+  check("build: indicator is decoration", el.querySelector(".tpg-bar").getAttribute("aria-hidden") === "true");
+  check("build: indicator visible", getComputedStyle(el.querySelector(".tpg-bar")).opacity === "1");
+  check("build: indicator sits under the active number", barX(el) > 0, String(barX(el)));
+  await wait(400);
+  check("build: entrance settles", !p.isRunning());
+
+  /* — moving — */
+  var start = barX(el);
+  p.next();
+  check("next: index advances", p.index() === 3);
+  check("next: aria-current follows",
+    el.querySelector(".tpg-num[aria-current='page']").textContent === "4");
+  await wait(400);
+  check("next: indicator travelled right", barX(el) > start, start + " -> " + barX(el));
+
+  p.prev();
+  check("prev: index steps back", p.index() === 2);
+  p.go(5);
+  check("go: jumps to the last page", p.index() === 5);
+  check("go: last page disables Next", el.querySelectorAll(".tpg-arrow")[1].disabled === true);
+  p.go(0);
+  check("go: first page disables Prev", el.querySelectorAll(".tpg-arrow")[0].disabled === true);
+  p.go(99);
+  check("go: clamps above the range", p.index() === 5);
+  p.go(-4);
+  check("go: clamps below the range", p.index() === 0);
+  await wait(350);
+
+  /* — clicks + keys — */
+  var nums = el.querySelectorAll(".tpg-num");
+  nums[3].click();
+  check("click: a number goes to its page", p.index() === 3);
+  nums[3].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+  check("keys: ArrowRight steps forward", p.index() === 4);
+  nums[3].dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+  check("keys: ArrowLeft steps back", p.index() === 3);
+  nums[3].dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
+  check("keys: End jumps to the last page", p.index() === 5);
+  nums[0].dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true }));
+  check("keys: Home jumps to the first page", p.index() === 0);
+  await wait(350);
+
+  /* — onChange — */
+  var seen = [];
+  var p2 = PaginationLoader.create("#pg2", {
+    pages: 4, current: 1, onChange: function (i) { seen.push(i); }
+  });
+  var el2 = host("pg2");
+  p2.next();
+  p2.go(3);
+  p2.go(3);   // same page: no second call
+  check("onChange: fires per real move", seen.join(",") === "2,3", seen.join(","));
+
+  /* — windowing — */
+  p2.destroy();
+  var p3 = PaginationLoader.create("#pg2", { pages: 20, current: 10, window: 3 });
+  var el3 = host("pg2");
+  var labels = Array.prototype.map.call(el3.querySelectorAll(".tpg-num"), function (b) { return b.textContent; });
+  check("window: collapses the middle", el3.querySelectorAll(".tpg-num").length < 20,
+    labels.join(","));
+  check("window: first and last page always present",
+    labels[0] === "1" && labels[labels.length - 1] === "20", labels.join(","));
+  check("window: ellipsis shown for the hidden run", el3.querySelectorAll(".tpg-gap").length >= 1);
+  check("window: the active page is present",
+    !!el3.querySelector(".tpg-num[aria-current='page']"));
+
+  /* — destroy — */
+  p3.destroy();
+  check("destroy: controls removed", el3.querySelectorAll(".tpg-num, .tpg-arrow").length === 0);
+  check("destroy: host cleaned", !el3.classList.contains("orbit-loader-pagination") && !el3.getAttribute("role"));
+
+  /* — reduced motion — */
+  window.matchMedia = function (q) {
+    return { matches: /prefers-reduced-motion/.test(q), addEventListener: function () {}, removeEventListener: function () {} };
+  };
+  var rmHost = document.createElement("div");
+  rmHost.className = "host";
+  rmHost.id = "pg9";
+  document.body.appendChild(rmHost);
+  var rm = PaginationLoader.create(rmHost, { pages: 5, current: 1 });
+  check("reduced: marked", rmHost.classList.contains("tpg-no-anim"));
+  check("reduced: indicator still placed", barX(rmHost) !== null);
+  check("reduced: never reports running", !rm.isRunning());
+  rm.destroy();
+  window.matchMedia = realMM;
+
+  p.destroy();
+
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  document.getElementById("results").innerHTML = results.map(function (r) {
+    return '<div class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS" : "FAIL") +
+      " — " + r.n + (r.d ? " (" + r.d + ")" : "") + "</div>";
+  }).join("");
+  var verdict = pass + "/" + results.length;
+  document.title = pass === results.length ? "PAGINATION TESTS: " + verdict + " PASS" : "PAGINATION TESTS: " + verdict + " FAIL";
+}
+run().catch(function (e) {
+  document.getElementById("results").innerHTML = '<div class="fail">HARNESS ERROR — ' + e.message + "</div>";
+  document.title = "PAGINATION TESTS: ERROR";
+});
+</script>
+</body>
+</html>

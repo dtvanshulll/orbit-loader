@@ -1,0 +1,41 @@
+{
+ "slug": "input-otp",
+ "url": "https://ui.shadcn.com/docs/components/input-otp",
+ "ok": true,
+ "title": "Input OTP",
+ "description": "Accessible one-time password component with copy-paste functionality.",
+ "headings": [
+  "About #",
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Pattern #",
+  "Separator #",
+  "Disabled #",
+  "Controlled #",
+  "Invalid #",
+  "Four Digits #",
+  "Alphanumeric #",
+  "Form #",
+  "RTL #",
+  "API Reference #"
+ ],
+ "subcomponents": [
+  "About",
+  "Installation",
+  "Usage",
+  "Composition",
+  "Pattern",
+  "Separator",
+  "Disabled",
+  "Controlled",
+  "Invalid",
+  "Four",
+  "Alphanumeric",
+  "Form",
+  "RTL",
+  "API"
+ ],
+ "examples": [],
+ "bytes": 909026
+}

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!--
+  TraceLoop — HighlightLoader test harness.
+  Covers: guards, build, demo loop, sweep/clear/toggle lifecycle with
+  dashoffset assertions, idempotence, band geometry vs the container
+  box, re-measure after reflow, coverage clamp, static-host fixup,
+  reduced motion, destroy cleanup, isRunning truthfulness.
+  Open in a browser; verdict lands in the page body and document.title.
+-->
+<html>
+<head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+<meta charset="utf-8">
+<title>HIGHLIGHT TESTS: RUNNING</title>
+<link rel="stylesheet" href="../dist/traceloop.css">
+<style>
+  body { font: 13px/1.5 monospace; background: #141413; color: #faf9f5; padding: 20px; }
+  .pass { color: #788c5d; } .fail { color: #d97757; }
+  .hl { display: inline-block; background: #262420; border: 1px solid #33312c;
+    margin: 10px; padding: 12px 14px; position: relative; font-size: 15px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div id="results">running…</div>
+<div class="hl" id="h1">the quick brown fox</div>
+<div class="hl" id="h2" style="position: static">static host</div>
+<div class="hl" id="h3">reflow target</div>
+<div class="hl" id="h4">clamped</div>
+
+<script src="../src/styles/highlight-loader.js"></script>
+<script>
+"use strict";
+var results = [];
+function check(n, ok, d) { results.push({ n: n, ok: !!ok, d: d || "" }); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function bandOf(id) { return document.querySelector("#" + id + " .tl-highlight-band"); }
+function offsetOf(id) { return bandOf(id) ? bandOf(id).style.strokeDashoffset : null; }
+
+async function run() {
+  var realMM = window.matchMedia;
+
+  /* — guards — */
+  var threw = false;
+  try { HighlightLoader.create("#nope", { autoStart: false }); }
+  catch (e) { threw = /container not found/.test(e.message); }
+  check("guard: missing container throws clearly", threw);
+
+  /* — build + demo loop — */
+  var h1 = HighlightLoader.create("#h1", { autoStart: true, durationMs: 120, restMs: 100 });
+  check("build: svg aria-hidden",
+    document.querySelector("#h1 .tl-highlight-svg").getAttribute("aria-hidden") === "true");
+  check("build: band present", !!bandOf("h1"));
+  check("build: text untouched", document.getElementById("h1").textContent === "the quick brown fox");
+  check("demo: isRunning while looping", h1.isRunning());
+  await wait(500);
+  h1.stop();
+  await wait(300);
+  check("demo: stop settles", !h1.isRunning());
+
+  /* — sweep/clear lifecycle — */
+  h1.sweep();
+  await wait(300);   // deterministic baseline: dasharray now exists
+  h1.clear();
+  await wait(300);
+  var len1 = parseFloat(bandOf("h1").style.strokeDasharray);
+  check("clear: band retracted (dashoffset == len)",
+    parseFloat(offsetOf("h1")) === len1);
+  h1.sweep();
+  check("sweep: isRunning during the draw", h1.isRunning());
+  await wait(400);
+  check("sweep: band fully drawn (dashoffset 0)", offsetOf("h1") === "0");
+  check("sweep: settled", !h1.isRunning());
+  h1.sweep();
+  check("sweep: idempotent while swept", offsetOf("h1") === "0");
+  h1.clear();
+  await wait(300);
+  check("clear: retracts back", parseFloat(offsetOf("h1")) === len1);
+  h1.clear();
+  check("clear: idempotent while clear", parseFloat(offsetOf("h1")) === len1);
+  h1.toggle();
+  await wait(400);
+  check("toggle: sweeps", offsetOf("h1") === "0");
+  h1.toggle();
+  await wait(300);
+  check("toggle: clears", parseFloat(offsetOf("h1")) === len1);
+  h1.destroy();
+  check("destroy: svg removed", !bandOf("h1"));
+  check("destroy: clears the style class",
+    !document.getElementById("h1").classList.contains("orbit-loader-highlight"));
+
+  /* — band geometry — */
+  var h3pre = HighlightLoader.create("#h3", { autoStart: false, durationMs: 100 });
+  h3pre.sweep();
+  await wait(250);
+  var d = bandOf("h3").getAttribute("d");
+  var nums = d.match(/-?\d+(\.\d+)?/g).map(Number);
+  var w = document.getElementById("h3").offsetWidth;
+  check("geometry: band spans inside the container box",
+    nums[0] >= 0 && nums[2] <= w && nums[1] > 0 && nums[1] < document.getElementById("h3").offsetHeight);
+
+  /* — reflow re-measure — */
+  h3pre.destroy();
+  document.getElementById("h3").style.width = "320px";
+  var h3 = HighlightLoader.create("#h3", { autoStart: false, durationMs: 100 });
+  h3.sweep();
+  await wait(300);
+  var d2 = bandOf("h3").getAttribute("d");
+  check("reflow: band still hugs the text, not the wider box", d2 === d);
+  h3.destroy();
+
+  /* — coverage clamp — */
+  var h4 = HighlightLoader.create("#h4", { autoStart: false, coverage: 5, durationMs: 100 });
+  h4.sweep();
+  await wait(250);
+  var swH = parseFloat(bandOf("h4").style.strokeWidth);
+  var boxH = document.getElementById("h4").offsetHeight;
+  check("clamp: coverage floored to the box height", swH <= boxH + 1);
+  h4.destroy();
+
+  /* — static host — */
+  var h2el = document.getElementById("h2");
+  var h2 = HighlightLoader.create(h2el, { autoStart: false });
+  check("fixup: static host forced relative", getComputedStyle(h2el).position === "relative");
+  h2.destroy();
+  check("fixup: static host restored on destroy", h2el.style.position === "");
+
+  /* — reduced motion — */
+  window.matchMedia = function (q) {
+    return { matches: /prefers-reduced-motion/.test(q), addEventListener: function () {}, removeEventListener: function () {} };
+  };
+  var host5 = document.createElement("div");
+  host5.className = "hl"; host5.id = "h9"; host5.textContent = "reduced";
+  document.body.appendChild(host5);
+  var h9 = HighlightLoader.create(host5, { autoStart: false, durationMs: 100 });
+  h9.sweep();
+  check("reduced: band snaps drawn", offsetOf("h9") === "0");
+  h9.start();
+  check("reduced: demo loop never starts", !h9.isRunning());
+  h9.clear();
+  check("reduced: clear snaps", parseFloat(offsetOf("h9")) === parseFloat(bandOf("h9").style.strokeDasharray));
+  h9.destroy();
+  window.matchMedia = realMM;
+
+  /* — render — */
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  var out = document.getElementById("results");
+  out.innerHTML = results.map(function (r) {
+    return '<div class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS" : "FAIL") +
+      " — " + r.n + (r.d ? " <span class='fail'>" + r.d + "</span>" : "") + "</div>";
+  }).join("");
+  var verdict = pass + "/" + results.length;
+  document.title = pass === results.length ? "HIGHLIGHT TESTS: " + verdict + " PASS" : "HIGHLIGHT TESTS: " + verdict + " FAIL";
+}
+run().catch(function (e) {
+  document.getElementById("results").innerHTML =
+    '<div class="fail">HARNESS ERROR — ' + e.message + "</div>";
+  document.title = "HIGHLIGHT TESTS: ERROR";
+});
+</script>
+</body>
+</html>

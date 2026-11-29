@@ -1,0 +1,31 @@
+{
+ "slug": "spinner",
+ "url": "https://ui.shadcn.com/docs/components/spinner",
+ "ok": true,
+ "title": "Spinner",
+ "description": "An indicator that can be used to show a loading state.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Customization #",
+  "Size #",
+  "Button #",
+  "Badge #",
+  "Input Group #",
+  "Empty #",
+  "RTL #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Customization",
+  "Size",
+  "Button",
+  "Badge",
+  "Input",
+  "Empty",
+  "RTL"
+ ],
+ "examples": [],
+ "bytes": 757845
+}

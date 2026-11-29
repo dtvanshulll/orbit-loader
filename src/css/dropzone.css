@@ -1,0 +1,40 @@
+/* DropzoneLoader — a dashed target that lights while a drag is over it. */
+
+.orbit-loader-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 18px 12px;
+  border: 1.5px dashed #45423a;
+  border-radius: 10px;
+  background: #1c1b19;
+  color: var(--tl-muted, #8f8d84);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.orbit-loader-dropzone:hover { border-color: #5a564c; color: var(--tl-text, #faf9f5); }
+
+.orbit-loader-dropzone:focus-visible {
+  outline: 2px solid var(--tl-accent, #d97757);
+  outline-offset: 2px;
+}
+
+.orbit-loader-dropzone.is-over {
+  border-color: var(--tl-accent, #d97757);
+  background: rgba(217, 119, 87, 0.09);
+  color: #e8a08b;
+}
+
+.orbit-loader-dropzone.is-filled { border-style: solid; border-color: rgba(120, 140, 93, 0.6); color: #a9b98c; }
+
+.tdz-hint {
+  font: 500 10.5px/1.4 var(--tl-font-head, "Poppins", Arial, sans-serif);
+  max-width: 190px;
+}
+
+.tdz-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }

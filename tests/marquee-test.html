@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!--
+  TraceLoop — MarqueeLoader test harness.
+  Covers: guards (container, no children), build (track + two copies,
+  second aria-hidden, caller's items moved), seamless width match,
+  loop animation running, stop/pause/resume, hover pause, direction,
+  destroy (returns the caller's items), reduced motion (static row),
+  clamps.
+  Open in a browser; verdict lands in the page body and document.title.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>MARQUEE TESTS: RUNNING</title>
+<link rel="stylesheet" href="../dist/traceloop.css">
+<style>
+  body { font: 13px/1.5 monospace; background: #141413; color: #faf9f5; padding: 20px; }
+  .pass { color: #788c5d; } .fail { color: #d97757; }
+  .mq-host { display: flex; align-items: center; width: 300px; background: #262420;
+    border: 1px solid #33312c; margin: 10px; padding: 12px; border-radius: 8px; color: #b0aea5; }
+  .mq-item { font: 600 13px/1 monospace; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="results">running…</div>
+<div class="mq-host" id="mq1">
+  <span class="mq-item">Alpha</span><span class="mq-item">Bravo</span><span class="mq-item">Charlie</span>
+</div>
+<div class="mq-host" id="mq2">
+  <span class="mq-item">Delta</span><span class="mq-item">Echo</span>
+</div>
+<div class="mq-host" id="mq3"></div>
+
+<script src="../src/styles/marquee-loader.js"></script>
+<script>
+"use strict";
+var results = [];
+function check(n, ok, d) { results.push({ n: n, ok: !!ok, d: d || "" }); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function hostOf(id) { return document.getElementById(id); }
+function trackOf(id) { return document.querySelector("#" + id + " .tmq-track"); }
+function groupsOf(id) { return document.querySelectorAll("#" + id + " .tmq-group"); }
+function xOf(id) {
+  var t = trackOf(id);
+  if (!t) return null;
+  var m = getComputedStyle(t).transform;
+  if (!m || m === "none") return 0;
+  var parts = m.match(/matrix\(([^)]+)\)/);
+  return parts ? parseFloat(parts[1].split(",")[4]) : 0;
+}
+
+async function run() {
+  var realMM = window.matchMedia;
+
+  /* — guards — */
+  var threw = false;
+  try { MarqueeLoader.create("#nope", {}); }
+  catch (e) { threw = /container not found/.test(e.message); }
+  check("guard: missing container throws clearly", threw);
+  threw = false;
+  try { MarqueeLoader.create("#mq3", {}); }
+  catch (e) { threw = /no children/.test(e.message); }
+  check("guard: empty container throws clearly", threw);
+
+  /* — build — */
+  var mq = MarqueeLoader.create("#mq1", { speed: 80, gap: 20 });
+  check("build: track exists", !!trackOf("mq1"));
+  check("build: two copies of the group", groupsOf("mq1").length === 2);
+  check("build: copy two is aria-hidden", groupsOf("mq1")[1].getAttribute("aria-hidden") === "true");
+  check("build: each copy has the caller's items", groupsOf("mq1")[0].children.length === 3 && groupsOf("mq1")[1].children.length === 3);
+  check("build: host keeps only the track", hostOf("mq1").children.length === 1);
+
+  /* — seamless geometry — */
+  var w1 = groupsOf("mq1")[0].getBoundingClientRect().width;
+  var w2 = groupsOf("mq1")[1].getBoundingClientRect().width;
+  check("seam: copies are the same width", Math.abs(w1 - w2) < 1.5, "w1=" + Math.round(w1) + " w2=" + Math.round(w2));
+
+  /* — running — */
+  check("run: starts running", mq.isRunning());
+  var x0 = xOf("mq1");
+  await wait(300);
+  var x1 = xOf("mq1");
+  check("run: track is translating", x1 !== x0, x0 + " -> " + x1);
+  check("run: moves left", x1 <= x0);
+
+  /* — pause / resume — */
+  mq.pause();
+  check("pause: isRunning false", !mq.isRunning());
+  await wait(150);
+  var xp = xOf("mq1");
+  await wait(200);
+  check("pause: position holds while paused", Math.abs(xOf("mq1") - xp) < 1.5);
+  mq.resume();
+  check("resume: running again", mq.isRunning());
+
+  /* — hover pause — */
+  hostOf("mq1").dispatchEvent(new PointerEvent("pointerenter", { bubbles: false }));
+  await wait(120);
+  check("hover: pauses on pointerenter", !mq.isRunning());
+  hostOf("mq1").dispatchEvent(new PointerEvent("pointerleave", { bubbles: false }));
+  await wait(120);
+  check("hover: resumes on pointerleave", mq.isRunning());
+
+  /* — stop — */
+  mq.stop();
+  check("stop: not running", !mq.isRunning());
+  check("stop: transform reset", !trackOf("mq1").style.transform);
+
+  /* — direction + destroy — */
+  var mq2 = MarqueeLoader.create("#mq2", { speed: 80, direction: "right", pauseOnHover: false });
+  var r0 = xOf("mq2");
+  await wait(300);
+  var r1 = xOf("mq2");
+  check("direction: right moves toward zero (positive)", r1 > r0, r0 + " -> " + r1);
+  mq2.destroy();
+  check("destroy: track removed", !trackOf("mq2"));
+  check("destroy: caller's items restored in place", hostOf("mq2").children.length === 2 &&
+    hostOf("mq2").children[0].className === "mq-item");
+  check("destroy: clears the style class", !hostOf("mq2").classList.contains("orbit-loader-marquee"));
+
+  mq.destroy();
+
+  /* — reduced motion — */
+  window.matchMedia = function (q) {
+    return { matches: /prefers-reduced-motion/.test(q), addEventListener: function () {}, removeEventListener: function () {} };
+  };
+  var host9 = document.createElement("div");
+  host9.className = "mq-host";
+  host9.id = "mq9";
+  host9.innerHTML = "<span class='mq-item'>One</span><span class='mq-item'>Two</span>";
+  document.body.appendChild(host9);
+  var mq9 = MarqueeLoader.create(host9, { speed: 80 });
+  check("reduced: no-anim class marks the host", host9.classList.contains("tmq-no-anim"));
+  check("reduced: never runs", !mq9.isRunning());
+  var sx0 = xOf("mq9");
+  await wait(250);
+  check("reduced: nothing moves", Math.abs(xOf("mq9") - sx0) < 1.5);
+  mq9.start();
+  check("reduced: start is a no-op", !mq9.isRunning());
+  mq9.destroy();
+  window.matchMedia = realMM;
+
+  /* — clamps — */
+  var ok = true;
+  try {
+    var h = document.createElement("div");
+    h.innerHTML = "<span>x</span>";
+    MarqueeLoader.create(h, { speed: -100, gap: -5 }).destroy();
+  } catch (e) { ok = false; }
+  check("clamp: negative speed/gap floored, no throw", ok);
+
+  /* — render — */
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  var out = document.getElementById("results");
+  out.innerHTML = results.map(function (r) {
+    return '<div class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS" : "FAIL") +
+      " — " + r.n + (r.d ? " <span class='fail'>" + r.d + "</span>" : "") + "</div>";
+  }).join("");
+  var verdict = pass + "/" + results.length;
+  document.title = pass === results.length ? "MARQUEE TESTS: " + verdict + " PASS" : "MARQUEE TESTS: " + verdict + " FAIL";
+}
+run().catch(function (e) {
+  document.getElementById("results").innerHTML =
+    '<div class="fail">HARNESS ERROR — ' + e.message + "</div>";
+  document.title = "MARQUEE TESTS: ERROR";
+});
+</script>
+</body>
+</html>

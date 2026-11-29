@@ -27,8 +27,9 @@
   {
     name: "Gallery Focus",
     category: "Gallery",
-    style: "orbit",
-    note: "A photo grid where the focused tile draws its own selection ring",
+    style: "static",
+    motion: "static",
+    note: "A photo gallery grid with one frame selected by border and caption weight.",
     box: {
       width: 320, height: 190,
       html: "<div style='padding:12px;display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box'>" +
@@ -39,17 +40,15 @@
             "</div></div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "orbit", el: ".tl-focus",
-        options: { d: { shape: "roundRect", args: [88, 56, 8] }, durationMs: 1800, restMs: 1600, strokeWidth: 2, color: "#d97757", guideOpacity: 0.3 } }
-    ]
+    parts: []
   },
 
   {
     name: "Bento Live",
     category: "Bento",
-    style: "pulse",
-    note: "A bento grid whose live-status dot breathes inside the feature tile",
+    style: "static",
+    motion: "static",
+    note: "A bento grid where the stat tile is emphasised by size and a live label, not by a pulsing ring.",
     box: {
       width: 320, height: 180,
       html: "<div style='display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:100%;padding:12px;box-sizing:border-box'>" +
@@ -62,16 +61,14 @@
             "</div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "pulse", el: ".tl-live",
-        options: { rings: 1, durationMs: 2000, strokeWidth: 4, maxOpacity: 0.4, color: "#788c5d" } }
-    ]
+    parts: []
   },
 
   {
     name: "Cart Summary",
     category: "Shopping Cart",
     style: "progress",
+    motion: "functional",
     note: "A cart whose free-shipping meter holds at 70% — the nudge, drawn",
     box: {
       width: 320, height: 200,
@@ -95,6 +92,7 @@
     name: "Checkout Pay",
     category: "Checkout",
     style: "input",
+    motion: "micro",
     note: "A checkout where the card number types itself, then the payment fills",
     box: {
       width: 320, height: 216,
@@ -112,14 +110,16 @@
     parts: [
       { style: "input", el: ".tl-card", options: { label: "Card number", value: "4242 4242 4242 4242", durationMs: 300, restMs: 1500, color: "#788c5d" } },
       { style: "button", el: ".tl-pay", options: { variant: "fill", durationMs: 1100, color: "#141413" } }
-    ]
+    ],
+    form: { submit: ".tl-pay" }
   },
 
   {
     name: "Product Sale",
     category: "Product Card",
-    style: "pulse",
-    note: "A product tile whose Sale badge breathes while the price sits struck through",
+    style: "static",
+    motion: "static",
+    note: "A product card with image, price, old price and a discount badge.",
     box: {
       width: 300, height: 200,
       html: "<div style='padding:12px;display:flex;flex-direction:column;gap:9px;height:100%;box-sizing:border-box'>" +
@@ -132,17 +132,16 @@
             "</div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "pulse", el: ".tl-sale",
-        options: { rings: 1, durationMs: 2200, strokeWidth: 4, maxOpacity: 0.4, color: "#d97757" } }
-    ]
+    parts: []
   },
 
   {
     name: "Signup Steps",
-    category: "Signup",
+    category: "Authentication",
     style: "input",
+    motion: "micro",
     note: "A signup where the step line quantizes while both fields type themselves",
+    tags: ['signup','sign up','register','registration','create account','steps'],
     box: {
       width: 320, height: 232,
       html: "<div style='padding:16px 18px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
@@ -164,8 +163,9 @@
   {
     name: "About Story",
     category: "About",
-    style: "chase",
-    note: "An about block whose heading rule carries a formation of dashes",
+    style: "static",
+    motion: "static",
+    note: "An about section with a heading, two columns of copy and a stat row.",
     box: {
       width: 320, height: 192,
       html: "<div style='padding:16px 18px;display:flex;flex-direction:column;gap:9px;height:100%;box-sizing:border-box'>" +
@@ -180,16 +180,14 @@
             "</div></div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "chase", el: ".tl-rule",
-        options: { d: { shape: "underline", args: [120, 4] }, segments: 3, segmentFraction: 0.12, durationMs: 2200, strokeWidth: 2, color: "#d97757", guideOpacity: 0.25 } }
-    ]
+    parts: []
   },
   {
     name: "Vertical Stepper",
     category: "Stepper",
-    style: "orbit",
-    note: "Steps stacked vertically: the current circle traces itself while the line below it draws ahead",
+    style: "static",
+    motion: "static",
+    note: "A vertical stepper with completed, current and upcoming steps marked by fill and label weight.",
     box: {
       width: 300, height: 224,
       html: "<div style='padding:16px 18px;display:flex;flex-direction:column;height:100%;box-sizing:border-box'>" +
@@ -205,38 +203,32 @@
             "</div></div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "orbit", el: ".tl-vs-circle",
-        options: { d: { shape: "circle", args: [20] }, durationMs: 1600, restMs: 1800, strokeWidth: 2, color: "#d97757", guideOpacity: 0.3 } },
-      { style: "orbit", el: ".tl-vline",
-        options: { d: "M1,0 V100", durationMs: 1400, restMs: 2000, strokeWidth: 2, color: "#788c5d", guideOpacity: 0.25 } }
-    ]
+    parts: []
   },
   {
     name: "Dots Stepper",
     category: "Stepper",
-    style: "pulse",
-    note: "A minimal dots rail: done dots fill in, the current one breathes",
+    style: "static",
+    motion: "static",
+    note: "A step indicator where the current step is a filled dot and the rest are hairlines.",
     box: {
       width: 320, height: 92,
       html: "<div style='padding:14px 18px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>Profile setup</span><span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>2 of 5</span></div>" +
             "<div style='display:flex;justify-content:space-between;padding:0 6px'>" +
             dot("Account", "done") + dot("Profile", "done") +
-            "<div style='display:flex;flex-direction:column;align-items:center;gap:6px'><span class='tl-dot-now' style='position:relative;width:28px;height:28px;display:flex;align-items:center;justify-content:center'><span style='width:10px;height:10px;border-radius:50%;background:#d97757'></span></span><span style='" + DISPLAY + "font-size:9px;font-weight:500;color:#d97757'>Photo</span></div>" +
+            "<div style='display:flex;flex-direction:column;align-items:center;gap:6px;width:44px'><span class='tl-dot-now' style='position:relative;width:28px;height:28px;display:flex;align-items:center;justify-content:center'><span style='width:10px;height:10px;border-radius:50%;background:#d97757'></span></span><span style='" + DISPLAY + "font-size:9px;font-weight:500;color:#d97757'>Photo</span></div>" +
             dot("Prefs", "todo") + dot("Done", "todo") +
             "</div></div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "pulse", el: ".tl-dot-now",
-        options: { rings: 1, dot: false, durationMs: 2000, strokeWidth: 3, maxOpacity: 0.4, color: "#d97757" } }
-    ]
+    parts: []
   },
   {
     name: "Setup Progress",
     category: "Stepper",
     style: "progress",
+    motion: "functional",
     note: "One bar fills to how far onboarding has come, its frontier dot landing on the reached step",
     box: {
       width: 320, height: 104,
@@ -268,7 +260,12 @@
     var d = state === "done" ? "<span style='width:10px;height:10px;border-radius:50%;background:#788c5d'></span>"
       : "<span style='width:10px;height:10px;border-radius:50%;background:#262420;border:1px solid #3f3d34'></span>";
     var col = state === "done" ? "#788c5d" : "#8f8d84";
-    return "<div style='display:flex;flex-direction:column;align-items:center;gap:6px'>" + d + "<span style='" + DISPLAY + "font-size:9px;color:" + col + "'>" + label + "</span></div>";
+    // Every column shares one geometry — a 28px cell with the dot
+    // centered — so the current step's bigger breathing dot cannot
+    // push its label off the shared baseline.
+    return "<div style='display:flex;flex-direction:column;align-items:center;gap:6px;width:44px'>" +
+      "<span style='width:28px;height:28px;display:flex;align-items:center;justify-content:center'>" + d + "</span>" +
+      "<span style='" + DISPLAY + "font-size:9px;color:" + col + "'>" + label + "</span></div>";
   }
   function spLabel(label, done) {
     return "<span style='" + DISPLAY + "font-size:9.5px;font-weight:" + (done ? "600;color:#788c5d" : "400;color:#8f8d84") + "'>" + label + "</span>";

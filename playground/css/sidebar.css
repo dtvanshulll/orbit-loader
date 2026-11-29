@@ -4,12 +4,13 @@
   position: fixed;
   left: 0;
   bottom: 0;
-  width: 240px;
-  /* Same surface as the page: the rail is part of the canvas, delineated
-     by its hairline, not a lighter panel floating on it. Hangs below the
-     header on desktop; overlays everything when it slides in on mobile. */
+  width: 248px;
+  /* One step above the canvas: a slightly raised rail so the three
+     zones (rail, header, content) read as separate surfaces, joined by
+     hairlines rather than floating panels. Hangs below the header on
+     desktop; overlays everything when it slides in on mobile. */
   top: var(--pg-header-h);
-  background: var(--pg-bg);
+  background: linear-gradient(180deg, var(--pg-rail), rgba(23, 22, 20, 0.6) 240px, transparent);
   border-right: 1px solid var(--pg-border);
   padding: 20px 14px;
   z-index: 60;
@@ -31,14 +32,20 @@
   /* The header is full width now, so the offset moves to the content
      zones instead of the body (which would push the header right too). */
   body { padding-left: 0; }
-  .pg-hero, .pg-cards, .pg-footer { margin-left: 240px; }
+  .pg-hero, .pg-cards, .pg-footer { margin-left: 248px; }
 }
 @media (max-width: 999px) {
-  .pg-sidebar { top: 0; }
+  .pg-sidebar {
+    top: 0;
+    background: var(--pg-rail);
+  }
   body.pg-sidebar-open .pg-sidebar {
     transform: none;
     visibility: visible;
     transition: transform 0.28s var(--pg-ease-out);
+    /* The drawer floats over live content — one shadow gives the
+       overlay an edge the hairline alone can't. */
+    box-shadow: 24px 0 48px -24px rgba(0, 0, 0, 0.55);
   }
 }
 
@@ -80,7 +87,8 @@
   color: var(--pg-muted);
   margin: 0 0 16px;
   flex: none;
-}/* The scrolling middle: full-bleed inside the sidebar's padding so the
+}
+/* The scrolling middle: full-bleed inside the sidebar's padding so the
    scrollbar sits on the edge instead of floating inside the nav column. */
 .pg-nav-scroll {
   flex: 1 1 auto;
@@ -107,10 +115,12 @@
   font-family: var(--pg-font-head, system-ui, sans-serif);
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--pg-muted);
-  margin: 20px 0 8px;
+  margin: 24px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(51, 49, 44, 0.6);
   transition: color 0.12s ease;
 }
 /* Scrollspy: the heading of the group you're scrolled into lifts to full
@@ -122,7 +132,6 @@
   flex: none;
   font-size: 12px;
   font-weight: 400;
-  font-variant-numeric: tabular-nums;
   font-variant-numeric: tabular-nums;
   color: var(--pg-muted);
 }
@@ -149,7 +158,7 @@
 }
 .pg-nav-item:hover {
   color: var(--pg-text);
-  background: rgba(250, 249, 245, 0.04);
+  background: rgba(250, 249, 245, 0.05);
 }
 .pg-nav-item:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 2px; }
 /* Per-item demo count: a quiet tabular pill on the row's right end —
@@ -172,10 +181,17 @@
    floating widget bolted onto it. */
 .pg-nav-item.is-on {
   color: var(--pg-text);
-  background: rgba(250, 249, 245, 0.05);
+  background: rgba(250, 249, 245, 0.06);
   box-shadow: inset 2px 0 0 var(--pg-accent);
 }
 .pg-nav-item.is-on .pg-nav-n {
   color: var(--pg-accent);
   background: rgba(217, 119, 87, 0.12);
+}
+/* Scrollspy: where the reader IS right now — dimmer than the active
+   filter bar, so the two states never read as the same signal. When a
+   filter is active the spy lands on the same row anyway. */
+.pg-nav-item.is-here {
+  color: var(--pg-text);
+  box-shadow: inset 2px 0 0 rgba(217, 119, 87, 0.45);
 }

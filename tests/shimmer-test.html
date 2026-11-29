@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>SHIMMER TESTS: RUNNING</title>
+<link rel="stylesheet" href="../dist/traceloop.css">
+<style>
+  body { font: 13px/1.5 monospace; background: #141413; color: #faf9f5; padding: 20px; }
+  .pass { color: #788c5d; } .fail { color: #d97757; }
+  .host { display: inline-flex; align-items: center; justify-content: center;
+    width: 160px; height: 44px; margin: 12px; border-radius: 999px;
+    background: #33241d; border: 1px solid #7a4128; color: #d97757;
+    font: 600 12px/1 var(--pg-font-head, sans-serif); }
+</style>
+</head>
+<body>
+<div id="results">running…</div>
+<div class="host" id="sh1">POPULAR</div>
+<div class="host" id="sh2">NEW</div>
+
+<script src="../src/styles/shimmer-loader.js"></script>
+<script>
+"use strict";
+var results = [];
+function check(n, ok, d) { results.push({ n: n, ok: !!ok, d: d || "" }); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function host(id) { return document.getElementById(id); }
+function band(el) { return el.querySelector(".t-shine-band"); }
+
+async function run() {
+  var realMM = window.matchMedia;
+
+  /* — guards — */
+  var threw = false;
+  try { ShimmerLoader.create("#nope", {}); }
+  catch (e) { threw = /container not found/.test(e.message); }
+  check("guard: missing container throws clearly", threw);
+
+  /* — build — */
+  var s = ShimmerLoader.create("#sh1", { durationMs: 500, gapMs: 300, intensity: 0.7, color: "#d97757" });
+  var el = host("sh1");
+  check("build: host marked", el.classList.contains("orbit-loader-shimmer"));
+  check("build: band appended", !!band(el));
+  check("build: band is decoration", band(el).getAttribute("aria-hidden") === "true");
+  check("build: intensity applied", Number(band(el).style.opacity) === 0.7);
+  check("build: colour applied", /d97757|rgb\(217, 119, 87\)/.test(band(el).style.background));
+  check("build: content stays above the band",
+    getComputedStyle(band(el)).zIndex === "1");
+  check("build: looping by default", s.isRunning());
+
+  /* — the sweep is a real animation — */
+  await wait(120);
+  var anims = el.getAnimations({ subtree: true });
+  check("sweep: an animation exists while running", anims.length > 0, "n=" + anims.length);
+  check("sweep: it moves the band, not the element",
+    anims.length === 0 || /translateX|matrix/.test(String(anims[0].effect.getKeyframes()[0].transform)));
+
+  /* — one-shot — */
+  s.stop();
+  check("stop: no longer running", !s.isRunning());
+  check("stop: band removed from the flow of animations",
+    el.getAnimations({ subtree: true }).filter(function (a) { return a.playState === "running"; }).length === 0);
+
+  s.sweep();
+  await wait(60);
+  check("sweep(): plays once without looping", el.getAnimations({ subtree: true }).length > 0);
+  await wait(600);
+  check("sweep(): finishes and stays stopped", !s.isRunning());
+
+  /* — restart — */
+  s.start();
+  check("start(): resumes the loop", s.isRunning());
+  s.pause();
+  check("pause(): clears running", !s.isRunning());
+  await wait(100);
+
+  /* — geometry options — */
+  var s2 = ShimmerLoader.create("#sh2", { width: 25, angle: 0, intensity: 0.4, loop: false, autoStart: false });
+  var el2 = host("sh2");
+  check("width: band sized from the option", band(el2).style.width === "25%");
+  check("angle: skew applied", /skewX\(0deg\)/.test(band(el2).style.transform));
+  check("autoStart:false does not run", !s2.isRunning());
+
+  /* — destroy — */
+  s2.destroy();
+  check("destroy: band removed", !band(el2));
+  check("destroy: host cleaned", !el2.classList.contains("orbit-loader-shimmer"));
+  check("destroy: text still intact", el2.textContent.trim() === "NEW");
+
+  s.destroy();
+  check("destroy: original label survives", el.textContent.trim() === "POPULAR");
+
+  /* — reduced motion — */
+  window.matchMedia = function (q) {
+    return { matches: /prefers-reduced-motion/.test(q), addEventListener: function () {}, removeEventListener: function () {} };
+  };
+  var rmHost = document.createElement("div");
+  rmHost.className = "host";
+  rmHost.id = "sh9";
+  rmHost.textContent = "RM";
+  document.body.appendChild(rmHost);
+  var rm = ShimmerLoader.create(rmHost, { autoStart: true });
+  check("reduced: marked", rmHost.classList.contains("t-shine-no-anim"));
+  check("reduced: never reports running", !rm.isRunning());
+  check("reduced: band present but hidden", band(rmHost) !== null && getComputedStyle(band(rmHost)).display === "none");
+  rm.destroy();
+  window.matchMedia = realMM;
+
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  document.getElementById("results").innerHTML = results.map(function (r) {
+    return '<div class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS" : "FAIL") +
+      " — " + r.n + (r.d ? " (" + r.d + ")" : "") + "</div>";
+  }).join("");
+  var verdict = pass + "/" + results.length;
+  document.title = pass === results.length ? "SHIMMER TESTS: " + verdict + " PASS" : "SHIMMER TESTS: " + verdict + " FAIL";
+}
+run().catch(function (e) {
+  document.getElementById("results").innerHTML = '<div class="fail">HARNESS ERROR — ' + e.message + "</div>";
+  document.title = "SHIMMER TESTS: ERROR";
+});
+</script>
+</body>
+</html>

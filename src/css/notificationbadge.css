@@ -1,0 +1,40 @@
+/* NotificationBadgeLoader — a count pinned to the corner of its host. */
+
+.orbit-loader-notificationbadge {
+  position: relative;
+  display: inline-flex;
+}
+
+.tnb-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #d97757;
+  color: #141413;
+  font: 600 9.5px/1 var(--tl-font-display, "Poppins", Arial, sans-serif);
+  box-shadow: 0 0 0 2px var(--tl-raised, #262420);
+  will-change: transform;
+}
+
+.orbit-loader-notificationbadge.is-dot .tnb-badge {
+  top: -2px;
+  right: -2px;
+  min-width: 8px;
+  height: 8px;
+  width: 8px;
+  padding: 0;
+  box-shadow: 0 0 0 2px var(--tl-raised, #262420);
+}
+
+.tnb-badge[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tnb-badge { will-change: auto; }
+}

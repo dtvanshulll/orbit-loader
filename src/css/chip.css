@@ -1,0 +1,64 @@
+/* ChipLoader — a pill with an optional dismiss button. */
+
+.orbit-loader-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--tl-border, #33312c);
+  background: var(--tl-raised, #262420);
+  color: var(--tl-text, #faf9f5);
+  font: 500 10.5px/1.5 var(--tl-font-head, "Poppins", Arial, sans-serif);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.orbit-loader-chip.is-leaving { opacity: 0; transform: scale(0.94); }
+
+.tchip-avatar {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #3a3833;
+  font-size: 8px;
+  font-weight: 600;
+  color: #d6d4cb;
+}
+
+.tchip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.orbit-loader-chip[data-tone="accent"] { border-color: rgba(217, 119, 87, 0.5); color: #e8a08b; }
+.orbit-loader-chip[data-tone="ok"] { border-color: rgba(120, 140, 93, 0.55); color: #a9b98c; }
+.orbit-loader-chip[data-tone="warn"] { border-color: rgba(217, 167, 87, 0.55); color: #e0bd7f; }
+
+.tchip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-right: -2px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.tchip-remove:hover { opacity: 1; background: rgba(255, 255, 255, 0.09); }
+
+.tchip-remove:focus-visible {
+  outline: 2px solid var(--tl-accent, #d97757);
+  outline-offset: 1px;
+  opacity: 1;
+}

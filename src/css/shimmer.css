@@ -1,0 +1,42 @@
+/* shimmer: a narrow band of light travels across the element and is gone.
+   The band is a masked layer moved with one transform, so the element's
+   own layout, border and text never move — that is the whole point versus
+   a pulsing ring, which changes the element's silhouette on every beat. */
+.orbit-loader-shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.orbit-loader-shimmer .t-shine-band {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 45%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(255, 255, 255, 0.55) 55%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+/* keep the element's own content above the band so text stays crisp */
+.orbit-loader-shimmer > *:not(.t-shine-band) { position: relative; z-index: 2; }
+
+/* reduced motion: no sweep at all — the element simply reads as itself */
+.orbit-loader-shimmer.t-shine-no-anim .t-shine-band { display: none; }
+
+/* the raised "live" treatment that pairs with the shine: accent border,
+   accent icon, one soft shadow. Used by the blocks that mark a live item. */
+.tl-live-raised {
+  border-color: var(--pg-accent, #d97757) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 18px -8px rgba(217, 119, 87, 0.55);
+}
+.tl-live-raised svg { color: var(--pg-accent, #d97757); }

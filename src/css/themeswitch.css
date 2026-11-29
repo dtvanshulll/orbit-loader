@@ -1,0 +1,55 @@
+/* ThemeSwitchLoader — three icon buttons, one travelling thumb. */
+
+.orbit-loader-themeswitch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--tl-border, #33312c);
+  background: #1c1b19;
+}
+
+.tts-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 999px;
+  background: var(--tl-raised, #262420);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: transform var(--tts-duration, 260ms) cubic-bezier(0.22, 1, 0.36, 1),
+              width var(--tts-duration, 260ms) cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.tts-btn {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tl-muted, #8f8d84);
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+
+.tts-btn[aria-checked="true"] { color: var(--tl-accent, #d97757); }
+.tts-btn:hover { color: var(--tl-text, #faf9f5); }
+
+.tts-btn:focus-visible {
+  outline: 2px solid var(--tl-accent, #d97757);
+  outline-offset: -2px;
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tts-thumb { transition: none; }
+}

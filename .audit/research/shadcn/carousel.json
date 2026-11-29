@@ -1,0 +1,38 @@
+{
+ "slug": "carousel",
+ "url": "https://ui.shadcn.com/docs/components/carousel",
+ "ok": true,
+ "title": "Carousel",
+ "description": "A carousel with motion and swipe built using Embla.",
+ "headings": [
+  "About #",
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Sizes #",
+  "Spacing #",
+  "Orientation #",
+  "Options #",
+  "API #",
+  "Events #",
+  "Plugins #",
+  "RTL #",
+  "API Reference #"
+ ],
+ "subcomponents": [
+  "About",
+  "Installation",
+  "Usage",
+  "Composition",
+  "Sizes",
+  "Spacing",
+  "Orientation",
+  "Options",
+  "API",
+  "Events",
+  "Plugins",
+  "RTL"
+ ],
+ "examples": [],
+ "bytes": 1069835
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>TEXTROTATE TESTS: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/textrotate.css?v=20261210">
+<style>
+  body { font: 400 13px/1.5 system-ui, sans-serif; background: #141413; color: #faf9f5; margin: 0; padding: 24px; }
+  h1 { font-size: 15px; margin: 0 0 16px; }
+  #log { font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+  .ok { color: #788c5d; } .bad { color: #d97757; }
+  .host { width: 320px; margin-bottom: 14px; padding: 12px; background: #262420; border: 1px solid #33312c; border-radius: 8px; }
+  .row { display: block; padding: 8px 10px; margin-bottom: 6px; background: #1c1b19; border: 1px solid #33312c; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>TEXTROTATE TESTS</h1>
+<div id="host1" class="host"></div>
+<div id="host2" class="host"></div>
+<div id="log"></div>
+<script src="../src/styles/textrotate-loader.js?v=20261210"></script>
+<script>
+window.addEventListener("error", function (e) {
+  document.getElementById("log").textContent = "RUNTIME ERROR: " + e.message + " @" + e.lineno;
+  document.title = "TEXTROTATE TESTS: ERROR";
+});
+(function () {
+  var pass = 0, fail = 0, out = [];
+  function check(c, m) { if (c) pass++; else { fail++; out.push("FAIL " + m); } }
+  function finish() {
+    var t = fail ? "TEXTROTATE TESTS: " + fail + " FAILED" : "TEXTROTATE TESTS: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML =
+      "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + out.join("\n");
+  }
+  var T = window.TextRotateLoader;
+  var h1 = document.getElementById("host1");
+  h1.innerHTML = "<span>for </span><span id='slot'></span>";
+  var slot = h1.querySelector("#slot");
+  var t1 = T.create(slot, { words: ["docs", "tests", "demos"], intervalMs: 400, durationMs: 120 });
+  check(slot.classList.contains("orbit-loader-textrotate"), "the host class is set");
+  check(slot.querySelector(".ttr-slot") !== null, "a slot is injected");
+  check(slot.querySelector(".ttr-word").textContent === "docs", "it starts on the first word");
+  check(t1.index() === 0, "index() reports the first word");
+  check(parseInt(slot.querySelector(".ttr-slot").style.minWidth, 10) > 0,
+    "the slot reserves the widest word's width");
+
+  t1.next();
+  check(t1.index() === 1, "next() advances the index");
+  check(t1.isRunning() === true, "a swap in flight is running");
+
+  setTimeout(function () {
+    check(t1.isRunning() === false, "the swap finishes");
+    check(slot.querySelector(".ttr-slot").textContent.trim() === "tests",
+      "the arriving word is the only one left (got " + slot.querySelector(".ttr-slot").textContent.trim() + ")");
+
+    t1.next();
+    t1.next();
+    check(t1.index() === 0, "the words wrap around");
+
+    var h2 = document.getElementById("host2");
+    var only = document.createElement("span");
+    h2.appendChild(only);
+    var t2 = T.create(only, { words: ["solo"], autoStart: false });
+    t2.next();
+    check(t2.index() === 0, "a single word never advances");
+
+    check(T.wrap === T.create, "wrap() and create() are the same function");
+    t1.destroy();
+    t2.destroy();
+    check(slot.children.length === 0, "destroy() empties the host");
+    check(!slot.classList.contains("orbit-loader-textrotate"), "destroy() removes the host class");
+    finish();
+  }, 400);
+})();
+</script>
+</body>
+</html>

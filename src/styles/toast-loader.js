@@ -31,7 +31,12 @@
    * container is made position:relative if it isn't already.
    *
    * options:
+   *   variant     (default "edge") "edge" (rail along the bottom
+   *                               edge), "bar" (inset bar with a faint
+   *                               track) or "ring" (corner timer circle)
+   *   enter       (default "none") "pop" for a small scale-in on show
    *   thickness   (default 3)     bar thickness, px
+   *   ringSize    (default 22)    the ring variant's corner circle, px
    *   durationMs  (default 3200)  the demo loop's countdown length
    *   restMs      (default 1200)  the demo loop's pause between toasts
    *   color       (default null)  bar color; omit for currentColor

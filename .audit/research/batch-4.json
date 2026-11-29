@@ -1,0 +1,3552 @@
+[
+ {
+  "name": "Component Gallery",
+  "url": "https://component.gallery/components/",
+  "ok": true,
+  "status": 200,
+  "bytes": 190694,
+  "seconds": 5.3,
+  "headings": [
+   "Components",
+   "Accordion",
+   "Alert",
+   "Avatar",
+   "Badge",
+   "Breadcrumbs",
+   "Button",
+   "Button group",
+   "Card",
+   "Carousel",
+   "Checkbox",
+   "Color picker",
+   "Combobox",
+   "Date input",
+   "Datepicker",
+   "Drawer",
+   "Dropdown menu",
+   "Empty state",
+   "Fieldset",
+   "File",
+   "File upload",
+   "Footer",
+   "Form",
+   "Header",
+   "Heading",
+   "Hero",
+   "Icon",
+   "Image",
+   "Label",
+   "Link",
+   "List",
+   "Modal",
+   "Navigation",
+   "Pagination",
+   "Popover",
+   "Progress bar",
+   "Progress indicator",
+   "Quote",
+   "Radio button",
+   "Rating",
+   "Rich text editor",
+   "Search input",
+   "Segmented control",
+   "Select",
+   "Separator",
+   "Skeleton",
+   "Skip link",
+   "Slider",
+   "Spinner",
+   "Stack",
+   "Stepper",
+   "Table",
+   "Tabs",
+   "Text input",
+   "Textarea",
+   "Toast",
+   "Toggle",
+   "Tooltip",
+   "Tree view",
+   "Video",
+   "Visually hidden",
+   "The Component Gallery"
+  ],
+  "links": [
+   {
+    "href": "https://component.gallery/components/",
+    "label": "The Component Gallery"
+   },
+   {
+    "href": "https://component.gallery/components/components",
+    "label": "Components"
+   },
+   {
+    "href": "https://component.gallery/components/design-systems",
+    "label": "Design systems"
+   },
+   {
+    "href": "https://component.gallery/components/about",
+    "label": "About"
+   },
+   {
+    "href": "https://component.gallery/components/components/accordion",
+    "label": "Accordion"
+   },
+   {
+    "href": "https://component.gallery/components/components/alert",
+    "label": "Alert"
+   },
+   {
+    "href": "https://component.gallery/components/components/avatar",
+    "label": "Avatar"
+   },
+   {
+    "href": "https://component.gallery/components/components/badge",
+    "label": "Badge"
+   },
+   {
+    "href": "https://component.gallery/components/components/breadcrumbs",
+    "label": "Breadcrumbs"
+   },
+   {
+    "href": "https://component.gallery/components/components/button",
+    "label": "Button"
+   },
+   {
+    "href": "https://component.gallery/components/components/button-group",
+    "label": "Button group"
+   },
+   {
+    "href": "https://component.gallery/components/components/card",
+    "label": "Card"
+   },
+   {
+    "href": "https://component.gallery/components/components/carousel",
+    "label": "Carousel"
+   },
+   {
+    "href": "https://component.gallery/components/components/checkbox",
+    "label": "Checkbox"
+   },
+   {
+    "href": "https://component.gallery/components/components/color-picker",
+    "label": "Color picker"
+   },
+   {
+    "href": "https://component.gallery/components/components/combobox",
+    "label": "Combobox"
+   },
+   {
+    "href": "https://component.gallery/components/components/date-input",
+    "label": "Date input"
+   },
+   {
+    "href": "https://component.gallery/components/components/datepicker",
+    "label": "Datepicker"
+   },
+   {
+    "href": "https://component.gallery/components/components/drawer",
+    "label": "Drawer"
+   },
+   {
+    "href": "https://component.gallery/components/components/dropdown-menu",
+    "label": "Dropdown menu"
+   },
+   {
+    "href": "https://component.gallery/components/components/empty-state",
+    "label": "Empty state"
+   },
+   {
+    "href": "https://component.gallery/components/components/fieldset",
+    "label": "Fieldset"
+   },
+   {
+    "href": "https://component.gallery/components/components/file",
+    "label": "File"
+   },
+   {
+    "href": "https://component.gallery/components/components/file-upload",
+    "label": "File upload"
+   },
+   {
+    "href": "https://component.gallery/components/components/footer",
+    "label": "Footer"
+   },
+   {
+    "href": "https://component.gallery/components/components/form",
+    "label": "Form"
+   },
+   {
+    "href": "https://component.gallery/components/components/header",
+    "label": "Header"
+   },
+   {
+    "href": "https://component.gallery/components/components/heading",
+    "label": "Heading"
+   },
+   {
+    "href": "https://component.gallery/components/components/hero",
+    "label": "Hero"
+   },
+   {
+    "href": "https://component.gallery/components/components/icon",
+    "label": "Icon"
+   },
+   {
+    "href": "https://component.gallery/components/components/image",
+    "label": "Image"
+   },
+   {
+    "href": "https://component.gallery/components/components/label",
+    "label": "Label"
+   },
+   {
+    "href": "https://component.gallery/components/components/link",
+    "label": "Link"
+   },
+   {
+    "href": "https://component.gallery/components/components/list",
+    "label": "List"
+   },
+   {
+    "href": "https://component.gallery/components/components/modal",
+    "label": "Modal"
+   },
+   {
+    "href": "https://component.gallery/components/components/navigation",
+    "label": "Navigation"
+   },
+   {
+    "href": "https://component.gallery/components/components/pagination",
+    "label": "Pagination"
+   },
+   {
+    "href": "https://component.gallery/components/components/popover",
+    "label": "Popover"
+   },
+   {
+    "href": "https://component.gallery/components/components/progress-bar",
+    "label": "Progress bar"
+   },
+   {
+    "href": "https://component.gallery/components/components/progress-indicator",
+    "label": "Progress indicator"
+   },
+   {
+    "href": "https://component.gallery/components/components/quote",
+    "label": "Quote"
+   },
+   {
+    "href": "https://component.gallery/components/components/radio-button",
+    "label": "Radio button"
+   },
+   {
+    "href": "https://component.gallery/components/components/rating",
+    "label": "Rating"
+   },
+   {
+    "href": "https://component.gallery/components/components/rich-text-editor",
+    "label": "Rich text editor"
+   },
+   {
+    "href": "https://component.gallery/components/components/search-input",
+    "label": "Search input"
+   },
+   {
+    "href": "https://component.gallery/components/components/segmented-control",
+    "label": "Segmented control"
+   },
+   {
+    "href": "https://component.gallery/components/components/select",
+    "label": "Select"
+   },
+   {
+    "href": "https://component.gallery/components/components/separator",
+    "label": "Separator"
+   },
+   {
+    "href": "https://component.gallery/components/components/skeleton",
+    "label": "Skeleton"
+   },
+   {
+    "href": "https://component.gallery/components/components/skip-link",
+    "label": "Skip link"
+   },
+   {
+    "href": "https://component.gallery/components/components/slider",
+    "label": "Slider"
+   },
+   {
+    "href": "https://component.gallery/components/components/spinner",
+    "label": "Spinner"
+   },
+   {
+    "href": "https://component.gallery/components/components/stack",
+    "label": "Stack"
+   },
+   {
+    "href": "https://component.gallery/components/components/stepper",
+    "label": "Stepper"
+   },
+   {
+    "href": "https://component.gallery/components/components/table",
+    "label": "Table"
+   },
+   {
+    "href": "https://component.gallery/components/components/tabs",
+    "label": "Tabs"
+   },
+   {
+    "href": "https://component.gallery/components/components/text-input",
+    "label": "Text input"
+   },
+   {
+    "href": "https://component.gallery/components/components/textarea",
+    "label": "Textarea"
+   },
+   {
+    "href": "https://component.gallery/components/components/toast",
+    "label": "Toast"
+   },
+   {
+    "href": "https://component.gallery/components/components/toggle",
+    "label": "Toggle"
+   },
+   {
+    "href": "https://component.gallery/components/components/tooltip",
+    "label": "Tooltip"
+   },
+   {
+    "href": "https://component.gallery/components/components/tree-view",
+    "label": "Tree view"
+   },
+   {
+    "href": "https://component.gallery/components/components/video",
+    "label": "Video"
+   },
+   {
+    "href": "https://component.gallery/components/components/visually-hidden",
+    "label": "Visually hidden"
+   },
+   {
+    "href": "https://iainbean.com",
+    "label": "Iain Bean"
+   },
+   {
+    "href": "https://astro.build/",
+    "label": "Astro"
+   },
+   {
+    "href": "https://airtable.com/",
+    "label": "Airtable"
+   },
+   {
+    "href": "https://pages.cloudflare.com/",
+    "label": "Cloudflare Pages"
+   },
+   {
+    "href": "https://pagefind.app/",
+    "label": "Pagefind"
+   },
+   {
+    "href": "https://github.com/inbn/screenshot-urls",
+    "label": "this puppeteer script"
+   },
+   {
+    "href": "https://tailwindcss.com/",
+    "label": "Tailwind"
+   },
+   {
+    "href": "https://fonts.google.com/specimen/Instrument+Serif",
+    "label": "Instrument Serif"
+   },
+   {
+    "href": "https://fonts.google.com/specimen/Instrument+Sans",
+    "label": "Instrument Sans"
+   },
+   {
+    "href": "https://www.jetbrains.com/lp/mono/",
+    "label": "JetBrains Mono"
+   },
+   {
+    "href": "https://component.gallery/components/contribute",
+    "label": "Contribute"
+   },
+   {
+    "href": "https://component.gallery/components/changelog",
+    "label": "Changelog"
+   }
+  ],
+  "text": "Components | The Component Gallery The Component Gallery Search ^ \u2318 K Esc System Light Dark Components Design systems About Components Sort by: Name Example count Accordion 101 Arrow toggle, Collapse, Collapsible sections, Collapsible, Details, Disclosure, Expandable, Expander, ShowyHideyThing An accordion is a vertical stack of interactive headings used to toggle the display of further information; each item can be 'collapsed' with just a short label visible or 'expanded' to show the full content. Alert 108 Notification, Feedback, Message, Banner, Callout A way of informing the user of important changes in a prominent way. Avatar 38 A graphical representation of a user: usually a photo, illustration, or initial. Badge 123 Tag, Label, Chip A small label, generally appearing inside or in close proximity to another larger interface component, representing a status, property, or some other metadata. Breadcrumbs 55 Breadcrumb trail A list of links showing the location of the current page in the navigational hierarchy. Button 118 Buttons trigger an action such as submitting a form or showing/hiding an interface component. Button group 35 Toolbar A wrapper for multiple, related buttons. Card 77 Tile A container for content representing a single entity. e.g. a contact, article, or task. Carousel 22 Content slider A means of displaying multiple slides of content, one or more at a time. Navigation between slides can be controlled via swiping, scrolling, or buttons. Checkbox 84 An input for choosing from predefined options: when used alone, it gives a binary choice (checked/unchecked); in a group it allows the user to select multiple values from a list of options. Color picker 18 An input for choosing a color. Combobox 37 Autocomplete, Autosuggest An input that behaves similarly to a select, with the addition of a free text input to filter options. Date input 18 A means of inputting a date \u2013 often separated into multiple individual fields for day/month/year. Datepicker 44 Calendar, Datetime picker A visual way to choose a date using a calendar view. Drawer 38 Tray, Flyout, Sheet A panel which slides out from the edge of the screen. Dropdown menu 49 Select menu A menu in which options are hidden by default but can be shown by interacting with a button; it differs from a select in that it shows actions or navigation options and is not a form input. Empty state 16 An indication to the user that there is no data to display in the current view; it often includes an alternative action (e.g. try a different search term). Fieldset 32 A wrapper for related form fields. File 6 Attachment, Download A representation of a file such as an uploaded attachment or a downloadable PDF. File upload 32 File input, File uploader, Dropzone An input which allows users to upload a file from their device. Footer 19 Commonly appearing at the bottom of a page or section, a footer is used to display copyright and legal information or links to related content. Form 21 A grouping of input controls that allow a user to submit information to a server. Header 38 An element that appears across the top of all pages on a website or application; it usually contains the site name and main navigation. Heading 29 A title or caption used to introduce a new section. Hero 9 Jumbotron, Banner A large banner, usually appearing as one of the first items on a page; it often contains a full-width image. Icon 45 An icon is a graphic symbol designed to visually indicate the purpose of an interface element. Image 29 Picture An element for embedding images. Label 15 Form label A text label for form inputs. Link 64 Anchor, Hyperlink A link is a reference to a resource. This can be external (e.g. a different web page) or internal (e.g. a specific element in the current document). List 67 Lists are used for grouping a collection of related items. In HTML there are three types: unordered list \u2014 for items in no particular order. ordered list \u2014 for items in a specific order. description list \u2014 for key-value pairs. Modal 82 Dialog, Popup, Modal window A modal is an interface element that appears over other content. It requires an interaction from the user before they can return to whatever is underneath. Navigation 62 Nav, Menu A container for navigation links; these can be to other pages (e.g. main site navigation) or to elements within the current page (e.g. a table of contents). Pagination 48 Pagination is the process of splitting information over multiple pages instead of showing it all on a single page; also the name for the interface component used for navigating between these pages. Popover 50 An element that pops up from another element over other content; it differs from a tooltip in that it is usually triggered via click instead of hover and can contain interactive elements. Progress bar 40 Progress A horizontal bar indicating the current completion status of a long-running task, usually updated continuously as the task progresses, instead of in discrete steps. Progress indicator 38 Progress tracker, Stepper, Steps, Timeline, Meter A representation of a user\u2019s progress through a series of discrete steps. Quote 11 Pull quote, Block quote Quotes are used to display a quotation: either from a person or another outside source or to highlight a passage of the current document (a pull quote). Radio button 85 Radio, Radio group Radio buttons allow a user to select a single option from a list of predefined options. Rating 19 Ratings let users see and/or set a star rating for a product or other item. Rich text editor 5 RTE, wysiwyg editor An interface for editing \u201crich text\u201d content (i.e. with formatting), usually through a WYSIWYG interface. Search input 30 Search Search inputs allow users to find content by entering a search term. Segmented control 28 Toggle button group A hybrid somewhere between a button group, radio buttons, and tabs; segmented controls are used to switch between different options or views. Select 82 Dropdown, Select input A form input used for selecting a value: when collapsed it shows the currently selected option and when expanded, it shows a scrollable list of predefined options for the user to choose from. Separator 34 Divider, Horizonal rule, Vertical rule A separator between two elements, usually consisting of a horizontal line. Skeleton 30 Skeleton loader A placeholder layout for content which hasn't yet loaded, usually built up of grey boxes. Skip link 14 Links within a page for skipping to another section, primarily for users who navigate using a keyboard. Slider 38 Range input A form control for choosing a value within a preset range of values. Spinner 66 Loader, Loading A visual indicator that a process is happening in the background but the interface is not yet ready for interaction. Stack 10 A wrapper component for adding a consistent margin between components. Stepper 20 Nudger, Quantity, Counter A control for editing a numeric value with buttons for decrementing / incrementing. Table 73 A component for displaying large amounts of data in rows and columns; commonly referred to as a 'Data Table' when it includes sorting and/ or filtering functionality. Tabs 80 Tabbed interface Tabbed interfaces are a way of navigating between multiple panels, reducing clutter and fitting more into a smaller space. Text input 72 A form control that accepts a single line of text. Textarea 52 Textbox, Text box A form control for editing multi-line text. Toast 41 Snackbar A type of alert which appears in a layer above other content, visually similar to a mobile or desktop push notification. Toggle 60 Switch, Lightswitch, Toggle button A control used to switch between two states: often on or off. Tooltip 74 Toggletip A means of displaying a description or extra information about an element, usually on hover, but can also be on click or tap. Tree view 14 A component for displaying nested hierarchical information, such as a table of contents or directory structure. Video 15 Video player Video players are used for displaying video content; they often include controls to control playback. Visually hidden 11 Screenreader only Invisible text used to provide extra context for users of assistive technology. The Component Gallery The Component Gallery is a project by Iain Bean , built with Astro , using data from Airtable , and hosted on Cloudflare Pages . Search functionality is powered by Pagefind . Screenshots were generated using this puppeteer script . The site\u2019s CSS is generated with Tailwind . The fonts used are: Instrument Serif , Instrument Sans , and JetBrains Mono . About Contribute Changelog"
+ },
+ {
+  "name": "UI Patterns",
+  "url": "https://ui-patterns.com/patterns",
+  "ok": true,
+  "status": 200,
+  "bytes": 57904,
+  "seconds": 1.5,
+  "headings": [
+   "Design patterns",
+   "Become a confident designer",
+   "User Interface Design Patterns",
+   "Persuasive Design Patterns",
+   "Learn more",
+   "Shop",
+   "Also by us",
+   "Subscribe to our newsletter"
+  ],
+  "links": [
+   {
+    "href": "https://ui-patterns.com/patterns/patterns",
+    "label": "Design Patterns"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns#user-interface-design-patterns",
+    "label": "User interface design patterns"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns#persuasive-design-patterns",
+    "label": "Persuasive design patterns"
+   },
+   {
+    "href": "https://learningloop.io/?utm_source=ui_patterns_com&utm_medium=top_navigation&utm_campaign=patterns_menu",
+    "label": "Validation & business model patterns at Learning Loop"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/explore",
+    "label": "Screenshots"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/blog",
+    "label": "Blog"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/talks",
+    "label": "Talks"
+   },
+   {
+    "href": "https://shop.learningloop.io/?utm_source=ui_patterns_com&utm_medium=top_navigation&utm_campaign=top_navigation",
+    "label": "Shop card decks"
+   },
+   {
+    "href": "https://manage.kmail-lists.com/subscriptions/subscribe?a=TVFCDV&g=T5Xj5Q",
+    "label": "Newsletter"
+   },
+   {
+    "href": "https://shop.learningloop.io/",
+    "label": "Explore the offers \u2192"
+   },
+   {
+    "href": "https://learningloop.io/blog/what-is-persuasive-design",
+    "label": "Persuasive design"
+   },
+   {
+    "href": "https://shop.learningloop.io/?utm_source=ui_patterns_com&utm_medium=grey-panels&utm_campaign=pattern_page_callout",
+    "label": "Get our cards"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/getting-input/list",
+    "label": "Getting input"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/drag-and-drop",
+    "label": "Drag and drop"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/StructuredFormat",
+    "label": "Structured Format"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/keyboard-shortcuts",
+    "label": "Keyboard Shortcuts"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/Captcha",
+    "label": "Captcha"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/rule-builder",
+    "label": "Rule Builder"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/InplaceEditor",
+    "label": "Inplace Editor"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/LivePreview",
+    "label": "Preview"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/autosave",
+    "label": "Autosave"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/PasswordStrengthMeter",
+    "label": "Password Strength Meter"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/FillInTheBlanks",
+    "label": "Fill in the Blanks"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/WYSIWYG",
+    "label": "WYSIWYG"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/InputFeedback",
+    "label": "Input Feedback"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/CalendarPicker",
+    "label": "Calendar Picker"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/morphing-controls",
+    "label": "Morphing Controls"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/expandable-input",
+    "label": "Expandable Input"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/settings",
+    "label": "Settings"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/ForgivingFormat",
+    "label": "Forgiving Format"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/undo",
+    "label": "Undo"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/InputPrompt",
+    "label": "Input Prompt"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/GoodDefaults",
+    "label": "Good Defaults"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/Wizard",
+    "label": "Wizard"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/InlineHelpBox",
+    "label": "Inline Help Box"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/StepsLeft",
+    "label": "Steps Left"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/CompletenessMeter",
+    "label": "Completeness meter"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/pay-to-promote",
+    "label": "Pay To Promote"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/RateContent",
+    "label": "Rate Content"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/VoteToPromote",
+    "label": "Vote To Promote"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/Wiki",
+    "label": "Wiki"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/flagging-and-reporting",
+    "label": "Flagging & Reporting"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/onboarding/list",
+    "label": "Onboarding"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/AccountRegistration",
+    "label": "Account Registration"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/SocialLogin",
+    "label": "Social Login"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/MagicLoginLink",
+    "label": "Magic Login Link"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/DeferredVerification",
+    "label": "Deferred Verification"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/LazyRegistration",
+    "label": "Lazy Registration"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/GuestAccess",
+    "label": "Guest Access"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/OnboardingCarousel",
+    "label": "Onboarding Carousel"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/WelcomeScreen",
+    "label": "Welcome Screen"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/PersonalizationForm",
+    "label": "Personalization Form"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/SmartPrefill",
+    "label": "Smart Prefill"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/ConnectedAccounts",
+    "label": "Connected Accounts"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/DataImport",
+    "label": "Data Import"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/RoleBasedInvite",
+    "label": "Role-based Invite"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/PermissionPriming",
+    "label": "Permission Priming"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/playthrough",
+    "label": "Playthrough"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/Guided-tour",
+    "label": "Guided Tour"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/Tour",
+    "label": "Walkthrough"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/coachmarks",
+    "label": "Coachmarks"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/Hotspot",
+    "label": "Hotspot"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/inline-hints",
+    "label": "Inline Hints"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/OnboardingChecklist",
+    "label": "Onboarding Checklist"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/FeatureSpotlight",
+    "label": "Feature Spotlight"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/ResourceCenter",
+    "label": "Resource Center"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/BlankSlate",
+    "label": "Blank Slate"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/TemplateGallery",
+    "label": "Template Gallery"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/SampleData",
+    "label": "Sample Data"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/SuggestedAction",
+    "label": "Suggested Action"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/SuccessState",
+    "label": "Success State"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/StreakCounter",
+    "label": "Streak Counter"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/ReminderScheduler",
+    "label": "Reminder Scheduler"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/ResumePrompt",
+    "label": "Resume Prompt"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/DeviceHandoff",
+    "label": "Device Handoff"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/CapabilityNotice",
+    "label": "Capability Notice"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/ContextSetup",
+    "label": "Context Setup"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/SuggestedPrompts",
+    "label": "Suggested Prompts"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/RefinementControls",
+    "label": "Refinement Controls"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/SourceCitations",
+    "label": "Source Citations"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/FeatureGate",
+    "label": "Feature Gate"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/Paywall",
+    "label": "Paywall"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/UsageMeter",
+    "label": "Usage Meter"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/TrialCountdown",
+    "label": "Trial Countdown"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/CancellationFlow",
+    "label": "Cancellation Flow"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/navigation/list",
+    "label": "Navigation"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/NavigationTabs",
+    "label": "Navigation Tabs"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/ModuleTabs",
+    "label": "Module Tabs"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/Breadcrumbs",
+    "label": "Breadcrumbs"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/FatFooter",
+    "label": "Fat Footer"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/modal-windows",
+    "label": "Modal"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/notifications",
+    "label": "Notifications"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/ShortcutDropdown",
+    "label": "Shortcut Dropdown"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/HomeLink",
+    "label": "Home Link"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/VerticalDropdownMenu",
+    "label": "Vertical Dropdown Menu"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/AccordionMenu",
+    "label": "Accordion Menu"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/HorizontalDropdownMenu",
+    "label": "Horizontal Dropdown Menu"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/AdaptableView",
+    "label": "Adaptable View"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/ArticleList",
+    "label": "Article List"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/Tag",
+    "label": "Tagging"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/Pagination",
+    "label": "Pagination"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/categorization",
+    "label": "Categorization"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/cards",
+    "label": "Cards"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/Carousel",
+    "label": "Carousel"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/ProgressiveDisclosure",
+    "label": "Progressive Disclosure"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/ContinuousScrolling",
+    "label": "Continuous Scrolling"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/TagCloud",
+    "label": "Tag Cloud"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/EventCalendar",
+    "label": "Event Calendar"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/Archive",
+    "label": "Archive"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/Thumbnail",
+    "label": "Thumbnail"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/favorites",
+    "label": "Favorites"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/pull-to-refresh",
+    "label": "Pull to refresh"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/dealing-with-data/list",
+    "label": "Dealing with data"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/TableFilter",
+    "label": "Table Filter"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/AlternatingRowColors",
+    "label": "Alternating Row Colors"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/SortByColumn",
+    "label": "Sort By Column"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/frequently-asked-questions-faq",
+    "label": "Frequently Asked Questions (FAQ)"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/dashboard",
+    "label": "Dashboard"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/CopyBox",
+    "label": "Copy Box"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/Gallery",
+    "label": "Gallery"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/Slideshow",
+    "label": "Slideshow"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/ImageZoom",
+    "label": "Image Zoom"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/Autocomplete",
+    "label": "Autocomplete"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/LiveFilter",
+    "label": "Search Filters"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/social/list",
+    "label": "Social"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/testimonials",
+    "label": "Testimonials"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/leaderboard",
+    "label": "Leaderboard"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/CollectibleAchievements",
+    "label": "Collectible Achievements"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/ActivityStream",
+    "label": "Activity Stream"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/auto-sharing",
+    "label": "Auto-sharing"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/friend-list",
+    "label": "Friend list"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/direct-messaging",
+    "label": "Chat"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/invite-friends",
+    "label": "Invite friends"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/friend",
+    "label": "Friend"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/follow",
+    "label": "Follow"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/reaction",
+    "label": "Reaction"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/miscellaneous/list",
+    "label": "Miscellaneous"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/Coupon",
+    "label": "Coupon"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/PricingTable",
+    "label": "Pricing table"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/ProductPage",
+    "label": "Product page"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/ShoppingCart",
+    "label": "Shopping Cart"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/TipAFriend",
+    "label": "Tip A Friend"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/cognition/list",
+    "label": "Cognition"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/Statusquo-bias",
+    "label": "Status-Quo Bias"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/optimism-bias",
+    "label": "Optimism Bias"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/framing",
+    "label": "Framing"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/ikea-effect",
+    "label": "IKEA effect"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/decoy-effect",
+    "label": "Decoy Effect"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/Loss-aversion",
+    "label": "Loss Aversion"
+   },
+   {
+    "href": "https://ui-patterns.com/patterns/patterns/sunk-cost-effect",
+    "label": "Sunk Cost Effect"
+   }
+  ],
+  "text": "UI Design Patterns Library: 170 UX & Persuasive Patterns Skip to content Design Patterns All design patterns User interface design patterns Persuasive design patterns Validation & business model patterns at Learning Loop Screenshots Blog Talks Shop card decks Newsletter Black Friday 2026 Campaign ends at midnight CET after Monday, November 30. 00 Days 00 Hours 00 Minutes 00 Seconds Explore the offers \u2192 Design patterns Free weekly newsletter Real UI patterns and design psychology in your inbox Learn how successful products use UI patterns and behavioral design. One email a week from UI-Patterns.com and Learning Loop. Subscribe User Interface Design patterns are recurring solutions that solve common design problems. Design patterns are standard reference points for the experienced user interface designer. Persuasive design patterns are recurrent, psychology-based strategies that deliberately steer users toward intended outcomes. They provide designers with a systematic framework for embedding purposeful influence in an interface, enabling clear alignment between organisational objectives and user value while maintaining transparency and ethical responsibility. Design patterns provide a common language between designers. They allow for debate over alternatives, where merely mentioning the name of a design pattern implicitly carries much more meaning than merely the name. Dwell into the patterns below to learn a common language of web design. Become a confident designer Practical cards to quickly understand and apply complex concepts that will move your product forward Stop winging it and bring hard facts about how we behave, decide, and take action to the table. Get our cards User Interface Design Patterns Getting input Forms Drag and drop Structured Format Keyboard Shortcuts Captcha Rule Builder Inplace Editor Preview Autosave Password Strength Meter Fill in the Blanks WYSIWYG Input Feedback Calendar Picker Morphing Controls Expandable Input Settings Forgiving Format Undo Input Prompt Good Defaults Explaining the process Wizard Inline Help Box Steps Left Completeness meter Community driven Pay To Promote Rate Content Vote To Promote Wiki Flagging & Reporting Onboarding Getting in Account Registration Social Login Magic Login Link Deferred Verification Lazy Registration Guest Access Onboarding Carousel Welcome Screen Setting up Personalization Form Smart Prefill Connected Accounts Data Import Role-based Invite Permission Priming Finding your way Playthrough Guided Tour Walkthrough Coachmarks Hotspot Inline Hints Onboarding Checklist Feature Spotlight Resource Center Reaching first value Blank Slate Template Gallery Sample Data Suggested Action Success State Coming back Streak Counter Reminder Scheduler Resume Prompt Device Handoff AI features Capability Notice Context Setup Suggested Prompts Refinement Controls Source Citations Upgrades and exits Feature Gate Paywall Usage Meter Trial Countdown Cancellation Flow Navigation Tabs Navigation Tabs Module Tabs Jumping in hierarchy Breadcrumbs Fat Footer Modal Notifications Shortcut Dropdown Home Link Menus Vertical Dropdown Menu Accordion Menu Horizontal Dropdown Menu Content Adaptable View Article List Tagging Pagination Categorization Cards Carousel Progressive Disclosure Continuous Scrolling Tag Cloud Event Calendar Archive Thumbnail Favorites Gestures Pull to refresh Dealing with data Tables Table Filter Alternating Row Colors Sort By Column Formatting data Frequently Asked Questions (FAQ) Dashboard Copy Box Images Gallery Slideshow Image Zoom Search Autocomplete Search Filters Social Reputation Testimonials Leaderboard Collectible Achievements Social interactions Activity Stream Auto-sharing Mini Friend list Mini Chat Invite friends Friend Follow Reaction Miscellaneous Shopping Coupon Pricing table Product page Shopping Cart Increasing frequency Tip A Friend Persuasive Design Patterns Cognition Loss Aversion Status-Quo Bias Optimism Bias Framing IKEA effect Decoy Effect Loss Aversion Sunk Cost Effect Endowment Effect Negativity bias Other cognitive biases Illusion of control Set Completion Present Bias Delay Discounting Need for Closure Curiosity Priming Effect Value Attribution Peak-end rule Cashless Effect Temptation Bundling Inaction Inertia Effect Choice Closure Scarcity Limited Choice Scarcity Limited duration Game mechanics Gameplay design Appropriate Challenge Storytelling Intentional Gaps Investment Loops Periodic Events Hedonic Adaptation Levels Self-Monitoring Fundamentals of rewards Variable Rewards Fixed rewards Shaping Gameplay rewards Goal-Gradient Effect Privileges Unlock Features Delighters Achievements Praise Appointment Dynamic Prolonged Play Perception and memory Attention Tunnelling Reduction Isolation Effect Picture Superiority Effect Zeigarnik Effect Comprehension Chunking Anchoring Serial Positioning Effect Recognition over Recall Pattern Recognition Sequencing Conceptual Metaphor Feedback Timing Kairos Feedback Loops Tailoring Trigger Simulation Fresh Start Effect Social Social biases Authority Bias Liking Retaliation Role Playing Self-Expression Reciprocation Social Proof Cognitive Dissonance Positive Mimicry Commitment & Consistency Reputation Halo Effect Nostalgia Effect Competition Autonomy Status Noble Edge Effect Learn more Blog Join Newsletter Design Patterns Screenshots Talks Shop Send an email About UI-Patterns.com Shop Brainstorming tool web design Persuasive Patterns Validation Patterns UX card deck Also by us UI Shop Learning Loop Subscribe to our newsletter Sign up to receive tips and tricks on how to create online designs that make people take action. Open the signup page \u00a9 2007-2026 Learning Loop ApS. All rights reserved. Privacy Policy . Privacy choices"
+ },
+ {
+  "name": "Preline UI",
+  "url": "https://preline.co/docs/index.html",
+  "ok": true,
+  "status": 200,
+  "bytes": 251266,
+  "seconds": 15.3,
+  "headings": [
+   "Preline UI - Tailwind CSS component library",
+   "Quick setup",
+   "Require via NPM",
+   "Install Preline UI",
+   "Add the Preline UI CSS Variants",
+   "Add the Preline UI JavaScript",
+   "Additional Initialization Options",
+   "Framework Guides",
+   "Optional Preline UI Styles",
+   "What's Preline UI?",
+   "Why use Preline UI?",
+   "What's in the box?"
+  ],
+  "links": [
+   {
+    "href": "https://github.com/htmlstreamofficial/preline",
+    "label": "6,544 Github"
+   },
+   {
+    "href": "https://www.figma.com/community/file/1179068859697769656",
+    "label": "Figma"
+   },
+   {
+    "href": "https://x.com/prelineUI",
+    "label": "X (Twitter)"
+   },
+   {
+    "href": "https://preline.co/docs/index.html/docs/",
+    "label": "Docs"
+   },
+   {
+    "href": "https://tailwindcss.com/docs/installation",
+    "label": "Tailwind CSS"
+   },
+   {
+    "href": "https://nodejs.org/en/",
+    "label": "Node"
+   },
+   {
+    "href": "https://www.npmjs.com/",
+    "label": "NPM"
+   },
+   {
+    "href": "https://github.com/tailwindlabs/tailwindcss-forms",
+    "label": "Tailwind CSS Forms"
+   },
+   {
+    "href": "https://tailwindcss.com/docs/functions-and-directives#source-directive",
+    "label": "@source"
+   },
+   {
+    "href": "https://tailwindcss.com/docs/functions-and-directives#import-directive",
+    "label": "@import"
+   }
+  ],
+  "text": "Preline UI Docs | Free Tailwind CSS Component Library Update v5.1 - 10 fixes and options from Github issue reports. Visit Changelog 6,544 Github Figma X (Twitter) Search \u2318 K Sign in Get all access Docs Blocks Templates Plugins Preline AI Preline MCP Connect agents to Preline components, blocks, docs, and framework guides. AI Prompts Prompting guide for steering agents to the right Preline UI. Built with AI Complete interfaces coding agents assembled from Preline UI. Docs MCP Server AI Prompts Agent Skills Design Figma The Preline UI library as Figma components, variables, and styles. Animated Icons New Icon marks that move, in plain SVG and keyframes with no JavaScript. Pro Pricing Search Preline Clear input Close Explore by page type Select Open Open in new tab Close Sidebar navigation Close Getting Started Introduction Components Installation Framework Guides Preline JavaScript Accessibility Agent Skills MCP Server New AI Prompts New Resources License Changelog v5.0 Customization Dark Mode Themes Colors Layout & Content Container Columns Grid Layout Splitter Typography Images Links Dividers and <hr> KBD Custom Scrollbar Base Components Accordion \ud83d\udd25 Alerts Avatar Avatar Group Badge Blockquote Buttons Button Group Cards Chat Bubbles Carousel Collapse Datepicker Devices Lists List Group Legend Indicator Progress File Uploading Progress Ratings Skeleton Spinners New Styled Icons Toasts Timeline \ud83d\udd25 Tree View \ud83d\udd25 Marquee New Navigations Navbar Mega Menu Navs Tabs \ud83d\udd25 Sidebar Scrollspy Breadcrumb Pagination Stepper \ud83d\udd25 New Basic Forms Input Input Group Textarea File Input Checkbox Radio Switch Select Range Slider Color Picker TimePicker Advanced Forms Advanced Select \ud83d\udd25 ComboBox SearchBox Input Number Strong Password Toggle Password Toggle Count Copy Markup PIN Input Overlays Dropdown Context Menu Modal \ud83d\udd25 Offcanvas (Drawer) Popover Tooltip Tables Tables Third-Party Plugins Advanced Range Slider Advanced Datepicker Charts \ud83d\udd25 Clipboard Confetti Animation Datamaps Datatables \ud83d\udd25 Drag and Drop File Upload Maps \ud83d\udd25 Toast Notifications WYSIWYG Editor Close On this page Quick setup Require via NPM Optional Preline UI Styles Framework Guides What is Preline UI? Why use Preline UI? What's in the box? Preline Pro Looking for more beautiful and advanced Tailwind examples? Sidebar toggle Docs Getting Started Installation: Preline UI On this page sidebar toggle Preline UI - Tailwind CSS component library Quickly set up Preline UI for Tailwind CSS with installation docs, JavaScript setup, component examples, themes, and framework guides. Quick setup This guide will help you get started with Preline UI, including how to run, customize, update, and integrate your project! First, you need to make sure that you have a working Tailwind CSS project installed and that you also have Node and NPM installed on your machine. Require via NPM Install Preline UI Install preline via npm Terminal npm i preline Please note, Preline UI uses Tailwind CSS Forms plugin in all form components. Don't forget to install it, if you haven't done so already: npm install -D @tailwindcss/forms Add the Preline UI CSS Variants Use @source Preline UI JavaScript path and @import CSS Variants file variants.css into your Tailwind CSS file, ensuring it comes after the tailwindcss import. main.css @import \"tailwindcss\" ; /* Preline UI */ @source \"./node_modules/preline/dist/*.js\"; @import \"./node_modules/preline/variants.css\" ; /* Plugins */ @plugin \"@tailwindcss/forms\"; /* Preline Themes */ @import \"./themes/theme.css\" ; Check out the Theme docs to learn more about Preline Themes. Add the Preline UI JavaScript Include the JavaScript <script> that powers the interactive elements near the end of your </body> tag: HTML <script src=\"./node_modules/preline/dist/preline.js\"></script> < script src = \"./node_modules/preline/dist/preline.js\" ></ script > Additional Initialization Options Use the non-auto entry if you need manual initialization or selective imports. In this mode, automatic initialization of elements on page load is not included, so components should be initialized explicitly (for example, with new or via static methods). HTML (non-auto) <script type=\"module\"> // [!code highlight:3] import { HSDropdown } from \"./node_modules/preline/dist/non-auto.mjs\"; new HSDropdown(document.querySelector(\"#dropdown\")); </script> < script type = \"module\" > import { HSDropdown } from \"./node_modules/preline/dist/non-auto.mjs\" ; new HSDropdown (document. querySelector ( \"#dropdown\" )); </ script > HTML (single plugin) <script type=\"module\"> import HSDropdown from \"./node_modules/preline/dist/dropdown.mjs\"; new HSDropdown(document.querySelector(\"#dropdown\")); </script> < script type = \"module\" > import HSDropdown from \"./node_modules/preline/dist/dropdown.mjs\" ; new HSDropdown (document. querySelector ( \"#dropdown\" )); </ script > The above example refers to dropdown, you may apply the same approach to other plugins. Framework Guides Preline UI comes with some framework-specific guides to help you get started with the library. Check out Framework Guides Optional Preline UI Styles Please note, Preline UI comes with some opinionated styles that are applied to components by default. If you want these styles in your project, you may include them into your CSS file. These styles used to come by default in Tailwind v3, so we decided to keep them in Preline UI. CSS /* Adds pointer cursor to buttons */ @layer base { button :not ( :disabled ), [ role = \"button\" ] :not ( :disabled ) { cursor : pointer ; } } /* Defaults hover styles on all devices */ @custom-variant hover (&:hover); What's Preline UI? It's an open-source set of prebuilt UI components based on the utility-first Tailwind CSS framework. Why use Preline UI? Based on the Tailwind CSS utility classes, Preline UI's prebuilt components and UI elements help you quickly design and customize responsive mobile-first websites with diverse predefined components (such as modals, buttons, alerts, cards and more). What's in the box? Components are grouped by visual usability criteria (components, navigation, forms, etc.) and styled directly on top of Tailwind CSS, making them easy to extend and customize. This is a lifesaver for developers looking to create a unique and eye-catching design system without the hassle of creating each component by hand. Components Framework Guides \u00a9 2026 Preline Labs."
+ },
+ {
+  "name": "Float UI",
+  "url": "https://floatui.com/components",
+  "ok": true,
+  "status": 200,
+  "bytes": 38275,
+  "seconds": 8.3,
+  "headings": [
+   "Getting Started",
+   "Marketing UI",
+   "Application UI",
+   "What is Float UI?",
+   "Why Float UI?",
+   "Frameworks",
+   "Radix UI",
+   "Radix Vue",
+   "Radix Svelte",
+   "Alpine.js"
+  ],
+  "links": [
+   {
+    "href": "https://floatui.com/components/sponsors",
+    "label": "Get your product in front of 39.7K monthly visits \u2014 \u2728 Sponsor Float UI"
+   },
+   {
+    "href": "https://floatui.com/components/components",
+    "label": "Components"
+   },
+   {
+    "href": "https://floatui.com/components/templates",
+    "label": "Templates"
+   },
+   {
+    "href": "https://floatui.com/components/demo",
+    "label": "Demo"
+   },
+   {
+    "href": "https://github.com/MarsX-dev/floatui",
+    "label": "Github"
+   },
+   {
+    "href": "https://floatui.com/components/components/banners",
+    "label": "Banners"
+   },
+   {
+    "href": "https://floatui.com/components/components/cta-sections",
+    "label": "CTA Sections"
+   },
+   {
+    "href": "https://floatui.com/components/components/team-sections",
+    "label": "Team Sections"
+   },
+   {
+    "href": "https://floatui.com/components/components/contact-sections",
+    "label": "Contact Sections"
+   },
+   {
+    "href": "https://floatui.com/components/components/footers",
+    "label": "Footers"
+   },
+   {
+    "href": "https://floatui.com/components/components/logo-grid",
+    "label": "Logo Grid"
+   },
+   {
+    "href": "https://floatui.com/components/components/404-pages",
+    "label": "404 Pages"
+   },
+   {
+    "href": "https://floatui.com/components/components/heroes",
+    "label": "Hero Sections"
+   },
+   {
+    "href": "https://floatui.com/components/components/faqs",
+    "label": "FAQs"
+   },
+   {
+    "href": "https://floatui.com/components/components/feature-sections",
+    "label": "Feature Sections"
+   },
+   {
+    "href": "https://floatui.com/components/components/pricing-sections",
+    "label": "Pricing Sections"
+   },
+   {
+    "href": "https://floatui.com/components/components/testimonials",
+    "label": "Testimonials"
+   },
+   {
+    "href": "https://floatui.com/components/components/stats",
+    "label": "Stats"
+   },
+   {
+    "href": "https://floatui.com/components/components/newsletters",
+    "label": "Newsletter Sections"
+   },
+   {
+    "href": "https://floatui.com/components/components/inputs",
+    "label": "Inputs"
+   },
+   {
+    "href": "https://floatui.com/components/components/tables",
+    "label": "Tables"
+   },
+   {
+    "href": "https://floatui.com/components/components/paginations",
+    "label": "Paginations"
+   },
+   {
+    "href": "https://floatui.com/components/components/cards",
+    "label": "Cards"
+   },
+   {
+    "href": "https://floatui.com/components/components/alerts",
+    "label": "Alerts"
+   },
+   {
+    "href": "https://floatui.com/components/components/section-headers",
+    "label": "Section Headers"
+   },
+   {
+    "href": "https://floatui.com/components/components/steps",
+    "label": "Steps"
+   },
+   {
+    "href": "https://floatui.com/components/components/buttons",
+    "label": "Buttons"
+   },
+   {
+    "href": "https://floatui.com/components/components/tabs",
+    "label": "Tabs"
+   },
+   {
+    "href": "https://floatui.com/components/components/navbars",
+    "label": "Navbars"
+   },
+   {
+    "href": "https://floatui.com/components/components/select-menus",
+    "label": "Select Menus"
+   },
+   {
+    "href": "https://floatui.com/components/components/modals",
+    "label": "Modals"
+   },
+   {
+    "href": "https://floatui.com/components/components/avatars",
+    "label": "Avatars"
+   },
+   {
+    "href": "https://floatui.com/components/components/authentication",
+    "label": "Authentication"
+   },
+   {
+    "href": "https://floatui.com/components/components/sidebars",
+    "label": "Sidebars"
+   },
+   {
+    "href": "https://floatui.com/components/components/radio-groups",
+    "label": "Radio Groups"
+   },
+   {
+    "href": "https://floatui.com/components/components/context-menus",
+    "label": "Context Menu"
+   },
+   {
+    "href": "https://www.radix-ui.com/",
+    "label": "Radix UI Unstyled, accessible, open source React primitives for high-q"
+   },
+   {
+    "href": "https://www.radix-vue.com/",
+    "label": "Radix Vue Unstyled, accessible components for building high\u2011quality de"
+   },
+   {
+    "href": "https://www.melt-ui.com/",
+    "label": "Radix Svelte An open-source Svelte library for building high-quality, "
+   },
+   {
+    "href": "https://alpinejs.dev/",
+    "label": "Alpine.js Alpine is a rugged, minimal tool for composing behavior dire"
+   }
+  ],
+  "text": "Float UI - Introduction Get your product in front of 39.7K monthly visits \u2014 \u2728 Sponsor Float UI from $29/mo Become a sponsor Components Templates Demo Sponsors Github Get started Menu Getting Started Introduction Marketing UI Banners CTA Sections Team Sections Contact Sections Footers Logo Grid 404 Pages Hero Sections FAQs Feature Sections Pricing Sections Testimonials Stats Newsletter Sections Application UI Inputs Tables Paginations Cards Alerts Section Headers Steps Buttons Tabs Navbars Select Menus Modals Avatars Authentication Sidebars Radio Groups Context Menu What is Float UI? Float UI is a collection of modern UI components and website templates, built on top of React/Nextjs with Tailwind CSS, the components are beautiful designed, expertly crafted, allow you to build beautiful websites. Why Float UI? First, Float UI is fully free, and open source, you don't need to pay anything to use it, and we are working on it full-time, so we'll keep improving, and adding more UIs, the second thing if you\u2019re working on a large project that requires a high level of UI customization or you find yourself repeating the same UI patterns across projects, consider creating an internal UI library, and in this case Float UI is a great choice. You should definitely use it. Frameworks We Provide Support for Components Developed Using React, Vue.js, Svelte, HTML, and Alpine.js. And for the interactive components we use the following Libraries: Radix UI Unstyled, accessible, open source React primitives for high-quality web apps and design systems. Radix Vue Unstyled, accessible components for building high\u2011quality design systems and web apps in Vue. Radix Svelte An open-source Svelte library for building high-quality, accessible design systems and web apps. Alpine.js Alpine is a rugged, minimal tool for composing behavior directly in your markup."
+ },
+ {
+  "name": "Meraki UI",
+  "url": "https://merakiui.com/components",
+  "ok": true,
+  "status": 200,
+  "bytes": 115564,
+  "seconds": 6.7,
+  "headings": [
+   "Tailwind CSS Components",
+   "Application UI",
+   "Alerts",
+   "Avatars",
+   "Breadcrumbs",
+   "Buttons",
+   "Cards",
+   "Cookies",
+   "Dropdowns",
+   "Forms",
+   "Inputs",
+   "Modals",
+   "Navbars",
+   "Pagination",
+   "Sidebar",
+   "Sign in and Registration",
+   "Skeleton",
+   "Tables",
+   "Tabs",
+   "Tooltip",
+   "Marketing",
+   "404 Pages",
+   "Blog",
+   "CTA",
+   "Contact",
+   "Email Templates",
+   "FAQ",
+   "Features",
+   "Footers",
+   "Heros",
+   "Portfolio",
+   "Pricing",
+   "Teams",
+   "Testimonials",
+   "Tailwind CSS templates for your next project",
+   "Sign up for our newsletter"
+  ],
+  "links": [
+   {
+    "href": "https://merakiui.com/components/",
+    "label": "Meraki UI"
+   },
+   {
+    "href": "https://merakiui.com/components/components",
+    "label": "Components"
+   },
+   {
+    "href": "https://merakiui.com/components/templates",
+    "label": "templates"
+   },
+   {
+    "href": "https://srv.carbonads.net/ads/click/x/GTND4277CWADC277CK7LYKQUF6BIC27NCEYDCZ3JCAAIP2JLCTBD423KC6SDC2J7C6SDC2QUCAYDK5QNCTBIP53YHEYI55QMFTAD42JECTNCYBZ52K",
+    "label": "$200 in credits. 6 months. Try the new Free Plan now. Start free on AW"
+   },
+   {
+    "href": "http://carbonads.net/?utm_source=merakiuicom&utm_medium=ad_via_link&utm_campaign=in_unit&utm_term=carbon",
+    "label": "ads via Carbon"
+   },
+   {
+    "href": "https://merakiui.com/components/components/application-ui/alerts",
+    "label": "Alerts 9 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/application-ui/avatars",
+    "label": "Avatars 10 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/application-ui/breadcrumbs",
+    "label": "Breadcrumbs 5 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/application-ui/buttons",
+    "label": "Buttons 10 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/application-ui/cards",
+    "label": "Cards 9 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/application-ui/cookies",
+    "label": "Cookies 6 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/application-ui/dropdowns",
+    "label": "Dropdowns 6 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/application-ui/forms",
+    "label": "Forms 4 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/application-ui/inputs",
+    "label": "Inputs 13 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/application-ui/modals",
+    "label": "Modals 5 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/application-ui/navbars",
+    "label": "Navbars 6 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/application-ui/pagination",
+    "label": "Pagination 4 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/application-ui/sidebar",
+    "label": "Sidebar 8 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/application-ui/sign-in-and-registration",
+    "label": "Sign in and Registration 9 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/application-ui/skeleton",
+    "label": "Skeleton 8 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/application-ui/tables",
+    "label": "Tables 6 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/application-ui/tabs",
+    "label": "Tabs 4 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/application-ui/tooltip",
+    "label": "Tooltip 7 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/marketing/404-pages",
+    "label": "404 Pages 7 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/marketing/blog",
+    "label": "Blog 6 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/marketing/cta",
+    "label": "CTA 6 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/marketing/contact",
+    "label": "Contact 13 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/marketing/email-templates",
+    "label": "Email Templates 7 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/marketing/faq",
+    "label": "FAQ 5 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/marketing/features",
+    "label": "Features 7 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/marketing/footers",
+    "label": "Footers 10 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/marketing/heros",
+    "label": "Heros 11 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/marketing/portfolio",
+    "label": "Portfolio 5 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/marketing/pricing",
+    "label": "Pricing 7 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/marketing/teams",
+    "label": "Teams 7 components"
+   },
+   {
+    "href": "https://merakiui.com/components/components/marketing/testimonials",
+    "label": "Testimonials 8 components"
+   },
+   {
+    "href": "https://cruip.com/?atp=merakiui",
+    "label": "Browse Premium Templates"
+   },
+   {
+    "href": "https://www.youtube.com/playlist?list=PLg9gWbGC0zdADkKA0sgkeoJiGSa9xwtoj",
+    "label": "Tutorial"
+   },
+   {
+    "href": "https://github.com/merakiuilabs",
+    "label": "GitHub"
+   },
+   {
+    "href": "https://twitter.com/meraki_ui",
+    "label": "Twitter"
+   },
+   {
+    "href": "https://www.paypal.me/khatabwedaa",
+    "label": "PayPal"
+   },
+   {
+    "href": "https://patreon.com/khatabwedaa",
+    "label": "Patreon"
+   },
+   {
+    "href": "https://www.buymeacoffee.com/khatabwedaa/",
+    "label": "Buy me a Coffee"
+   }
+  ],
+  "text": "Meraki UI Components | Free Tailwind CSS Components Meraki UI Open main menu Components templates Tailwind CSS Components Free Tailwind CSS Alert, Heroes, features, sign up forms, CTA, and everything you need to build your websites fast with RTL Languages Support. Application UI Marketing $200 in credits. 6 months. Try the new Free Plan now. Start free on AWS. ads via Carbon Application UI Alerts 9 components Avatars 10 components Breadcrumbs 5 components Buttons 10 components Cards 9 components Cookies 6 components Dropdowns 6 components Forms 4 components Inputs 13 components Modals 5 components Navbars 6 components Pagination 4 components Sidebar 8 components Sign in and Registration 9 components Skeleton 8 components Tables 6 components Tabs 4 components Tooltip 7 components Marketing 404 Pages 7 components Blog 6 components CTA 6 components Contact 13 components Email Templates 7 components FAQ 5 components Features 7 components Footers 10 components Heros 11 components Portfolio 5 components Pricing 7 components Teams 7 components Testimonials 8 components Tailwind CSS templates for your next project Browse Premium Templates Sign up for our newsletter Email address Subscribe Ressources Components Templates Tutorial Community GitHub Twitter Sponsor us PayPal Patreon Buy me a Coffee Meraki UI \u00a9 2020 - 2026 Meraki UI. Made with \u2764\ufe0f for Developers."
+ },
+ {
+  "name": "HyperUI",
+  "url": "https://www.hyperui.dev/",
+  "ok": true,
+  "status": 200,
+  "bytes": 154935,
+  "seconds": 5.2,
+  "headings": [
+   "Tailwind CSS components, checked before you ship them",
+   "Templates",
+   "Analytics Dashboard",
+   "Developer Tool Landing Page",
+   "Portfolio",
+   "Pricing Page",
+   "SaaS Landing Page",
+   "Application Components",
+   "Accordions",
+   "Breadcrumbs",
+   "Charts",
+   "Dropdowns",
+   "Inputs",
+   "Loaders",
+   "Side Menu",
+   "Stats",
+   "Tabs",
+   "Marketing Components",
+   "Banners",
+   "Blog Cards",
+   "Buttons",
+   "Cards",
+   "Carts",
+   "Feature Grids",
+   "Footers",
+   "Header",
+   "Product Cards",
+   "Neobrutalism Components",
+   "Alerts",
+   "Badges",
+   "Checkboxes",
+   "Progress Bars",
+   "Selects",
+   "HyperUI Tools"
+  ],
+  "links": [
+   {
+    "href": "https://www.hyperui.dev/",
+    "label": "HyperUI"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/application",
+    "label": "Application"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/marketing",
+    "label": "Marketing"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/neobrutalism",
+    "label": "Neobrutalism"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/templates",
+    "label": "Templates"
+   },
+   {
+    "href": "https://www.hyperui.dev/ai",
+    "label": "AI"
+   },
+   {
+    "href": "https://github.com/markmead/hyperui",
+    "label": "GitHub"
+   },
+   {
+    "href": "https://js.hyperui.dev",
+    "label": "HyperUX"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/templates/saas-landing-page",
+    "label": "View template"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/templates/analytics-dashboard",
+    "label": "Analytics Dashboard Updated 5 pages"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/templates/developer-tool",
+    "label": "Developer Tool Landing Page New 1 page"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/templates/portfolio",
+    "label": "Portfolio Updated 2 pages"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/templates/pricing-page",
+    "label": "Pricing Page New 1 page"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/application/accordions",
+    "label": "Accordions Updated 12 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/application/breadcrumbs",
+    "label": "Breadcrumbs 10 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/application/charts",
+    "label": "Charts 22 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/application/dropdown",
+    "label": "Dropdowns 6 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/application/inputs",
+    "label": "Inputs Updated 28 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/application/loaders",
+    "label": "Loaders 14 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/application/side-menu",
+    "label": "Side Menu 4 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/application/stats",
+    "label": "Stats Updated 16 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/application/tabs",
+    "label": "Tabs Updated 12 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/marketing/banners",
+    "label": "Banners 6 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/marketing/blog-cards",
+    "label": "Blog Cards Updated 12 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/marketing/buttons",
+    "label": "Buttons 10 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/marketing/cards",
+    "label": "Cards Updated 14 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/marketing/carts",
+    "label": "Carts 6 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/marketing/feature-grids",
+    "label": "Feature Grids Updated 10 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/marketing/footers",
+    "label": "Footers Updated 12 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/marketing/headers",
+    "label": "Header 8 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/marketing/product-cards",
+    "label": "Product Cards Updated 16 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/neobrutalism/accordions",
+    "label": "Accordions 6 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/neobrutalism/alerts",
+    "label": "Alerts 6 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/neobrutalism/badges",
+    "label": "Badges 6 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/neobrutalism/buttons",
+    "label": "Buttons 10 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/neobrutalism/cards",
+    "label": "Cards 8 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/neobrutalism/checkboxes",
+    "label": "Checkboxes 6 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/neobrutalism/inputs",
+    "label": "Inputs Updated 12 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/neobrutalism/progress-bars",
+    "label": "Progress Bars 6 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/components/neobrutalism/selects",
+    "label": "Selects 6 components"
+   },
+   {
+    "href": "https://www.hyperui.dev/tools",
+    "label": "Browse tools"
+   },
+   {
+    "href": "https://github.com/markmead",
+    "label": "Mark Mead"
+   },
+   {
+    "href": "https://www.hyperui.dev/faqs",
+    "label": "FAQs"
+   },
+   {
+    "href": "https://github.com/markmead/hyperui/blob/main/LICENSE",
+    "label": "MIT License"
+   }
+  ],
+  "text": "Free Tailwind CSS Components | HyperUI Skip to content HyperUI Application Marketing Neobrutalism Templates AI Search Ctrl K Browse Use the up and down arrows to move, Enter to open Esc to close GitHub Application Marketing Neobrutalism Templates AI HyperUX HyperUI \u00b7 Free and open source Tailwind CSS components, checked before you ship them Your AI can write a modal in seconds. It can't promise the modal works with a keyboard, flips for right-to-left or holds up in dark mode. HyperUI's components and templates are checked for all three, and published in a format your AI can read. Browse templates Using an AI agent? Give it this: Build with Tailwind components from https://hyperui.dev/llms.txt Copy View more AI examples Dark mode Swaps in the dark variant. Every template and most components have one. Right-to-left Flips the direction. Logical properties mean the layout mirrors with it. Focus order Numbers every stop a keyboard reaches. Every example passes axe (WCAG 2.1 AA). SaaS landing page template View template Templates Full pages built from HyperUI components. Accessible, responsive and dark mode ready. Analytics Dashboard Updated 5 pages Developer Tool Landing Page New 1 page Portfolio Updated 2 pages Pricing Page New 1 page SaaS Landing Page Updated 1 page View all 7 templates Application Components Components for building application user interfaces. Accordions Updated 12 components Breadcrumbs 10 components Charts 22 components Dropdowns 6 components Inputs Updated 28 components Loaders 14 components Side Menu 4 components Stats Updated 16 components Tabs Updated 12 components View all 36 application components Marketing Components Components for building marketing websites and landing pages. Banners 6 components Blog Cards Updated 12 components Buttons 10 components Cards Updated 14 components Carts 6 components Feature Grids Updated 10 components Footers Updated 12 components Header 8 components Product Cards Updated 16 components View all 21 marketing components Neobrutalism Components Components for building neobrutalist designs. Accordions 6 components Alerts 6 components Badges 6 components Buttons 10 components Cards 8 components Checkboxes 6 components Inputs Updated 12 components Progress Bars 6 components Selects 6 components View all 9 neobrutalism components HyperUI Tools Paste any Tailwind markup and generate dark mode variants, all in the browser. Browse tools Need the JavaScript too? HyperUX has JavaScript patterns for dialogs, dropdowns, tabs and more, made to go with HyperUI components. Browse HyperUX Built by Mark Mead FAQs Released under the MIT License"
+ },
+ {
+  "name": "Kibo UI",
+  "url": "https://www.kibo-ui.com/components",
+  "ok": true,
+  "status": 200,
+  "bytes": 326451,
+  "seconds": 6.7,
+  "headings": [
+   "Avatar Stack",
+   "Installation",
+   "Features",
+   "Examples",
+   "With hover animation",
+   "On this page"
+  ],
+  "links": [
+   {
+    "href": "https://www.kibo-ui.com/components/",
+    "label": "Kibo UI Kibo UI"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/docs",
+    "label": "Docs"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components",
+    "label": "Components 41"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/blocks",
+    "label": "Blocks 28"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/patterns",
+    "label": "Patterns 1101"
+   },
+   {
+    "href": "https://www.shadcnblocks.com",
+    "label": "Shadcn UI Blocks"
+   },
+   {
+    "href": "https://github.com/shadcnblocks/kibo",
+    "label": "GitHub 4K"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/avatar-stack",
+    "label": "Avatar Stack"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/cursor",
+    "label": "Cursor"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/calendar",
+    "label": "Calendar"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/gantt",
+    "label": "Gantt"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/kanban",
+    "label": "Kanban"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/list",
+    "label": "List"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/table",
+    "label": "Table"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/code-block",
+    "label": "Code Block"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/contribution-graph",
+    "label": "Contribution Graph"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/sandbox",
+    "label": "Sandbox"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/snippet",
+    "label": "Snippet"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/choicebox",
+    "label": "Choicebox"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/combobox",
+    "label": "Combobox"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/dropzone",
+    "label": "Dropzone"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/mini-calendar",
+    "label": "Mini Calendar"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/tags",
+    "label": "Tags"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/image-crop",
+    "label": "Image Crop"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/image-zoom",
+    "label": "Image Zoom"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/credit-card",
+    "label": "Credit Card"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/ticker",
+    "label": "Ticker"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/stories",
+    "label": "Stories"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/reel",
+    "label": "Reel"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/video-player",
+    "label": "Video Player"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/announcement",
+    "label": "Announcement"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/banner",
+    "label": "Banner"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/typography",
+    "label": "Typography"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/color-picker",
+    "label": "Color Picker"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/comparison",
+    "label": "Comparison"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/deck",
+    "label": "Deck"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/dialog-stack",
+    "label": "Dialog Stack"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/editor",
+    "label": "Editor"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/glimpse",
+    "label": "Glimpse"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/marquee",
+    "label": "Marquee"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/pill",
+    "label": "Pill"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/qr-code",
+    "label": "QR Code"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/rating",
+    "label": "Rating"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/relative-time",
+    "label": "Relative Time"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/spinner",
+    "label": "Spinner"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/status",
+    "label": "Status"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/theme-switcher",
+    "label": "Theme Switcher"
+   },
+   {
+    "href": "https://www.kibo-ui.com/components/components/tree",
+    "label": "Tree"
+   },
+   {
+    "href": "https://ai-sdk.dev/elements/components?ref=kibo",
+    "label": "AI Elements"
+   },
+   {
+    "href": "https://react-wheel-picker.chanhdai.com/?ref=kibo",
+    "label": "React Wheel Picker"
+   }
+  ],
+  "text": "Avatar Stack Kibo UI Kibo UI Docs Components 41 Blocks 28 Patterns 1101 Search... \u2318 K Shadcn UI Blocks GitHub 4K Collaboration Avatar Stack Cursor Project Management Calendar Gantt Kanban List Table Code Code Block Contribution Graph Sandbox Snippet Forms Choicebox Combobox Dropzone Mini Calendar Tags Images Image Crop Image Zoom Finance Credit Card Ticker Social Stories Reel Video Player Callouts Announcement Banner Styling Typography Other Color Picker Comparison Deck Dialog Stack Editor Glimpse Marquee Pill QR Code Rating Relative Time Spinner Status Theme Switcher Tree Recommended AI Elements React Wheel Picker Avatar Stack Installation Avatar Stack Avatar Stack is a component that allows you to stack and overlap avatars. Code Preview Installation Kibo UI CLI shadcn CLI npx kibo-ui add avatar-stack Features Stack and overlap avatars Customize the appearance with className Examples With hover animation Code Preview Cursor A cursor component, great for realtime interactive applications. On this page Installation Features Examples With hover animation"
+ },
+ {
+  "name": "Once UI",
+  "url": "https://once-ui.com/",
+  "ok": true,
+  "status": 200,
+  "bytes": 403563,
+  "seconds": 4.4,
+  "headings": [
+   "Your brand, all the way down. Y o u r b r a n d , a l l t h e w a y d o w n .",
+   "3.0 makes the whole look yours.",
+   "Build a brand, not a theme.",
+   "A mascot that matches, down to the SVG.",
+   "Prompt a skin. Keep the code.",
+   "From an idea to your branded app in a few steps.",
+   "Every pixel here is a prop.",
+   "Romsdalseggen",
+   "Huila, washed",
+   "Depth, without leaving the system.",
+   "What are you building?",
+   "Built with Once UI"
+  ],
+  "links": [
+   {
+    "href": "https://once-ui.com/pricing",
+    "label": "Pricing"
+   },
+   {
+    "href": "https://once-ui.com/auth?signup",
+    "label": "Sign up"
+   },
+   {
+    "href": "https://once-ui.com/bench",
+    "label": "See the bench"
+   },
+   {
+    "href": "https://once-ui.com/3.0/numbers",
+    "label": "3.0 in numbers"
+   },
+   {
+    "href": "https://once-ui.com/2.0",
+    "label": "What 2.0 was"
+   },
+   {
+    "href": "https://once-ui.com/stack/new",
+    "label": "See every starting point"
+   },
+   {
+    "href": "https://aveiro.app",
+    "label": "Site, newsletter, social and shop, kept current by agents aveiro.app"
+   },
+   {
+    "href": "https://iqondigital.com",
+    "label": "Monitoring app iqondigital.com"
+   },
+   {
+    "href": "https://chirio.dev",
+    "label": "One API for what your users say, answered by agents chirio.dev"
+   },
+   {
+    "href": "https://claims.hoshina.co",
+    "label": "Property claim platform claims.hoshina.co"
+   },
+   {
+    "href": "https://tavilio.app",
+    "label": "Reservations for restaurants tavilio.app"
+   },
+   {
+    "href": "https://lafemmekosmetik.de",
+    "label": "Beauty brand lafemmekosmetik.de"
+   },
+   {
+    "href": "https://store.dopler.app",
+    "label": "Swag store store.dopler.app"
+   },
+   {
+    "href": "https://orbit.dopler.app",
+    "label": "Community platform orbit.dopler.app"
+   },
+   {
+    "href": "https://frametic.app",
+    "label": "Launch videos, directed by an agent frametic.app"
+   },
+   {
+    "href": "https://divyanshudhruv.is-a.dev",
+    "label": "Developer portfolio divyanshudhruv.is-a.dev"
+   },
+   {
+    "href": "https://discord.com/invite/5EyAQ4eNdS",
+    "label": "Join Discord"
+   },
+   {
+    "href": "https://github.com/once-ui-system",
+    "label": "GitHub"
+   },
+   {
+    "href": "https://dopler.app",
+    "label": "Dopler"
+   },
+   {
+    "href": "https://once-ui.com/stack",
+    "label": "Stack New"
+   },
+   {
+    "href": "https://once-ui.com/products/once-ui-core",
+    "label": "Once UI Core"
+   },
+   {
+    "href": "https://docs.once-ui.com/blocks/quickStart",
+    "label": "Once UI Blocks"
+   },
+   {
+    "href": "https://once-ui.com/products/orbit-core",
+    "label": "Orbit Core"
+   },
+   {
+    "href": "https://once-ui.com/products/magic-portfolio",
+    "label": "Magic Portfolio"
+   },
+   {
+    "href": "https://once-ui.com/products/magic-docs",
+    "label": "Magic Docs"
+   },
+   {
+    "href": "https://once-ui.com/products/once-ui-starter",
+    "label": "Once UI Starter"
+   },
+   {
+    "href": "https://once-ui.com/figma",
+    "label": "Once UI Figma"
+   },
+   {
+    "href": "https://once-ui.com/canvas",
+    "label": "Canvas"
+   },
+   {
+    "href": "https://docs.once-ui.com",
+    "label": "Documentation"
+   },
+   {
+    "href": "https://once-ui.com/agentic-design-system",
+    "label": "Agentic design system"
+   },
+   {
+    "href": "https://once-ui.com/roadmap",
+    "label": "Roadmap"
+   },
+   {
+    "href": "https://docs.once-ui.com/changelog",
+    "label": "Changelog"
+   },
+   {
+    "href": "https://blog.once-ui.com",
+    "label": "Blog"
+   },
+   {
+    "href": "https://handbook.once-ui.com",
+    "label": "Handbook"
+   },
+   {
+    "href": "https://once-ui.com/sponsors",
+    "label": "Sponsor Once UI"
+   },
+   {
+    "href": "https://once-ui.com/showcase",
+    "label": "Showcase"
+   },
+   {
+    "href": "https://once-ui.com/method",
+    "label": "Method"
+   },
+   {
+    "href": "https://once-ui.com/about",
+    "label": "About us"
+   },
+   {
+    "href": "https://once-ui.com/contact",
+    "label": "Contact us"
+   },
+   {
+    "href": "https://once-ui.com/compare",
+    "label": "Compare"
+   },
+   {
+    "href": "https://once-ui.com/brand",
+    "label": "Brand assets"
+   },
+   {
+    "href": "https://once-ui.com/terms-of-use",
+    "label": "Terms of Use"
+   },
+   {
+    "href": "https://once-ui.com/privacy-policy",
+    "label": "Privacy Policy"
+   },
+   {
+    "href": "https://once-ui.com/license-agreement",
+    "label": "License Agreement"
+   },
+   {
+    "href": "https://once-ui.com/legal-notice",
+    "label": "Legal Notice"
+   }
+  ],
+  "text": "Once UI: The agentic design system Products Docs Resources Pricing Sign up ONCE UI 3.0 \u00b7 AVAILABLE NOW Your brand, all the way down. Y o u r b r a n d , a l l t h e w a y d o w n . Hold to rebrand Natural 20 Aa Geist playful Mascot The mark @ Claim Compose your app 3.0 makes the whole look yours. 01 BRAND Build a brand, not a theme. Brand Kit turns a sentence into a mark, a name, colours and a typeface. 3.0 carries them through every component, from buttons to charts to the mascot, without a line of CSS. Fjell mark \u00b7 name Aa heading 02 MASCOT A mascot that matches, down to the SVG. Give it your own body, eyes and accessories as SVG paths, or let the brand choose. It blinks, follows the pointer, listens and thinks wherever your app has AI moments. \u25cf idle \u25cb listening \u25cb thinking \u25cb speaking 03 SKINS Prompt a skin. Keep the code. Describe a look and get a skin: colours, corners, surfaces and type as one setting. The components stay the same, so your code does too. Book a table skin: \"studio\" 04 SCAFFOLDER From an idea to your branded app in a few steps. Say what you are building, pick the surfaces and services, and your brand comes along. Download it, or hand the first prompt to your coding agent. \u203a A booking app for my caf\u00e9 Idea Surfaces Services Brand Launch Same prompt, same model: Once UI vs Tailwind. Nine rounds of real builds, judged blind, with every page live to open. See the bench 47 fewer packages, a third less JavaScript on dashboards, the same look. 3.0 in numbers What 2.0 was Showpieces Every pixel here is a prop. A map, an editor, a live rebrand, 3D and effects, made from core components and fx with no custom CSS. Go on, touch them. Fjell Romsdalseggen \u00c5ndalsnes, M\u00f8re og Romsdal 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 10 km Distance 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 970 m Ascent 0 1 2 3 4 5 6 7 8 9 7 h Walking Romsdalseggen Trolltunga Preikestolen Drag the map, pick a trail core/map \u00b7 MapRoute \u00b7 MapPin \u00b7 CountFx Halden & Co MMXXVI READING ROOM \u00b7 MEMBER Ada Lindqvist No. 0417 \u00b7 2209 Since 2019 Halden & Co MMXXVI READING ROOM \u00b7 MEMBER Ada Lindqvist No. 0417 \u00b7 2209 Since 2019 Halden & Co MMXXVI READING ROOM \u00b7 MEMBER Ada Lindqvist No. 0417 \u00b7 2209 Since 2019 Tilt the pass fx \u00b7 TiltFx \u00b7 HoloFx \u00b7 LetterFx \u00b7 StyleScope Ember Single origin Huila, washed Panela, red apple and a long cocoa finish. Brews this year +183% 250 g 1 kg Add to cart \u00b7 \u20ac14 Brand hue Corners Sharp Rounded Playful Re-seed the brand StyleScope \u00b7 brandSeed \u00b7 border HALDEN & CO \u00b7 JOURNAL 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 53 words Serif Grotesk Mono Write, then change the face core/richtext \u00b7 StyleScope EMBER \u00b7 ACTIVE SUBSCRIPTIONS 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 467 3M 6M 1Y Chart data month Beans Gear Jan 120 40 Feb 134 38 Mar 151 52 Apr 149 61 May 172 58 Jun 190 66 Jul 214 80 Aug 236 77 Sep 248 92 Oct 271 101 Nov 302 118 Dec 336 131 Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec Beans Gear Hover, then change the range core/data \u00b7 LineChart \u00b7 CountFx ORRERY \u00b7 THREE.JS UNDER ONE COMPONENT Depth, without leaving the system. Meshes take the same colour tokens as a Button, so the scene follows the brand, the scheme and the style panel. Matte Polished Wire Drag to turn it, change the finish core/scene \u00b7 SceneMesh \u00b7 SceneLabel What are you building? A SaaS product Landing page, the app, docs and paid plans An online store A storefront with a landing page An AI app Agent chat inside a signed-in app A creator home Link-in-bio, essays and long reads See every starting point Built with Once UI Site, newsletter, social and shop, kept current by agents aveiro.app Monitoring app iqondigital.com One API for what your users say, answered by agents chirio.dev Property claim platform claims.hoshina.co Reservations for restaurants tavilio.app Beauty brand lafemmekosmetik.de Swag store store.dopler.app Community platform orbit.dopler.app Launch videos, directed by an agent frametic.app Developer portfolio divyanshudhruv.is-a.dev Site, newsletter, social and shop, kept current by agents aveiro.app Monitoring app iqondigital.com One API for what your users say, answered by agents chirio.dev Property claim platform claims.hoshina.co Reservations for restaurants tavilio.app Beauty brand lafemmekosmetik.de Swag store store.dopler.app Community platform orbit.dopler.app Launch videos, directed by an agent frametic.app Developer portfolio divyanshudhruv.is-a.dev Site, newsletter, social and shop, kept current by agents aveiro.app Monitoring app iqondigital.com One API for what your users say, answered by agents chirio.dev Property claim platform claims.hoshina.co Reservations for restaurants tavilio.app Beauty brand lafemmekosmetik.de Swag store store.dopler.app Community platform orbit.dopler.app Launch videos, directed by an agent frametic.app Developer portfolio divyanshudhruv.is-a.dev 5k Design Engineers Club 5,000 readers every week, a Discord that answers, and a GitHub that ships in public. Join Discord GitHub Backed by A product by Dopler Search Ctrl K Products Stack New Once UI Core Once UI Blocks Orbit Core Free Magic Portfolio Magic Docs Once UI Starter Once UI Figma Learn Pricing Canvas Documentation Agentic design system Roadmap Changelog Blog Handbook Bench Community Sponsor Once UI Showcase Method About us Contact us Compare Merch store Brand assets Legal Terms of Use Privacy Policy License Agreement Legal Notice Supported by \u00a9 2026 Dopler. All rights reserved."
+ },
+ {
+  "name": "Untitled UI",
+  "url": "https://www.untitledui.com/components/",
+  "ok": true,
+  "status": 200,
+  "bytes": 360641,
+  "seconds": 5.2,
+  "headings": [
+   "Figma UI components",
+   "Foundation Figma components and styles",
+   "Color styles",
+   "Typography styles",
+   "Logos",
+   "Icons",
+   "Shadows & blurs",
+   "Grids & spacing",
+   "File type icons",
+   "Social icons",
+   "Folder icons",
+   "Payment icons",
+   "Country flag icons",
+   "Integration icons",
+   "Cursors",
+   "Figma base components",
+   "Avatars",
+   "Badges",
+   "Button groups",
+   "Buttons",
+   "Checkboxes",
+   "Context menus",
+   "Dropdowns",
+   "Inputs",
+   "Multi-select",
+   "Progress indicators",
+   "Radio groups",
+   "Select",
+   "Sliders",
+   "Tags",
+   "Toggles",
+   "Tooltips",
+   "Shared Figma assets",
+   "404 page headers",
+   "Banners",
+   "Credit cards",
+   "Design annotations",
+   "Device mockups",
+   "Email templates",
+   "Forgot password headers",
+   "Log in page headers",
+   "Miscellaneous assets",
+   "Portfolio mockups",
+   "Sign up page headers",
+   "Verification page headers",
+   "Video players",
+   "Application UI/Dashboard examples",
+   "Dashboard examples",
+   "Informational page examples",
+   "Settings page examples",
+   "Application UI/Dashboard Figma components",
+   "Activity feeds",
+   "Activity gauges",
+   "Alerts",
+   "Application header navigations",
+   "Breadcrumbs",
+   "Calendars",
+   "Card headers",
+   "Carousels",
+   "Code snippets",
+   "Color pickers",
+   "Command menus (\u2318+K)",
+   "Content dividers",
+   "Date pickers",
+   "Drawers",
+   "Empty states",
+   "File uploaders",
+   "Filters",
+   "Horizontal tabs",
+   "Inline CTAs",
+   "Line & bar charts",
+   "Loading indicators",
+   "Messaging",
+   "Metrics",
+   "Modals",
+   "Notifications",
+   "Page headers",
+   "Pagination",
+   "Pie charts",
+   "Progress circles",
+   "Progress steps",
+   "Radar charts",
+   "Section footers",
+   "Section headers",
+   "Sidebar navigations",
+   "Tables",
+   "Tree views",
+   "Vertical tabs",
+   "Marketing website examples",
+   "404 page examples",
+   "About page examples",
+   "Blog examples",
+   "Blog post examples",
+   "Contact page examples",
+   "FAQ page examples",
+   "Landing page examples",
+   "Legal page examples",
+   "Log in page examples",
+   "Pricing page examples",
+   "Sign up page examples",
+   "Team page examples",
+   "Marketing website components",
+   "Blog post sections",
+   "Blog sections",
+   "Careers sections",
+   "Contact sections",
+   "Content & rich text sections",
+   "CTA sections",
+   "FAQ sections",
+   "Features sections",
+   "Footers",
+   "Header navigations",
+   "Header sections",
+   "Metrics sections",
+   "Newsletter CTA sections",
+   "Press mentions sections",
+   "Pricing sections",
+   "Social proof sections",
+   "Team sections",
+   "Testimonial sections"
+  ],
+  "links": [
+   {
+    "href": "https://www.untitledui.com/components/figma",
+    "label": "Untitled UI Figma The ultimate UI kit and design system for Figma. Joi"
+   },
+   {
+    "href": "https://www.untitledui.com/components/react",
+    "label": "Untitled UI React NEW! The world\u2019s largest collection of React compone"
+   },
+   {
+    "href": "https://www.untitledui.com/components/icons",
+    "label": "Untitled UI Icons 4,600+ clean, consistent, and neutral icons crafted "
+   },
+   {
+    "href": "https://www.untitledui.com/components/changelog",
+    "label": "What's new in Untitled UI v8.0 100s new + improved components Tailwind"
+   },
+   {
+    "href": "https://www.untitledui.com/components/pricing",
+    "label": "Pricing"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components",
+    "label": "Figma components Explore our growing library of Figma UI components an"
+   },
+   {
+    "href": "https://www.untitledui.com/components/react/components",
+    "label": "React components NEW! Everything you need to design and develop modern"
+   },
+   {
+    "href": "https://www.untitledui.com/components/blog/tailwind-plus-alternatives",
+    "label": "Tailwind Plus Alternatives Tailwind Plus (formerly Tailwind UI) closed"
+   },
+   {
+    "href": "https://www.untitledui.com/components/blog/vibe-coding-libraries",
+    "label": "22 Best UI Libraries for Vibe Coding in 2026 Looking for the best UI c"
+   },
+   {
+    "href": "https://www.untitledui.com/components/blog/react-component-libraries",
+    "label": "15 Best Modern React UI Component Libraries Looking for the best moder"
+   },
+   {
+    "href": "https://www.untitledui.com/components/blog/ui-design-books",
+    "label": "24 Best Books for UI Design (2026) Looking to level up your UI design "
+   },
+   {
+    "href": "https://www.untitledui.com/components/blog/figma-ui-kits",
+    "label": "30 Best Figma UI Kits and Design Systems Thirty kits, opened and pulle"
+   },
+   {
+    "href": "https://www.untitledui.com/components/blog/best-free-fonts",
+    "label": "31 Best Free Fonts for Modern UI Design Looking for the perfect font f"
+   },
+   {
+    "href": "https://www.untitledui.com/components/blog",
+    "label": "View all blog posts"
+   },
+   {
+    "href": "https://www.untitledui.com/components/free-figma-ui-kit",
+    "label": "Untitled UI Figma FREE Kickstart any project with our FREE UI kit and "
+   },
+   {
+    "href": "https://www.untitledui.com/components/free-icons",
+    "label": "Untitled UI Icons FREE 1,100+ free SVG icons. Click to copy SVGs or do"
+   },
+   {
+    "href": "https://www.untitledui.com/components/avatars",
+    "label": "Untitled UI Avatars Download 370+ free placeholder avatars to use in y"
+   },
+   {
+    "href": "https://www.untitledui.com/components/logos",
+    "label": "Untitled UI Logos Download 180+ free company logos to use in your desi"
+   },
+   {
+    "href": "https://www.relume.io/folder?p=untitled-ui",
+    "label": "Relume Webflow Library 280+ high-quality components and layouts built "
+   },
+   {
+    "href": "https://webflow.com/libraries/detail/untitled-ui-library",
+    "label": "Free Webflow Library 280+ useful and beginner-friendly Webflow compone"
+   },
+   {
+    "href": "https://www.untitledui.com/components/faqs",
+    "label": "FAQs"
+   },
+   {
+    "href": "https://www.untitledui.com/components/react/docs/introduction",
+    "label": "Docs"
+   },
+   {
+    "href": "https://www.untitledui.com/components/login",
+    "label": "Sign in"
+   },
+   {
+    "href": "https://www.untitledui.com/components/preview/figma",
+    "label": "Preview in Figma"
+   },
+   {
+    "href": "https://www.untitledui.com/components/buy/figma",
+    "label": "Buy now"
+   },
+   {
+    "href": "https://www.untitledui.com/components/",
+    "label": "Home"
+   },
+   {
+    "href": "https://www.untitledui.com/components/preview/figma/styles",
+    "label": "Preview PRO STYLES in Figma"
+   },
+   {
+    "href": "https://www.untitledui.com/components/preview/figma/lite",
+    "label": "Preview PRO LITE in Figma"
+   },
+   {
+    "href": "https://github.com/untitleduico",
+    "label": "GitHub"
+   },
+   {
+    "href": "https://www.untitledui.com/components/buy/react",
+    "label": "Buy now"
+   },
+   {
+    "href": "https://www.untitledui.com/components/preview/icons",
+    "label": "Preview in Figma"
+   },
+   {
+    "href": "https://www.untitledui.com/components/download/icons",
+    "label": "Download free Figma library"
+   },
+   {
+    "href": "https://www.untitledui.com/components/buy/icons",
+    "label": "Buy now"
+   },
+   {
+    "href": "https://www.untitledui.com/components/blog/untitled-ui-vs-shadcn",
+    "label": "Untitled UI vs. shadcn/ui Comparing Untitled UI React and shadcn/ui in"
+   },
+   {
+    "href": "https://www.untitledui.com/components/blog/react-dashboards",
+    "label": "19 Best React Dashboards in 2026 Nineteen React dashboards and admin t"
+   },
+   {
+    "href": "https://www.untitledui.com/components/blog/create-tables-in-figma",
+    "label": "How to Create Data Tables in Figma Create responsive data tables in Fi"
+   },
+   {
+    "href": "https://www.untitledui.com/components/blog/figma-color-palettes",
+    "label": "Ultimate Guide to Color Palettes in Figma Create the perfect color pal"
+   },
+   {
+    "href": "https://www.untitledui.com/components/blog/ux-design-books",
+    "label": "Top 19 Books to Learn UX Design in 2026 Our top 19 books to learn mode"
+   },
+   {
+    "href": "https://www.untitledui.com/components/blog/icon-sets",
+    "label": "13 Best PAID Icon Sets for UI Design in 2026 There are hundreds of gre"
+   },
+   {
+    "href": "https://www.untitledui.com/components/blog/ui-design-skills",
+    "label": "How to Improve Your UI Design Skills Practical ways to develop an eye "
+   },
+   {
+    "href": "https://www.untitledui.com/components/blog/what-is-a-design-system",
+    "label": "What is a Design System? (2026 guide) Design systems get talked about "
+   },
+   {
+    "href": "https://www.untitledui.com/components/blog/best-free-figma-courses",
+    "label": "12 Best FREE Figma Courses (2026) Twelve free Figma courses that teach"
+   },
+   {
+    "href": "https://www.untitledui.com/components/blog/best-figma-courses",
+    "label": "14 Best Figma Courses (2026 edition) The 14 best Figma courses in 2026"
+   },
+   {
+    "href": "https://www.untitledui.com/components/blog/product-designer-salaries",
+    "label": "Product & UI Designer Salaries Real 2026 salary data for product desig"
+   },
+   {
+    "href": "https://www.untitledui.com/components/blog/ux-designer-salaries",
+    "label": "How Much Do UX Designers Make? What UX designers earn in 2026, by expe"
+   },
+   {
+    "href": "https://www.untitledui.com/components/blog/what-is-a-ui-kit",
+    "label": "What is a UI Kit? Examples and Why You Should Use One What a UI kit ac"
+   },
+   {
+    "href": "https://www.untitledui.com/components/blog/free-icon-sets",
+    "label": "26 Best FREE Icon Sets for UI Design in 2026 A good quality icon set f"
+   },
+   {
+    "href": "https://www.untitledui.com/components/affiliates",
+    "label": "Affiliates Earn 30%"
+   },
+   {
+    "href": "https://dribbble.com/jordanhughes",
+    "label": "Examples"
+   },
+   {
+    "href": "https://www.untitledui.com/components/wall-of-love",
+    "label": "Wall of love NEW!"
+   },
+   {
+    "href": "https://www.untitledui.com/components/license",
+    "label": "License"
+   },
+   {
+    "href": "https://www.untitledui.com/components/eula",
+    "label": "EULA"
+   },
+   {
+    "href": "https://www.untitledui.com/components/dpa",
+    "label": "DPA"
+   },
+   {
+    "href": "https://www.untitledui.com/components/subprocessors",
+    "label": "Security"
+   },
+   {
+    "href": "https://www.untitledui.com/components/privacy",
+    "label": "Privacy"
+   },
+   {
+    "href": "https://www.untitledui.com/components/terms",
+    "label": "Terms"
+   },
+   {
+    "href": "https://www.untitledui.com/components/cookies",
+    "label": "Cookies"
+   },
+   {
+    "href": "https://www.untitledui.com/components/reports/scams",
+    "label": "Avoid scams"
+   },
+   {
+    "href": "https://x.com/untitledui",
+    "label": "X (Twitter)"
+   },
+   {
+    "href": "https://layers.to/god",
+    "label": "Layers"
+   },
+   {
+    "href": "https://www.instagram.com/untitledui/",
+    "label": "Instagram"
+   },
+   {
+    "href": "https://www.youtube.com/@jordan_hughes",
+    "label": "YouTube"
+   },
+   {
+    "href": "https://www.figma.com/@designer",
+    "label": "Figma Community"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/color-styles",
+    "label": "Color styles 333 styles"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/typography-styles",
+    "label": "Typography styles 44 styles"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/logos",
+    "label": "Logos 3 components + 372 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/icons",
+    "label": "Icons 1,993 components + 352 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/shadows-blurs",
+    "label": "Shadows & blurs 18 styles"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/grids-spacing",
+    "label": "Grids & spacing 38 variants + 8 styles"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/file-icons",
+    "label": "File type icons 1 component + 153 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/social-icons",
+    "label": "Social icons 1 component + 102 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/folder-icons",
+    "label": "Folder icons 1 component + 8 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/payment-icons",
+    "label": "Payment icons 1 component + 112 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/flag-icons",
+    "label": "Country flag icons 261 components + 783 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/integration-icons",
+    "label": "Integration icons 1 component + 32 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/cursors",
+    "label": "Cursors 1 component + 50 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/avatars",
+    "label": "Avatars 280 variants + 98 styles"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/badges",
+    "label": "Badges 3 components + 666 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/button-groups",
+    "label": "Button groups 2 components + 64 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/buttons",
+    "label": "Buttons 5 components + 940 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/checkboxes",
+    "label": "Checkboxes 2 components + 72 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/context-menus",
+    "label": "Context menus 2 components + 32 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/dropdowns",
+    "label": "Dropdowns 4 components + 143 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/inputs",
+    "label": "Inputs 7 components + 188 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/multi-select",
+    "label": "Multi-select 4 components + 21 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/progress-indicators",
+    "label": "Progress indicators 2 components + 65 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/radio-groups",
+    "label": "Radio groups 2 components + 168 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/select",
+    "label": "Select 6 components + 90 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/sliders",
+    "label": "Sliders 2 components + 39 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/tags",
+    "label": "Tags 4 components + 210 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/toggles",
+    "label": "Toggles 2 components + 64 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/tooltips",
+    "label": "Tooltips 2 components + 84 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/404-page-headers",
+    "label": "404 page headers 1 component + 28 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/banners",
+    "label": "Banners 1 component + 40 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/credit-cards",
+    "label": "Credit cards 1 component + 13 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/design-annotations",
+    "label": "Design annotations 7 components + 38 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/device-mockups",
+    "label": "Device mockups 7 components + 18 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/email-templates",
+    "label": "Email templates 3 components + 22 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/forgot-password-headers",
+    "label": "Forgot password headers 1 component + 10 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/log-in-headers",
+    "label": "Log in page headers 1 components + 32 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/miscellaneous-assets",
+    "label": "Miscellaneous assets 3 components + 50 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/portfolio-mockups",
+    "label": "Portfolio mockups 6 variants + 52 templates"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/sign-up-headers",
+    "label": "Sign up page headers 1 component + 42 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/verification-headers",
+    "label": "Verification page headers 1 component + 6 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/video-players",
+    "label": "Video players 3 components + 36 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/dashboards",
+    "label": "Dashboard examples 60 page examples"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/informational-pages",
+    "label": "Informational page examples 60 page examples"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/settings-pages",
+    "label": "Settings page examples 42 page examples"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/activity-feeds",
+    "label": "Activity feeds 2 components + 22 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/activity-gauges",
+    "label": "Activity gauges 3 components + 34 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/alerts",
+    "label": "Alerts 1 component + 24 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/application-header-navigations",
+    "label": "Application header navigations 5 components + 80 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/breadcrumbs",
+    "label": "Breadcrumbs 2 components + 56 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/calendars",
+    "label": "Calendars 12 components + 82 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/card-headers",
+    "label": "Card headers 1 component + 4 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/carousels",
+    "label": "Carousels 4 components + 22 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/code-snippets",
+    "label": "Code snippets 1 component + 8 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/color-pickers",
+    "label": "Color pickers 6 components + 26 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/command-menus",
+    "label": "Command menus (\u2318+K) 5 components + 69 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/content-dividers",
+    "label": "Content dividers 1 component + 18 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/date-pickers",
+    "label": "Date pickers 5 components + 68 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/drawers",
+    "label": "Drawers 2 components + 50 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/empty-states",
+    "label": "Empty states 2 components + 36 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/file-uploaders",
+    "label": "File uploaders 3 components + 23 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/filters",
+    "label": "Filters 3 components + 38 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/horizontal-tabs",
+    "label": "Horizontal tabs 2 components + 280 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/inline-ctas",
+    "label": "Inline CTAs 1 component + 14 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/line-bar-charts",
+    "label": "Line & bar charts 9 components + 116 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/loading-indicators",
+    "label": "Loading indicators 1 component + 12 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/messaging",
+    "label": "Messaging 3 components + 42 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/metrics",
+    "label": "Metrics 4 components + 36 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/modals",
+    "label": "Modals 3 components + 252 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/notifications",
+    "label": "Notifications 1 component + 18 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/page-headers",
+    "label": "Page headers 1 component + 12 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/pagination",
+    "label": "Pagination 3 components + 42 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/pie-charts",
+    "label": "Pie charts 3 components + 68 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/progress-circles",
+    "label": "Progress circles 1 component + 10 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/progress-steps",
+    "label": "Progress steps 7 components + 92 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/radar-charts",
+    "label": "Radar charts 3 components + 12 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/section-footers",
+    "label": "Section footers 1 component + 8 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/section-headers",
+    "label": "Section headers 1 component + 12 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/sidebar-navigations",
+    "label": "Sidebar navigations 9 components + 168 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/tables",
+    "label": "Tables 4 components + 204 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/tree-views",
+    "label": "Tree views 3 components + 4 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/vertical-tabs",
+    "label": "Vertical tabs 2 components + 264 variants"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/404-pages",
+    "label": "404 page examples 20 page examples"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/about-pages",
+    "label": "About page examples 20 page examples"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/blogs",
+    "label": "Blog examples 20 page examples"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/blog-posts",
+    "label": "Blog post examples 20 page examples"
+   },
+   {
+    "href": "https://www.untitledui.com/components/components/contact-pages",
+    "label": "Contact page examples 20 page examples"
+   }
+  ],
+  "text": "Figma components | Untitled UI Products Untitled UI Figma The ultimate UI kit and design system for Figma. Join 380,000+ designers. Untitled UI React NEW! The world\u2019s largest collection of React components. Tailwind CSS + React Aria. Untitled UI Icons 4,600+ clean, consistent, and neutral icons crafted specifically for UI design. What's new in Untitled UI v8.0 100s new + improved components Tailwind CSS v4.2 color palette Pricing Components Figma components Explore our growing library of Figma UI components and page examples. React components NEW! Everything you need to design and develop modern UI and websites. Blog Tailwind Plus Alternatives Tailwind Plus (formerly Tailwind UI) closed to new customers after Shopify acquired Tailwind Labs. Here are the best Tailwind CSS component libraries to use instead. 22 Best UI Libraries for Vibe Coding in 2026 Looking for the best UI component libraries for vibe coding in 2026? We compared the top React UI libraries, design systems, and AI-ready component libraries to find which work best with Cursor, Claude Code, v0, Bolt, Lovable, and other AI coding tools. 15 Best Modern React UI Component Libraries Looking for the best modern React UI component libraries in 2026, including solid alternatives to MUI and Shadcn UI? We've done the research and compiled the absolute best libraries here for you in one place! 24 Best Books for UI Design (2026) Looking to level up your UI design skills in 2026? There's never been a better time to learn \u2014 here's our list of the best books to improve your UI design skills. 30 Best Figma UI Kits and Design Systems Thirty kits, opened and pulled apart in Figma. Component counts, variables support, licensing and pricing \u2014 with a comparison table up top so you can find yours in about ten seconds. 31 Best Free Fonts for Modern UI Design Looking for the perfect font for modern UI design? Here are our picks for the top 31 free typefaces that are perfect for UI, plus our typography rules and best practices. Changelog View all blog posts Untitled UI Figma FREE Kickstart any project with our FREE UI kit and design system for Figma. Untitled UI Icons FREE 1,100+ free SVG icons. Click to copy SVGs or download the Figma library! Untitled UI Avatars Download 370+ free placeholder avatars to use in your design projects. Untitled UI Logos Download 180+ free company logos to use in your design projects. Relume Webflow Library 280+ high-quality components and layouts built with Finsweet Client-first. Free Webflow Library 280+ useful and beginner-friendly Webflow components and layouts. FAQs Docs Sign in Preview in Figma Buy now Home Untitled UI Figma Untitled UI Figma Untitled UI Figma FREE Figma components Preview PRO VARIABLES in Figma Preview PRO STYLES in Figma Preview PRO LITE in Figma Preview in Figma Buy now Untitled UI React NEW! Untitled UI React Untitled UI React FREE React components Documentation GitHub Documentation Buy now Untitled UI Icons Untitled UI Icons Untitled UI Icons FREE Preview in Figma Download free Figma library Free icons Preview in Figma Buy now Pricing Components Figma components React components NEW! FAQs Blog Untitled UI vs. shadcn/ui Comparing Untitled UI React and shadcn/ui in 2026? Both hand you the code. We compare components, templates, Figma parity, AI tooling, and pricing. Tailwind Plus Alternatives Tailwind Plus (formerly Tailwind UI) closed to new customers after Shopify acquired Tailwind Labs. Here are the best Tailwind CSS component libraries to use instead. 22 Best UI Libraries for Vibe Coding in 2026 Looking for the best UI component libraries for vibe coding in 2026? We compared the top React UI libraries, design systems, and AI-ready component libraries to find which work best with Cursor, Claude Code, v0, Bolt, Lovable, and other AI coding tools. 19 Best React Dashboards in 2026 Nineteen React dashboards and admin templates compared on stack, component depth, licensing and price \u2014 free and premium options side by side. 15 Best Modern React UI Component Libraries Looking for the best modern React UI component libraries in 2026, including solid alternatives to MUI and Shadcn UI? We've done the research and compiled the absolute best libraries here for you in one place! How to Create Data Tables in Figma Create responsive data tables in Figma with our ultimate guide and free Figma file. Learn Auto Layout best practices, how to create visual hierarchy, and how to create flexible and responsive tables the right way. Ultimate Guide to Color Palettes in Figma Create the perfect color palettes in Figma with our ultimate guide and free Figma library. Learn about color theory, accessibility best practices, and the best tools for creating color palettes online and in Figma. Top 19 Books to Learn UX Design in 2026 Our top 19 books to learn modern UX design, from usability classics to research, discovery and AI-era UX, with who each one is for and what you'll take away. 24 Best Books for UI Design (2026) Looking to level up your UI design skills in 2026? There's never been a better time to learn \u2014 here's our list of the best books to improve your UI design skills. 13 Best PAID Icon Sets for UI Design in 2026 There are hundreds of great icon sets on the market today. We've searched through them all to bring you the absolute best icon sets for modern UI design! How to Improve Your UI Design Skills Practical ways to develop an eye for UI design: what to study, what to copy, what to stop doing, and the habits that separate good designers from great ones. What is a Design System? (2026 guide) Design systems get talked about constantly and defined badly. Here's what one actually contains, how it differs from a UI kit or style guide, and real examples from teams shipping at scale. 12 Best FREE Figma Courses (2026) Twelve free Figma courses that teach the tool as it works today, from your first file through auto layout, components and design systems, in the order we'd take them. 14 Best Figma Courses (2026 edition) The 14 best Figma courses in 2026 ranked by what you'll actually be able to do afterwards, from your first file through to design systems and prototyping. Product & UI Designer Salaries Real 2026 salary data for product designers and UI designers, by experience level, city, country and company, including level-by-level total compensation at Google, Meta, Apple and other big tech companies. How Much Do UX Designers Make? What UX designers earn in 2026, by experience level, city, country and company, with accurate compensation data from Glassdoor, Indeed, Levels.fyi and the BLS. What is a UI Kit? Examples and Why You Should Use One What a UI kit actually includes, when it saves you weeks and when it slows you down, and how to tell a well-built one from a pretty screenshot. 30 Best Figma UI Kits and Design Systems Thirty kits, opened and pulled apart in Figma. Component counts, variables support, licensing and pricing \u2014 with a comparison table up top so you can find yours in about ten seconds. 31 Best Free Fonts for Modern UI Design Looking for the perfect font for modern UI design? Here are our picks for the top 31 free typefaces that are perfect for UI, plus our typography rules and best practices. 26 Best FREE Icon Sets for UI Design in 2026 A good quality icon set for interface design is invaluable. We've searched through hundreds and have curated the 26 best free icon sets for UI design in one place! View all blog posts Resources Untitled UI Figma FREE Untitled UI Icons FREE Untitled UI Avatars NEW! Untitled UI Logos NEW! Relume Webflow Library Free Webflow Library More Home Pricing Blog FAQs Documentation Sign in Students 50% off Affiliates Earn 30% Examples Changelog Wall of love NEW! License EULA DPA Security Subprocessors Privacy Terms Cookies Avoid scams Social Dribbble X (Twitter) GitHub Layers Instagram YouTube Figma Community All components Figma UI components Explore our library of UI components for Figma\u2014everything you need for modern product design and websites. Crafted with 100% Auto Layout 5.0, super-smart variants, and with accessibility in mind. React components Preview in Figma Base components Shared assets Application UI components Application UI examples Marketing components Marketing examples Figma UI components Foundation Figma components and styles Icons, styles, design annotations\u2014everything you need to build the foundation of a great Figma design system. Color styles 333 styles Typography styles 44 styles Logos 3 components + 372 variants Icons 1,993 components + 352 variants Shadows & blurs 18 styles Grids & spacing 38 variants + 8 styles File type icons 1 component + 153 variants Social icons 1 component + 102 variants Folder icons 1 component + 8 variants Payment icons 1 component + 112 variants Country flag icons 261 components + 783 variants Integration icons 1 component + 32 variants Cursors 1 component + 50 variants Figma UI components Figma base components Buttons, inputs, avatars\u2014all of the base components you need for modern product design and websites. Avatars 280 variants + 98 styles Badges 3 components + 666 variants Button groups 2 components + 64 variants Buttons 5 components + 940 variants Checkboxes 2 components + 72 variants Context menus 2 components + 32 variants Dropdowns 4 components + 143 variants Inputs 7 components + 188 variants Multi-select 4 components + 21 variants Progress indicators 2 components + 65 variants Radio groups 2 components + 168 variants Select 6 components + 90 variants Sliders 2 components + 39 variants Tags 4 components + 210 variants Toggles 2 components + 64 variants Tooltips 2 components + 84 variants Figma UI components Shared Figma assets Device mockups and useful utility pages\u2014all of the shared assets you need for modern product design and websites. 404 page headers 1 component + 28 variants Banners 1 component + 40 variants Credit cards 1 component + 13 variants Design annotations 7 components + 38 variants Device mockups 7 components + 18 variants Email templates 3 components + 22 variants Forgot password headers 1 component + 10 variants Log in page headers 1 components + 32 variants Miscellaneous assets 3 components + 50 variants Portfolio mockups 6 variants + 52 templates Sign up page headers 1 component + 42 variants Verification page headers 1 component + 6 variants Video players 3 components + 36 variants Figma UI components Application UI/Dashboard examples Dashboard, settings, form layouts\u2014useful examples for everything you need to design modern dashboards and products. Dashboard examples 60 page examples Informational page examples 60 page examples Settings page examples 42 page examples Figma UI components Application UI/Dashboard Figma components Modals, tables, alerts\u2014everything you need to design modern and beautiful apps, dashboards and products. Activity feeds 2 components + 22 variants Activity gauges 3 components + 34 variants Alerts 1 component + 24 variants Application header navigations 5 components + 80 variants Breadcrumbs 2 components + 56 variants Calendars 12 components + 82 variants Card headers 1 component + 4 variants Carousels 4 components + 22 variants Code snippets 1 component + 8 variants Color pickers 6 components + 26 variants Command menus (\u2318+K) 5 components + 69 variants Content dividers 1 component + 18 variants Date pickers 5 components + 68 variants Drawers 2 components + 50 variants Empty states 2 components + 36 variants File uploaders 3 components + 23 variants Filters 3 components + 38 variants Horizontal tabs 2 components + 280 variants Inline CTAs 1 component + 14 variants Line & bar charts 9 components + 116 variants Loading indicators 1 component + 12 variants Messaging 3 components + 42 variants Metrics 4 components + 36 variants Modals 3 components + 252 variants Notifications 1 component + 18 variants Page headers 1 component + 12 variants Pagination 3 components + 42 variants Pie charts 3 components + 68 variants Progress circles 1 component + 10 variants Progress steps 7 components + 92 variants Radar charts 3 components + 12 variants Section footers 1 component + 8 variants Section headers 1 component + 12 variants Sidebar navigations 9 components + 168 variants Tables 4 components + 204 variants Tree views 3 components + 4 variants Vertical tabs 2 components + 264 variants Figma UI components Marketing website examples Landing pages, blogs, sign up pages\u2014useful examples for everything you need to design modern marketing websites. 404 page examples 20 page examples About page examples 20 page examples Blog examples 20 page examples Blog post examples 20 page examples Contact page examples 20 page examples FAQ page examples 20 page examples Landing page examples 40 page examples Legal page examples 10 page examples Log in page examples 12 page examples Pricing page examples 20 page examples Sign up page examples 12 page examples Team page examples 20 page examples Figma UI components Marketing website components Landing page headers and website sections\u2014everything you need to design modern and responsive marketing websites. Blog post sections 3 components + 102 variants Blog sections 4 components + 84 variants Careers sections 2 components + 38 variants Contact sections 6 components + 106 variants Content & rich text sections 2 components + 78 variants CTA sections 1 component + 60 variants FAQ sections 2 components + 72 variants Features sections 2 components + 122 variants Footers 5 components + 192 variants Header navigations 10 components + 397 variants Header sections 2 components + 148 variants Metrics sections 2 components + 42 variants Newsletter CTA sections 1 component + 32 variants Press mentions sections 1 component + 4 variants Pricing sections 5 components + 88 variants Social proof sections 1 component + 20 variants Team sections 2 components + 56 variants Testimonial sections 3 components + 92 variants The ultimate UI kit for Figma What is Untitled UI? Untitled UI Figma is the largest UI kit and design system for Figma in the world. Here's everything great about Untitled UI in just 60 seconds. Untitled UI in 60 seconds Preview in Figma Buy now Join 380,000+ designers from the world's top companies Untitled UI is the best $ I've spent on my business in a long time. I'm going to keep using it and recommending it to every designer I know. Sam Pierce Lolla Founder, Shuffleboard Over the years we've featured hundreds of UI kits on UXCrush, but Untitled UI is by far the most comprehensive and detailed I've seen yet. A must have for any designer! Luca Vavassori Founder, UXCrush I've used all UI kits on the market. I can say without a doubt that the Untitled UI kit is the best on the market. It covers everything a designer needs in a modern and efficient way. Murat Alpay Product Designer, @imuratalpay Incredible, and keeps getting better. I\u2019ve tried dozens of UI kits and Untitled UI is the only name you should care about. It stands head and shoulders above the rest. J\u00e9r\u00e9my Franck Designer, @jrmyfranck Such a beautiful, detailed, and extensive UI kit. Untitled UI is the perfect foundation for any project. I highly recommend this huge time saver. Adham Dannaway Product Designer, Practical UI Untitled UI has been an amazing resource that I'm learning to rely upon to spin up ideas in no time. I think I might launch a startup pretty soon by mistake here! Riccardo Buzzotta Senior Product Designer, Spotify The sheer scale, details, and organization of this kit is mind-blowing. It covers nearly everything a Designer could need in a modern, efficient and systematic way. Corey Moen Senior Brand Designer, Webflow I'm super impressed with this. I love poking around in other peoples UI Kits to see how they think. This is probably one of the most comprehensive I've seen. Matt Walker Design Systems, Mailchimp I'm super excited to use this for quick mockups of ideas in Figma. We're always trying to streamline our design process so we can move fast! Definitely recommend. Jenny Chu Head of Product, Eucalyptus Untitled UI is easily the best UI kit I've used so far. It has an insane amount of components that are all incredibly well-built. I don't even know how many hours this will save. Sunny Trochaniak Founder, NewPulse Labs The attention to detail and thought Jordan has put into this UI kit is unparalleled. Dan Mcleay Lead Designer, Fox Sports Untitled UI is incredibly well-organized and the attention to detail is great. I highly recommend this kit to any designer that wants to create beautiful designs fast. Tom Bekkers Founder & Creative Director, Flowbase What an awesome Figma kit... it's an absolute game changer. This is the perfect base for any design system. The size and attention to detail is next level. Dan Anisse Co-founder, Relume We've been using Untitled to build Himalayas 2.0 and have finished a complete redesign in just a few days. It has everything we need already pixel-perfect. Abi Tyas Tunggal Co-founder, Himalayas Join our affiliate program A simple and easy way to make 30% of every sale you refer to Untitled UI. Earn up to $2,699.70 on each sale! Become an affiliate Untitled UI in 60 seconds Level up your design workflow Untitled UI is the world's largest Figma UI kit and React component library. Kickstart any project with everything you need to design and develop\u2014fast. Documentation Preview in Figma Buy now Ask about Untitled UI on Untitled UI Home Pricing Blog FAQs Documentation Sign in Students 50% off Affiliates Earn 30% Examples Changelog License EULA Wall of love NEW! Untitled UI avatars NEW! Untitled UI logos NEW! Untitled UI Figma Untitled UI Figma Untitled UI Figma FREE Buy Untitled UI Figma Figma components Preview PRO VARIABLES Preview PRO STYLES Preview PRO LITE How it works Untitled UI React Untitled UI React NEW! Buy Untitled UI React React components Documentation GitHub Untitled UI Icons Untitled UI Icons Untitled UI Icons FREE Buy Untitled UI Icons Preview in Figma Free Figma library Webflow Library Relume Webflow Library Free Webflow Library Blog Best UI kits Best React libraries Best React dashboards Best vibe coding libraries Best icon sets Best free icon sets Best free fonts Best Figma courses Best free Figma courses Best UI design books Best UX design books View all blog posts Foundation components Color styles Typography styles Logos Icons Shadows & blurs Grids & spacing File type icons Social icons Folder icons Payment icons Country flag icons Integration icons Cursors Shared components Avatars Badges Button groups Buttons Checkboxes Context menus Dropdowns Inputs Multi-select Progress indicators Radio groups Select Sliders Tags Toggles Tooltips Shared assets 404 page headers Banners Credit cards Design annotations Device mockups Email templates Forgot password headers Log in page headers Miscellaneous assets Portfolio mockups Sign up page headers Verification page headers Video players Marketing examples 404 page examples About page examples Blog examples Blog post examples Contact page examples FAQ page examples Landing page examples Legal page examples Log in page examples Pricing page examples Sign up page examples Team page examples Marketing components Blog post sections Blog sections Careers sections Contact sections Content & rich text sections CTA sections FAQ sections Features sections Footers Header navigations Header sections Metrics sections Newsletter CTA sections Press mentions sections Pricing sections Social proof sections Team sections Testimonial sections Application UI examples Dashboard examples Settings page examples Informational page examples Social Dribbble X (Twitter) GitHub Layers Instagram YouTube Figma Community Cal.com Onelink.to Application UI components Activity feeds Activity gauges Alerts Application header navigations Breadcrumbs Calendars Card headers Carousels Code snippets Color pickers Command menus (\u2318+K) Content dividers Date pickers Drawers Empty states File uploaders Filters Horizontal tabs Inline CTAs Line & bar charts Loading indicators Messaging Metrics Modals Notifications Page headers Pagination Pie charts Progress circles Progress steps Radar charts Section footers Section headers Sidebar navigations Tables Tree views Vertical tabs Legal License EULA DPA Security Subprocessors Privacy Terms Cookies Home Untitled UI Figma Untitled UI Figma Untitled UI Figma FREE Figma components Preview PRO VARIABLES in Figma Preview PRO STYLES in Figma Preview PRO LITE in Figma Preview in Figma Buy now Untitled UI React NEW! Untitled UI React Untitled UI React FREE React components Documentation GitHub Documentation Buy now Untitled UI Icons Untitled UI Icons Untitled UI Icons FREE Preview in Figma Download free Figma library Free icons Preview in Figma Buy now Pricing Components Figma components React components NEW! FAQs Blog Untitled UI vs. shadcn/ui Comparing Untitled UI React and shadcn/ui in 2026? Both hand you the code. We compare components, templates, Figma parity, AI tooling, and pricing. Tailwind Plus Alternatives Tailwind Plus (formerly Tailwind UI) closed to new customers after Shopify acquired Tailwind Labs. Here are the best Tailwind CSS component libraries to use instead. 22 Best UI Libraries for Vibe Coding in 2026 Looking for the best UI component libraries for vibe coding in 2026? We compared the top React UI libraries, design systems, and AI-ready component libraries to find which work best with Cursor, Claude Code, v0, Bolt, Lovable, and other AI coding tools. 19 Best React Dashboards in 2026 Nineteen React dashboards and admin templates compared on stack, component depth, licensing and price \u2014 free and premium options side by side. 15 Best Modern React UI Component Libraries Looking for the best modern React UI component libraries in 2026, including solid alternatives to MUI and Shadcn UI? We've done the research and compiled the absolute best libraries here for you in one place! How to Create Data Tables in Figma Create responsive data tables in Figma with our ultimate guide and free Figma file. Learn Auto Layout best practices, how to create visual hierarchy, and how to create flexible and responsive tables the right way. Ultimate Guide to Color Palettes in Figma Create the perfect color palettes in Figma with our ultimate guide and free Figma library. Learn about color theory, accessibility best practices, and the best tools for creating color palettes online and in Figma. Top 19 Books to Learn UX Design in 2026 Our top 19 books to learn modern UX design, from usability classics to research, discovery and AI-era UX, with who each one is for and what you'll take away. 24 Best Books for UI Design (2026) Looking to level up your UI design skills in 2026? There's never been a better time to learn \u2014 here's our list of the best books to improve your UI design skills. 13 Best PAID Icon Sets for UI Design in 2026 There are hundreds of great icon sets on the market today. We've searched through them all to bring you the absolute best icon sets for modern UI design! How to Improve Your UI Design Skills Practical ways to develop an eye for UI design: what to study, what to copy, what to stop doing, and the habits that separate good designers from great ones. What is a Design System? (2026 guide) Design systems get talked about constantly and defined badly. Here's what one actually contains, how it differs from a UI kit or style guide, and real examples from teams shipping at scale. 12 Best FREE Figma Courses (2026) Twelve free Figma courses that teach the tool as it works today, from your first file through auto layout, components and design systems, in the order we'd take them. 14 Best Figma Courses (2026 edition) The 14 best Figma courses in 2026 ranked by what you'll actually be able to do afterwards, from your first file through to design systems and prototyping. Product & UI Designer Salaries Real 2026 salary data for product designers and UI designers, by experience level, city, country and company, including level-by-level total compen"
+ },
+ {
+  "name": "Tailwind UI",
+  "url": "https://tailwindcss.com/plus/ui-blocks",
+  "ok": true,
+  "status": 200,
+  "bytes": 21256,
+  "seconds": 0.8,
+  "headings": [
+   "Log in to your Tailwind Plus account"
+  ],
+  "links": [
+   {
+    "href": "https://tailwindcss.com/plus/ui-blocks/plus/password/reset",
+    "label": "Forgot password?"
+   }
+  ],
+  "text": "Login - Tailwind Plus Log in to your Tailwind Plus account Email Password Forgot password? Sign in to account"
+ },
+ {
+  "name": "Vaul",
+  "url": "https://vaul.emilkowal.ski/",
+  "ok": true,
+  "status": 200,
+  "bytes": 13770,
+  "seconds": 0.4,
+  "headings": [
+   "Vaul"
+  ],
+  "links": [
+   {
+    "href": "https://animations.dev/",
+    "label": "Enrollment for my animation course is open!"
+   },
+   {
+    "href": "https://github.com/emilkowalski/vaul",
+    "label": "GitHub"
+   },
+   {
+    "href": "https://vaul.emilkowal.ski/getting-started",
+    "label": "Documentation"
+   }
+  ],
+  "text": "Vaul Enrollment for my animation course is open! 11 hours left to join. Vaul Drawer component for React. Open Drawer GitHub Documentation"
+ },
+ {
+  "name": "Sonner",
+  "url": "https://sonner.emilkowal.ski/",
+  "ok": true,
+  "status": 200,
+  "bytes": 31913,
+  "seconds": 0.4,
+  "headings": [
+   "Sonner",
+   "Installation",
+   "Usage",
+   "Types",
+   "Position",
+   "Expand",
+   "Other",
+   "Want to learn how to make components like this one?"
+  ],
+  "links": [
+   {
+    "href": "https://animations.dev/",
+    "label": "Enrollment for my animation course is open!"
+   },
+   {
+    "href": "https://github.com/emilkowalski/sonner",
+    "label": "GitHub"
+   },
+   {
+    "href": "https://sonner.emilkowal.ski/getting-started",
+    "label": "Documentation"
+   },
+   {
+    "href": "https://emilkowal.ski/",
+    "label": "Emil Kowalski"
+   }
+  ],
+  "text": "Sonner Enrollment for my animation course is open! 11 hours left to join. Sonner An opinionated toast component for React. Render a toast GitHub Documentation Installation npm install sonner Usage Render the toaster in the root of your app. import { Toaster , toast } from 'sonner' // ... function App ( ) { return ( < div > < Toaster /> < button onClick = { ( ) => toast ( 'My first toast' ) } > Give me a toast </ button > </ div > ) } Types You can customize the type of toast you want to render, and pass an options object as the second argument. Default Description Success Info Warning Error Action Promise Custom toast ( 'Event has been created' ) Position Swipe direction changes depending on the position. top-left top-center top-right bottom-left bottom-center bottom-right < Toaster position = \" bottom-right \" /> Expand You can change the amount of toasts visible through the visibleToasts prop. Expand Default < Toaster expand = { false } /> Other Rich Colors Success Rich Colors Error Rich Colors Info Rich Colors Warning Close Button Headless toast . success ( 'Event has been created' ) // ... < Toaster richColors /> Want to learn how to make components like this one? I created a course that teaches you how to create animations that feel right. Check out my animations course By Emil Kowalski"
+ },
+ {
+  "name": "cmdk",
+  "url": "https://cmdk.paco.me/",
+  "ok": true,
+  "status": 200,
+  "bytes": 441846,
+  "seconds": 1.3,
+  "headings": [
+   "Navigation Menu",
+   "Repository navigation",
+   "About",
+   "Topics",
+   "Resources",
+   "Stars",
+   "Watchers",
+   "Forks",
+   "Latest commit",
+   "History",
+   "Folders and files",
+   "Repository files navigation",
+   "\u2318K",
+   "Install",
+   "Use",
+   "Parts and styling",
+   "Command [cmdk-root]",
+   "Dialog [cmdk-dialog] [cmdk-overlay]",
+   "Input [cmdk-input]",
+   "List [cmdk-list]",
+   "Item [cmdk-item] [data-disabled?] [data-selected?]",
+   "Group [cmdk-group] [hidden?]",
+   "Separator [cmdk-separator]",
+   "Empty [cmdk-empty]",
+   "Loading [cmdk-loading]",
+   "useCommandState(state => state.selectedField)",
+   "Examples",
+   "Nested items",
+   "Show sub-items when searching",
+   "Asynchronous results",
+   "Use inside Popover",
+   "Drop in stylesheets",
+   "FAQ",
+   "Testing",
+   "Releases",
+   "Used by",
+   "Contributors",
+   "Languages",
+   "Footer",
+   "Footer navigation"
+  ],
+  "links": [
+   {
+    "href": "https://cmdk.paco.me/login?return_to=https%3A%2F%2Fgithub.com%2Fdip%2Fcmdk",
+    "label": "Sign in"
+   },
+   {
+    "href": "https://github.com/platform",
+    "label": "GitHub Repository hosting, code review, and collaboration"
+   },
+   {
+    "href": "https://github.com/features/copilot",
+    "label": "Copilot AI coding agent for tasks, projects, and automated work"
+   },
+   {
+    "href": "https://github.com/features/actions",
+    "label": "Actions CI/CD and automation"
+   },
+   {
+    "href": "https://github.com/features/code-quality",
+    "label": "Code Quality Quality analysis, fixes, and enforcement"
+   },
+   {
+    "href": "https://github.com/features/codespaces",
+    "label": "Codespaces Cloud development environments"
+   },
+   {
+    "href": "https://github.com/security/advanced-security/code-security",
+    "label": "Code Security Vulnerability detection and remediation"
+   },
+   {
+    "href": "https://github.com/security/advanced-security/secret-protection",
+    "label": "Secret Protection Secret scanning and leak prevention"
+   },
+   {
+    "href": "https://github.com/features",
+    "label": "All Features"
+   },
+   {
+    "href": "https://docs.github.com/en",
+    "label": "Documentation"
+   },
+   {
+    "href": "https://learn.github.com/skills",
+    "label": "Training"
+   },
+   {
+    "href": "https://learn.github.com/credentials",
+    "label": "Certifications"
+   },
+   {
+    "href": "https://github.com/features/ai",
+    "label": "Build with Copilot"
+   },
+   {
+    "href": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-copilot-overview",
+    "label": "Customize Copilot"
+   },
+   {
+    "href": "https://github.com/marketplace",
+    "label": "Integrations"
+   },
+   {
+    "href": "https://github.com/trending",
+    "label": "Trending repos"
+   },
+   {
+    "href": "https://github.com/open-source/sponsors",
+    "label": "GitHub Sponsors"
+   },
+   {
+    "href": "https://github.com/resources/articles",
+    "label": "Developer articles"
+   },
+   {
+    "href": "https://github.blog/changelog/",
+    "label": "Changelog Your source for the latest features, improvements, and fixes"
+   },
+   {
+    "href": "https://github.com/enterprise",
+    "label": "Enterprises"
+   },
+   {
+    "href": "https://github.com/team",
+    "label": "Team"
+   },
+   {
+    "href": "https://github.com/enterprise/startups",
+    "label": "Startups"
+   },
+   {
+    "href": "https://github.com/solutions/industry/nonprofits",
+    "label": "Nonprofits"
+   },
+   {
+    "href": "https://github.com/solutions/industry/healthcare",
+    "label": "Healthcare"
+   },
+   {
+    "href": "https://github.com/solutions/industry/financial-services",
+    "label": "Financial services"
+   },
+   {
+    "href": "https://github.com/solutions/industry/manufacturing",
+    "label": "Manufacturing"
+   },
+   {
+    "href": "https://github.com/solutions/industry/government",
+    "label": "Government"
+   },
+   {
+    "href": "https://github.com/solutions/industry",
+    "label": "See all industries"
+   },
+   {
+    "href": "https://github.com/why-github",
+    "label": "Why GitHub"
+   },
+   {
+    "href": "https://github.com/customer-stories",
+    "label": "Customer Stories"
+   },
+   {
+    "href": "https://github.com/solutions/executive-insights",
+    "label": "Business insights"
+   },
+   {
+    "href": "https://github.com/trust-center",
+    "label": "Trust Center"
+   },
+   {
+    "href": "https://github.com/security/advanced-security",
+    "label": "GitHub Advanced Security Enterprise-grade code security"
+   },
+   {
+    "href": "https://github.com/features/copilot/copilot-business",
+    "label": "Copilot for business Enterprise-grade AI features"
+   },
+   {
+    "href": "https://github.com/enterprise/premium-support",
+    "label": "Premium Support Enterprise-grade 24/7 support"
+   },
+   {
+    "href": "https://github.com/resources",
+    "label": "Resource center"
+   },
+   {
+    "href": "https://github.blog/",
+    "label": "Blog"
+   },
+   {
+    "href": "https://github.com/resources/events",
+    "label": "Events & webinars"
+   },
+   {
+    "href": "https://github.com/orgs/community/discussions",
+    "label": "Community Forum"
+   },
+   {
+    "href": "https://help.github.com/",
+    "label": "Customer support"
+   },
+   {
+    "href": "https://www.githubstatus.com/",
+    "label": "GitHub Status"
+   },
+   {
+    "href": "https://github.com/about",
+    "label": "About"
+   },
+   {
+    "href": "https://github.com/partners",
+    "label": "Partners"
+   },
+   {
+    "href": "https://githubuniverse.com/",
+    "label": "GitHub Universe The event for developers, by developers \u2014 talks, works"
+   },
+   {
+    "href": "https://github.com/pricing",
+    "label": "Pricing"
+   },
+   {
+    "href": "https://cmdk.paco.me/signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F%3Cuser-name%3E%2F%3Crepo-name%3E&source=header-repo&source_repo=dip%2Fcmdk",
+    "label": "Sign up"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip",
+    "label": "dip"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk",
+    "label": "cmdk"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/issues",
+    "label": "Issues 57 (57)"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/pulls",
+    "label": "Pull requests 31 (31)"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/discussions",
+    "label": "Discussions"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/actions",
+    "label": "Actions"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/security",
+    "label": "Security and quality"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/insights",
+    "label": "Insights"
+   },
+   {
+    "href": "https://cmdk.paco.me/login?return_to=%2Fdip%2Fcmdk",
+    "label": "Notifications"
+   },
+   {
+    "href": "https://cmdk.paco.me/topics/combobox",
+    "label": "combobox"
+   },
+   {
+    "href": "https://cmdk.paco.me/topics/command-menu",
+    "label": "command-menu"
+   },
+   {
+    "href": "https://cmdk.paco.me/topics/command-palette",
+    "label": "command-palette"
+   },
+   {
+    "href": "https://cmdk.paco.me/topics/radix-ui",
+    "label": "radix-ui"
+   },
+   {
+    "href": "https://cmdk.paco.me/topics/react",
+    "label": "react"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/activity",
+    "label": "Activity"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/custom-properties",
+    "label": "Custom properties"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/forks",
+    "label": "394 forks"
+   },
+   {
+    "href": "https://cmdk.paco.me/contact/report-content?content_url=https%3A%2F%2Fgithub.com%2Fdip%2Fcmdk&report=dip+%28user%29",
+    "label": "Report repository"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/branches",
+    "label": "Branches"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/tags",
+    "label": "Tags"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/commits/main/",
+    "label": "156 Commits"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/tree/main/.github",
+    "label": ".github"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/tree/main/.husky",
+    "label": ".husky"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/tree/main/cmdk",
+    "label": "cmdk"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/tree/main/test",
+    "label": "test"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/tree/main/website",
+    "label": "website"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/blob/main/.gitignore",
+    "label": ".gitignore"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/blob/main/.prettierignore",
+    "label": ".prettierignore"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/blob/main/.prettierrc.js",
+    "label": ".prettierrc.js"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/blob/main/ARCHITECTURE.md",
+    "label": "ARCHITECTURE.md"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/blob/main/LICENSE.md",
+    "label": "LICENSE.md"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/blob/main/README.md",
+    "label": "README.md"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/blob/main/package.json",
+    "label": "package.json"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/blob/main/playwright.config.ts",
+    "label": "playwright.config.ts"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/blob/main/pnpm-lock.yaml",
+    "label": "pnpm-lock.yaml"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/blob/main/pnpm-workspace.yaml",
+    "label": "pnpm-workspace.yaml"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/blob/main/tsconfig.json",
+    "label": "tsconfig.json"
+   },
+   {
+    "href": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/trim",
+    "label": "trim()"
+   },
+   {
+    "href": "https://www.radix-ui.com/docs/primitives/components/dialog",
+    "label": "Radix Documentation"
+   },
+   {
+    "href": "https://www.radix-ui.com/docs/primitives/components/dialog#portal",
+    "label": "Radix Documentation"
+   },
+   {
+    "href": "https://reactjs.org/docs/hooks-reference.html#usesyncexternalstore",
+    "label": "useSyncExternalStore"
+   },
+   {
+    "href": "https://www.radix-ui.com/docs/primitives/components/popover",
+    "label": "Radix UI popover"
+   },
+   {
+    "href": "https://cmdk.paco.me/dip/cmdk/blob/main/website/styles/cmdk",
+    "label": "website/styles/cmdk"
+   },
+   {
+    "href": "https://twitter.com/pacocoursey",
+    "label": "@pacocoursey"
+   },
+   {
+    "href": "https://twitter.com/raunofreiberg",
+    "label": "@raunofreiberg"
+   },
+   {
+    "href": "https://twitter.com/shuding_",
+    "label": "@shuding_"
+   },
+   {
+    "href": "https://github.com/pacocoursey/use-descendants",
+    "label": "use-descendants"
+   },
+   {
+    "href": "https://docs.github.com/site-policy/github-terms/github-terms-of-service",
+    "label": "Terms"
+   },
+   {
+    "href": "https://docs.github.com/site-policy/privacy-policies/github-privacy-statement",
+    "label": "Privacy"
+   },
+   {
+    "href": "https://github.com/security",
+    "label": "Security"
+   },
+   {
+    "href": "https://github.community/",
+    "label": "Community"
+   },
+   {
+    "href": "https://docs.github.com/",
+    "label": "Docs"
+   },
+   {
+    "href": "https://support.github.com?tags=dotcom-footer",
+    "label": "Contact"
+   }
+  ],
+  "text": "GitHub - dip/cmdk: Fast, unstyled command menu React component. \u00b7 GitHub Skip to content Navigation Menu Sign in Products Platform GitHub Repository hosting, code review, and collaboration Copilot AI coding agent for tasks, projects, and automated work Build & Ship Actions CI/CD and automation Code Quality Quality analysis, fixes, and enforcement Codespaces Cloud development environments Secure Code Security Vulnerability detection and remediation Secret Protection Secret scanning and leak prevention All Features Developers Learn Documentation Training Certifications Build Build with Copilot Customize Copilot Integrations Explore Trending repos GitHub Sponsors Developer articles Changelog Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place. Businesses By Stage Enterprises Team Startups Nonprofits By Industry Healthcare Financial services Manufacturing Government See all industries Evaluate GitHub Why GitHub Customer Stories Business insights Trust Center Add-ons GitHub Advanced Security Enterprise-grade code security Copilot for business Enterprise-grade AI features Premium Support Enterprise-grade 24/7 support Resources Learn & Connect Documentation Resource center Blog Events & webinars Community Forum Customer Stories Integrations Support Customer support Training GitHub Status Company About Partners Changelog GitHub Universe GitHub Universe The event for developers, by developers \u2014 talks, workshops, and what\u2019s next for GitHub. Pricing Search / Sign in Sign up Appearance settings You signed in with another tab or window. Reload to refresh your session. You signed out in another tab or window. Reload to refresh your session. You switched accounts on another tab or window. Reload to refresh your session. Dismiss alert {{ message }} dip cmdk Repository navigation Code Issues 57 (57) Pull requests 31 (31) Discussions Actions Security and quality Insights More items cmdk Public Notifications You must be signed in to change notification settings Fork 394 ( 394 ) Star 13.3k ( 13.3k ) You must be signed in to star a repository About Fast, unstyled command menu React component. Topics combobox command-menu command-palette radix-ui react Resources Readme MIT license Activity Custom properties Stars 13.3k stars Watchers 27 watching Forks 394 forks Report repository main Branches Tags Go to file Code Open more actions menu Latest commit History 156 Commits 156 Commits Folders and files Name Name Last commit message Last commit date .github .github .husky .husky cmdk cmdk test test website website .gitignore .gitignore .prettierignore .prettierignore .prettierrc.js .prettierrc.js ARCHITECTURE.md ARCHITECTURE.md LICENSE.md LICENSE.md README.md README.md package.json package.json playwright.config.ts playwright.config.ts pnpm-lock.yaml pnpm-lock.yaml pnpm-workspace.yaml pnpm-workspace.yaml tsconfig.json tsconfig.json View all files Repository files navigation README MIT license More items \u2318K \u2318K is a command menu React component that can also be used as an accessible combobox. You render items, it filters and sorts them automatically. \u2318K supports a fully composable API How? , so you can wrap items in other components or even as static JSX. Install pnpm install cmdk Use import { Command } from 'cmdk' const CommandMenu = ( ) => { return ( < Command label = \"Command Menu\" > < Command . Input /> < Command . List > < Command . Empty > No results found. </ Command . Empty > < Command . Group heading = \"Letters\" > < Command . Item > a </ Command . Item > < Command . Item > b </ Command . Item > < Command . Separator /> < Command . Item > c </ Command . Item > </ Command . Group > < Command . Item > Apple </ Command . Item > </ Command . List > </ Command > ) } Or in a dialog: import { Command } from 'cmdk' const CommandMenu = ( ) => { const [ open , setOpen ] = React . useState ( false ) // Toggle the menu when \u2318K is pressed React . useEffect ( ( ) => { const down = ( e ) => { if ( e . key === 'k' && ( e . metaKey || e . ctrlKey ) ) { e . preventDefault ( ) setOpen ( ( open ) => ! open ) } } document . addEventListener ( 'keydown' , down ) return ( ) => document . removeEventListener ( 'keydown' , down ) } , [ ] ) return ( < Command . Dialog open = { open } onOpenChange = { setOpen } label = \"Global Command Menu\" > < Command . Input /> < Command . List > < Command . Empty > No results found. </ Command . Empty > < Command . Group heading = \"Letters\" > < Command . Item > a </ Command . Item > < Command . Item > b </ Command . Item > < Command . Separator /> < Command . Item > c </ Command . Item > </ Command . Group > < Command . Item > Apple </ Command . Item > </ Command . List > </ Command . Dialog > ) } Parts and styling All parts forward props, including ref , to an appropriate element. Each part has a specific data-attribute (starting with cmdk- ) that can be used for styling. Command [cmdk-root] Render this to show the command menu inline, or use Dialog to render in a elevated context. Can be controlled with the value and onValueChange props. Note Values are always trimmed with the trim() method. const [ value , setValue ] = React . useState ( 'apple' ) return ( < Command value = { value } onValueChange = { setValue } > < Command . Input /> < Command . List > < Command . Item > Orange </ Command . Item > < Command . Item > Apple </ Command . Item > </ Command . List > </ Command > ) You can provide a custom filter function that is called to rank each item. Note that the value will be trimmed. < Command filter = { ( value , search ) => { if ( value . includes ( search ) ) return 1 return 0 } } /> A third argument, keywords , can also be provided to the filter function. Keywords act as aliases for the item value, and can also affect the rank of the item. Keywords are trimmed. < Command filter = { ( value , search , keywords ) => { const extendValue = value + ' ' + keywords . join ( ' ' ) if ( extendValue . includes ( search ) ) return 1 return 0 } } /> Or disable filtering and sorting entirely: < Command shouldFilter = { false } > < Command . List > { filteredItems . map ( ( item ) => { return ( < Command . Item key = { item } value = { item } > { item } </ Command . Item > ) } ) } </ Command . List > </ Command > You can make the arrow keys wrap around the list (when you reach the end, it goes back to the first item) by setting the loop prop: < Command loop /> Dialog [cmdk-dialog] [cmdk-overlay] Props are forwarded to Command . Composes Radix UI's Dialog component. The overlay is always rendered. See the Radix Documentation for more information. Can be controlled with the open and onOpenChange props. const [ open , setOpen ] = React . useState ( false ) return ( < Command . Dialog open = { open } onOpenChange = { setOpen } > ... </ Command . Dialog > ) You can provide a container prop that accepts an HTML element that is forwarded to Radix UI's Dialog Portal component to specify which element the Dialog should portal into (defaults to body ). See the Radix Documentation for more information. const containerElement = React . useRef ( null ) return ( < > < Command . Dialog container = { containerElement . current } /> < div ref = { containerElement } /> </ > ) Input [cmdk-input] All props are forwarded to the underlying input element. Can be controlled with the value and onValueChange props. const [ search , setSearch ] = React . useState ( '' ) return < Command . Input value = { search } onValueChange = { setSearch } /> List [cmdk-list] Contains items and groups. Animate height using the --cmdk-list-height CSS variable. [ cmdk-list ] { min-height : 300 px ; height : var ( --cmdk-list-height ) ; max-height : 500 px ; transition : height 100 ms ease ; } To scroll item into view earlier near the edges of the viewport, use scroll-padding: [ cmdk-list ] { scroll-padding-block-start : 8 px ; scroll-padding-block-end : 8 px ; } Item [cmdk-item] [data-disabled?] [data-selected?] Item that becomes active on pointer enter. You should provide a unique value for each item, but it will be automatically inferred from the .textContent . < Command . Item onSelect = { ( value ) => console . log ( 'Selected' , value ) } // Value is implicity \"apple\" because of the provided text content > Apple </ Command . Item > You can also provide a keywords prop to help with filtering. Keywords are trimmed. < Command . Item keywords = { [ 'fruit' , 'apple' ] } > Apple </ Command . Item > < Command . Item onSelect = { ( value ) => console . log ( 'Selected' , value ) } // Value is implicity \"apple\" because of the provided text content > Apple </ Command . Item > You can force an item to always render, regardless of filtering, by passing the forceMount prop. Group [cmdk-group] [hidden?] Groups items together with the given heading ( [cmdk-group-heading] ). < Command . Group heading = \"Fruit\" > < Command . Item > Apple </ Command . Item > </ Command . Group > Groups will not unmount from the DOM, rather the hidden attribute is applied to hide it from view. This may be relevant in your styling. You can force a group to always render, regardless of filtering, by passing the forceMount prop. Separator [cmdk-separator] Visible when the search query is empty or alwaysRender is true, hidden otherwise. Empty [cmdk-empty] Automatically renders when there are no results for the search query. Loading [cmdk-loading] You should conditionally render this with progress while loading asynchronous items. const [ loading , setLoading ] = React . useState ( false ) return < Command . List > { loading && < Command . Loading > Hang on\u2026 </ Command . Loading > } </ Command . List > useCommandState(state => state.selectedField) Hook that composes useSyncExternalStore . Pass a function that returns a slice of the command menu state to re-render when that slice changes. This hook is provided for advanced use cases and should not be commonly used. A good use case would be to render a more detailed empty state, like so: const search = useCommandState ( ( state ) => state . search ) return < Command . Empty > No results found for \" { search } \". </ Command . Empty > Examples Code snippets for common use cases. Nested items Often selecting one item should navigate deeper, with a more refined set of items. For example selecting \"Change theme\u2026\" should show new items \"Dark theme\" and \"Light theme\". We call these sets of items \"pages\", and they can be implemented with simple state: const ref = React . useRef ( null ) const [ open , setOpen ] = React . useState ( false ) const [ search , setSearch ] = React . useState ( '' ) const [ pages , setPages ] = React . useState ( [ ] ) const page = pages [ pages . length - 1 ] return ( < Command onKeyDown = { ( e ) => { // Escape goes to previous page // Backspace goes to previous page when search is empty if ( e . key === 'Escape' || ( e . key === 'Backspace' && ! search ) ) { e . preventDefault ( ) setPages ( ( pages ) => pages . slice ( 0 , - 1 ) ) } } } > < Command . Input value = { search } onValueChange = { setSearch } /> < Command . List > { ! page && ( < > < Command . Item onSelect = { ( ) => setPages ( [ ... pages , 'projects' ] ) } > Search projects\u2026 </ Command . Item > < Command . Item onSelect = { ( ) => setPages ( [ ... pages , 'teams' ] ) } > Join a team\u2026 </ Command . Item > </ > ) } { page === 'projects' && ( < > < Command . Item > Project A </ Command . Item > < Command . Item > Project B </ Command . Item > </ > ) } { page === 'teams' && ( < > < Command . Item > Team 1 </ Command . Item > < Command . Item > Team 2 </ Command . Item > </ > ) } </ Command . List > </ Command > ) Show sub-items when searching If your items have nested sub-items that you only want to reveal when searching, render based on the search state: const SubItem = ( props ) => { const search = useCommandState ( ( state ) => state . search ) if ( ! search ) return null return < Command . Item { ... props } /> } return ( < Command > < Command . Input /> < Command . List > < Command . Item > Change theme\u2026 </ Command . Item > < SubItem > Change theme to dark </ SubItem > < SubItem > Change theme to light </ SubItem > </ Command . List > </ Command > ) Asynchronous results Render the items as they become available. Filtering and sorting will happen automatically. const [ loading , setLoading ] = React . useState ( false ) const [ items , setItems ] = React . useState ( [ ] ) React . useEffect ( ( ) => { async function getItems ( ) { setLoading ( true ) const res = await api . get ( '/dictionary' ) setItems ( res ) setLoading ( false ) } getItems ( ) } , [ ] ) return ( < Command > < Command . Input /> < Command . List > { loading && < Command . Loading > Fetching words\u2026 </ Command . Loading > } { items . map ( ( item ) => { return ( < Command . Item key = { `word- ${ item } ` } value = { item } > { item } </ Command . Item > ) } ) } </ Command . List > </ Command > ) Use inside Popover We recommend using the Radix UI popover component. \u2318K relies on the Radix UI Dialog component, so this will reduce your bundle size a bit due to shared dependencies. $ pnpm install @radix-ui/react-popover Render Command inside of the popover content: import * as Popover from '@radix-ui/react-popover' return ( < Popover . Root > < Popover . Trigger > Toggle popover </ Popover . Trigger > < Popover . Content > < Command > < Command . Input /> < Command . List > < Command . Item > Apple </ Command . Item > </ Command . List > </ Command > </ Popover . Content > </ Popover . Root > ) Drop in stylesheets You can find global stylesheets to drop in as a starting point for styling. See website/styles/cmdk for examples. FAQ Accessible? Yes. Labeling, aria attributes, and DOM ordering tested with Voice Over and Chrome DevTools. Dialog composes an accessible Dialog implementation. Virtualization? No. Good performance up to 2,000-3,000 items, though. Read below to bring your own. Filter/sort items manually? Yes. Pass shouldFilter={false} to Command . Better memory usage and performance. Bring your own virtualization this way. React 18 safe? Yes, required. Uses React 18 hooks like useId and useSyncExternalStore . Unstyled? Yes, use the listed CSS selectors. Hydration mismatch? No, likely a bug in your code. Ensure the open prop to Command.Dialog is false on the server. React strict mode safe? Yes. Open an issue if you notice an issue. Weird/wrong behavior? Make sure your Command.Item has a key and unique value . Concurrent mode safe? Maybe, but concurrent mode is not yet real. Uses risky approaches like manual DOM ordering. React server component? No, it's a client component. Listen for \u2318K automatically? No, do it yourself to have full control over keybind context. React Native? No, and no plans to support it. If you build a React Native version, let us know and we'll link your repository here. History Written in 2019 by Paco ( @pacocoursey ) to see if a composable combobox API was possible. Used for the Vercel command menu and autocomplete by Rauno ( @raunofreiberg ) in 2020. Re-written independently in 2022 with a simpler and more performant approach. Ideas and help from Shu ( @shuding_ ). use-descendants was extracted from the 2019 version. Testing First, install dependencies and Playwright browsers: pnpm install pnpm playwright install Then ensure you've built the library: pnpm build Then run the tests using your local build against real browser engines: pnpm test About Fast, unstyled command menu React component. Topics combobox command-menu command-palette radix-ui react Resources Readme MIT license Activity Custom properties Stars 13.3k stars Watchers 27 watching Forks 394 forks Report repository Releases Used by Contributors Languages Footer \u00a9 2026 GitHub, Inc. Footer navigation Terms Privacy Security Status Community Docs Contact Manage cookies Do not share my personal information You can\u2019t perform that action at this time."
+ },
+ {
+  "name": "TanStack Table",
+  "url": "https://tanstack.com/table/latest/docs/introduction",
+  "ok": false,
+  "status": 404,
+  "bytes": 254408,
+  "seconds": 0.2,
+  "headings": [
+   "This route is not on the map.",
+   "Best matches",
+   "Libraries",
+   "Blog",
+   "Community",
+   "Tools",
+   "Merch",
+   "Support"
+  ],
+  "links": [
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/table/latest",
+    "label": "Table"
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/blog",
+    "label": "Blog"
+   },
+   {
+    "href": "https://youtube.com/@tan_stack",
+    "label": "YouTube The official TanStack channel."
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/workshops",
+    "label": "Workshops Live sessions from the maintainers."
+   },
+   {
+    "href": "https://tlinz.com/discord",
+    "label": "Discord Real-time community support."
+   },
+   {
+    "href": "https://github.com/TanStack",
+    "label": "GitHub Source, issues, discussions, and releases."
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/maintainers",
+    "label": "Maintainers Meet the people maintaining the stack."
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/showcase",
+    "label": "Showcase Projects selected by the TanStack team."
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/community-projects",
+    "label": "Community projects"
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/chat",
+    "label": "TanChat"
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/application-starter",
+    "label": "Application Starter Alpha Generate TanStack app starters."
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/stats/npm",
+    "label": "Stats NPM and ecosystem usage data."
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/shop",
+    "label": "Merch"
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/support",
+    "label": "Support Overview Find the right support path."
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/partners",
+    "label": "Partners Companies supporting TanStack."
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/#sponsors",
+    "label": "OSS Sponsors Sponsors keeping TanStack open source."
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/paid-support",
+    "label": "Enterprise Support Private consulting and expert support."
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/ethos",
+    "label": "Ethos How we approach open source."
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/tenets",
+    "label": "Tenets The values that shape TanStack libraries."
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/ds",
+    "label": "Design System Logos, tokens, and UI components."
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/login",
+    "label": "Sign In"
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/",
+    "label": "Home"
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/table/latest/docs/overview",
+    "label": "Table docs"
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/libraries",
+    "label": "Docs"
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/query/latest",
+    "label": "Query"
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/router/latest",
+    "label": "Router"
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/start/latest",
+    "label": "Start"
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/form/latest",
+    "label": "Form"
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/builder",
+    "label": "Builder"
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/shop/cart",
+    "label": "Cart"
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/privacy",
+    "label": "Privacy"
+   },
+   {
+    "href": "https://tanstack.com/table/latest/docs/introduction/terms",
+    "label": "Terms"
+   }
+  ],
+  "text": "TanStack | High Quality Open-Source Software for Web Developers Skip to content Table Libraries Loading libraries\u2026 Blog Blog & Release Notes About YouTube The official TanStack channel. Workshops Live sessions from the maintainers. Release Notes The latest releases and changelog. Community Channels Discord Real-time community support. GitHub Source, issues, discussions, and releases. People & Work Maintainers Meet the people maintaining the stack. Showcase Projects selected by the TanStack team. Community projects Tools Tools TanChat Application Starter Alpha Generate TanStack app starters. Stats NPM and ecosystem usage data. Merch Support Support Support Overview Find the right support path. Partners Companies supporting TanStack. OSS Sponsors Sponsors keeping TanStack open source. Enterprise Support Private consulting and expert support. Contact Get in touch with the TanStack team. About Ethos How we approach open source. Tenets The values that shape TanStack libraries. Design System Logos, tokens, and UI components. Partners Sponsorships, placements, and partner pages. Work with Partnership Inquiry Search Ask AI Libraries Blog Community Tools Merch Support Search Ask AI Sign In Back 404 Not Found This route is not on the map. The address might have moved, been renamed, or picked up an extra segment. I checked the path and found a few places that are more likely to help. Tried path /table/latest/docs/introduction Browse libraries Support Home Route recovery Detour ready TanStack Table Table docs Docs Best matches TanStack Table Headless, type-safe table and data-grid infrastructure Table docs Open the current docs for this project. Docs Pick a library, then jump into its current documentation. Blog Read release notes, deep dives, and project updates. Support Find paid support, community help, and project resources. The open source application stack for the web. Libraries Browse all Query Router Start Table Form Blog Latest posts Release notes YouTube Workshops Community Discord GitHub Maintainers Showcase Community projects Tools Builder Stats Merch Shop Cart Support Support overview Partners OSS sponsors Enterprise support Contact Ethos Tenets Design system \u00a9 2026 TanStack LLC Privacy Terms"
+ },
+ {
+  "name": "Basecoat",
+  "url": "https://basecoatui.com/components",
+  "ok": false,
+  "status": 404,
+  "bytes": 7592,
+  "seconds": 3.5,
+  "headings": [
+   "Page not found"
+  ],
+  "links": [
+   {
+    "href": "https://basecoatui.com/components/",
+    "label": "Home"
+   },
+   {
+    "href": "https://basecoatui.com/components/introduction/",
+    "label": "Docs"
+   }
+  ],
+  "text": "Page not found | Basecoat Page not found This page does not exist, or it may have moved. Try the docs or return home. Home Docs"
+ }
+]

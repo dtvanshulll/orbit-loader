@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<!--
+  TraceLoop — CheckboxLoader test harness.
+  Covers: guards, build (role=checkbox + aria-checked), demo loop,
+  check/uncheck/toggle lifecycle with border-color + check-opacity
+  assertions, checked initial state, check:false variant, click
+  wiring, static-host fixup + color restore, reduced motion (snap +
+  no-anim class + no loop), destroy cleanup, isRunning truthfulness,
+  clamps.
+  Open in a browser; verdict lands in the page body and document.title.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>CHECKBOX TESTS: RUNNING</title>
+<link rel="stylesheet" href="../dist/traceloop.css">
+<style>
+  body { font: 13px/1.5 monospace; background: #141413; color: #faf9f5; padding: 20px; }
+  .pass { color: #788c5d; } .fail { color: #d97757; }
+  .cb-host { display: inline-block; background: #262420; border: 1px solid #33312c;
+    margin: 10px; padding: 14px; position: relative; color: #788c5d; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div id="results">running…</div>
+<div class="cb-host" id="cb1"></div>
+<div class="cb-host" id="cb2" style="position: static"></div>
+<div class="cb-host" id="cb3" style="color: #6a9bcc"></div>
+<div class="cb-host" id="cb4"></div>
+<div class="cb-host" id="cb5"></div>
+
+<script src="../src/styles/checkbox-loader.js"></script>
+<script>
+"use strict";
+var results = [];
+function check(n, ok, d) { results.push({ n: n, ok: !!ok, d: d || "" }); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function boxOf(id) { return document.querySelector("#" + id + " .tcb-box"); }
+function borderColor(el) { return getComputedStyle(el).borderTopColor; }
+
+async function run() {
+  var realMM = window.matchMedia;
+
+  /* — guards — */
+  var threw = false;
+  try { CheckboxLoader.create("#nope", { autoStart: false }); }
+  catch (e) { threw = /container not found/.test(e.message); }
+  check("guard: missing container throws clearly", threw);
+
+  /* — build + demo loop — */
+  var c1 = CheckboxLoader.create("#cb1", { autoStart: true, durationMs: 100, restMs: 100 });
+  var b1 = boxOf("cb1");
+  check("build: box is a checkbox button", b1.tagName === "BUTTON" && b1.getAttribute("role") === "checkbox");
+  check("build: aria-checked starts false", b1.getAttribute("aria-checked") === "false");
+  check("build: check svg aria-hidden", b1.querySelector(".tcb-check").getAttribute("aria-hidden") === "true");
+  var sawOn = false;
+  for (var p = 0; p < 10; p++) {
+    await wait(80);
+    if (b1.classList.contains("is-on")) sawOn = true;
+  }
+  check("demo: loop toggled the state", sawOn);
+  c1.stop();
+  await wait(200);
+  check("demo: stop settles (isRunning clears)", !c1.isRunning());
+
+  /* — check/uncheck lifecycle — */
+  c1.uncheck();
+  await wait(100);
+  check("uncheck: state class cleared", !b1.classList.contains("is-on"));
+  check("uncheck: aria-checked false", b1.getAttribute("aria-checked") === "false");
+  var borderOff = borderColor(b1);
+  c1.check();
+  check("check: state class set + aria-checked true",
+    b1.classList.contains("is-on") && b1.getAttribute("aria-checked") === "true");
+  check("check: isRunning while the check draws", c1.isRunning());
+  await wait(400);
+  check("check: border shifted to the accent", borderColor(b1) !== borderOff);
+  check("check: check visible", getComputedStyle(b1.querySelector(".tcb-check")).opacity === "1");
+  check("check: settled (isRunning clears)", !c1.isRunning());
+  c1.uncheck();
+  await wait(200);
+  check("uncheck: check dash styles cleared",
+    b1.querySelector(".tcb-check path").style.strokeDasharray === "");
+  check("api: isChecked() reflects state", c1.isChecked() === false);
+  c1.toggle();
+  check("api: toggle() ticks", c1.isChecked() === true);
+  c1.setChecked(false);
+  check("api: setChecked(false) unticks", c1.isChecked() === false);
+
+  /* — click wiring — */
+  b1.click();
+  check("click: ticks", c1.isChecked() === true);
+  b1.click();
+  check("click: unticks", c1.isChecked() === false);
+  c1.destroy();
+  check("destroy: box removed", !boxOf("cb1"));
+  check("destroy: clears the style class", !document.getElementById("cb1").classList.contains("orbit-loader-checkbox"));
+
+  /* — checked initial state — */
+  var c5 = CheckboxLoader.create("#cb5", { autoStart: false, checked: true, durationMs: 100 });
+  check("checked: starts ticked", c5.isChecked() && boxOf("cb5").classList.contains("is-on"));
+  await wait(300);
+  check("checked: check drawn on init", getComputedStyle(boxOf("cb5").querySelector(".tcb-check")).opacity === "1");
+  c5.destroy();
+
+  /* — static host + color restore — */
+  var h2 = document.getElementById("cb2");
+  var c2 = CheckboxLoader.create(h2, { autoStart: false, color: "#d97757" });
+  check("fixup: static host forced relative", getComputedStyle(h2).position === "relative");
+  check("color: option applied", h2.style.color === "#d97757" || h2.style.color === "rgb(217, 119, 87)");
+  c2.destroy();
+  check("fixup: static host restored on destroy", h2.style.position === "");
+  check("color: restored on destroy", h2.style.color === "");
+
+  var h3 = document.getElementById("cb3");
+  h3.style.color = "rgb(106, 155, 204)";
+  var c3 = CheckboxLoader.create(h3, { autoStart: false, color: "#788c5d" });
+  c3.destroy();
+  check("color: caller's own inline color preserved", h3.style.color === "rgb(106, 155, 204)");
+
+  /* — check:false variant — */
+  var c4 = CheckboxLoader.create("#cb4", { autoStart: false, check: false, durationMs: 100 });
+  c4.check();
+  check("check:false: no draw animation tracked", !c4.isRunning());
+  check("check:false: state still applies", boxOf("cb4").classList.contains("is-on"));
+  c4.destroy();
+
+  /* — reduced motion — */
+  window.matchMedia = function (q) {
+    return { matches: /prefers-reduced-motion/.test(q), addEventListener: function () {}, removeEventListener: function () {} };
+  };
+  var host9 = document.createElement("div");
+  host9.className = "cb-host";
+  host9.id = "cb9";
+  document.body.appendChild(host9);
+  var c9 = CheckboxLoader.create(host9, { autoStart: false, durationMs: 100 });
+  check("reduced: no-anim class marks the host", host9.classList.contains("tcb-no-anim"));
+  c9.check();
+  check("reduced: snaps on with no tracked anims", c9.isChecked() && !c9.isRunning());
+  c9.start();
+  check("reduced: demo loop never starts", !c9.isRunning());
+  c9.destroy();
+  window.matchMedia = realMM;
+
+  /* — clamps — */
+  var ok = true;
+  try { CheckboxLoader.create(document.createElement("div"), { autoStart: false, durationMs: -5 }).destroy(); }
+  catch (e) { ok = false; }
+  check("clamp: negative durationMs floored, no throw", ok);
+
+  /* — render — */
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  var out = document.getElementById("results");
+  out.innerHTML = results.map(function (r) {
+    return '<div class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS" : "FAIL") +
+      " — " + r.n + (r.d ? " <span class='fail'>" + r.d + "</span>" : "") + "</div>";
+  }).join("");
+  var verdict = pass + "/" + results.length;
+  document.title = pass === results.length ? "CHECKBOX TESTS: " + verdict + " PASS" : "CHECKBOX TESTS: " + verdict + " FAIL";
+}
+run().catch(function (e) {
+  document.getElementById("results").innerHTML =
+    '<div class="fail">HARNESS ERROR — ' + e.message + "</div>";
+  document.title = "CHECKBOX TESTS: ERROR";
+});
+</script>
+</body>
+</html>

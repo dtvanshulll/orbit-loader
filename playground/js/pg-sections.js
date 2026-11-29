@@ -8,9 +8,9 @@
   // Card sections: every animation belongs to one of three groups,
   // rendered as titled sections so the growing library stays scannable.
   var SECTIONS = [
-    { label: "Looping loaders", styles: ["orbit", "dot", "ripple", "pulse", "chase", "typing", "handshake"] },
+    { label: "Looping loaders", styles: ["orbit", "dot", "ripple", "pulse", "chase", "typing", "handshake", "skeleton", "marquee"] },
     { label: "UI transitions", styles: ["tab", "page", "button", "toast", "progress", "route", "pathwipe"] },
-    { label: "Components", styles: ["search", "modal", "accordion", "drawer", "dropdown", "input"] }
+    { label: "Components", styles: ["search", "modal", "accordion", "drawer", "dropdown", "input", "stepper", "tooltip", "timeline", "command", "checkbox", "radio", "slider", "switch", "highlight", "compare", "like", "flip", "avatar", "pagination", "shimmer", "otp", "rating", "kbd", "carousel", "reveal", "magnetic", "dock", "beams", "scrollprogress", "textrotate", "combobox", "segment", "contextmenu", "split", "chat", "thread", "statusdot", "alert", "lift", "linkunderline", "ticker", "sparkline", "meter", "progressring", "notificationbadge", "countdown", "quotefade", "tilt", "typewriter", "zoom", "speeddial", "chip", "toggletip", "themeswitch", "copybutton", "bookmark", "iconbutton", "stepperinput", "taginput", "voting", "subscribe", "fab", "charcounter", "tabbar", "menubar", "actionlist", "actionbar", "scrolltop", "coachmark", "breadcrumb", "sortheader", "sortable", "swipe", "treeview", "toaststack", "dropzone", "attachment", "popover", "creditcard", "cookiebar", "sharebar", "blurup", "ripplebutton", "textmask", "maskinput", "swatch", "progresspills", "scrollshadow", "stickyheader", "emptystate", "liquidhover", "glowfollow", "cursortrail", "elasticstack", "cellglide", "flipmove", "charflip", "wordmorph", "letterstagger", "coverflow", "kinetictext", "pixeldissolve", "cursorcard", "hoverpreview", "sharedtooltip", "deckfan", "aurora", "rays", "lightlines", "wavegrid", "gridplane", "gooeymorph", "cornerbrackets", "scattersettle", "stackcards", "banner"] }
   ];
 
   function sectionFor(style) {
@@ -28,7 +28,10 @@
 
   function buildSection(sec, index) {
     var wrap = document.createElement("section");
-    wrap.className = "pg-section";
+    // Scene sections (no styles of their own — they hold category
+    // cards) get pg-section-scenes so CSS can give their stages the
+    // taller showcase height real-UI demos need.
+    wrap.className = "pg-section" + (sec.styles.length ? "" : " pg-section-scenes");
     wrap.id = "sec-" + slugify(sec.label);
 
     // One header line: ordinal, name, count, then a rule that eats the
@@ -61,11 +64,16 @@
   // category map) built as mockups and animated by the existing styles.
   // Each category becomes its own titled section after the style groups.
   var SCENE_SECTIONS = [
-    "Navbar", "Hero", "Login", "Stats", "FAQ", "Feedback", "Cookie Banner", "CTA", "Pricing", "Newsletter", "Testimonial", "Application Shell", "Countdown", "Stepper", "Feature Grid", "Banner", "Footer", "Data Table", "Team", "Leaderboard", "Audio Player", "Contact", "Reviews", "Sidebar", "Dashboard", "Chart Card", "Kanban", "Calendar", "Gallery", "Bento", "Shopping Cart", "Checkout", "Product Card", "Signup", "About", "Inbox", "Issue List", "Settings", "Order History", "Integrations", "Activity", "File Manager", "Empty State", "Search",
-    "Auth", "Form", "Verification", "Button", "Social", "Upload", "Download", "List", "Rating", "Poll", "Chat", "Checklist", "Annotation", "Confirmation", "Notification", "Toast", "Breadcrumbs", "Pagination", "Command"
+    "Navbar", "Hero", "Stats", "FAQ", "Feedback", "CTA", "Pricing", "Newsletter", "Testimonial", "Application Shell", "Countdown", "Stepper", "Feature Grid", "Banners & Toasts", "Footer", "Data Table", "Team", "Leaderboard", "Audio Player", "Contact", "Reviews", "Sidebar", "Dashboard", "Chart Card", "Kanban", "Calendar", "Gallery", "Bento", "Shopping Cart", "Checkout", "Product Card", "About", "Inbox", "Issue List", "Settings", "Order History", "Integrations", "Activity", "File Manager", "Empty State", "Search",
+    "Authentication", "Form", "Button", "Social", "Upload", "Download", "List", "Rating", "Poll", "Chat", "Checklist", "Annotation", "Confirmation", "Breadcrumbs", "Pagination"
   ];
 
   PG.SECTIONS = SECTIONS;
   PG.SCENE_SECTIONS = SCENE_SECTIONS;
   PG.buildSection = buildSection;
+  // pg-nav.js derives section anchors from labels through this — it
+  // was never exported, so every scene-category sidebar click threw
+  // "slugify is not defined" after applying its filter and silently
+  // skipped the jump.
+  PG.slugify = slugify;
 })(typeof window !== "undefined" ? window : this);

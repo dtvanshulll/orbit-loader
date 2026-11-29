@@ -1,0 +1,32 @@
+{
+ "slug": "badge",
+ "url": "https://ui.shadcn.com/docs/components/badge",
+ "ok": true,
+ "title": "Badge",
+ "description": "Displays a badge or a component that looks like a badge.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Variants #",
+  "With Icon #",
+  "With Spinner #",
+  "Link #",
+  "Custom Colors #",
+  "RTL #",
+  "API Reference #",
+  "Badge #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Variants",
+  "With",
+  "Link",
+  "Custom",
+  "RTL",
+  "API",
+  "Badge"
+ ],
+ "examples": [],
+ "bytes": 719677
+}

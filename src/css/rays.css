@@ -1,0 +1,39 @@
+/* RaysLoader — a repeating conic gradient, rotated. One paint, one transform. */
+
+.orbit-loader-rays {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: var(--try-opacity, 0.34);
+  contain: strict;
+}
+
+.orbit-loader-rays::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 160%;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    hsl(var(--try-hue, 18) 70% 60% / 0.55) 0deg calc(180deg / var(--try-count, 14)),
+    transparent calc(180deg / var(--try-count, 14)) calc(360deg / var(--try-count, 14))
+  );
+  mask-image: radial-gradient(closest-side, #000 20%, transparent 78%);
+  -webkit-mask-image: radial-gradient(closest-side, #000 20%, transparent 78%);
+  animation: try-spin var(--try-duration, 24000ms) linear infinite;
+  will-change: transform;
+}
+
+.orbit-loader-rays.is-top::before { top: -60%; }
+.orbit-loader-rays.is-bottom::before { bottom: -60%; }
+
+@keyframes try-spin { to { rotate: 360deg; } }
+
+.orbit-loader-rays.is-still::before { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader-rays::before { animation: none; }
+}

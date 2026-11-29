@@ -1,0 +1,25 @@
+{
+ "slug": "navigation-menu",
+ "url": "https://ui.shadcn.com/docs/components/navigation-menu",
+ "ok": true,
+ "title": "Navigation Menu",
+ "description": "A collection of links for navigating websites.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Link Component #",
+  "RTL #",
+  "API Reference #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Composition",
+  "Link",
+  "RTL",
+  "API"
+ ],
+ "examples": [],
+ "bytes": 812408
+}

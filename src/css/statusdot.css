@@ -1,0 +1,40 @@
+/* StatusDotLoader — the dot carries the state in colour and a word. */
+
+.orbit-loader-statusdot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tsd-size, 8px);
+  height: var(--tsd-size, 8px);
+  flex: none;
+}
+
+.tsd-dot {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--tl-muted, #8f8d84);
+  transition: background-color 120ms ease;
+}
+
+.orbit-loader-statusdot[data-state="online"] .tsd-dot { background: #788c5d; }
+.orbit-loader-statusdot[data-state="busy"] .tsd-dot { background: #e5484d; }
+.orbit-loader-statusdot[data-state="away"] .tsd-dot { background: #d9a757; }
+
+/* The halo is static: it marks the dot as live without moving. */
+.orbit-loader-statusdot.is-ring::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.18;
+}
+
+.orbit-loader-statusdot[data-state="online"] { color: #788c5d; }
+.orbit-loader-statusdot[data-state="busy"] { color: #e5484d; }
+.orbit-loader-statusdot[data-state="away"] { color: #d9a757; }
+.orbit-loader-statusdot[data-state="offline"] { color: #8f8d84; }

@@ -1,0 +1,35 @@
+{
+ "slug": "checkbox",
+ "url": "https://ui.shadcn.com/docs/components/checkbox",
+ "ok": true,
+ "title": "Checkbox",
+ "description": "A control that allows the user to toggle between checked and not checked.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Checked State #",
+  "Invalid State #",
+  "Basic #",
+  "Description #",
+  "Disabled #",
+  "Group #",
+  "Table #",
+  "RTL #",
+  "API Reference #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Checked",
+  "Invalid",
+  "Basic",
+  "Description",
+  "Disabled",
+  "Group",
+  "Table",
+  "RTL",
+  "API"
+ ],
+ "examples": [],
+ "bytes": 849939
+}

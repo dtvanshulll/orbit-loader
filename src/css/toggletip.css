@@ -1,0 +1,43 @@
+/* ToggletipLoader — a bubble anchored above or below its trigger. */
+
+.orbit-loader-toggletip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  color: var(--tl-muted, #8f8d84);
+  cursor: pointer;
+}
+
+.orbit-loader-toggletip:hover { color: var(--tl-text, #faf9f5); }
+
+.orbit-loader-toggletip:focus-visible {
+  outline: 2px solid var(--tl-accent, #d97757);
+  outline-offset: 2px;
+}
+
+.ttt-bubble {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  width: max-content;
+  max-width: 200px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--tl-border, #33312c);
+  background: #1c1b19;
+  color: var(--tl-text, #faf9f5);
+  font: 400 10.5px/1.5 var(--tl-font-body, "Lora", Georgia, serif);
+  text-align: left;
+  transform: translateX(-50%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  cursor: default;
+}
+
+.orbit-loader-toggletip.ttt-top .ttt-bubble { bottom: calc(100% + 6px); }
+.orbit-loader-toggletip.ttt-bottom .ttt-bubble { top: calc(100% + 6px); }
+
+.ttt-bubble[hidden] { display: none; }

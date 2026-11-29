@@ -1,0 +1,31 @@
+{
+ "slug": "slider",
+ "url": "https://ui.shadcn.com/docs/components/slider",
+ "ok": true,
+ "title": "Slider",
+ "description": "An input where the user selects a value from within a given range.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Range #",
+  "Multiple Thumbs #",
+  "Vertical #",
+  "Controlled #",
+  "Disabled #",
+  "RTL #",
+  "API Reference #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Range",
+  "Multiple",
+  "Vertical",
+  "Controlled",
+  "Disabled",
+  "RTL",
+  "API"
+ ],
+ "examples": [],
+ "bytes": 706304
+}

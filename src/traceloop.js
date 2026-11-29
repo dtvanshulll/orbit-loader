@@ -23,6 +23,8 @@ import './styles/ripple-loader.js';
 import './styles/pulse-loader.js';
 import './styles/chase-loader.js';
 import './styles/typing-loader.js';
+import './styles/skeleton-loader.js';
+import './styles/marquee-loader.js';
 import './styles/handshake-loader.js';
 import './styles/tab-loader.js';
 import './styles/page-loader.js';
@@ -34,6 +36,7 @@ import './styles/pathwipe-loader.js';
 import './styles/countup-loader.js';
 import './styles/shake-loader.js';
 import './styles/shuffle-loader.js';
+import './styles/typewriter-loader.js';
 import './styles/progress-loader.js';
 import './styles/search-loader.js';
 import './styles/modal-loader.js';
@@ -41,6 +44,116 @@ import './styles/accordion-loader.js';
 import './styles/drawer-loader.js';
 import './styles/dropdown-loader.js';
 import './styles/input-loader.js';
+import './styles/stepper-loader.js';
+import './styles/tooltip-loader.js';
+import './styles/timeline-loader.js';
+import './styles/command-loader.js';
+import './styles/switch-loader.js';
+import './styles/checkbox-loader.js';
+import './styles/radio-loader.js';
+import './styles/slider-loader.js';
+import './styles/highlight-loader.js';
+import './styles/compare-loader.js';
+import './styles/like-loader.js';
+import './styles/flip-loader.js';
+import './styles/avatar-loader.js';
+import './styles/pagination-loader.js';
+import './styles/shimmer-loader.js';
+import './styles/otp-loader.js';
+import './styles/rating-loader.js';
+import './styles/kbd-loader.js';
+import './styles/carousel-loader.js';
+import './styles/reveal-loader.js';
+import './styles/magnetic-loader.js';
+import './styles/dock-loader.js';
+import './styles/beams-loader.js';
+import './styles/scrollprogress-loader.js';
+import './styles/textrotate-loader.js';
+import './styles/combobox-loader.js';
+import './styles/segment-loader.js';
+import './styles/contextmenu-loader.js';
+import './styles/split-loader.js';
+import './styles/chat-loader.js';
+import './styles/thread-loader.js';
+import './styles/statusdot-loader.js';
+import './styles/alert-loader.js';
+import './styles/lift-loader.js';
+import './styles/linkunderline-loader.js';
+import './styles/ticker-loader.js';
+import './styles/sparkline-loader.js';
+import './styles/meter-loader.js';
+import './styles/progressring-loader.js';
+import './styles/notificationbadge-loader.js';
+import './styles/countdown-loader.js';
+import './styles/quotefade-loader.js';
+import './styles/tilt-loader.js';
+import './styles/zoom-loader.js';
+import './styles/speeddial-loader.js';
+import './styles/chip-loader.js';
+import './styles/toggletip-loader.js';
+import './styles/themeswitch-loader.js';
+import './styles/copybutton-loader.js';
+import './styles/bookmark-loader.js';
+import './styles/iconbutton-loader.js';
+import './styles/stepperinput-loader.js';
+import './styles/taginput-loader.js';
+import './styles/voting-loader.js';
+import './styles/subscribe-loader.js';
+import './styles/fab-loader.js';
+import './styles/charcounter-loader.js';
+import './styles/tabbar-loader.js';
+import './styles/menubar-loader.js';
+import './styles/actionlist-loader.js';
+import './styles/actionbar-loader.js';
+import './styles/scrolltop-loader.js';
+import './styles/coachmark-loader.js';
+import './styles/breadcrumb-loader.js';
+import './styles/sortheader-loader.js';
+import './styles/sortable-loader.js';
+import './styles/swipe-loader.js';
+import './styles/treeview-loader.js';
+import './styles/toaststack-loader.js';
+import './styles/dropzone-loader.js';
+import './styles/attachment-loader.js';
+import './styles/popover-loader.js';
+import './styles/creditcard-loader.js';
+import './styles/cookiebar-loader.js';
+import './styles/sharebar-loader.js';
+import './styles/blurup-loader.js';
+import './styles/ripplebutton-loader.js';
+import './styles/textmask-loader.js';
+import './styles/maskinput-loader.js';
+import './styles/swatch-loader.js';
+import './styles/progresspills-loader.js';
+import './styles/scrollshadow-loader.js';
+import './styles/stickyheader-loader.js';
+import './styles/emptystate-loader.js';
+import './styles/liquidhover-loader.js';
+import './styles/glowfollow-loader.js';
+import './styles/cursortrail-loader.js';
+import './styles/elasticstack-loader.js';
+import './styles/cellglide-loader.js';
+import './styles/flipmove-loader.js';
+import './styles/charflip-loader.js';
+import './styles/wordmorph-loader.js';
+import './styles/letterstagger-loader.js';
+import './styles/coverflow-loader.js';
+import './styles/kinetictext-loader.js';
+import './styles/pixeldissolve-loader.js';
+import './styles/cursorcard-loader.js';
+import './styles/hoverpreview-loader.js';
+import './styles/sharedtooltip-loader.js';
+import './styles/deckfan-loader.js';
+import './styles/aurora-loader.js';
+import './styles/rays-loader.js';
+import './styles/lightlines-loader.js';
+import './styles/wavegrid-loader.js';
+import './styles/gridplane-loader.js';
+import './styles/gooeymorph-loader.js';
+import './styles/cornerbrackets-loader.js';
+import './styles/scattersettle-loader.js';
+import './styles/stackcards-loader.js';
+import './styles/banner-loader.js';
 import './styles/sequence-loader.js';
 import './shapes/shapes-core.js';
 import './shapes/shapes-text.js';
@@ -53,6 +166,8 @@ export const RippleLoader = typeof window !== "undefined" ? window.RippleLoader 
 export const PulseLoader = typeof window !== "undefined" ? window.PulseLoader : undefined;
 export const ChaseLoader = typeof window !== "undefined" ? window.ChaseLoader : undefined;
 export const TypingLoader = typeof window !== "undefined" ? window.TypingLoader : undefined;
+export const SkeletonLoader = typeof window !== "undefined" ? window.SkeletonLoader : undefined;
+export const MarqueeLoader = typeof window !== "undefined" ? window.MarqueeLoader : undefined;
 export const HandshakeLoader = typeof window !== "undefined" ? window.HandshakeLoader : undefined;
 export const TabLoader = typeof window !== "undefined" ? window.TabLoader : undefined;
 export const PageLoader = typeof window !== "undefined" ? window.PageLoader : undefined;
@@ -64,6 +179,7 @@ export const PathWipeLoader = typeof window !== "undefined" ? window.PathWipeLoa
 export const CountUpLoader = typeof window !== "undefined" ? window.CountUpLoader : undefined;
 export const ShakeLoader = typeof window !== "undefined" ? window.ShakeLoader : undefined;
 export const ShuffleLoader = typeof window !== "undefined" ? window.ShuffleLoader : undefined;
+export const TypewriterLoader = typeof window !== "undefined" ? window.TypewriterLoader : undefined;
 export const ProgressLoader = typeof window !== "undefined" ? window.ProgressLoader : undefined;
 export const SearchLoader = typeof window !== "undefined" ? window.SearchLoader : undefined;
 export const ModalLoader = typeof window !== "undefined" ? window.ModalLoader : undefined;
@@ -71,6 +187,116 @@ export const AccordionLoader = typeof window !== "undefined" ? window.AccordionL
 export const DrawerLoader = typeof window !== "undefined" ? window.DrawerLoader : undefined;
 export const DropdownLoader = typeof window !== "undefined" ? window.DropdownLoader : undefined;
 export const InputLoader = typeof window !== "undefined" ? window.InputLoader : undefined;
+export const StepperLoader = typeof window !== "undefined" ? window.StepperLoader : undefined;
+export const TooltipLoader = typeof window !== "undefined" ? window.TooltipLoader : undefined;
+export const TimelineLoader = typeof window !== "undefined" ? window.TimelineLoader : undefined;
+export const CommandLoader = typeof window !== "undefined" ? window.CommandLoader : undefined;
+export const SwitchLoader = typeof window !== "undefined" ? window.SwitchLoader : undefined;
+export const CheckboxLoader = typeof window !== "undefined" ? window.CheckboxLoader : undefined;
+export const RadioLoader = typeof window !== "undefined" ? window.RadioLoader : undefined;
+export const SliderLoader = typeof window !== "undefined" ? window.SliderLoader : undefined;
+export const HighlightLoader = typeof window !== "undefined" ? window.HighlightLoader : undefined;
+export const CompareLoader = typeof window !== "undefined" ? window.CompareLoader : undefined;
+export const LikeLoader = typeof window !== "undefined" ? window.LikeLoader : undefined;
+export const FlipLoader = typeof window !== "undefined" ? window.FlipLoader : undefined;
+export const AvatarLoader = typeof window !== "undefined" ? window.AvatarLoader : undefined;
+export const PaginationLoader = typeof window !== "undefined" ? window.PaginationLoader : undefined;
+export const ShimmerLoader = typeof window !== "undefined" ? window.ShimmerLoader : undefined;
+export const OtpLoader = typeof window !== "undefined" ? window.OtpLoader : undefined;
+export const RatingLoader = typeof window !== "undefined" ? window.RatingLoader : undefined;
+export const KbdLoader = typeof window !== "undefined" ? window.KbdLoader : undefined;
+export const CarouselLoader = typeof window !== "undefined" ? window.CarouselLoader : undefined;
+export const RevealLoader = typeof window !== "undefined" ? window.RevealLoader : undefined;
+export const MagneticLoader = typeof window !== "undefined" ? window.MagneticLoader : undefined;
+export const DockLoader = typeof window !== "undefined" ? window.DockLoader : undefined;
+export const BeamsLoader = typeof window !== "undefined" ? window.BeamsLoader : undefined;
+export const ScrollProgressLoader = typeof window !== "undefined" ? window.ScrollProgressLoader : undefined;
+export const TextRotateLoader = typeof window !== "undefined" ? window.TextRotateLoader : undefined;
+export const ComboboxLoader = typeof window !== "undefined" ? window.ComboboxLoader : undefined;
+export const SegmentLoader = typeof window !== "undefined" ? window.SegmentLoader : undefined;
+export const ContextMenuLoader = typeof window !== "undefined" ? window.ContextMenuLoader : undefined;
+export const SplitLoader = typeof window !== "undefined" ? window.SplitLoader : undefined;
+export const ChatLoader = typeof window !== "undefined" ? window.ChatLoader : undefined;
+export const ThreadLoader = typeof window !== "undefined" ? window.ThreadLoader : undefined;
+export const StatusDotLoader = typeof window !== "undefined" ? window.StatusDotLoader : undefined;
+export const AlertLoader = typeof window !== "undefined" ? window.AlertLoader : undefined;
+export const LiftLoader = typeof window !== "undefined" ? window.LiftLoader : undefined;
+export const LinkUnderlineLoader = typeof window !== "undefined" ? window.LinkUnderlineLoader : undefined;
+export const TickerLoader = typeof window !== "undefined" ? window.TickerLoader : undefined;
+export const SparklineLoader = typeof window !== "undefined" ? window.SparklineLoader : undefined;
+export const MeterLoader = typeof window !== "undefined" ? window.MeterLoader : undefined;
+export const ProgressRingLoader = typeof window !== "undefined" ? window.ProgressRingLoader : undefined;
+export const NotificationBadgeLoader = typeof window !== "undefined" ? window.NotificationBadgeLoader : undefined;
+export const CountdownLoader = typeof window !== "undefined" ? window.CountdownLoader : undefined;
+export const QuoteFadeLoader = typeof window !== "undefined" ? window.QuoteFadeLoader : undefined;
+export const TiltLoader = typeof window !== "undefined" ? window.TiltLoader : undefined;
+export const ZoomLoader = typeof window !== "undefined" ? window.ZoomLoader : undefined;
+export const SpeedDialLoader = typeof window !== "undefined" ? window.SpeedDialLoader : undefined;
+export const BannerLoader = typeof window !== "undefined" ? window.BannerLoader : undefined;
+export const CharFlipLoader = typeof window !== "undefined" ? window.CharFlipLoader : undefined;
+export const WordMorphLoader = typeof window !== "undefined" ? window.WordMorphLoader : undefined;
+export const LetterStaggerLoader = typeof window !== "undefined" ? window.LetterStaggerLoader : undefined;
+export const CoverflowLoader = typeof window !== "undefined" ? window.CoverflowLoader : undefined;
+export const KineticTextLoader = typeof window !== "undefined" ? window.KineticTextLoader : undefined;
+export const PixelDissolveLoader = typeof window !== "undefined" ? window.PixelDissolveLoader : undefined;
+export const CursorCardLoader = typeof window !== "undefined" ? window.CursorCardLoader : undefined;
+export const HoverPreviewLoader = typeof window !== "undefined" ? window.HoverPreviewLoader : undefined;
+export const SharedTooltipLoader = typeof window !== "undefined" ? window.SharedTooltipLoader : undefined;
+export const DeckFanLoader = typeof window !== "undefined" ? window.DeckFanLoader : undefined;
+export const AuroraLoader = typeof window !== "undefined" ? window.AuroraLoader : undefined;
+export const RaysLoader = typeof window !== "undefined" ? window.RaysLoader : undefined;
+export const LightLinesLoader = typeof window !== "undefined" ? window.LightLinesLoader : undefined;
+export const WaveGridLoader = typeof window !== "undefined" ? window.WaveGridLoader : undefined;
+export const GridPlaneLoader = typeof window !== "undefined" ? window.GridPlaneLoader : undefined;
+export const GooeyMorphLoader = typeof window !== "undefined" ? window.GooeyMorphLoader : undefined;
+export const CornerBracketsLoader = typeof window !== "undefined" ? window.CornerBracketsLoader : undefined;
+export const ScattersettleLoader = typeof window !== "undefined" ? window.ScattersettleLoader : undefined;
+export const StackCardsLoader = typeof window !== "undefined" ? window.StackCardsLoader : undefined;
+export const FlipMoveLoader = typeof window !== "undefined" ? window.FlipMoveLoader : undefined;
+export const LiquidHoverLoader = typeof window !== "undefined" ? window.LiquidHoverLoader : undefined;
+export const GlowFollowLoader = typeof window !== "undefined" ? window.GlowFollowLoader : undefined;
+export const CursorTrailLoader = typeof window !== "undefined" ? window.CursorTrailLoader : undefined;
+export const ElasticStackLoader = typeof window !== "undefined" ? window.ElasticStackLoader : undefined;
+export const CellGlideLoader = typeof window !== "undefined" ? window.CellGlideLoader : undefined;
+export const DropzoneLoader = typeof window !== "undefined" ? window.DropzoneLoader : undefined;
+export const AttachmentLoader = typeof window !== "undefined" ? window.AttachmentLoader : undefined;
+export const PopoverLoader = typeof window !== "undefined" ? window.PopoverLoader : undefined;
+export const CreditCardLoader = typeof window !== "undefined" ? window.CreditCardLoader : undefined;
+export const CookieBarLoader = typeof window !== "undefined" ? window.CookieBarLoader : undefined;
+export const ShareBarLoader = typeof window !== "undefined" ? window.ShareBarLoader : undefined;
+export const BlurUpLoader = typeof window !== "undefined" ? window.BlurUpLoader : undefined;
+export const RippleButtonLoader = typeof window !== "undefined" ? window.RippleButtonLoader : undefined;
+export const TextMaskLoader = typeof window !== "undefined" ? window.TextMaskLoader : undefined;
+export const MaskInputLoader = typeof window !== "undefined" ? window.MaskInputLoader : undefined;
+export const SwatchLoader = typeof window !== "undefined" ? window.SwatchLoader : undefined;
+export const ProgressPillsLoader = typeof window !== "undefined" ? window.ProgressPillsLoader : undefined;
+export const ScrollShadowLoader = typeof window !== "undefined" ? window.ScrollShadowLoader : undefined;
+export const StickyHeaderLoader = typeof window !== "undefined" ? window.StickyHeaderLoader : undefined;
+export const EmptyStateLoader = typeof window !== "undefined" ? window.EmptyStateLoader : undefined;
+export const TabBarLoader = typeof window !== "undefined" ? window.TabBarLoader : undefined;
+export const MenuBarLoader = typeof window !== "undefined" ? window.MenuBarLoader : undefined;
+export const ActionListLoader = typeof window !== "undefined" ? window.ActionListLoader : undefined;
+export const ActionBarLoader = typeof window !== "undefined" ? window.ActionBarLoader : undefined;
+export const ScrollTopLoader = typeof window !== "undefined" ? window.ScrollTopLoader : undefined;
+export const CoachmarkLoader = typeof window !== "undefined" ? window.CoachmarkLoader : undefined;
+export const BreadcrumbLoader = typeof window !== "undefined" ? window.BreadcrumbLoader : undefined;
+export const SortHeaderLoader = typeof window !== "undefined" ? window.SortHeaderLoader : undefined;
+export const SortableLoader = typeof window !== "undefined" ? window.SortableLoader : undefined;
+export const SwipeLoader = typeof window !== "undefined" ? window.SwipeLoader : undefined;
+export const TreeViewLoader = typeof window !== "undefined" ? window.TreeViewLoader : undefined;
+export const ToastStackLoader = typeof window !== "undefined" ? window.ToastStackLoader : undefined;
+export const ChipLoader = typeof window !== "undefined" ? window.ChipLoader : undefined;
+export const ToggletipLoader = typeof window !== "undefined" ? window.ToggletipLoader : undefined;
+export const ThemeSwitchLoader = typeof window !== "undefined" ? window.ThemeSwitchLoader : undefined;
+export const CopyButtonLoader = typeof window !== "undefined" ? window.CopyButtonLoader : undefined;
+export const BookmarkLoader = typeof window !== "undefined" ? window.BookmarkLoader : undefined;
+export const IconButtonLoader = typeof window !== "undefined" ? window.IconButtonLoader : undefined;
+export const StepperInputLoader = typeof window !== "undefined" ? window.StepperInputLoader : undefined;
+export const TagInputLoader = typeof window !== "undefined" ? window.TagInputLoader : undefined;
+export const VotingLoader = typeof window !== "undefined" ? window.VotingLoader : undefined;
+export const SubscribeLoader = typeof window !== "undefined" ? window.SubscribeLoader : undefined;
+export const FabLoader = typeof window !== "undefined" ? window.FabLoader : undefined;
+export const CharCounterLoader = typeof window !== "undefined" ? window.CharCounterLoader : undefined;
 export const SequenceLoader = typeof window !== "undefined" ? window.SequenceLoader : undefined;
 export const shapes = typeof window !== "undefined" ? window.OrbitLoaderShapes : undefined;
 
@@ -82,6 +308,8 @@ export const styles = {
   pulse: PulseLoader,
   chase: ChaseLoader,
   typing: TypingLoader,
+  skeleton: SkeletonLoader,
+  marquee: MarqueeLoader,
   handshake: HandshakeLoader,
   tab: TabLoader,
   page: PageLoader,
@@ -93,6 +321,7 @@ export const styles = {
   countup: CountUpLoader,
   shake: ShakeLoader,
   shuffle: ShuffleLoader,
+  typewriter: TypewriterLoader,
   progress: ProgressLoader,
   search: SearchLoader,
   modal: ModalLoader,
@@ -100,5 +329,115 @@ export const styles = {
   drawer: DrawerLoader,
   dropdown: DropdownLoader,
   input: InputLoader,
+  stepper: StepperLoader,
+  tooltip: TooltipLoader,
+  timeline: TimelineLoader,
+  command: CommandLoader,
+  switch: SwitchLoader,
+  checkbox: CheckboxLoader,
+  radio: RadioLoader,
+  slider: SliderLoader,
+  highlight: HighlightLoader,
+  compare: CompareLoader,
+  like: LikeLoader,
+  flip: FlipLoader,
+  avatar: AvatarLoader,
+  pagination: PaginationLoader,
+  shimmer: ShimmerLoader,
+  otp: OtpLoader,
+  rating: RatingLoader,
+  kbd: KbdLoader,
+  carousel: CarouselLoader,
+  reveal: RevealLoader,
+  magnetic: MagneticLoader,
+  dock: DockLoader,
+  beams: BeamsLoader,
+  scrollprogress: ScrollProgressLoader,
+  textrotate: TextRotateLoader,
+  combobox: ComboboxLoader,
+  segment: SegmentLoader,
+  contextmenu: ContextMenuLoader,
+  split: SplitLoader,
+  chat: ChatLoader,
+  thread: ThreadLoader,
+  statusdot: StatusDotLoader,
+  alert: AlertLoader,
+  lift: LiftLoader,
+  linkunderline: LinkUnderlineLoader,
+  ticker: TickerLoader,
+  sparkline: SparklineLoader,
+  meter: MeterLoader,
+  progressring: ProgressRingLoader,
+  notificationbadge: NotificationBadgeLoader,
+  countdown: CountdownLoader,
+  quotefade: QuoteFadeLoader,
+  tilt: TiltLoader,
+  zoom: ZoomLoader,
+  speeddial: SpeedDialLoader,
+  banner: BannerLoader,
+  charflip: CharFlipLoader,
+  wordmorph: WordMorphLoader,
+  letterstagger: LetterStaggerLoader,
+  coverflow: CoverflowLoader,
+  kinetictext: KineticTextLoader,
+  pixeldissolve: PixelDissolveLoader,
+  cursorcard: CursorCardLoader,
+  hoverpreview: HoverPreviewLoader,
+  sharedtooltip: SharedTooltipLoader,
+  deckfan: DeckFanLoader,
+  aurora: AuroraLoader,
+  rays: RaysLoader,
+  lightlines: LightLinesLoader,
+  wavegrid: WaveGridLoader,
+  gridplane: GridPlaneLoader,
+  gooeymorph: GooeyMorphLoader,
+  cornerbrackets: CornerBracketsLoader,
+  scattersettle: ScattersettleLoader,
+  stackcards: StackCardsLoader,
+  flipmove: FlipMoveLoader,
+  liquidhover: LiquidHoverLoader,
+  glowfollow: GlowFollowLoader,
+  cursortrail: CursorTrailLoader,
+  elasticstack: ElasticStackLoader,
+  cellglide: CellGlideLoader,
+  dropzone: DropzoneLoader,
+  attachment: AttachmentLoader,
+  popover: PopoverLoader,
+  creditcard: CreditCardLoader,
+  cookiebar: CookieBarLoader,
+  sharebar: ShareBarLoader,
+  blurup: BlurUpLoader,
+  ripplebutton: RippleButtonLoader,
+  textmask: TextMaskLoader,
+  maskinput: MaskInputLoader,
+  swatch: SwatchLoader,
+  progresspills: ProgressPillsLoader,
+  scrollshadow: ScrollShadowLoader,
+  stickyheader: StickyHeaderLoader,
+  emptystate: EmptyStateLoader,
+  tabbar: TabBarLoader,
+  menubar: MenuBarLoader,
+  actionlist: ActionListLoader,
+  actionbar: ActionBarLoader,
+  scrolltop: ScrollTopLoader,
+  coachmark: CoachmarkLoader,
+  breadcrumb: BreadcrumbLoader,
+  sortheader: SortHeaderLoader,
+  sortable: SortableLoader,
+  swipe: SwipeLoader,
+  treeview: TreeViewLoader,
+  toaststack: ToastStackLoader,
+  chip: ChipLoader,
+  toggletip: ToggletipLoader,
+  themeswitch: ThemeSwitchLoader,
+  copybutton: CopyButtonLoader,
+  bookmark: BookmarkLoader,
+  iconbutton: IconButtonLoader,
+  stepperinput: StepperInputLoader,
+  taginput: TagInputLoader,
+  voting: VotingLoader,
+  subscribe: SubscribeLoader,
+  fab: FabLoader,
+  charcounter: CharCounterLoader,
   sequence: SequenceLoader
 };

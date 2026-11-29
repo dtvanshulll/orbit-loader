@@ -1,0 +1,31 @@
+{
+ "slug": "switch",
+ "url": "https://ui.shadcn.com/docs/components/switch",
+ "ok": true,
+ "title": "Switch",
+ "description": "A control that allows the user to toggle between checked and not checked.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Description #",
+  "Choice Card #",
+  "Disabled #",
+  "Invalid #",
+  "Size #",
+  "RTL #",
+  "API Reference #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Description",
+  "Choice",
+  "Disabled",
+  "Invalid",
+  "Size",
+  "RTL",
+  "API"
+ ],
+ "examples": [],
+ "bytes": 718203
+}

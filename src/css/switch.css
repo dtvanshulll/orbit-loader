@@ -1,0 +1,65 @@
+/* switch: the track, thumb and check. The track's on-color rides
+   currentColor (or the `color` option); the thumb and its check stay
+   light, which reads on any mid-to-dark accent — override
+   --tsw-thumb-fg when the accent is light. */
+.orbit-loader-switch .tsw-track {
+  position: relative;
+  display: inline-block;
+  /* buttons get the UA's color: buttontext, which would break the
+     currentColor accent — inherit the container's color explicitly */
+  color: inherit;
+  width: 44px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 13px;
+  background: rgba(128, 128, 128, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.25);
+  cursor: pointer;
+  transition: background-color 240ms ease;
+}
+.orbit-loader-switch .tsw-track:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.orbit-loader-switch .tsw-track.is-on {
+  background: currentColor;
+}
+.orbit-loader-switch .tsw-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--tsw-thumb-bg, #fff);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 240ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.orbit-loader-switch .tsw-track.is-on .tsw-thumb {
+  transform: translateX(18px);
+}
+.orbit-loader-switch .tsw-check {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--tsw-thumb-fg, #fff);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+.orbit-loader-switch .tsw-track.is-on .tsw-check {
+  opacity: 1;
+}
+
+/* reduced motion: the loader checks once at creation and marks the
+   host, so the thumb and track snap instead of transitioning */
+.orbit-loader-switch.tsw-no-anim .tsw-track,
+.orbit-loader-switch.tsw-no-anim .tsw-thumb,
+.orbit-loader-switch.tsw-no-anim .tsw-check {
+  transition: none !important;
+}

@@ -1,0 +1,38 @@
+/* SortableLoader — rows with a grip; the dragged row lifts, the rest hold. */
+
+.orbit-loader-sortable {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--tl-border, #33312c);
+  border-radius: 8px;
+  background: var(--tl-raised, #262420);
+  overflow: hidden;
+}
+
+.tso-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--tl-text, #faf9f5);
+  font: 400 11.5px/1.4 var(--tl-font-head, "Poppins", Arial, sans-serif);
+  background: var(--tl-raised, #262420);
+  cursor: grab;
+  touch-action: none;
+}
+
+.tso-row:last-child { border-bottom: 0; }
+.tso-row:hover { background: #2c2a25; }
+.tso-row:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: -2px; }
+
+.tso-row.is-dragging {
+  position: relative;
+  z-index: 2;
+  cursor: grabbing;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  border-radius: 6px;
+}
+
+.tso-grip { display: inline-flex; color: #6f6d65; flex: none; }
+.tso-label { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

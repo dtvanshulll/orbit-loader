@@ -26,6 +26,7 @@
     name: "Navbar Tabs",
     category: "Navbar",
     style: "tab",
+    motion: "state",
     note: "A navbar whose section underline crawls to whichever tab you click",
     box: {
       width: 320, height: 64,
@@ -44,8 +45,9 @@
   {
     name: "Sidebar Badges",
     category: "Sidebar",
-    style: "pulse",
-    note: "A nav list with count badges; the row that needs you breathes",
+    style: "static",
+    motion: "static",
+    note: "A navigation rail with per-section count badges aligned on the right edge.",
     box: {
       width: 320, height: 170,
       html: "<div style='padding:12px 10px;display:flex;flex-direction:column;gap:2px;height:100%;box-sizing:border-box'>" +
@@ -57,15 +59,13 @@
             "</div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "pulse", el: ".tl-badge-live",
-        options: { rings: 1, dot: false, durationMs: 2000, strokeWidth: 3, maxOpacity: 0.4, color: "#d97757" } }
-    ]
+    parts: []
   },
   {
     name: "Destructive Button",
     category: "Button",
     style: "button",
+    motion: "micro",
     note: "A delete button whose border traces while it waits for the confirm click",
     box: {
       width: 320, height: 84,
@@ -83,8 +83,9 @@
   {
     name: "Sortable Table",
     category: "Data Table",
-    style: "orbit",
-    note: "A table whose active column's sort arrow draws itself in the header",
+    style: "static",
+    motion: "static",
+    note: "A data table with a sorted column marked by an arrow in its header and zebra-free row lines.",
     box: {
       width: 320, height: 168,
       html: "<div style='padding:12px 16px;display:flex;flex-direction:column;gap:0;height:100%;box-sizing:border-box'>" +
@@ -101,15 +102,13 @@
             "</div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "orbit", el: ".tl-sort",
-        options: { d: "M17,3 v14 M13,13 l4,4 l4,-4 M7,21 v-14 M3,11 l4,-4 l4,4", durationMs: 1600, restMs: 2000, strokeWidth: 1.5, color: "#d97757", guideOpacity: 0.25 } }
-    ]
+    parts: []
   },
   {
     name: "Donut Chart",
     category: "Chart Card",
     style: "progress",
+    motion: "functional",
     note: "A donut that fills its own ring while the legend waits",
     box: {
       width: 320, height: 150,
@@ -133,6 +132,7 @@
     name: "Bar Chart",
     category: "Chart Card",
     style: "progress",
+    motion: "functional",
     note: "Four bars fill from the baseline to this week's numbers",
     box: {
       width: 320, height: 168,
@@ -154,8 +154,9 @@
   {
     name: "Empty Search",
     category: "Empty State",
-    style: "orbit",
-    note: "No results: the magnifier draws itself above the empty copy",
+    style: "static",
+    motion: "static",
+    note: "An empty search result with the query echoed back and a clear action.",
     box: {
       width: 320, height: 150,
       html: "<div style='display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:100%;box-sizing:border-box;padding:14px'>" +
@@ -165,10 +166,7 @@
             "</div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "orbit", el: ".tl-mag",
-        options: { d: "M28,10 a18,18 0 1,0 0.01,0 M42,42 L33,33", durationMs: 1800, restMs: 2000, strokeWidth: 2, color: "#8f8d84", guideOpacity: 0.25 } }
-    ]
+    parts: []
   }
   );
 

@@ -1,0 +1,19 @@
+/* FlipMoveLoader — the children are positioned by the browser; the loader only
+   runs transforms, so nothing here changes layout. */
+
+.orbit-loader-flipmove {
+  position: relative;
+}
+
+.orbit-loader-flipmove > * {
+  will-change: transform;
+}
+
+/* A child that is mid-flight should not be clickable at its old position. */
+.orbit-loader-flipmove > [style*="transform"] {
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader-flipmove > * { will-change: auto; }
+}

@@ -1,0 +1,27 @@
+/* WordMorphLoader — two words in one grid cell, only one visible at a time. */
+
+.orbit-loader-wordmorph {
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+.twm-stack {
+  display: inline-grid;
+  grid-template-areas: "word";
+  place-items: center;
+}
+
+.twm-word {
+  grid-area: word;
+  display: block;
+  white-space: nowrap;
+  opacity: 0;
+  filter: blur(8px);
+  will-change: opacity, filter, transform;
+}
+
+.twm-word.is-live { opacity: 1; filter: blur(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .twm-word { will-change: auto; }
+}

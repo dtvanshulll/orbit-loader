@@ -38,32 +38,59 @@
     if (!window.OrbitLoader || !OrbitLoader.shapes) return;
     var ring = document.getElementById("pg-hero-ring");
     var orbit = document.getElementById("pg-hero-orbit");
+    var controllers = [];
     if (ring) {
-      OrbitLoader.wrap(ring, {
+      controllers.push(OrbitLoader.wrap(ring, {
         d: OrbitLoader.shapes.circle(300),
         viewBox: "0 0 300 300",
         durationMs: 3600,
         segmentFraction: 0.32,
         strokeWidth: 3,
         guideOpacity: 0.4
-      });
+      }));
     }
     if (orbit && window.DotLoader) {
-      DotLoader.wrap(orbit, {
+      controllers.push(DotLoader.wrap(orbit, {
         d: OrbitLoader.shapes.circle(196),
         viewBox: "0 0 196 196",
         durationMs: 5200,
         dots: 3,
         dotRadius: 4,
         direction: "reverse"
-      });
+      }));
     }
+    pauseOffscreen(document.querySelector(".pg-hero-visual"), controllers);
   }
 
-  // Scroll reveal: cards fade and rise in small batches as they enter
-  // the viewport. The hidden state lives under .pg-reveal, which is only
-  // added here — with no JS the cards are simply visible — and the whole
-  // effect is skipped under reduced motion.
+  // The hero keeps animating after you scroll into the catalog — it is
+  // one of the two animations on the page that had no viewport gate
+  // (the card grid got lazy activation; the chrome didn't). One
+  // observer stops the instrument the moment the hero leaves the
+  // viewport and restarts it on return; stop() keeps the drawn SVG so
+  // re-entry resumes the same instrument instead of rebuilding it.
+  function pauseOffscreen(el, controllers) {
+    if (!el || !controllers.length) return;
+    if (!("IntersectionObserver" in global)) return;
+    var io = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        for (var c = 0; c < controllers.length; c++) {
+          var ctl = controllers[c];
+          if (entries[i].isIntersecting) {
+            if (ctl.start) ctl.start();
+          } else if (ctl.stop) ctl.stop();
+        }
+      }
+    }, { rootMargin: "200px 0px 200px 0px" });
+    io.observe(el);
+  }
+
+  // Scroll reveal: cards fade and rise as they enter the viewport. The
+  // hidden state lives under .pg-reveal, which is only added here —
+  // with no JS the cards are simply visible — and the whole effect is
+  // skipped under reduced motion. During the intro the catalog is
+  // display:none, where every rect measures 0 and "already in view"
+  // is meaningless — so in that state every card goes to the observer
+  // and reveals when the catalog actually appears.
   function wireReveal() {
     var reduced = window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -77,10 +104,9 @@
       });
     }, { rootMargin: "0px 0px -8% 0px" });
     var cards = cardsEl.querySelectorAll(".pg-card");
+    var catalogHidden = !cardsEl.offsetWidth;
     for (var i = 0; i < cards.length; i++) {
-      // Cards already in the first viewport reveal immediately with a
-      // small stagger; the rest wait for scroll.
-      if (cards[i].getBoundingClientRect().top < window.innerHeight) {
+      if (!catalogHidden && cards[i].getBoundingClientRect().top < window.innerHeight) {
         (function (el, d) {
           setTimeout(function () { el.classList.add("pg-in"); }, d);
         })(cards[i], 60 + (i % 3) * 90);

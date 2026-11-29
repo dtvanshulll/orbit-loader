@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!--
+  TraceLoop — SwitchLoader test harness.
+  Covers: guards, build (role=switch + aria-checked), demo loop,
+  on/off/toggle lifecycle with thumb-transform + check-opacity
+  assertions, check:false variant, click wiring, static-host fixup +
+  color restore, reduced motion (snap + no-anim class + no loop),
+  destroy cleanup, isRunning truthfulness, clamps.
+  Open in a browser; verdict lands in the page body and document.title.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>SWITCH TESTS: RUNNING</title>
+<link rel="stylesheet" href="../dist/traceloop.css">
+<style>
+  body { font: 13px/1.5 monospace; background: #141413; color: #faf9f5; padding: 20px; }
+  .pass { color: #788c5d; } .fail { color: #d97757; }
+  .sw-host { display: inline-block; background: #262420; border: 1px solid #33312c;
+    margin: 10px; padding: 14px; position: relative; color: #788c5d; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div id="results">running…</div>
+<div class="sw-host" id="sw1"></div>
+<div class="sw-host" id="sw2" style="position: static"></div>
+<div class="sw-host" id="sw3" style="color: #6a9bcc"></div>
+<div class="sw-host" id="sw4"></div>
+
+<script src="../src/styles/switch-loader.js"></script>
+<script>
+"use strict";
+var results = [];
+function check(n, ok, d) { results.push({ n: n, ok: !!ok, d: d || "" }); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function trackOf(id) { return document.querySelector("#" + id + " .tsw-track"); }
+function thumbX(el) { return getComputedStyle(el.querySelector(".tsw-thumb")).transform; }
+
+async function run() {
+  var realMM = window.matchMedia;
+
+  /* — guards — */
+  var threw = false;
+  try { SwitchLoader.create("#nope", { autoStart: false }); }
+  catch (e) { threw = /container not found/.test(e.message); }
+  check("guard: missing container throws clearly", threw);
+
+  /* — build + demo loop — */
+  var s1 = SwitchLoader.create("#sw1", { autoStart: true, durationMs: 100, restMs: 100 });
+  var t1 = trackOf("sw1");
+  check("build: track is a switch button", t1.tagName === "BUTTON" && t1.getAttribute("role") === "switch");
+  check("build: aria-checked starts false", t1.getAttribute("aria-checked") === "false");
+  check("build: check svg aria-hidden", t1.querySelector(".tsw-check").getAttribute("aria-hidden") === "true");
+  var sawOn = false, sawOff = true;
+  for (var p = 0; p < 10; p++) {
+    await wait(80);
+    if (t1.classList.contains("is-on")) sawOn = true; else sawOff = sawOff && true;
+  }
+  check("demo: loop toggled the state", sawOn);
+  s1.stop();
+  await wait(200);
+  check("demo: stop settles (isRunning clears)", !s1.isRunning());
+
+  /* — on/off lifecycle — */
+  s1.off();
+  await wait(100);
+  check("off: state class cleared", !t1.classList.contains("is-on"));
+  check("off: aria-checked false", t1.getAttribute("aria-checked") === "false");
+  check("off: thumb at the left", thumbX(t1) === "none" || thumbX(t1) === "matrix(1, 0, 0, 1, 0, 0)");
+  s1.on();
+  check("on: state class set + aria-checked true",
+    t1.classList.contains("is-on") && t1.getAttribute("aria-checked") === "true");
+  check("on: isRunning while the check draws", s1.isRunning());
+  await wait(400);
+  check("on: thumb slid right", thumbX(t1).indexOf("18") >= 0);
+  check("on: check visible", getComputedStyle(t1.querySelector(".tsw-check")).opacity === "1");
+  check("on: settled (isRunning clears)", !s1.isRunning());
+  s1.off();
+  await wait(200);
+  check("off: check dash styles cleared",
+    t1.querySelector(".tsw-check path").style.strokeDasharray === "");
+  check("api: isOn() reflects state", s1.isOn() === false);
+  s1.toggle();
+  check("api: toggle() turns on", s1.isOn() === true);
+  s1.onOff(false);
+  check("api: onOff(false) turns off", s1.isOn() === false);
+
+  /* — click wiring — */
+  t1.click();
+  check("click: toggles on", s1.isOn() === true);
+  t1.click();
+  check("click: toggles off", s1.isOn() === false);
+  s1.destroy();
+  check("destroy: track removed", !trackOf("sw1"));
+  check("destroy: clears the style class", !document.getElementById("sw1").classList.contains("orbit-loader-switch"));
+
+  /* — static host + color restore — */
+  var h2 = document.getElementById("sw2");
+  var s2 = SwitchLoader.create(h2, { autoStart: false, color: "#d97757" });
+  check("fixup: static host forced relative", getComputedStyle(h2).position === "relative");
+  check("color: option applied", h2.style.color === "#d97757" || h2.style.color === "rgb(217, 119, 87)");
+  s2.destroy();
+  check("fixup: static host restored on destroy", h2.style.position === "");
+  check("color: restored on destroy", h2.style.color === "");
+
+  var h3 = document.getElementById("sw3");
+  h3.style.color = "rgb(106, 155, 204)";
+  var s3 = SwitchLoader.create(h3, { autoStart: false, color: "#788c5d" });
+  s3.destroy();
+  check("color: caller's own inline color preserved", h3.style.color === "rgb(106, 155, 204)");
+
+  /* — check:false variant — */
+  var s4 = SwitchLoader.create("#sw4", { autoStart: false, check: false, durationMs: 100 });
+  s4.on();
+  check("check:false: no draw animation tracked", !s4.isRunning());
+  check("check:false: state still applies", trackOf("sw4").classList.contains("is-on"));
+  s4.destroy();
+
+  /* — reduced motion — */
+  window.matchMedia = function (q) {
+    return { matches: /prefers-reduced-motion/.test(q), addEventListener: function () {}, removeEventListener: function () {} };
+  };
+  var host5 = document.createElement("div");
+  host5.className = "sw-host";
+  host5.id = "sw9";
+  document.body.appendChild(host5);
+  var s9 = SwitchLoader.create(host5, { autoStart: false, durationMs: 100 });
+  check("reduced: no-anim class marks the host", host5.classList.contains("tsw-no-anim"));
+  s9.on();
+  check("reduced: snaps on with no tracked anims", s9.isOn() && !s9.isRunning());
+  s9.start();
+  check("reduced: demo loop never starts", !s9.isRunning());
+  s9.destroy();
+  window.matchMedia = realMM;
+
+  /* — clamps — */
+  var ok = true;
+  try { SwitchLoader.create(document.createElement("div"), { autoStart: false, durationMs: -5 }).destroy(); }
+  catch (e) { ok = false; }
+  check("clamp: negative durationMs floored, no throw", ok);
+
+  /* — render — */
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  var out = document.getElementById("results");
+  out.innerHTML = results.map(function (r) {
+    return '<div class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS" : "FAIL") +
+      " — " + r.n + (r.d ? " <span class='fail'>" + r.d + "</span>" : "") + "</div>";
+  }).join("");
+  var verdict = pass + "/" + results.length;
+  document.title = pass === results.length ? "SWITCH TESTS: " + verdict + " PASS" : "SWITCH TESTS: " + verdict + " FAIL";
+}
+run().catch(function (e) {
+  document.getElementById("results").innerHTML =
+    '<div class="fail">HARNESS ERROR — ' + e.message + "</div>";
+  document.title = "SWITCH TESTS: ERROR";
+});
+</script>
+</body>
+</html>

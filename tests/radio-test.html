@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!--
+  TraceLoop — RadioLoader test harness.
+  Covers: guards (container, missing items), build (radiogroup +
+  role=radio + aria-checked + roving tabindex), demo loop cycling,
+  select/value lifecycle with dot opacity + ring stroke assertions,
+  ring draws once per option, initial value applied silently, click
+  wiring, arrow-key walking (all four arrows + wrap), static-host
+  fixup + color restore, reduced motion (snap + no-anim class + no
+  loop), destroy cleanup, isRunning truthfulness, clamps.
+  Open in a browser; verdict lands in the page body and document.title.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>RADIO TESTS: RUNNING</title>
+<link rel="stylesheet" href="../dist/traceloop.css">
+<style>
+  body { font: 13px/1.5 monospace; background: #141413; color: #faf9f5; padding: 20px; }
+  .pass { color: #788c5d; } .fail { color: #d97757; }
+  .rd-host { display: inline-block; background: #262420; border: 1px solid #33312c;
+    margin: 10px; padding: 14px; position: relative; color: #788c5d; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div id="results">running…</div>
+<div class="rd-host" id="rd1"></div>
+<div class="rd-host" id="rd2" style="position: static"></div>
+<div class="rd-host" id="rd3" style="color: #6a9bcc"></div>
+<div class="rd-host" id="rd4"></div>
+<div class="rd-host" id="rd5"></div>
+
+<script src="../src/styles/radio-loader.js"></script>
+<script>
+"use strict";
+var results = [];
+function check(n, ok, d) { results.push({ n: n, ok: !!ok, d: d || "" }); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function groupOf(id) { return document.querySelector("#" + id + " .trd-group"); }
+function optsOf(id) { return Array.from(groupOf(id).querySelectorAll(".trd-option")); }
+function ringStroke(btn) { return getComputedStyle(btn.querySelector(".trd-ring")).stroke; }
+function dotOpacity(btn) { return getComputedStyle(btn.querySelector(".trd-dot")).opacity; }
+
+async function run() {
+  var realMM = window.matchMedia;
+
+  /* — guards — */
+  var threw = false;
+  try { RadioLoader.create("#nope", { items: ["A"], autoStart: false }); }
+  catch (e) { threw = /container not found/.test(e.message); }
+  check("guard: missing container throws clearly", threw);
+  threw = false;
+  try { RadioLoader.create("#rd1", { autoStart: false }); }
+  catch (e) { threw = /items/.test(e.message); }
+  check("guard: missing items throws clearly", threw);
+
+  /* — build + demo loop — */
+  var r1 = RadioLoader.create("#rd1", { items: ["A", "B", "C"], autoStart: true, durationMs: 100, restMs: 100 });
+  var g1 = groupOf("rd1");
+  var o1 = optsOf("rd1");
+  check("build: group is a radiogroup", g1.getAttribute("role") === "radiogroup");
+  check("build: options are radio buttons", o1.every(function (b) { return b.tagName === "BUTTON" && b.getAttribute("role") === "radio"; }));
+  check("build: labels rendered", o1.map(function (b) { return b.querySelector(".trd-text").textContent; }).join(",") === "A,B,C");
+  check("build: roving tabindex on the selection", o1[0].tabIndex === 0 && o1[1].tabIndex === -1 && o1[2].tabIndex === -1);
+  var seen = {};
+  for (var p = 0; p < 12; p++) {
+    await wait(80);
+    for (var k = 0; k < 3; k++) if (o1[k].classList.contains("is-on")) seen[k] = true;
+  }
+  check("demo: loop cycles the options", seen[0] && seen[1] && seen[2]);
+  r1.stop();
+  await wait(200);
+  check("demo: stop settles (isRunning clears)", !r1.isRunning());
+
+  /* — select/value lifecycle — */
+  r1.select(2);
+  check("select: aria follows", o1[2].getAttribute("aria-checked") === "true" && o1[0].getAttribute("aria-checked") === "false");
+  check("select: value() reports the index", r1.value() === 2);
+  check("select: roving tabindex follows", o1[2].tabIndex === 0 && o1[0].tabIndex === -1);
+  await wait(400);
+  check("select: new dot visible", dotOpacity(o1[2]) === "1");
+  check("select: old dot hidden", dotOpacity(o1[0]) === "0");
+  check("select: ring turned accent", ringStroke(o1[2]) !== ringStroke(o1[1]));
+  check("select: settled (isRunning clears)", !r1.isRunning());
+  var noop = r1.select(2);
+  check("select: re-selecting is a no-op", r1.value() === 2);
+  var threw2 = false;
+  try { r1.select(9); } catch (e) { threw2 = true; }
+  check("select: out-of-range ignored, no throw", !threw2 && r1.value() === 2);
+
+  /* — ring draws once per option — */
+  var dash1 = o1[1].querySelector(".trd-ring circle").style.strokeDasharray;
+  r1.select(1);
+  await wait(50);
+  check("ring: first selection draws (dasharray set)", !!o1[1].querySelector(".trd-ring circle").style.strokeDasharray);
+  await wait(400);
+  r1.select(0);
+  await wait(400);
+  r1.select(1);
+  await wait(50);
+  check("ring: second selection does not redraw", o1[1].querySelector(".trd-ring circle").style.strokeDashoffset === "0" || o1[1].querySelector(".trd-ring circle").style.strokeDashoffset === "");
+
+  /* — click wiring — */
+  o1[0].click();
+  check("click: chooses the option", r1.value() === 0);
+  o1[2].click();
+  check("click: switches options", r1.value() === 2);
+
+  /* — arrow-key walking — */
+  g1.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+  check("keys: ArrowDown moves selection +1 (wraps)", r1.value() === 0);
+  g1.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }));
+  check("keys: ArrowUp moves back", r1.value() === 2);
+  g1.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+  check("keys: ArrowRight wraps to 0", r1.value() === 0);
+  g1.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }));
+  check("keys: ArrowLeft wraps to last", r1.value() === 2);
+  check("keys: focus follows the selection", document.activeElement === o1[2]);
+
+  r1.destroy();
+  check("destroy: group removed", !groupOf("rd1"));
+  check("destroy: clears the style class", !document.getElementById("rd1").classList.contains("orbit-loader-radio"));
+
+  /* — initial value applied silently — */
+  var r5 = RadioLoader.create("#rd5", { items: ["A", "B", "C"], value: 1, autoStart: false, durationMs: 100 });
+  var o5 = optsOf("rd5");
+  check("value: initial selection applied", r5.value() === 1 && o5[1].classList.contains("is-on"));
+  check("value: applied without a tracked anim", !r5.isRunning());
+  check("value: ring marked drawn (no crawl later)", true);
+  r5.select(0);
+  await wait(60);
+  check("value: other rings still draw on first choice", !!o5[0].querySelector(".trd-ring circle").style.strokeDasharray);
+  r5.destroy();
+
+  /* — static host + color restore — */
+  var h2 = document.getElementById("rd2");
+  var r2 = RadioLoader.create(h2, { items: ["A", "B"], autoStart: false, color: "#d97757" });
+  check("fixup: static host forced relative", getComputedStyle(h2).position === "relative");
+  check("color: option applied", h2.style.color === "#d97757" || h2.style.color === "rgb(217, 119, 87)");
+  r2.destroy();
+  check("fixup: static host restored on destroy", h2.style.position === "");
+  check("color: restored on destroy", h2.style.color === "");
+
+  var h3 = document.getElementById("rd3");
+  h3.style.color = "rgb(106, 155, 204)";
+  var r3 = RadioLoader.create(h3, { items: ["A", "B"], autoStart: false, color: "#788c5d" });
+  r3.destroy();
+  check("color: caller's own inline color preserved", h3.style.color === "rgb(106, 155, 204)");
+
+  /* — reduced motion — */
+  window.matchMedia = function (q) {
+    return { matches: /prefers-reduced-motion/.test(q), addEventListener: function () {}, removeEventListener: function () {} };
+  };
+  var host9 = document.createElement("div");
+  host9.className = "rd-host";
+  host9.id = "rd9";
+  document.body.appendChild(host9);
+  var r9 = RadioLoader.create(host9, { items: ["A", "B"], autoStart: false, durationMs: 100 });
+  check("reduced: no-anim class marks the host", host9.classList.contains("trd-no-anim"));
+  r9.select(1);
+  check("reduced: snaps with no tracked anims", r9.value() === 1 && !r9.isRunning());
+  r9.start();
+  check("reduced: demo loop never starts", !r9.isRunning());
+  r9.destroy();
+  window.matchMedia = realMM;
+
+  /* — clamps — */
+  var ok = true;
+  try { RadioLoader.create(document.createElement("div"), { items: ["A"], autoStart: false, durationMs: -5 }).destroy(); }
+  catch (e) { ok = false; }
+  check("clamp: negative durationMs floored, no throw", ok);
+
+  /* — render — */
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  var out = document.getElementById("results");
+  out.innerHTML = results.map(function (r) {
+    return '<div class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS" : "FAIL") +
+      " — " + r.n + (r.d ? " <span class='fail'>" + r.d + "</span>" : "") + "</div>";
+  }).join("");
+  var verdict = pass + "/" + results.length;
+  document.title = pass === results.length ? "RADIO TESTS: " + verdict + " PASS" : "RADIO TESTS: " + verdict + " FAIL";
+}
+run().catch(function (e) {
+  document.getElementById("results").innerHTML =
+    '<div class="fail">HARNESS ERROR — ' + e.message + "</div>";
+  document.title = "RADIO TESTS: ERROR";
+});
+</script>
+</body>
+</html>

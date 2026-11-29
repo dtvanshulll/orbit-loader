@@ -1,0 +1,110 @@
+/* ---------- card tabs: Code | Tune ---------- */
+
+/* The side column of the showcase: the tab strip, then whichever panel
+   is active. The demo on the left never moves when the tab changes. */
+.pg-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* The strip. One border under the whole row, with the ink sitting on top
+   of it — the classic sliding underline, measured (never hardcoded). */
+.pg-tabs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border-bottom: 1px solid var(--pg-border);
+  min-width: 0;
+}
+
+.pg-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px 9px;
+  border: 0;
+  border-radius: 6px 6px 0 0;
+  background: none;
+  color: var(--pg-muted);
+  font-family: var(--pg-font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: color var(--pg-dur-fast) var(--pg-ease-out),
+              background-color var(--pg-dur-fast) var(--pg-ease-out);
+}
+
+.pg-tab:hover { color: var(--pg-text); background: rgba(255, 255, 255, 0.03); }
+.pg-tab.is-on { color: var(--pg-text); }
+
+.pg-tab-icon { display: inline-flex; color: currentColor; opacity: 0.85; }
+.pg-tab.is-on .pg-tab-icon { opacity: 1; color: var(--pg-accent); }
+
+.pg-tab:focus-visible {
+  outline: 2px solid var(--pg-accent);
+  outline-offset: -2px;
+}
+
+/* The ink: width and offset come from pg-tabs.js measuring the active
+   tab, so a wrapped label or a larger font keeps it underneath. */
+.pg-tabs-ink {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 0;
+  border-radius: 2px;
+  background: var(--pg-accent);
+  transform: translateX(0);
+  transition: transform 190ms var(--pg-ease-out), width 190ms var(--pg-ease-out);
+  pointer-events: none;
+}
+
+.pg-tabpanel[hidden] { display: none; }
+
+/* The Tune panel is a column, not the old two-column grid: it sits in
+   the narrow side column, so stacking is honest rather than squeezed. */
+.pg-side .pg-controls.is-open {
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 2px 0 0;
+  border-top: 0;
+  animation: none;
+}
+
+/* Long control sets scroll inside the panel instead of stretching the
+   card, exactly like the code panel does. */
+.pg-tabpanel-tune {
+  max-height: 306px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #3a3831 transparent;
+}
+.pg-tabpanel-tune::-webkit-scrollbar { width: 8px; }
+.pg-tabpanel-tune::-webkit-scrollbar-thumb { background: #3a3831; border-radius: 4px; }
+
+.pg-tune-empty {
+  margin: 4px 0 2px;
+  font-family: var(--pg-font-body);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--pg-muted);
+}
+
+/* The action row now only ever holds Reset; with nothing to restore it
+   collapses instead of leaving an empty strip under the showcase. */
+.pg-actions.is-empty { display: none; }
+
+@media (max-width: 860px) {
+  /* Stacked showcase: the tab strip keeps its row, the panels go full
+     width, and the tune panel is allowed more height. */
+  .pg-tabpanel-tune { max-height: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-tabs-ink, .pg-tab { transition: none; }
+}

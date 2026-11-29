@@ -27,6 +27,7 @@
     name: "Stats Row",
     category: "Chart Card",
     style: "countup",
+    motion: "showcase",
     note: "Three numbers counting up on offset clocks — a dashboard row arriving",
     box: {
       width: 320, height: 110,
@@ -58,6 +59,7 @@
     name: "Storage Gauge",
     category: "Chart Card",
     style: "progress",
+    motion: "functional",
     note: "A semicircle gauge filling to 72% while the percentage counts up beneath it",
     box: {
       width: 320, height: 150,
@@ -80,6 +82,7 @@
     name: "Poll Results",
     category: "Poll",
     style: "progress",
+    motion: "functional",
     note: "Two options, two bars filling to their share — the gap widening as they draw",
     box: {
       width: 320, height: 150,
@@ -106,6 +109,7 @@
     name: "Add to Cart",
     category: "Checkout",
     style: "button",
+    motion: "micro",
     note: "The button fills while the cart badge counts the item in — purchase as one motion",
     box: {
       width: 320, height: 130,
@@ -131,6 +135,7 @@
     name: "Theme Switch",
     category: "Settings",
     style: "swap",
+    motion: "state",
     note: "The card turns over between dark and light — sun and moon trading places vertically",
     box: {
       width: 320, height: 150,
@@ -160,6 +165,7 @@
     name: "Video Scrubber",
     category: "Audio Player",
     style: "progress",
+    motion: "functional",
     note: "The playhead crawls along the timeline while the watched portion fills ahead of it",
     box: {
       width: 320, height: 120,
@@ -180,6 +186,63 @@
       { style: "progress", el: ".tl-scrub",
         options: { d: "M2,4 H286", viewBox: "0 0 288 8", strokeWidth: 8, headRadius: 4, color: "#d97757", guideOpacity: 0.18, to: 0.35 } }
     ]
-  }
+  },
+
+  {
+    name: "Gallery Zoom",
+    category: "Gallery",
+    style: "zoom",
+    motion: "showcase",
+    note: "The thumbnail zooms out of its own rect to the center of the stage while the backdrop fades, and flies back into place on close",
+    box: {
+      width: 300, height: 210, position: "relative",
+      html: "<div style='padding:18px;display:flex;gap:10px;height:100%;box-sizing:border-box;align-items:flex-start'>" +
+            "<div style='flex:1;display:flex;flex-direction:column;gap:8px'>" +
+            "<div style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>Trip photos</div>" +
+            "<div class='tl-zoom-thumb' style='position:relative;width:118px;height:78px;border-radius:8px;overflow:hidden;cursor:zoom-in;box-shadow:0 2px 8px rgba(0,0,0,0.3)'>" +
+            "<svg width='118' height='78' viewBox='0 0 118 78' aria-hidden='true'>" +
+            "<defs><linearGradient id='zsky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2c3a4d'/><stop offset='1' stop-color='#6a9bcc'/></linearGradient></defs>" +
+            "<rect width='118' height='78' fill='url(#zsky)'/>" +
+            "<circle cx='88' cy='22' r='9' fill='#e8e6dc' opacity='0.9'/>" +
+            "<path d='M0,62 L34,34 L58,56 L82,30 L118,58 L118,78 L0,78 Z' fill='#1c2b3a'/>" +
+            "<path d='M0,70 L40,50 L74,68 L118,52 L118,78 L0,78 Z' fill='#141f2b'/></svg></div>" +
+            "<div style='display:flex;gap:8px'>" +
+            "<div style='width:54px;height:36px;border-radius:6px;background:#2c3a4d'></div>" +
+            "<div style='width:54px;height:36px;border-radius:6px;background:#3a2c2c'></div>" +
+            "</div></div>" +
+            "<div style='flex:1.2;display:flex;flex-direction:column;gap:6px'>" +
+            "<div style='height:10px;background:#33312c;border-radius:5px'></div>" +
+            "<div style='height:10px;width:80%;background:#33312c;border-radius:5px'></div>" +
+            "<div style='height:10px;width:60%;background:#33312c;border-radius:5px'></div>" +
+            "<div style='" + BODY + "font-size:11px;color:#8f8d84;margin-top:4px'>Click the photo to zoom it</div>" +
+            "</div></div>",
+      styleCss: CARD
+    },
+    parts: [
+      { style: "zoom", el: ".tl-zoom-thumb",
+        options: { backdropPosition: "absolute", durationMs: 380, restMs: 1500, color: "rgba(0, 0, 0, 0.55)" } }
+    ]
+  },
+
+  {
+    name: "Compose Dial",
+    category: "Application Shell",
+    style: "speeddial",
+    motion: "static",
+    note: "The trigger fans its actions out upward with staggered scale-in; closing reverses the stagger so the last out is the first home",
+    box: {
+      width: 220, height: 250, position: "relative",
+      html: "<div style='position:relative;width:100%;height:100%;background:#262420;border-radius:10px;overflow:hidden'>" +
+            "<div style='padding:14px;font-size:11px;color:#8f8d84'>Draft tools live behind the dial</div>" +
+            "<div class='tsd-host' style='position:absolute;inset:0'></div></div>",
+      styleCss: CARD
+    },
+    parts: [
+      { style: "speeddial", el: ".tsd-host",
+        options: { actions: ["Edit", "Share", "Delete"], direction: "up",
+          durationMs: 300, restMs: 1500, color: "#d97757" } }
+    ]
+  },
+
   );
 })(typeof window !== "undefined" ? window : this);

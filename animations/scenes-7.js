@@ -14,7 +14,6 @@
   var BODY = "font-family:var(--pg-font-body,Lora,Georgia,serif);";
 
   // Sourced Lucide paths (better-icons get lucide:<name>).
-  var SEARCH = "<circle cx='11' cy='11' r='8'/><path d='m21 21l-4.34-4.34'/>";
   var BELL = "M10.268 21a2 2 0 0 0 3.464 0m-10.47-5.674A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326";
   var USER = "M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2";
   var CHEVD = "m6 9l6 6l6-6";
@@ -40,6 +39,7 @@
     name: "Navbar Search",
     category: "Navbar",
     style: "search",
+    motion: "micro",
     note: "A navbar search that widens from its magnifier when it's needed",
     box: {
       width: 320, height: 60,
@@ -53,13 +53,14 @@
     },
     parts: [
       { style: "search", el: ".tl-navsearch",
-        options: { collapsedWidth: 28, expandedWidth: 130, placeholder: "Search docs", durationMs: 420, restMs: 1600, color: "#d97757" } }
+        options: { collapsedWidth: 28, expandedWidth: 112, placeholder: "Search docs", durationMs: 420, restMs: 1600, color: "#d97757" } }
     ]
   },
   {
     name: "Navbar Account",
     category: "Navbar",
     style: "dropdown",
+    motion: "state",
     note: "An account menu dropping from the navbar's avatar, its border tracing as it lands",
     box: {
       width: 320, height: 196,
@@ -79,8 +80,9 @@
   {
     name: "Sidebar Icons",
     category: "Sidebar",
-    style: "orbit",
-    note: "An icon-only rail: the active tool's ring traces itself, the panel holds its placeholder blocks",
+    style: "static",
+    motion: "static",
+    note: "A collapsed icon rail with tooltips on hover and one active item marked by background.",
     box: {
       width: 320, height: 176,
       html: "<div style='display:flex;height:100%;box-sizing:border-box'>" +
@@ -91,19 +93,18 @@
             "<span style='margin-top:auto;width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#8f8d84'>" + ic(GEAR, 17, 17, "#8f8d84") + "</span>" +
             "</div>" +
             "<div style='flex:1;padding:16px;display:flex;flex-direction:column;gap:9px'>" +
-            skelLine("40%", 10) + skelLine("72%", 8) + skelLine("58%", 8) + skelLine("65%", 8) +
+            "<div style='" + DISPLAY + "font-size:11px;font-weight:600;color:#faf9f5'>Projects</div>" +
+            "<div style='" + DISPLAY + "font-size:10px;line-height:1.85;color:#b0aea5'>traceloop<br>playground<br>docs<br>examples</div>" +
             "</div></div>",
       styleCss: "position:relative;background:#141413;border:1px solid #33312c;border-radius:10px;box-shadow:" + SHADOW + ";overflow:hidden;"
     },
-    parts: [
-      { style: "orbit", el: ".tl-rail-active",
-        options: { d: { shape: "roundRect", args: [36, 36, 9] }, durationMs: 1800, restMs: 1600, strokeWidth: 2, color: "#d97757", guideOpacity: 0.3 } }
-    ]
+    parts: []
   },
   {
     name: "Settings Sidebar",
     category: "Sidebar",
     style: "accordion",
+    motion: "state",
     note: "A settings nav whose group expands while its edge draws — the section opens to its items",
     box: {
       width: 320, height: 200,
@@ -133,6 +134,7 @@
     name: "Button Loading",
     category: "Button",
     style: "button",
+    motion: "micro",
     note: "A submit button that fills with progress, then hands itself to a check",
     box: {
       width: 320, height: 88,
@@ -150,28 +152,31 @@
   {
     name: "Icon Buttons",
     category: "Button",
-    style: "pulse",
-    note: "A toolbar of icon buttons; the live one breathes so the eye lands on it",
+    style: "shimmer",
+    motion: "micro",
+    note: "A toolbar of icon buttons; the live one is raised in the accent and catches a shine — attention without a pulsing silhouette",
     box: {
       width: 320, height: 76,
       html: "<div style='display:flex;align-items:center;justify-content:center;gap:10px;height:100%;box-sizing:border-box'>" +
             iconBtn(BELL, false) +
             iconBtn(PLUS, false) +
-            "<span class='tl-live-btn' style='position:relative;width:38px;height:38px;border-radius:9px;background:#262420;border:1px solid #3f3d34;display:flex;align-items:center;justify-content:center;color:#d97757'>" + ic(GEAR, 17, 17, "#d97757") + "</span>" +
+            "<span class='tl-live-btn tl-live-raised' style='position:relative;overflow:hidden;width:38px;height:38px;border-radius:9px;background:#2b2320;border:1px solid #d97757;display:flex;align-items:center;justify-content:center;color:#d97757'>" + ic(GEAR, 17, 17, "#d97757") + "</span>" +
             iconBtn(FOLDER, false) +
             "</div>",
       styleCss: CARD
     },
     parts: [
-      { style: "pulse", el: ".tl-live-btn",
-        options: { rings: 1, durationMs: 2000, strokeWidth: 3, maxOpacity: 0.4, color: "#d97757" } }
+      { style: "shimmer", el: ".tl-live-btn",
+        options: { durationMs: 1500, gapMs: 1600, width: 70, intensity: 0.45, color: "#ffd9c8" } }
     ]
   },
   {
     name: "Breadcrumb Trail",
     category: "Breadcrumbs",
-    style: "orbit",
-    note: "A breadcrumb trail whose current page underlines itself",
+    style: "static",
+    motion: "static",
+    note: "A breadcrumb trail with the current page in full contrast and separators between levels.",
+    tags: ['breadcrumbs','navigation','path'],
     box: {
       width: 320, height: 60,
       html: "<div style='display:flex;align-items:center;gap:8px;height:100%;padding:0 18px;box-sizing:border-box'>" +
@@ -184,16 +189,15 @@
             "</div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "orbit", el: ".tl-crumb",
-        options: { d: { shape: "underline", args: [74, 2] }, durationMs: 1400, restMs: 1800, strokeWidth: 2, color: "#d97757", guideOpacity: 0.3 } }
-    ]
+    parts: []
   },
   {
     name: "Pagination",
     category: "Pagination",
-    style: "orbit",
-    note: "A pager whose active page circle traces itself",
+    style: "static",
+    motion: "static",
+    note: "A pager with numbered pages, arrows and the active page filled — the state is the indicator.",
+    tags: ['pagination','pages','next','previous'],
     box: {
       width: 320, height: 64,
       html: "<div style='display:flex;align-items:center;justify-content:center;gap:6px;height:100%;box-sizing:border-box'>" +
@@ -207,32 +211,9 @@
             "</div>",
       styleCss: CARD
     },
-    parts: [
-      { style: "orbit", el: ".tl-page",
-        options: { d: { shape: "circle", args: [28] }, durationMs: 1500, restMs: 1800, strokeWidth: 2, color: "#d97757", guideOpacity: 0.3 } }
-    ]
+    parts: []
   },
-  {
-    name: "Command Palette",
-    category: "Command",
-    style: "search",
-    note: "A command palette: the field takes the query while the result rows wait beneath",
-    box: {
-      width: 300, height: 190,
-      html: "<div style='padding:12px 14px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box;background:#1c1b19;border:1px solid #3f3d34;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.4);box-sizing:border-box'>" +
-            "<span class='tl-cmd' style='position:relative;height:32px;display:block'></span>" +
-            "<div style='border-top:1px solid #33312c;padding-top:8px;display:flex;flex-direction:column;gap:2px'>" +
-            cmdRow(SEARCH, "Go to styles", "G") +
-            cmdRow(FOLDER, "Open playground", "P") +
-            cmdRow(BELL, "Toggle notifications", "N") +
-            "</div></div>",
-      styleCss: "position:relative;"
-    },
-    parts: [
-      { style: "search", el: ".tl-cmd",
-        options: { collapsedWidth: 240, expandedWidth: 240, placeholder: "Type a command", durationMs: 500, restMs: 1700, color: "#d97757" } }
-    ]
-  }
+  
   );
 
   function iconBtn(d, active) {
@@ -247,11 +228,5 @@
   }
   function page(n) {
     return "<span style='width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;" + DISPLAY + "font-size:11px;color:#8f8d84'>" + n + "</span>";
-  }
-  function cmdRow(d, label, kbd) {
-    return "<div style='display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:6px'>" +
-      "<span style='color:#8f8d84;display:flex'>" + ic(d, 13, 13, "#8f8d84") + "</span>" +
-      "<span style='" + DISPLAY + "font-size:11.5px;color:#b0aea5'>" + label + "</span>" +
-      "<span style='margin-left:auto;" + DISPLAY + "font-size:9px;color:#8f8d84;border:1px solid #33312c;border-radius:4px;padding:1px 5px'>" + kbd + "</span></div>";
   }
 })(typeof window !== "undefined" ? window : this);

@@ -1,0 +1,19 @@
+/* flip: the element turns into place in 3D. Everything visual lives in
+   the WAAPI animation; this file only sets up the 3D context so the
+   rotation reads as depth rather than a squash. */
+.orbit-loader-flip {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+/* reset() parks the element edge-on; the class lets callers style that
+   waiting state (e.g. keep its space in the layout). */
+.orbit-loader-flip.tfl-waiting {
+  pointer-events: none;
+}
+/* reduced motion: no 3D at all — the element is just there */
+.orbit-loader-flip.tfl-no-anim {
+  transform-style: flat;
+  will-change: auto;
+}

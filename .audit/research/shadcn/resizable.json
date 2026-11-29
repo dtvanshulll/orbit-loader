@@ -1,0 +1,32 @@
+{
+ "slug": "resizable",
+ "url": "https://ui.shadcn.com/docs/components/resizable",
+ "ok": true,
+ "title": "Resizable",
+ "description": "Accessible resizable panel groups and layouts with keyboard support.",
+ "headings": [
+  "About #",
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Vertical #",
+  "Handle #",
+  "RTL #",
+  "API Reference #",
+  "Changelog #",
+  "2025-02-02 react-resizable-panels v4 #"
+ ],
+ "subcomponents": [
+  "About",
+  "Installation",
+  "Usage",
+  "Composition",
+  "Vertical",
+  "Handle",
+  "RTL",
+  "API",
+  "Changelog"
+ ],
+ "examples": [],
+ "bytes": 693912
+}

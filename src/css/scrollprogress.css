@@ -1,0 +1,39 @@
+/* ScrollProgressLoader — the host is the track, the injected span is the
+   fill. Both scale from the start edge, so the bar grows without layout. */
+
+.orbit-loader-scrollprogress {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--tsp-thickness, 3px);
+  background: var(--tl-border, #33312c);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.orbit-loader-scrollprogress.tsp-vertical {
+  width: var(--tsp-thickness, 3px);
+  height: 100%;
+}
+
+.tsp-fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background: currentColor;
+  border-radius: inherit;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.orbit-loader-scrollprogress.tsp-vertical .tsp-fill {
+  transform: scaleY(0);
+  transform-origin: center top;
+}
+
+/* Reduced motion: the fill still tracks the page, it just jumps instead of
+   easing. The JS skips the rAF loop in this case; this rule is the belt. */
+.orbit-loader-scrollprogress.tsp-no-anim .tsp-fill {
+  transition: none;
+}

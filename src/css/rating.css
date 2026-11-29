@@ -1,0 +1,47 @@
+/* rating: filled stars are the same glyph clipped, so the row never
+   changes shape as the value moves. */
+.orbit-loader-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--pg-accent, #d97757);
+}
+.orbit-loader-rating .tstar-btn {
+  display: inline-flex;
+  padding: 2px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.orbit-loader-rating .tstar-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+.orbit-loader-rating .tstar {
+  display: block;
+  overflow: visible;
+  transform-origin: 50% 50%;
+}
+.orbit-loader-rating .tstar-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  opacity: 0.45;
+}
+.orbit-loader-rating .tstar-fill {
+  fill: currentColor;
+  opacity: 0;
+  transition: opacity 140ms linear;
+}
+.orbit-loader-rating .tstar.is-full .tstar-fill { opacity: 1; }
+.orbit-loader-rating .tstar.is-half .tstar-fill {
+  opacity: 1;
+  /* half a star: clip the filled glyph to its left half */
+  clip-path: inset(0 50% 0 0);
+}
+.orbit-loader-rating .tstar.is-full .tstar-line,
+.orbit-loader-rating .tstar.is-half .tstar-line { opacity: 1; }
+.orbit-loader-rating.is-readonly { cursor: default; }

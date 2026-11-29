@@ -1,0 +1,53 @@
+/* SharedTooltipLoader — avatars overlap; one tip travels above them. */
+
+.orbit-loader-sharedtooltip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-top: 18px;
+}
+
+.tst-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tst-size, 24px);
+  height: var(--tst-size, 24px);
+  margin-left: -6px;
+  border-radius: 50%;
+  border: 1.5px solid #201f1c;
+  background: #3a3833;
+  color: #d6d4cb;
+  font: 600 8.5px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tst-avatar:first-child { margin-left: 0; }
+.tst-avatar:hover, .tst-avatar:focus-visible { transform: translateY(-2px); }
+.tst-avatar:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: 2px; }
+
+.tst-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: bottom center;
+  padding: 2px 7px;
+  margin-left: 0;
+  border-radius: 5px;
+  background: #1c1b19;
+  border: 1px solid var(--tl-border, #33312c);
+  color: var(--tl-text, #faf9f5);
+  font: 500 9.5px/1.5 var(--tl-font-head, "Poppins", Arial, sans-serif);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease;
+  translate: -50% 0;
+}
+
+.tst-tip.is-shown { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tst-tip, .tst-avatar { transition: none; }
+}

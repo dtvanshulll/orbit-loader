@@ -5,10 +5,13 @@ feature work should trace back to a line here.
 
 ## Vision
 
-A dependency-free animation library that developers **import and use** —
-not a collection of demos they have to reverse-engineer. One install,
-one import, every animation from a simple page transition to complex
-choreographed sequences, customizable with a color and a few options.
+A dependency-free UI component, animation and block library that
+developers **import and use** — not a collection of demos they have to
+reverse-engineer. One install, one import, everything from a loading
+state to a login form to a complex choreographed sequence, customizable
+with a color and a few options. Loaders are where the library started;
+the catalog now spans the whole UI surface — components, transitions,
+blocks and interactions — with loaders as one category among them.
 
 > "I have seen many UI libraries that just import it and customize the
 > color and everything. I want to make it like that only."

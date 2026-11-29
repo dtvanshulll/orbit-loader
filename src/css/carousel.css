@@ -1,0 +1,121 @@
+/* CarouselLoader — a shelf you can drag. The viewport clips, the track
+   carries the only transform, and the controls sit under it. Tokens only. */
+
+.orbit-loader-carousel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tc-viewport {
+  overflow: hidden;
+  border-radius: var(--tl-radius, 8px);
+  touch-action: pan-y;
+  cursor: grab;
+  outline: none;
+}
+
+.tc-viewport:focus-visible {
+  outline: 2px solid var(--tl-accent, #d97757);
+  outline-offset: 2px;
+}
+
+.tc-viewport.is-dragging {
+  cursor: grabbing;
+  /* nothing inside should select or react while the shelf is being dragged */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tc-track {
+  display: flex;
+  align-items: stretch;
+  will-change: transform;
+}
+
+.tc-slide {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+/* Offscreen slides are hidden from assistive tech and from tab order, and the
+   one on screen is the only thing that takes pointer interest. */
+.tc-slide[aria-hidden="true"] {
+  pointer-events: none;
+}
+
+.tc-arrows {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.tc-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--tl-border, #33312c);
+  border-radius: 7px;
+  background: var(--tl-raised, #262420);
+  color: var(--tl-text, #faf9f5);
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+}
+
+.tc-arrow:hover:not(:disabled) {
+  background: var(--tl-raised-hi, #33312c);
+  border-color: var(--tl-accent, #d97757);
+}
+
+.tc-arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.tc-arrow:focus-visible {
+  outline: 2px solid var(--tl-accent, #d97757);
+  outline-offset: 2px;
+}
+
+.tc-dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.tc-dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--tl-border, #33312c);
+  cursor: pointer;
+  transition: width 160ms ease, background-color 160ms ease;
+}
+
+.tc-dot.is-on {
+  width: 16px;
+  border-radius: 3px;
+  background: var(--tl-accent, #d97757);
+}
+
+.tc-dot:focus-visible {
+  outline: 2px solid var(--tl-accent, #d97757);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tc-dot,
+  .tc-arrow {
+    transition: none;
+  }
+  .tc-track {
+    will-change: auto;
+  }
+}

@@ -1,0 +1,327 @@
+/**
+ * TraceLoop MCP server — exposes the animation library's catalog to
+ * MCP clients: style discovery, component/block search, per-style
+ * loader API docs, and real usage code. All data is read from the
+ * repository itself at request time, so answers can never go stale.
+ *
+ * stdio transport only: this is a local tool a host launches as a
+ * subprocess. stdout carries the protocol; everything else logs to
+ * stderr.
+ */
+import { McpServer } from "@modelcontextprotocol/server";
+import { serveStdio } from "@modelcontextprotocol/server/stdio";
+import * as z from "zod/v4";
+import {
+  destinationOf,
+  exampleFor,
+  getCatalog,
+  type CardConfig
+} from "./catalog.js";
+
+const CHARACTER_LIMIT = 25_000;
+
+enum ResponseFormat {
+  MARKDOWN = "markdown",
+  JSON = "json"
+}
+
+function cardKey(card: CardConfig): string {
+  return card.name.toLowerCase().replace(/\s+/g, "-");
+}
+
+function cardSummary(card: CardConfig) {
+  return {
+    name: card.name,
+    slug: cardKey(card),
+    style: card.style,
+    category: card.category ?? null,
+    destination: destinationOf(card),
+    note: card.note ?? null,
+    tags: card.tags ?? []
+  };
+}
+
+function formatCard(card: CardConfig): string {
+  const s = cardSummary(card);
+  const lines = [`## ${s.name}`];
+  lines.push(`- Style: ${s.style} · Destination: ${s.destination}` +
+    (s.category ? ` · Category: ${s.category}` : ""));
+  if (s.note) lines.push(`- ${s.note}`);
+  if (s.tags.length) lines.push(`- Tags: ${s.tags.join(", ")}`);
+  return lines.join("\n");
+}
+
+/** Token search over name, style, category, note and tags. Ranking is
+ *  additive (name hits outrank tags outrank notes); a card qualifies
+ *  when at least one token hits STRONGLY — an exact or partial name,
+ *  style, category or exact tag. That keeps single-word queries precise
+ *  while multi-word queries like "announcement alert" still surface the
+ *  banner family even when each word hits a different card of the
+ *  family. Pure note-word matches alone never qualify. */
+function scoreCard(card: CardConfig, tokens: string[]): number {
+  const hay = {
+    name: card.name.toLowerCase(),
+    style: card.style.toLowerCase(),
+    category: (card.category || "").toLowerCase(),
+    note: (card.note || "").toLowerCase(),
+    tags: (card.tags || []).map((t) => String(t).toLowerCase())
+  };
+  let total = 0;
+  let strong = false;
+  for (const token of tokens) {
+    let best = 0;
+    if (hay.name === token) best = 100;
+    else if (hay.name.startsWith(token)) best = 80;
+    else if (hay.name.indexOf(token) >= 0) best = 60;
+    if (hay.style.indexOf(token) >= 0) best = Math.max(best, 50);
+    if (hay.category.indexOf(token) >= 0) best = Math.max(best, 40);
+    if (hay.tags.some((t) => t === token)) best = Math.max(best, 45);
+    if (hay.tags.some((t) => t.indexOf(token) >= 0)) best = Math.max(best, 30);
+    const noteHit = hay.note.indexOf(token) >= 0 ? 20 : 0;
+    if (best >= 40) strong = true;
+    total += best + noteHit;
+  }
+  return strong ? total : 0;
+}
+
+export function createServer(): McpServer {
+  const server = new McpServer({ name: "traceloop-mcp-server", version: "1.0.0" });
+
+  // ---- traceloop_list_styles ----
+  server.registerTool(
+    "traceloop_list_styles",
+    {
+      title: "List TraceLoop styles",
+      description: `List every animation style in the TraceLoop library with its loader global name, one-line purpose and controller methods.
+
+Use this first when exploring the library, or when you know the kind of motion you want but not the style name. Use traceloop_search to find ready-made component and block demos instead.`,
+      inputSchema: z.strictObject({}),
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+    },
+    async () => {
+      const catalog = getCatalog();
+      const styles = Array.from(catalog.styles.values()).map((doc) => ({
+        style: doc.style,
+        global: doc.global,
+        container_based: doc.containerBased,
+        description: doc.description,
+        methods: doc.methods
+      }));
+      const text = styles
+        .map((s) => `## ${s.global} (\`${s.style}\`)\n${s.description}\nController: ${s.methods.join(", ")}`)
+        .join("\n\n");
+      return { content: [{ type: "text", text: text.slice(0, CHARACTER_LIMIT) }] };
+    }
+  );
+
+  // ---- traceloop_search ----
+  server.registerTool(
+    "traceloop_search",
+    {
+      title: "Search the TraceLoop catalog",
+      description: `Search all TraceLoop demos — looping loaders, UI transitions, interactive components and composed real-world blocks — by name, style, category, note text or tag.
+
+Every word must match somewhere (AND). Tags carry natural-language aliases, so "sign in" finds the login blocks, "dismissible" finds the banners, "dropdown" finds the menus.
+
+Examples:
+  - "authentication" -> the login/signup/OTP blocks
+  - "banner dismissible" -> the dismissible banner and toast blocks
+  - "stepper checkout" -> the checkout step-flow block
+Use traceloop_get_component when you already know the exact name.`,
+      inputSchema: z.strictObject({
+        query: z.string().min(2).max(200).describe("Space-separated words; every word must match somewhere"),
+        destination: z.enum(["animations", "components", "blocks", "all"]).default("all")
+          .describe("Restrict to one destination, or 'all'"),
+        limit: z.number().int().min(1).max(50).default(20).describe("Maximum number of results"),
+        response_format: z.enum(ResponseFormat).default(ResponseFormat.MARKDOWN)
+          .describe("'markdown' for readable text, 'json' for structured data")
+      }),
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+    },
+    async ({ query, destination, limit, response_format }) => {
+      const catalog = getCatalog();
+      const tokens = query.toLowerCase().split(/\s+/).filter(Boolean);
+      const hits = catalog.cards
+        .map((card) => ({ card, score: scoreCard(card, tokens) }))
+        .filter((h) => h.score > 0)
+        .filter((h) => destination === "all" || destinationOf(h.card) === destination)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, limit)
+        .map((h) => h.card);
+
+      const page = { query, count: hits.length, results: hits.map(cardSummary) };
+      if (response_format === ResponseFormat.JSON) {
+        const text = JSON.stringify(page, null, 2);
+        return { content: [{ type: "text", text: text.slice(0, CHARACTER_LIMIT) }], structuredContent: page };
+      }
+      if (!hits.length) {
+        return { content: [{ type: "text", text: `No TraceLoop demo matches '${query}'. Try fewer or different words — tags carry aliases like "sign in", "banner", "dropdown".` }] };
+      }
+      const text = [`# TraceLoop demos matching '${query}'`, ``, hits.map(formatCard).join("\n\n")].join("\n");
+      return { content: [{ type: "text", text: text.slice(0, CHARACTER_LIMIT) }] };
+    }
+  );
+
+  // ---- traceloop_get_component ----
+  server.registerTool(
+    "traceloop_get_component",
+    {
+      title: "Get one TraceLoop demo in full",
+      description: `Get one demo's full detail: destination, category, note, tags, the loader it uses, its tuned options, real usage code, and the loader's documented API (options with defaults, controller methods).
+
+Use traceloop_search to find the exact name first. Names are case-insensitive; "toast countdown" and "Toast Countdown" both work.`,
+      inputSchema: z.strictObject({
+        name: z.string().min(2).max(80).describe("The demo's name, e.g. 'Toast Countdown' or 'Login Form'")
+      }),
+      outputSchema: z.object({
+        name: z.string(),
+        style: z.string(),
+        destination: z.string(),
+        category: z.string().nullable(),
+        note: z.string().nullable(),
+        tags: z.array(z.string()),
+        options: z.record(z.string(), z.unknown()).nullable(),
+        example: z.string(),
+        loader: z.object({
+          global: z.string(),
+          container_based: z.boolean(),
+          description: z.string(),
+          options: z.array(z.object({
+            name: z.string(), default: z.string(), description: z.string()
+          })),
+          methods: z.array(z.string())
+        }).nullable()
+      }),
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+    },
+    async ({ name }) => {
+      const catalog = getCatalog();
+      const wanted = name.toLowerCase();
+      const card = catalog.cards.find((c) => c.name.toLowerCase() === wanted) ||
+        catalog.cards.find((c) => c.name.toLowerCase().replace(/\s+/g, "-") === wanted) ||
+        catalog.cards.find((c) => c.name.toLowerCase().indexOf(wanted) >= 0);
+      if (!card) {
+        throw new Error(`No demo named '${name}'. Use traceloop_search to list valid names — names are things like 'Toast Countdown', 'Checkout Steps', 'Orbit Ring'.`);
+      }
+      const doc = catalog.styles.get(card.style) ?? null;
+      const result = {
+        name: card.name,
+        style: card.style,
+        destination: destinationOf(card),
+        category: card.category ?? null,
+        note: card.note ?? null,
+        tags: card.tags ?? [],
+        options: card.options ?? null,
+        example: exampleFor(card),
+        loader: doc ? {
+          global: doc.global,
+          container_based: doc.containerBased,
+          description: doc.description,
+          options: doc.options,
+          methods: doc.methods
+        } : null
+      };
+      const text = [
+        `# ${result.name}`,
+        result.note ? result.note : "",
+        `- Loader: ${result.loader ? result.loader.global : card.style} · Destination: ${result.destination}` +
+          (result.category ? ` · Category: ${result.category}` : ""),
+        result.tags.length ? `- Tags: ${result.tags.join(", ")}` : "",
+        "",
+        "## Usage",
+        "```js",
+        result.example,
+        "```",
+        "",
+        result.loader ? "## Loader API\n" +
+          result.loader.options.map((o) => `- \`${o.name}\` (default ${o.default}) — ${o.description}`).join("\n") +
+          `\n\nController methods: ${result.loader.methods.join(", ")}` : ""
+      ].filter(Boolean).join("\n");
+      return {
+        content: [{ type: "text", text: text.slice(0, CHARACTER_LIMIT) }],
+        structuredContent: result
+      };
+    }
+  );
+
+  // ---- traceloop_list_categories ----
+  server.registerTool(
+    "traceloop_list_categories",
+    {
+      title: "List TraceLoop block categories",
+      description: `List every block category in the TraceLoop library with its demo count — Navbar, Authentication, Banners & Toasts, Pricing, Chart Card, and the rest.
+
+Use it to browse the composed blocks by theme, then traceloop_search with the category name to list its demos.`,
+      inputSchema: z.strictObject({}),
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
+    },
+    async () => {
+      const catalog = getCatalog();
+      const counts = new Map<string, number>();
+      for (const card of catalog.cards) {
+        if (!card.category) continue;
+        counts.set(card.category, (counts.get(card.category) || 0) + 1);
+      }
+      const rows = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+      const text = rows.map(([cat, n]) => `- ${cat} (${n})`).join("\n");
+      return { content: [{ type: "text", text: `# TraceLoop block categories\n\n${text}` }] };
+    }
+  );
+
+  // ---- resource: the catalog index as one JSON document ----
+  // Slim fields only — full detail (options, examples, loader API) goes
+  // through traceloop_get_component, and the text must never be cut
+  // mid-JSON to fit the character limit.
+  server.registerResource(
+    "traceloop-catalog",
+    "traceloop://catalog",
+    {
+      title: "TraceLoop catalog",
+      description: "Every TraceLoop demo indexed: name, style, category, destination. Full detail per demo via traceloop_get_component.",
+      mimeType: "application/json"
+    },
+    async (uri) => {
+      const catalog = getCatalog();
+      const index = catalog.cards.map((card) => ({
+        name: card.name,
+        style: card.style,
+        category: card.category ?? null,
+        destination: destinationOf(card)
+      }));
+      let body = JSON.stringify(index);
+      while (body.length > CHARACTER_LIMIT && index.length > 1) {
+        index.length = Math.floor(index.length / 2);
+        body = JSON.stringify({ total: catalog.cards.length, shown: index.length, cards: index });
+      }
+      return { contents: [{ uri: uri.href, mimeType: "application/json", text: body }] };
+    }
+  );
+
+  // ---- prompt: pick a style for a UI moment ----
+  server.registerPrompt(
+    "traceloop_recommend",
+    {
+      title: "Recommend a TraceLoop animation",
+      description: "Get a recommendation for which TraceLoop style and demo fits a UI moment you describe",
+      argsSchema: z.object({
+        moment: z.string().describe("The UI moment, e.g. 'a file upload finishing' or 'switching between dashboard tabs'")
+      })
+    },
+    async ({ moment }) => ({
+      messages: [
+        {
+          role: "user",
+          content: {
+            type: "text",
+            text: `A developer wants an animation for this UI moment: "${moment}".\n\nUse traceloop_search (and traceloop_list_styles if needed) to find the best-fitting TraceLoop demo. Recommend one primary demo and one alternative, each with its loader name, a one-line reason, and the exact usage code from traceloop_get_component. Keep it short.`
+          }
+        }
+      ]
+    })
+  );
+
+  return server;
+}
+
+serveStdio(createServer);
+console.error("traceloop-mcp-server running on stdio");

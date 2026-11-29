@@ -1,0 +1,47 @@
+/* ContextMenuLoader — a menu placed at the pointer inside its own container.
+   Absolutely positioned so opening never moves the page. */
+
+.orbit-loader-contextmenu {
+  position: relative;
+}
+
+.tcm-menu {
+  position: absolute;
+  z-index: 20;
+  min-width: 132px;
+  padding: 4px;
+  background: var(--tl-raised, #262420);
+  border: 1px solid var(--tl-border, #33312c);
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.tcm-menu[hidden] { display: none; }
+
+.tcm-item {
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--tl-text, #faf9f5);
+  font: 400 11.5px/1.4 var(--tl-font-body, "Lora", Georgia, serif);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tcm-item:hover:not(:disabled),
+.tcm-item:focus-visible {
+  background: var(--tl-raised-hi, #33312c);
+  outline: none;
+}
+
+.tcm-item.is-danger { color: #e5484d; }
+
+.tcm-item:disabled {
+  color: var(--tl-muted, #8f8d84);
+  cursor: default;
+  opacity: 0.6;
+}

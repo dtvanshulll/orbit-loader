@@ -1,0 +1,80 @@
+/* pagination: numbers that never move, one indicator that does. The bar
+   is an SVG line so it draws with the same stroke language as every other
+   TraceLoop path; its travel is a single transform. */
+.orbit-loader-pagination {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 4px 7px;
+  color: var(--pg-secondary, #b0aea5);
+}
+
+.orbit-loader-pagination .tpg-list {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.orbit-loader-pagination .tpg-num,
+.orbit-loader-pagination .tpg-arrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: 500 12.5px/1 var(--pg-font-head, Poppins, Arial, sans-serif);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: color 140ms linear, background 140ms linear;
+}
+.orbit-loader-pagination .tpg-num:hover,
+.orbit-loader-pagination .tpg-arrow:hover:not(:disabled) {
+  color: var(--pg-text, #faf9f5);
+  background: rgba(250, 249, 245, 0.05);
+}
+.orbit-loader-pagination .tpg-num.is-on {
+  color: var(--pg-text, #faf9f5);
+  font-weight: 600;
+}
+.orbit-loader-pagination .tpg-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.orbit-loader-pagination .tpg-gap {
+  padding: 0 2px;
+  color: var(--pg-muted, #8f8d84);
+  font: 500 12px/1 var(--pg-font-head, Poppins, Arial, sans-serif);
+}
+.orbit-loader-pagination .tpg-num:focus-visible,
+.orbit-loader-pagination .tpg-arrow:focus-visible {
+  outline: 2px solid var(--pg-accent, #d97757);
+  outline-offset: 1px;
+}
+
+/* the traveling indicator */
+.orbit-loader-pagination .tpg-bar {
+  position: absolute;
+  left: 0;
+  bottom: 1px;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms linear;
+}
+.orbit-loader-pagination .tpg-bar-path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.orbit-loader-pagination .tpg-bar.is-on { opacity: 1; }
+
+/* reduced motion: the indicator simply sits where it belongs */
+.orbit-loader-pagination.tpg-no-anim .tpg-bar { transition: none; }

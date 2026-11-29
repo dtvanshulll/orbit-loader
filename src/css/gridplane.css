@@ -1,0 +1,40 @@
+/* GridPlaneLoader — one rotated plane, one background, one travel. */
+
+.orbit-loader-gridplane {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  perspective: 320px;
+  perspective-origin: 50% 100%;
+}
+
+.tgp-plane {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -30%;
+  height: 140%;
+  background-image:
+    linear-gradient(to right, rgba(217, 119, 87, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(217, 119, 87, 0.28) 1px, transparent 1px);
+  background-size: var(--tgp-size, 34px) var(--tgp-size, 34px);
+  transform: rotateX(var(--tgp-tilt, 62deg));
+  transform-origin: center bottom;
+  mask-image: linear-gradient(to top, #000 10%, transparent var(--tgp-fade, 55%));
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent var(--tgp-fade, 55%));
+  animation: tgp-travel var(--tgp-duration, 3600ms) linear infinite;
+  will-change: background-position;
+}
+
+@keyframes tgp-travel {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 0 var(--tgp-size, 34px), 0 var(--tgp-size, 34px); }
+}
+
+.orbit-loader-gridplane.is-still .tgp-plane { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tgp-plane { animation: none; }
+}

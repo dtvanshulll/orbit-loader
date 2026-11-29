@@ -1,0 +1,53 @@
+/* SubscribeLoader — a field and a button on one line, then a tick. */
+
+.orbit-loader-subscribe { display: block; width: 100%; }
+
+.tsub-form { display: flex; gap: 6px; }
+
+.tsub-field {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--tl-border, #33312c);
+  border-radius: 7px;
+  background: var(--tl-raised, #262420);
+  color: var(--tl-text, #faf9f5);
+  font: 400 11.5px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
+}
+
+.tsub-field:focus { outline: none; border-color: var(--tl-accent, #d97757); }
+.tsub-field::placeholder { color: #6f6d65; }
+.tsub-field[aria-invalid="true"] { border-color: #e5484d; }
+
+.tsub-submit {
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--tl-accent, #d97757);
+  color: #141413;
+  font: 600 11px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
+  cursor: pointer;
+}
+
+.tsub-submit:hover { filter: brightness(1.06); }
+.tsub-submit:focus-visible { outline: 2px solid #faf9f5; outline-offset: 2px; }
+
+.tsub-error {
+  margin: 6px 0 0;
+  font: 400 10.5px/1.4 var(--tl-font-head, "Poppins", Arial, sans-serif);
+  color: #e5484d;
+}
+
+.tsub-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  color: #a9b98c;
+  font: 500 11.5px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
+}
+
+.tsub-tick { flex: none; }
+.tsub-tick path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }

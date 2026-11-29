@@ -1,0 +1,29 @@
+{
+ "slug": "progress",
+ "url": "https://ui.shadcn.com/docs/components/progress",
+ "ok": true,
+ "title": "Progress",
+ "description": "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "With label and value #",
+  "Label #",
+  "Controlled #",
+  "RTL #",
+  "API Reference #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Composition",
+  "With",
+  "Label",
+  "Controlled",
+  "RTL",
+  "API"
+ ],
+ "examples": [],
+ "bytes": 676395
+}

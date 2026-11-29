@@ -1,0 +1,1835 @@
+[
+ {
+  "slug": "liquid-button",
+  "ok": true,
+  "name": "Liquid Button",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "variant",
+   "size",
+   "fillColor",
+   "textColor",
+   "activeTextColor",
+   "borderColor",
+   "noiseFrequency"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props",
+   "Credits",
+   "0xKernelEclipse"
+  ]
+ },
+ {
+  "slug": "my-animated-button",
+  "ok": true,
+  "name": "Animated Button",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "children",
+   "className",
+   "as",
+   "whileTap",
+   "transition"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "candy-button",
+  "ok": true,
+  "name": "Candy Button",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "children",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "pop-button",
+  "ok": true,
+  "name": "Pop Button",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "children",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "generate-button",
+  "ok": true,
+  "name": "Generate Button",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "hue",
+   "isGenerating",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "radial-glow-button",
+  "ok": true,
+  "name": "Radial Glow Button",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "children",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "social-flip-button",
+  "ok": true,
+  "name": "Social Flip Button",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "platform",
+   "href",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "liquid-metal",
+  "ok": true,
+  "name": "Liquid Metal",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "children",
+   "icon",
+   "size",
+   "borderWidth",
+   "metalConfig",
+   "className",
+   "disabled",
+   "Prop Name",
+   "colorBack",
+   "colorTint",
+   "speed",
+   "repetition",
+   "distortion"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props",
+   "metalConfig (LiquidMetalProps)"
+  ]
+ },
+ {
+  "slug": "creepy-button",
+  "ok": true,
+  "name": "Creepy Button",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "children",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "corner-button",
+  "ok": true,
+  "name": "Corner Button",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "children",
+   "icon",
+   "showIcon",
+   "accentColor",
+   "wrapperClassName",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "animated-number",
+  "ok": true,
+  "name": "Animated Number",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "value",
+   "duration",
+   "className",
+   "formatter"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "stats-counter",
+  "ok": true,
+  "name": "Stats Counter",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "value",
+   "duration",
+   "prefix",
+   "suffix",
+   "decimals",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "flip-text",
+  "ok": true,
+  "name": "Flip Text",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "children",
+   "className",
+   "duration",
+   "delay",
+   "loop",
+   "separator"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "flip-fade-text",
+  "ok": true,
+  "name": "Flip Fade Text",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "words",
+   "className",
+   "duration",
+   "interval"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "liquid-text",
+  "ok": true,
+  "name": "Liquid Text",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "text",
+   "className",
+   "fontSize"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "morph-text",
+  "ok": true,
+  "name": "Morph Text",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "words",
+   "interval",
+   "subtext",
+   "fontSize",
+   "fontFamily",
+   "className",
+   "textClassName",
+   "subtextClassName"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "ascii-glitch-ripple",
+  "ok": true,
+  "name": "ASCII Glitch Ripple",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "children",
+   "as",
+   "className",
+   "dur",
+   "chars",
+   "preserveSpaces",
+   "spread"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "stagger-text",
+  "ok": true,
+  "name": "Stagger Text",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "children",
+   "divideBy",
+   "delay"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props",
+   "Credits",
+   "dubyyy"
+  ]
+ },
+ {
+  "slug": "gooey-text-reveal",
+  "ok": true,
+  "name": "Gooey Text Reveal",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "children",
+   "mode",
+   "delay",
+   "duration",
+   "stagger",
+   "blurAmount",
+   "ease",
+   "start",
+   "end",
+   "scroller",
+   "once",
+   "disabled",
+   "onComplete"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "image-collage",
+  "ok": true,
+  "name": "Image Collage",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "images",
+   "className",
+   "containerClassName",
+   "imageClassName",
+   "Prop Name",
+   "src",
+   "x",
+   "y",
+   "rotate",
+   "alt"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props",
+   "CollageImage"
+  ]
+ },
+ {
+  "slug": "interactive-book",
+  "ok": true,
+  "name": "Interactive Book",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "pages",
+   "className",
+   "width",
+   "height"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "share-sheet",
+  "ok": true,
+  "name": "Share Sheet",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "url",
+   "title",
+   "variant",
+   "theme",
+   "initialOpen",
+   "onShare"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props",
+   "Credits",
+   "Aseel"
+  ]
+ },
+ {
+  "slug": "tap-reveal",
+  "ok": true,
+  "name": "Tap Reveal",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "children",
+   "label",
+   "cellSize",
+   "duration",
+   "shimmer",
+   "revealed",
+   "defaultRevealed",
+   "onRevealedChange",
+   "hideable",
+   "hideLabel",
+   "contentClassName",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props",
+   "Credits",
+   "Nihal Rodge"
+  ]
+ },
+ {
+  "slug": "model-viewer",
+  "ok": true,
+  "name": "Model Viewer",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "modelUrl",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props",
+   "Credits",
+   "GraceyDugar"
+  ]
+ },
+ {
+  "slug": "image-trail",
+  "ok": true,
+  "name": "Image Trail",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "images",
+   "children",
+   "className",
+   "threshold",
+   "minDelay",
+   "duration",
+   "maxItems",
+   "rotationRange",
+   "imageClassName",
+   "overlayClassName",
+   "transition",
+   "exitTransition",
+   "disabled"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "perspective-carousel",
+  "ok": true,
+  "name": "Perspective Carousel",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "items",
+   "activeIndex",
+   "defaultActiveIndex",
+   "onActiveIndexChange",
+   "loop",
+   "slideWidth",
+   "rotationStep",
+   "inactiveScale",
+   "transition",
+   "showControls",
+   "showDots",
+   "className",
+   "viewportClassName"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "cylinder-carousel",
+  "ok": true,
+  "name": "Cylinder Carousel",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "images",
+   "className",
+   "containerClassName",
+   "cardClassName",
+   "animationDuration",
+   "cardWidth",
+   "Prop Name",
+   "src",
+   "alt"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props",
+   "CarouselImage"
+  ]
+ },
+ {
+  "slug": "diagonal-carousel",
+  "ok": true,
+  "name": "Diagonal Carousel",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "items",
+   "activeIndex",
+   "defaultActiveIndex",
+   "onActiveIndexChange",
+   "loop",
+   "slideSize",
+   "rotationStep",
+   "verticalStep",
+   "inactiveScale",
+   "transition",
+   "showControls",
+   "showDots",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "ripple-displacement-slider",
+  "ok": true,
+  "name": "Ripple Displacement Slider",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "slides",
+   "className",
+   "Prop Name",
+   "title",
+   "description",
+   "image"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props",
+   "RippleSlide"
+  ]
+ },
+ {
+  "slug": "scroll-dissolve-reveal",
+  "ok": true,
+  "name": "Scroll Dissolve Reveal",
+  "family": "",
+  "description": "Pixelated Image Trail Interactive Keyboard Typing Keyboard Solar System Interactive Particles Music Player New Verse Cards New Circular Gallery New 3D Books Showcase New Layout & Cards Agent Bento Grid Expandable Bento",
+  "props": [
+   "Prop Name",
+   "imageFront",
+   "imageBack",
+   "className",
+   "containerClassName"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "pixelated-image-trail",
+  "ok": true,
+  "name": "Pixelated Image Trail",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "images",
+   "className",
+   "config",
+   "slices",
+   "spawnThreshold",
+   "smoothing",
+   "imageSize",
+   "Prop Name",
+   "imageLifespan",
+   "inDuration",
+   "outDuration",
+   "staggerIn",
+   "staggerOut"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props",
+   "TrailConfig"
+  ]
+ },
+ {
+  "slug": "interactive-keyboard",
+  "ok": true,
+  "name": "Interactive Keyboard",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "onKeyClick",
+   "onKeyPress",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props",
+   "Credits",
+   "xevrion"
+  ]
+ },
+ {
+  "slug": "typing-keyboard",
+  "ok": true,
+  "name": "Typing Keyboard",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "autoTypeText",
+   "typingSpeed",
+   "accentColor",
+   "secondaryAccent",
+   "scale"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "solar-system",
+  "ok": true,
+  "name": "Solar System",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "centerLogo",
+   "centerLogoAlt",
+   "title",
+   "description",
+   "orbits",
+   "className",
+   "Prop Name",
+   "id",
+   "radiusClass",
+   "radiusPx",
+   "speed",
+   "items",
+   "Prop Name"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props",
+   "OrbitConfig Interface",
+   "SolarSystemItem Interface",
+   "Credits",
+   "Siddh2024"
+  ]
+ },
+ {
+  "slug": "interactive-particles",
+  "ok": true,
+  "name": "Interactive Particles",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "src",
+   "allowUpload",
+   "uploadLabel",
+   "onUpload",
+   "maxDimension",
+   "background",
+   "color",
+   "size",
+   "randomness",
+   "depth",
+   "touchRadius",
+   "threshold",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "music-player",
+  "ok": true,
+  "name": "Music Player",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "tracks",
+   "avatar",
+   "startIndex",
+   "autoPlay",
+   "loop",
+   "defaultCollapsed",
+   "showProgress",
+   "accentColor",
+   "onTrackChange",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "verse-cards",
+  "ok": true,
+  "name": "Verse Cards",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "navItems",
+   "cards",
+   "footerText",
+   "onOpenChange",
+   "onDeal",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "circular-gallery",
+  "ok": true,
+  "name": "Circular Gallery",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "images",
+   "count",
+   "tilt",
+   "radius",
+   "itemWidth",
+   "itemHeight",
+   "autoRotate",
+   "autoRotateSpeed",
+   "showPreview",
+   "parallax",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "books-showcase",
+  "ok": true,
+  "name": "3D Books Showcase",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "books",
+   "heroTitle",
+   "navTitle",
+   "showNav",
+   "showDetailPanel",
+   "showCarousel",
+   "themeColors",
+   "className",
+   "onBookSelect",
+   "Prop Name",
+   "id",
+   "title",
+   "author"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props",
+   "BookCfg",
+   "themeColors"
+  ]
+ },
+ {
+  "slug": "agent-bento-grid",
+  "ok": true,
+  "name": "Agent Bento Grid",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "expandable-bento-grid",
+  "ok": true,
+  "name": "Expandable Bento Grid",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "items",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "staggered-grid",
+  "ok": true,
+  "name": "Staggered Grid",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "items",
+   "className",
+   "staggerDelay"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "image-scatter",
+  "ok": true,
+  "name": "Image Scatter",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "data",
+   "cardWidth",
+   "cardHeight",
+   "animationDuration",
+   "animationOverlap",
+   "headingFadeDuration"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "glow-border-card",
+  "ok": true,
+  "name": "Glow Border Card",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "children",
+   "className",
+   "glowColors",
+   "duration"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "testimonials-card",
+  "ok": true,
+  "name": "Testimonials Card",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "testimonials",
+   "className",
+   "autoPlay"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "highlight-grid",
+  "ok": true,
+  "name": "Highlight Grid",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "rows",
+   "colors",
+   "transitionDuration",
+   "highlightFirst",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "research-bento-grid",
+  "ok": true,
+  "name": "Developer Service Bento",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "monthlyPrice",
+   "previousPrice",
+   "currency",
+   "locale",
+   "paused",
+   "defaultPaused",
+   "selectedBrand",
+   "defaultSelectedBrand",
+   "brands",
+   "copy",
+   "autoPlay",
+   "brandRotationInterval",
+   "spotlightInterval"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "team-reveal-grid",
+  "ok": true,
+  "name": "Team Reveal Grid",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "eyebrow",
+   "title",
+   "description",
+   "members",
+   "activeMemberId",
+   "defaultActiveMemberId",
+   "onActiveMemberChange",
+   "autoPlay",
+   "rotationInterval",
+   "className",
+   "Prop Name",
+   "id",
+   "role"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props",
+   "TeamRevealMember",
+   "Credits",
+   "Rohit Mehta"
+  ]
+ },
+ {
+  "slug": "pricing-section",
+  "ok": true,
+  "name": "Pricing Section",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "plans",
+   "badge",
+   "title",
+   "description",
+   "billing",
+   "defaultBilling",
+   "onBillingChange",
+   "billingLabels",
+   "annualDiscountLabel",
+   "currency",
+   "periodLabel",
+   "featuresLabel",
+   "footnote"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props",
+   "PricingPlan"
+  ]
+ },
+ {
+  "slug": "pricing-tiers",
+  "ok": true,
+  "name": "Pricing Tiers",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "tiers",
+   "enterprise",
+   "badge",
+   "title",
+   "description",
+   "billing",
+   "defaultBilling",
+   "onBillingChange",
+   "billingLabels",
+   "yearlyDiscountLabel",
+   "currency",
+   "locale",
+   "periodLabel"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props",
+   "PricingTier",
+   "PricingTiersEnterprise"
+  ]
+ },
+ {
+  "slug": "why-us-bento",
+  "ok": true,
+  "name": "Why Us Bento Grid",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "className",
+   "teamAvatars"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "cursor-card",
+  "ok": true,
+  "name": "Cursor Card",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "children",
+   "image",
+   "description",
+   "href",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "elastic-stack",
+  "ok": true,
+  "name": "Elastic Stack",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "items",
+   "itemSize",
+   "overlap",
+   "pushForce",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "logo-slider",
+  "ok": true,
+  "name": "Logo Slider",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "logos",
+   "className",
+   "speed",
+   "direction"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "stacked-logos",
+  "ok": true,
+  "name": "Stacked Logos",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "logoGroups",
+   "className",
+   "duration",
+   "stagger",
+   "logoWidth"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "masked-avatars",
+  "ok": true,
+  "name": "Masked Avatars",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "avatars",
+   "className",
+   "size",
+   "overlap"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "image-reveal-list",
+  "ok": true,
+  "name": "Image Reveal List",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "items",
+   "className",
+   "Prop Name",
+   "id",
+   "title",
+   "subtitle",
+   "image",
+   "number",
+   "href"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props",
+   "ImageRevealListItem"
+  ]
+ },
+ {
+  "slug": "faq-accordion",
+  "ok": true,
+  "name": "FAQ Accordion",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "items",
+   "title",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "shared-tooltip-avatars",
+  "ok": true,
+  "name": "Shared Tooltip Avatars",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "items",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "magnetic-spotlight-marquee",
+  "ok": true,
+  "name": "Magnetic Spotlight Marquee",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "images",
+   "title",
+   "subtitle",
+   "paragraphs",
+   "navEmail",
+   "navLinks",
+   "footerText",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "kinetic-text-loader",
+  "ok": true,
+  "name": "Kinetic Text Loader",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "text",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "glass-dock",
+  "ok": true,
+  "name": "Glass Dock",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "items",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "spotlight-navbar",
+  "ok": true,
+  "name": "Spotlight Navbar",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "items",
+   "className",
+   "defaultActiveIndex"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "notch-navbar",
+  "ok": true,
+  "name": "Notch Navbar",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "logo",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "mega-menu-navbar",
+  "ok": true,
+  "name": "Mega Menu Navbar",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "brandName",
+   "brandHref",
+   "logo",
+   "features",
+   "useCases",
+   "resourceGroups",
+   "pricingHref",
+   "loginHref",
+   "ctaHref",
+   "ctaLabel",
+   "className",
+   "Prop Name",
+   "title"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props",
+   "MegaMenuItem Interface",
+   "MegaMenuResourceGroup Interface",
+   "Credits",
+   "ALI-OUALA"
+  ]
+ },
+ {
+  "slug": "gooey-search",
+  "ok": true,
+  "name": "Gooey Search",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "items",
+   "onSearch",
+   "onSelect",
+   "placeholder",
+   "buttonLabel",
+   "debounceMs",
+   "maxResults",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "animated-footer",
+  "ok": true,
+  "name": "Animated Footer",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "headingLines",
+   "leftImage",
+   "rightImage",
+   "background",
+   "textColor",
+   "asciiChars",
+   "charColor",
+   "hoverColor",
+   "hoverCharColor",
+   "columns",
+   "cellSize",
+   "fontSize",
+   "parallaxStrength"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "awwwards-nav",
+  "ok": true,
+  "name": "Awwwards Nav",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "items",
+   "columns",
+   "moreLabel",
+   "onOpenChange",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "search-modal",
+  "ok": true,
+  "name": "Search Modal",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "modal",
+   "open",
+   "defaultOpen",
+   "onOpenChange",
+   "hotkey",
+   "closeOnEscape",
+   "overlayClassName",
+   "placeholder",
+   "tags",
+   "results",
+   "quickActions",
+   "files",
+   "defaultQuery"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "line-hover-link",
+  "ok": true,
+  "name": "Line Hover Link",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "children",
+   "href",
+   "className",
+   "variant"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "folder-preview",
+  "ok": true,
+  "name": "Folder Preview",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "variant",
+   "images",
+   "files",
+   "label",
+   "size",
+   "className",
+   "onClick"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "animated-tooltip",
+  "ok": true,
+  "name": "Animated Tooltip",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "children",
+   "content",
+   "variant",
+   "accentColor",
+   "shapeColor",
+   "textColor",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "wave-grid-background",
+  "ok": true,
+  "name": "Wave Grid",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "children",
+   "gridSize",
+   "colorBase",
+   "colorHigh",
+   "waveAmplitude",
+   "waveSpeed",
+   "waveFrequency",
+   "waveWidth",
+   "waveMaxHeight",
+   "waveJitter",
+   "autoAnimate",
+   "vignette",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "aurora-hero",
+  "ok": true,
+  "name": "Aurora Hero",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "className",
+   "title"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "fluid-morph-bg",
+  "ok": true,
+  "name": "Fluid Morph Background",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "className",
+   "duration",
+   "colors",
+   "backgroundColor"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "twisting-ribbon",
+  "ok": true,
+  "name": "Twisting Ribbon",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "className",
+   "segments",
+   "waveSpeed",
+   "waveAmplitude",
+   "twistCycles",
+   "lightColors",
+   "darkColors"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "animated-rays",
+  "ok": true,
+  "name": "Animated Rays",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "headline",
+   "subtext",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "perspective-grid",
+  "ok": true,
+  "name": "Perspective Grid",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "rows",
+   "cols",
+   "className"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "light-lines",
+  "ok": true,
+  "name": "Light Lines",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "className",
+   "lineCount",
+   "speed"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ },
+ {
+  "slug": "liquid-ocean",
+  "ok": true,
+  "name": "Liquid Ocean",
+  "family": "",
+  "description": "| Vengeance UI Vengeance UI Search documentation... ⌘ K Search documentation Search pages, components, blocks, and snippets. Templates Docs Sponsors ... Follow for updates X @Ashutosh_7x7 Installation Install Next.js In",
+  "props": [
+   "Prop Name",
+   "className",
+   "speed",
+   "color1",
+   "color2"
+  ],
+  "headings": [
+   "Search documentation",
+   "Installation",
+   "Usage",
+   "Props"
+  ]
+ }
+]

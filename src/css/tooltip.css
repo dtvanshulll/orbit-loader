@@ -1,0 +1,57 @@
+/* tooltip: the bubble and its caret. The bubble's background rides
+   currentColor (or the `color` option); its text stays light, which
+   reads on any mid-to-dark accent — override --tl-tooltip-fg when the
+   consumer's accent is light. */
+.orbit-loader-tooltip {
+  position: absolute;
+  display: none;
+  z-index: 30;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: currentColor;
+  color: var(--tl-tooltip-fg, #fff);
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+/* rich content (the hover-card variant): let it wrap and breathe */
+.orbit-loader-tooltip.tl-rich {
+  white-space: normal;
+  min-width: 140px;
+  max-width: 240px;
+  text-align: left;
+}
+.orbit-loader-tooltip.tl-shown { display: block; }
+.orbit-loader-tooltip.tl-measure { visibility: hidden; }
+
+/* the caret: a rotated square half outside the bubble's edge, on the
+   side the bubble was placed */
+.orbit-loader-tooltip-caret {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+.orbit-loader-tooltip.tl-top .orbit-loader-tooltip-caret {
+  left: 50%;
+  bottom: -4px;
+  margin-left: -4px;
+}
+.orbit-loader-tooltip.tl-bottom .orbit-loader-tooltip-caret {
+  left: 50%;
+  top: -4px;
+  margin-left: -4px;
+}
+.orbit-loader-tooltip.tl-left .orbit-loader-tooltip-caret {
+  right: -4px;
+  top: 50%;
+  margin-top: -4px;
+}
+.orbit-loader-tooltip.tl-right .orbit-loader-tooltip-caret {
+  left: -4px;
+  top: 50%;
+  margin-top: -4px;
+}

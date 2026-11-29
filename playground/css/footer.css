@@ -3,8 +3,8 @@
 .pg-footer {
   font-family: var(--pg-font-body);
   max-width: 1336px;
-  margin: 36px auto 0 0;
-  padding: 16px 32px 0;
+  margin: 48px auto 0 0;
+  padding: 20px 32px 0;
   border-top: 1px solid var(--pg-border);
   display: flex;
   flex-wrap: wrap;
@@ -26,6 +26,20 @@
 .pg-footer a:hover { background-size: 100% 1px; }
 .pg-footer a:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 2px; }
 .pg-footer strong { color: var(--pg-text); font-weight: 500; }
+/* Footer destination buttons: same quiet text treatment as the links
+   around them — never the browser's default white button chrome. */
+.pg-footer-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.pg-footer-nav button {
+  font: inherit;
+  font-size: 13px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--pg-secondary);
+  cursor: pointer;
+}
+.pg-footer-nav button:hover { color: var(--pg-text); }
+.pg-footer-nav button:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 2px; }
 
 @media (max-width: 760px) {
   body { padding: 0 16px 40px; }
@@ -33,7 +47,6 @@
   /* One row on phones too: hamburger + wordmark left, GitHub right. */
   .pg-header-inner { gap: 12px; }
   .pg-credit { display: none; }
-  .pg-section-grid { grid-template-columns: 1fr; }
   /* Hero stacks: copy first, instrument under it and smaller. On a phone the
      hero has to leave the first card visible, so it collapses hard. */
   .pg-hero-inner {
@@ -49,6 +62,7 @@
   .pg-hero-sub { font-size: 14px; margin-top: 12px; }
   .pg-hero-actions { margin-top: 16px; }
   .pg-hero { margin-bottom: 24px; }
+  .pg-footer { padding: 16px 16px 0; margin-top: 32px; }
 }
 
 /* Touch: fingers need room. Cards are dense on purpose for mouse users, so
@@ -61,51 +75,136 @@
   .pg-hero-cta { padding: 14px 24px; }
 }
 
-/* card sections: numbered rule-line headers so the growing library stays
-   scannable and each group is a real anchor for the sidebar */
-.pg-section { margin-top: 48px; scroll-margin-top: 88px; }
-.pg-section:first-of-type { margin-top: 0; }
+/* ---------- sections: the vertical showcase spine ---------- */
+
+/* Sections stack with real separation: a numbered header line whose
+   rule fades out instead of ending, and enough air above that each
+   section reads as its own study. */
+.pg-section {
+  margin-top: 64px;
+  scroll-margin-top: 88px;
+  /* The section's own fade-in on first approach is handled by the
+     card reveal; the section itself stays static. */
+}
+.pg-section:first-of-type { margin-top: 8px; }
 .pg-section-head {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin: 0 0 16px;
+  gap: 14px;
+  margin: 0 0 20px;
+  max-width: 1080px;
 }
 .pg-section-num {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
   font-size: 12px;
   font-weight: 600;
-  color: var(--pg-muted);
+  color: var(--pg-accent);
+  opacity: 0.85;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
 }
 .pg-section-title {
   font-family: var(--pg-font-head);
-  font-size: 13px;
+  font-size: 17px;
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--pg-text);
   margin: 0;
   white-space: nowrap;
 }
 .pg-section-count {
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  color: var(--pg-muted);
-  font-variant-numeric: tabular-nums;
-  padding: 1px 6px;
-  border: 1px solid var(--pg-border);
-  border-radius: 6px;
   flex: none;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--pg-secondary);
+  padding: 4px 8px;
+  border: 1px solid var(--pg-border);
+  border-radius: 999px;
+  background: rgba(250, 249, 245, 0.03);
 }
 .pg-section-rule {
   flex: 1 1 auto;
   height: 1px;
-  background: var(--pg-border);
-}
-.pg-section-grid {
-  display: grid;
-  /* min() lets a narrow viewport collapse the track instead of forcing a
-     350px column wider than the phone. */
-  grid-template-columns: repeat(auto-fill, minmax(min(350px, 100%), 1fr));
-  gap: 20px;
+  /* The rule dissolves toward the right edge instead of stopping —
+     a section break you can scan without reading. */
+  background: linear-gradient(90deg, var(--pg-border), rgba(51, 49, 44, 0));
 }
 
+/* The showcase stack: one card per row, top to bottom. */
+.pg-section-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 1080px;
+}
+/* When a filter empties a section it collapses to nothing; keep the
+   hidden state from leaving a gap. */
+.pg-section[hidden] { display: none; }
+
+@media (max-width: 760px) {
+  .pg-section { margin-top: 44px; }
+  .pg-section-grid { gap: 18px; }
+  .pg-section-head { margin-bottom: 14px; gap: 10px; }
+  .pg-section-title { font-size: 15px; white-space: normal; }
+}
+
+/* ---------- search results + no-result state ---------- */
+
+/* The line between the search and the results, when a query is live. */
+.pg-results {
+  margin: 0 0 16px;
+  font-family: var(--pg-font-body);
+  font-size: 14px;
+  color: var(--pg-secondary);
+}
+.pg-results b { color: var(--pg-text); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* The deliberate empty state: what happened, what to try, one way out. */
+.pg-noresults {
+  max-width: 1080px;
+  border: 1px dashed var(--pg-border-hi);
+  border-radius: 16px;
+  padding: 48px 32px;
+  text-align: center;
+  background: rgba(250, 249, 245, 0.015);
+}
+.pg-noresults-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--pg-muted);
+  border: 1px solid var(--pg-border);
+  background: var(--pg-card);
+  margin-bottom: 14px;
+}
+.pg-noresults-title {
+  margin: 0 0 6px;
+  font-family: var(--pg-font-head);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--pg-text);
+}
+.pg-noresults-body {
+  margin: 0 0 18px;
+  font-family: var(--pg-font-body);
+  font-size: 13.5px;
+  color: var(--pg-secondary);
+}
+.pg-noresults-clear {
+  font: 13px/1.4 var(--pg-font-head, system-ui);
+  font-weight: 500;
+  color: #141413;
+  background: var(--pg-text);
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 18px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.pg-noresults-clear:hover { background: #ffffff; }
+.pg-noresults-clear:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 2px; }

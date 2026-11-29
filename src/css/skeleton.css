@@ -1,0 +1,54 @@
+/* skeleton: the placeholder blocks and their shimmer band. Blocks
+   rest in a quiet gray that reads on any surface; the band is a
+   light sweep — tint it with the `color` option (it rides
+   currentColor) when the surface is dark or the brand calls for it. */
+.orbit-loader-skeleton .tsk-frame {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+.orbit-loader-skeleton .tsk-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.orbit-loader-skeleton .tsk-block {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: rgba(128, 128, 128, 0.22);
+  border-radius: 6px;
+}
+.orbit-loader-skeleton .tsk-avatar {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.orbit-loader-skeleton .tsk-bar {
+  height: 12px;
+  width: 100%;
+}
+.orbit-loader-skeleton .tsk-bar.tsk-short {
+  width: 62%;
+}
+.orbit-loader-skeleton .tsk-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: var(--tsk-band, rgba(255, 255, 255, 0.16));
+  transform: translateX(-130%) skewX(-18deg);
+  border-radius: 4px;
+}
+.orbit-loader-skeleton .tsk-avatar .tsk-band {
+  width: 70%;
+}
+
+/* reduced motion: the loader checks once at creation and marks the
+   host — the blocks stay static placeholders, no sweep at all */
+.orbit-loader-skeleton.tsk-no-anim .tsk-band {
+  display: none;
+}

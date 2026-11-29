@@ -1,0 +1,18 @@
+{
+ "slug": "direction",
+ "url": "https://ui.shadcn.com/docs/components/direction",
+ "ok": true,
+ "title": "Direction",
+ "description": "A provider component that sets the text direction for your application.",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "useDirection #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage"
+ ],
+ "examples": [],
+ "bytes": 610818
+}

@@ -1,0 +1,119 @@
+/* stepper: step circles, labels, and the connector SVG the loader
+   draws between them. Colors ride currentColor so the `color` option
+   (or the consumer's own color) themes the whole component. */
+.orbit-loader-stepper { --tls-line: rgba(128, 128, 128, 0.35); }
+
+.orbit-loader-stepper .tls-list {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+.orbit-loader-stepper .tls-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 0;
+}
+/* Steps are pressable (click or Enter jumps to that step) — the focus
+   ring lives on the circle, where the eye already is. */
+.orbit-loader-stepper .tls-step:focus-visible {
+  outline: none;
+}
+.orbit-loader-stepper .tls-step:focus-visible .tls-circle {
+  box-shadow: 0 0 0 2px var(--tls-focus, rgba(217, 119, 87, 0.55));
+}
+.orbit-loader-stepper .tls-circle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid var(--tls-line);
+  background: inherit;
+  box-sizing: border-box;
+  transition: border-color 240ms ease, background-color 240ms ease;
+}
+.orbit-loader-stepper .tls-num {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0.55;
+  transition: opacity 200ms ease;
+}
+.orbit-loader-stepper .tls-check {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+.orbit-loader-stepper .tls-label {
+  font-size: 11px;
+  line-height: 1.3;
+  text-align: center;
+  opacity: 0.5;
+  transition: opacity 240ms ease;
+  /* Long labels and many steps must not collide: ellipsis, not wrap. */
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* states */
+.orbit-loader-stepper .is-active .tls-circle {
+  border-color: currentColor;
+}
+.orbit-loader-stepper .is-active .tls-num { opacity: 1; }
+.orbit-loader-stepper .is-active .tls-label { opacity: 0.95; }
+.orbit-loader-stepper .is-done .tls-circle {
+  border-color: currentColor;
+  background: currentColor;
+}
+.orbit-loader-stepper .is-done .tls-num { opacity: 0; }
+.orbit-loader-stepper .is-done .tls-check {
+  opacity: 1;
+  /* the check paints over the filled disc, so it reads as the
+     disc's negative; --tls-check overrides for dark-on-light themes */
+  stroke: var(--tls-check, #fff);
+}
+.orbit-loader-stepper .is-done .tls-label { opacity: 0.8; }
+
+/* error state: the ring and number go red (--tls-error overrides for
+   other palettes); the shake itself is a WAAPI transform from the
+   loader, so reduced motion gets the color without the shake. */
+.orbit-loader-stepper .is-error .tls-circle {
+  border-color: var(--tls-error, #d64545);
+}
+.orbit-loader-stepper .is-error .tls-num {
+  opacity: 1;
+  color: var(--tls-error, #d64545);
+}
+
+/* connectors */
+.orbit-loader-stepper .tls-connectors {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.orbit-loader-stepper .tls-track {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+.orbit-loader-stepper .tls-segment {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}

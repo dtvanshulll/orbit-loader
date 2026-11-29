@@ -1,0 +1,90 @@
+/* KbdLoader — key caps. The cap is raised by a 2px bottom edge that
+   disappears as the key travels down, so the press reads as a physical
+   key, not an opacity change. Tokens only; no ad-hoc hex. */
+
+.orbit-loader-kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--tl-font-display, "Poppins", Arial, sans-serif);
+  color: var(--tl-text, #faf9f5);
+  line-height: 1;
+}
+
+.orbit-loader-kbd-cap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9em;
+  padding: 5px 7px 4px;
+  border: 1px solid var(--tl-border, #33312c);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--tl-raised, #262420);
+  color: inherit;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 90ms ease, border-bottom-width 90ms ease,
+              background-color 90ms ease, box-shadow 90ms ease;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.orbit-loader-kbd-sm .orbit-loader-kbd-cap {
+  min-width: 1.7em;
+  padding: 3px 5px 3px;
+  font-size: 10px;
+  border-radius: 5px;
+}
+
+.orbit-loader-kbd-lg .orbit-loader-kbd-cap {
+  min-width: 2.1em;
+  padding: 7px 10px 6px;
+  font-size: 13px;
+  border-radius: 7px;
+}
+
+/* The pressed state is the whole point: the cap drops onto its own edge. */
+.orbit-loader-kbd-cap.is-down {
+  transform: translateY(1px);
+  border-bottom-width: 1px;
+  background: var(--tl-raised-hi, #33312c);
+  box-shadow: none;
+}
+
+.orbit-loader-kbd-flat .orbit-loader-kbd-cap {
+  background: transparent;
+  border-color: var(--tl-border, #33312c);
+  border-bottom-width: 1px;
+  box-shadow: none;
+}
+
+.orbit-loader-kbd-flat .orbit-loader-kbd-cap.is-down {
+  background: var(--tl-raised, #262420);
+  transform: translateY(1px);
+}
+
+.orbit-loader-kbd-sep {
+  color: var(--tl-muted, #8f8d84);
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.orbit-loader-kbd-cap:focus-visible {
+  outline: 2px solid var(--tl-accent, #d97757);
+  outline-offset: 2px;
+}
+
+/* Reduced motion keeps the state, drops the travel: the cap still darkens
+   while the key is down, so nothing is lost but the movement. */
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader-kbd-cap {
+    transition: background-color 90ms ease, border-bottom-width 90ms ease;
+  }
+  .orbit-loader-kbd-cap.is-down {
+    transform: none;
+  }
+}

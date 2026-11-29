@@ -1,0 +1,48 @@
+/* WaveGridLoader — a CSS grid pattern plus one travelling wave. */
+
+.orbit-loader-wavegrid {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.orbit-loader-wavegrid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: var(--twg-size, 26px) var(--twg-size, 26px);
+}
+
+.orbit-loader-wavegrid.no-lines::before { display: none; }
+
+.twg-wave {
+  position: absolute;
+  top: 0;
+  left: -20%;
+  width: 140%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse 60% 26% at 50% 50%,
+    var(--twg-color, rgba(217, 119, 87, 0.45)),
+    transparent 70%
+  );
+  animation: twg-cross var(--twg-duration, 6000ms) ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes twg-cross {
+  0%   { transform: translate3d(-30%, 34%, 0) scaleY(0.7); opacity: 0.25; }
+  50%  { transform: translate3d(10%, 6%, 0) scaleY(1.15); opacity: 0.9; }
+  100% { transform: translate3d(30%, 40%, 0) scaleY(0.7); opacity: 0.25; }
+}
+
+.orbit-loader-wavegrid.is-still .twg-wave { animation: none; opacity: 0.5; }
+
+@media (prefers-reduced-motion: reduce) {
+  .twg-wave { animation: none; }
+}

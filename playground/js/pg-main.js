@@ -10,8 +10,6 @@
   var buildConfigBlock = PG.buildConfigBlock;
   var buildCard = PG.buildCard;
   var makeFilter = PG.makeFilter;
-  var enterIntro = PG.enterIntro;
-  var exitIntro = PG.exitIntro;
   var wireSearch = PG.wireSearch;
   var wireNavDrawer = PG.wireNavDrawer;
   var wireSectionSpy = PG.wireSectionSpy;
@@ -27,8 +25,13 @@
     var cards = [];
     var sections = [];
     var grids = {};
+    // Destination tags: the first two style groups are the Animations
+    // destination, the component styles are Components, and every scene
+    // category is a Block. CSS shows one destination at a time.
+    var destForSection = ["animations", "animations", "components"];
     for (var s = 0; s < SECTIONS.length; s++) {
       var sec = buildSection(SECTIONS[s], s);
+      sec.el.setAttribute("data-dest", destForSection[s] || "components");
       sections.push(sec);
       cardsEl.appendChild(sec.el);
       for (var t = 0; t < sec.styles.length; t++) grids[sec.styles[t]] = sec.grid;
@@ -38,6 +41,7 @@
     var firstSceneGrid = null;
     for (var v = 0; v < SCENE_SECTIONS.length; v++) {
       var ssec = buildSection({ label: SCENE_SECTIONS[v], styles: [] }, SECTIONS.length + v);
+      ssec.el.setAttribute("data-dest", "blocks");
       sections.push(ssec);
       cardsEl.appendChild(ssec.el);
       grids["cat:" + SCENE_SECTIONS[v].toLowerCase()] = ssec.grid;
@@ -71,19 +75,6 @@
         : list.length;
     }
     var filter = makeFilter(cards, sections);
-    // Phones: the search box shrinks to ~100px, where the full
-    // placeholder reads as a truncation bug. Swap it, and keep the
-    // swap honest across rotation via the media query's own listener.
-    var searchInput = document.getElementById("pg-search-input");
-    if (searchInput && global.matchMedia) {
-      var phoneMQ = global.matchMedia("(max-width: 719px)");
-      var setPlaceholder = function () {
-        searchInput.placeholder = phoneMQ.matches ? "Search\u2026" : "Search the animations\u2026";
-      };
-      setPlaceholder();
-      if (phoneMQ.addEventListener) phoneMQ.addEventListener("change", setPlaceholder);
-      else if (phoneMQ.addListener) phoneMQ.addListener(setPlaceholder); // old Safari/Edge
-    }
     startMark();
     startHero();
     wireReveal();
@@ -94,44 +85,15 @@
     // After the nav exists — the spy paints into its items.
     wireSectionSpy(sections, cards);
     wireSearch(cards, filter);
-    var browse = document.getElementById("pg-browse");
-    if (browse) browse.addEventListener("click", function (e) {
-      e.preventDefault();
-      filter.clearSearch();
-      filter.applyFilter("all");
-      exitIntro();
-    });
-    var brand = document.querySelector(".pg-brand");
-    if (brand) {
-      brand.addEventListener("click", function (e) {
-        // The hamburger lives inside the brand block; its own click
-        // opens the drawer — it must not also fire the brand's "back to
-        // the intro" (which stole focus into the search box mid-drawer).
-        if (e.target.closest && e.target.closest(".pg-menu-btn")) return;
-        enterIntro();
-      });
-      brand.setAttribute("title", "Back to the intro");
-    }
-    // The About view: a full-screen state like the intro. Esc or the
-    // close button returns to the catalog; the brand still goes home.
-    var aboutLink = document.getElementById("pg-about-link");
-    var aboutPanel = document.getElementById("pg-about");
-    function showAbout(show) {
-      document.body.classList.toggle("pg-about-open", show);
-      if (aboutPanel) aboutPanel.hidden = !show;
-      if (show) window.scrollTo({ top: 0 });
-    }
-    if (aboutLink) aboutLink.addEventListener("click", function (e) {
-      e.preventDefault();
-      showAbout(true);
-    });
-    var aboutClose = document.getElementById("pg-about-close");
-    if (aboutClose) aboutClose.addEventListener("click", function () { showAbout(false); });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && document.body.classList.contains("pg-about-open")) {
-        showAbout(false);
-      }
-    });
+    // Destinations last: they read the built sections and own the
+    // header tabs, the sliding indicator, the scoped search and the
+    // homepage routing.
+    PG.initDestinations();
+    fillDestinationCounts(list);
+    // The Docs destination renders itself from the repository's own
+    // markdown and works on the home page too (the MCP band's copy
+    // button lives there), so it boots with the rest of the shell.
+    if (PG.docsInit) PG.docsInit();
 
     // Small debug hook for console testing of the generators.
     window.__playgroundDebug = {
@@ -139,6 +101,20 @@
       buildSnippet: buildSnippet,
       buildConfigBlock: buildConfigBlock
     };
+  }
+
+  /** The homepage overview cards carry per-destination counts — filled
+      from the loaded configs so they can't drift from reality. */
+  function fillDestinationCounts(list) {
+    var counts = { animations: 0, components: 0, blocks: 0 };
+    for (var i = 0; i < list.length; i++) {
+      counts[PG.destOfCard(list[i])]++;
+    }
+    var nodes = document.querySelectorAll("[data-dest-count]");
+    for (var n = 0; n < nodes.length; n++) {
+      var key = nodes[n].getAttribute("data-dest-count");
+      nodes[n].textContent = counts[key] != null ? String(counts[key]) : "";
+    }
   }
 
   if (document.readyState === "loading") {

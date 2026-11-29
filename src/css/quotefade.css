@@ -1,0 +1,40 @@
+/* QuoteFadeLoader — one quote in the stage at a time; the stage keeps the
+   tallest quote's height so nothing below it moves. */
+
+.orbit-loader-quotefade {
+  position: relative;
+  display: block;
+}
+
+.tqf-stage {
+  position: relative;
+  display: block;
+}
+
+.tqf-probe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.tqf-quote { display: block; }
+
+.tqf-quote.is-arriving {
+  position: absolute;
+  inset: 0;
+}
+
+.tqf-text {
+  margin: 0;
+  font: 400 12.5px/1.6 var(--tl-font-body, "Lora", Georgia, serif);
+  color: var(--tl-text, #faf9f5);
+}
+
+.tqf-author {
+  margin: 6px 0 0;
+  font: 500 10px/1.4 var(--tl-font-display, "Poppins", Arial, sans-serif);
+  color: var(--tl-muted, #8f8d84);
+}

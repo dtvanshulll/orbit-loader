@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>VISUAL KIT: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/statusdot.css">
+<link rel="stylesheet" href="../src/css/alert.css">
+<link rel="stylesheet" href="../src/css/lift.css">
+<link rel="stylesheet" href="../src/css/linkunderline.css">
+<link rel="stylesheet" href="../src/css/ticker.css">
+<link rel="stylesheet" href="../src/css/sparkline.css">
+<link rel="stylesheet" href="../src/css/meter.css">
+<link rel="stylesheet" href="../src/css/progressring.css">
+<link rel="stylesheet" href="../src/css/notificationbadge.css">
+<link rel="stylesheet" href="../src/css/countdown.css">
+<link rel="stylesheet" href="../src/css/quotefade.css">
+<style>
+  body { font: 400 13px/1.5 system-ui, sans-serif; background: #141413; color: #faf9f5; margin: 0; padding: 24px; }
+  h1 { font-size: 15px; margin: 0 0 16px; }
+  #log { font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+  .ok { color: #788c5d; } .bad { color: #d97757; }
+  .host { width: 260px; margin-bottom: 12px; padding: 12px; background: #262420; border: 1px solid #33312c; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Visual kit — eleven simple components</h1>
+<div id="h-statusdot" class="host"></div>
+<div id="h-alert" class="host"></div>
+<div id="h-lift" class="host">Plain card</div>
+<div id="h-lu" class="host"><a href="#" id="the-link">A link</a></div>
+<div id="h-ticker" class="host"></div>
+<div id="h-spark" class="host"></div>
+<div id="h-meter" class="host"></div>
+<div id="h-ring" class="host"></div>
+<div id="h-badge" class="host"><span id="badge-host">Inbox</span></div>
+<div id="h-count" class="host"></div>
+<div id="h-quote" class="host"></div>
+<div id="log"></div>
+<script src="../src/styles/statusdot-loader.js"></script>
+<script src="../src/styles/alert-loader.js"></script>
+<script src="../src/styles/lift-loader.js"></script>
+<script src="../src/styles/linkunderline-loader.js"></script>
+<script src="../src/styles/ticker-loader.js"></script>
+<script src="../src/styles/sparkline-loader.js"></script>
+<script src="../src/styles/meter-loader.js"></script>
+<script src="../src/styles/progressring-loader.js"></script>
+<script src="../src/styles/notificationbadge-loader.js"></script>
+<script src="../src/styles/countdown-loader.js"></script>
+<script src="../src/styles/quotefade-loader.js"></script>
+<script>
+window.addEventListener("error", function (e) {
+  document.getElementById("log").textContent = "RUNTIME ERROR: " + e.message + " @" + e.lineno;
+  document.title = "VISUAL KIT: ERROR";
+});
+(function () {
+  var pass = 0, fail = 0, out = [];
+  function check(c, m) { if (c) pass++; else { fail++; out.push("FAIL " + m); } }
+  function $(s) { return document.querySelector(s); }
+  function finish() {
+    var t = fail ? "VISUAL KIT: " + fail + " FAILED" : "VISUAL KIT: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML =
+      "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + out.join("\n");
+  }
+
+  /* ---- status dot: state in colour and name, never in motion ---- */
+  var sd = StatusDotLoader.create($("#h-statusdot"), { state: "busy", size: 10 });
+  check($("#h-statusdot").getAttribute("data-state") === "busy", "statusdot paints its state");
+  check($("#h-statusdot").getAttribute("aria-label") === "busy", "statusdot is named by its state");
+  check(sd.isRunning() === false, "statusdot never claims to be running");
+  sd.set("away");
+  check($("#h-statusdot").getAttribute("data-state") === "away", "statusdot changes state");
+  sd.set("nonsense");
+  check($("#h-statusdot").getAttribute("data-state") === "away", "an unknown state is ignored");
+
+  /* ---- alert: tone decides the role ---- */
+  var a1 = AlertLoader.create($("#h-alert"), { tone: "warning", title: "Heads up", text: "Card expires soon." });
+  check($("#h-alert").getAttribute("role") === "alert", "a warning is announced assertively");
+  check($("#h-alert").querySelectorAll(".talert-edge path").length === 1, "the accent edge is an SVG path");
+  check($("#h-alert").textContent.indexOf("Heads up") >= 0, "the title renders");
+  var a2 = AlertLoader.create(document.createElement("div"), { tone: "info", text: "Saved." });
+  check(a2.el.getAttribute("role") === "status", "an info notice is polite");
+  a1.setText("Card expired.");
+  check($("#h-alert").textContent.indexOf("Card expired.") >= 0, "setText replaces the message");
+
+  /* ---- lift: transform only, and it settles clean ---- */
+  var lf = LiftLoader.create($("#h-lift"), { rise: 6 });
+  lf.lift();
+  check($("#h-lift").classList.contains("is-lifted"), "lift() marks the card");
+  check(/translate3d/.test($("#h-lift").style.transform), "lift() moves it by transform");
+  lf.settle();
+  check(!$("#h-lift").classList.contains("is-lifted"), "settle() removes the state");
+  check($("#h-lift").style.transform === "", "settle() clears the transform");
+
+  /* ---- link underline: geometry, not a whole-line jump ---- */
+  var lu = LinkUnderlineLoader.create($("#the-link"), { thickness: 2, from: "center" });
+  check($("#the-link").classList.contains("tlu-center"), "the draw origin is a class");
+  check($("#the-link").style.getPropertyValue("--tlu-thickness") === "2px", "thickness is passed to CSS");
+  var after = getComputedStyle($("#the-link"), "::after");
+  check(after.transform.indexOf("matrix") === 0, "the underline starts scaled to nothing");
+
+  /* ---- ticker: bars, and an honest running flag ---- */
+  var tk = TickerLoader.create($("#h-ticker"), { bars: 7, color: "#d97757" });
+  check(tk.bars.length === 7, "ticker builds the requested bars (got " + tk.bars.length + ")");
+  check(tk.isRunning() === true, "ticker is running after create");
+  tk.stop();
+  check(tk.isRunning() === false, "stop() is reflected by isRunning()");
+
+  /* ---- sparkline: one path, drawn once ---- */
+  var sp = SparklineLoader.create($("#h-spark"), { values: [1, 4, 2, 6], width: 120, height: 40 });
+  check(sp.svg.querySelectorAll(".tsp2-line").length === 1, "sparkline draws one line");
+  check(sp.svg.querySelectorAll(".tsp2-area").length === 1, "sparkline draws the fill");
+  check(/\d/.test(sp.svg.querySelector(".tsp2-line").getAttribute("d")), "the path has geometry");
+
+  /* ---- meter: value, tone, announcement ---- */
+  var mt = MeterLoader.create($("#h-meter"), { value: 68 });
+  check($("#h-meter").getAttribute("aria-valuenow") === "68", "meter announces its value");
+  check($("#h-meter").getAttribute("data-tone") === "ok", "68 reads as ok");
+  mt.set(95);
+  check($("#h-meter").getAttribute("data-tone") === "bad", "95 reads as bad");
+  check(/scaleX\(0\.95/.test(mt.fill.style.transform), "the fill scales to the value");
+
+  /* ---- ring: circumference-driven arc ---- */
+  var pr = ProgressRingLoader.create($("#h-ring"), { value: 50, size: 60 });
+  var dash = pr.arc.style.strokeDasharray.split(" ");
+  var circ = parseFloat(dash[0]);
+  check(circ > 0, "the arc knows its circumference");
+  check(Math.abs(parseFloat(pr.arc.style.strokeDashoffset) - circ / 2) < 1, "half the value hides half the ring");
+  check($("#h-ring").querySelector(".tpr-value").textContent === "50%", "the number matches the arc");
+
+  /* ---- badge: hidden at zero, capped at max ---- */
+  var nb = NotificationBadgeLoader.create($("#badge-host"), { count: 3, max: 99 });
+  check(nb.badge.textContent === "3", "the badge shows the count");
+  nb.set(150);
+  check(nb.badge.textContent === "99+", "over max it reads 99+");
+  nb.set(0);
+  check(nb.badge.hidden === true, "zero hides the badge");
+
+  /* ---- countdown: reads the clock, stops at zero ---- */
+  var cd = CountdownLoader.create($("#h-count"), { seconds: 2, format: "ss", autoStart: false });
+  check(cd.isRunning() === false, "a stopped countdown is not running");
+  check($("#h-count").textContent === "2", "it renders the starting second");
+  cd.set(1);
+  cd.start();
+  check(cd.isRunning() === true, "a started countdown is running");
+  globalThis.__cd = cd;
+
+  /* ---- quotes: reserves height, swaps one at a time ---- */
+  var qf = QuoteFadeLoader.create($("#h-quote"), {
+    quotes: [{ text: "First.", author: "A" }, { text: "Second.", author: "B" }],
+    autoStart: false, durationMs: 60
+  });
+  check($("#h-quote").querySelectorAll(".tqf-stage > .tqf-quote").length === 1, "one quote is in the stage");
+  check(parseFloat($("#h-quote").querySelector(".tqf-stage").style.minHeight) > 0, "the stage reserves height");
+  qf.next();
+  check(qf.index() === 1, "next() advances the index");
+  qf.stop();
+
+  /* ---- teardown is complete ---- */
+  sd.destroy();
+  check($("#h-statusdot").className === "host", "destroy() leaves the host untouched");
+  sd = null;
+
+  /* the countdown needs its two seconds before it can assert */
+  setTimeout(function () {
+    check(globalThis.__cd.isRunning() === false, "the countdown stops itself at zero");
+    check(document.querySelector("#h-count").classList.contains("is-done"), "zero is marked done");
+    finish();
+  }, 1600);
+})();
+</script>
+</body>
+</html>

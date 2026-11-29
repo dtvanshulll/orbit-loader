@@ -92,15 +92,54 @@
     svg.setAttribute("class", "orbit-loader-path");
     svg.setAttribute("aria-hidden", "true");
 
+    /* Shape-aware rings: on a container with a border-radius (a pill
+       badge, a rounded card), a circular ring reads as a stray circle
+       floating around a rectangle. When the container is rounded, the
+       rings become rounded rects matching its shape and aspect, so
+       the halo hugs the badge instead of ignoring it. Square/round
+       containers keep the classic circle. */
+    var w = el.clientWidth, h = el.clientHeight;
+    var radius = parseFloat(global.getComputedStyle(el).borderTopLeftRadius) || 0;
+    var shaped = radius > 0 && w > 0 && h > 0;
+    var vh = 100;
+    if (shaped) {
+      vh = Math.round(100 * h / w);
+      svg.setAttribute("viewBox", "0 0 100 " + vh);
+    }
+
+    function roundedRectPath(x, y, rw, rh, r) {
+      r = Math.min(r, rw / 2, rh / 2);
+      return "M" + (x + r) + "," + y +
+        " L" + (x + rw - r) + "," + y + " A" + r + "," + r + " 0 0 1 " + (x + rw) + "," + (y + r) +
+        " L" + (x + rw) + "," + (y + rh - r) + " A" + r + "," + r + " 0 0 1 " + (x + rw - r) + "," + (y + rh) +
+        " L" + (x + r) + "," + (y + rh) + " A" + r + "," + r + " 0 0 1 " + x + "," + (y + rh - r) +
+        " L" + x + "," + (y + r) + " A" + r + "," + r + " 0 0 1 " + (x + r) + "," + y + " Z";
+    }
+
     var circles = [];
     for (var i = 0; i < rings; i++) {
-      var c = document.createElementNS(SVG_NS, "circle");
-      c.setAttribute("cx", "50");
-      c.setAttribute("cy", "50");
-      c.setAttribute("r", "42");
-      c.setAttribute("class", "orbit-loader-pulse-ring");
-      c.style.strokeWidth = strokeWidth;
-      if (color != null) c.style.stroke = color;
+      var c;
+      if (shaped) {
+        // The ring hugs the container's outline: inset by half the
+        // stroke so the halo's outer edge meets the badge's edge, and
+        // shaped by the container's own corner radius (converted from
+        // px into the viewBox's uniform unit space).
+        var inset = strokeWidth / 2 + 0.5;
+        c = document.createElementNS(SVG_NS, "path");
+        c.setAttribute("d", roundedRectPath(inset, inset, 100 - inset * 2, vh - inset * 2,
+          Math.min(radius * 100 / w, (100 - inset * 2) / 2, (vh - inset * 2) / 2)));
+        c.setAttribute("class", "orbit-loader-pulse-ring");
+        c.style.strokeWidth = strokeWidth;
+        if (color != null) c.style.stroke = color;
+      } else {
+        c = document.createElementNS(SVG_NS, "circle");
+        c.setAttribute("cx", "50");
+        c.setAttribute("cy", "50");
+        c.setAttribute("r", "42");
+        c.setAttribute("class", "orbit-loader-pulse-ring");
+        c.style.strokeWidth = strokeWidth;
+        if (color != null) c.style.stroke = color;
+      }
       svg.appendChild(c);
       circles.push(c);
     }

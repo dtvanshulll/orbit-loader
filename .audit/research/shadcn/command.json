@@ -1,0 +1,38 @@
+{
+ "slug": "command",
+ "url": "https://ui.shadcn.com/docs/components/command",
+ "ok": true,
+ "title": "Command",
+ "description": "Command menu for search and quick actions.",
+ "headings": [
+  "About #",
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Basic #",
+  "Command Palette",
+  "Shortcuts #",
+  "Command Palette",
+  "Groups #",
+  "Command Palette",
+  "Scrollable #",
+  "Command Palette",
+  "RTL #",
+  "API Reference #"
+ ],
+ "subcomponents": [
+  "About",
+  "Installation",
+  "Usage",
+  "Composition",
+  "Basic",
+  "Command",
+  "Shortcuts",
+  "Groups",
+  "Scrollable",
+  "RTL",
+  "API"
+ ],
+ "examples": [],
+ "bytes": 934538
+}

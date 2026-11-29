@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>COMBOBOX TESTS: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/combobox.css?v=20261210">
+<style>
+  body { font: 400 13px/1.5 system-ui, sans-serif; background: #141413; color: #faf9f5; margin: 0; padding: 24px; }
+  h1 { font-size: 15px; margin: 0 0 16px; }
+  #log { font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+  .ok { color: #788c5d; } .bad { color: #d97757; }
+  .host { width: 320px; margin-bottom: 14px; padding: 12px; background: #262420; border: 1px solid #33312c; border-radius: 8px; }
+  .row { display: block; padding: 8px 10px; margin-bottom: 6px; background: #1c1b19; border: 1px solid #33312c; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>COMBOBOX TESTS</h1>
+<div id="host1" class="host"></div>
+<div id="host2" class="host"></div>
+<div id="log"></div>
+<script src="../src/styles/combobox-loader.js?v=20261210"></script>
+<script>
+window.addEventListener("error", function (e) {
+  document.getElementById("log").textContent = "RUNTIME ERROR: " + e.message + " @" + e.lineno;
+  document.title = "COMBOBOX TESTS: ERROR";
+});
+(function () {
+  var pass = 0, fail = 0, out = [];
+  function check(c, m) { if (c) pass++; else { fail++; out.push("FAIL " + m); } }
+  function finish() {
+    var t = fail ? "COMBOBOX TESTS: " + fail + " FAILED" : "COMBOBOX TESTS: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML =
+      "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + out.join("\n");
+  }
+  var C = window.ComboboxLoader;
+  var h1 = document.getElementById("host1");
+  var c1 = C.create(h1, { options: ["OrbitLoader", "DotLoader", "ChaseLoader"], label: "Loader" });
+  var input = h1.querySelector(".tcb-input");
+  var list = h1.querySelector(".tcb-list");
+  check(input.getAttribute("role") === "combobox", "the input is the combobox");
+  check(input.getAttribute("aria-expanded") === "false", "it starts closed");
+  check(list.getAttribute("role") === "listbox", "the popup is a listbox");
+  check(input.getAttribute("aria-label") === "Loader", "the label names the input");
+
+  input.focus();
+  input.value = "dot";
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+  var opts = h1.querySelectorAll(".tcb-option");
+  check(opts.length === 1, "typing filters the list (got " + opts.length + ")");
+  check(opts[0].textContent === "DotLoader", "the match is the right option");
+  check(input.getAttribute("aria-expanded") === "true", "typing opens the listbox");
+  check(input.getAttribute("aria-activedescendant") === opts[0].id, "the highlight is announced on the input");
+
+  input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+  check(c1.value() === "DotLoader", "Enter chooses the highlighted option (got " + c1.value() + ")");
+  check(input.value === "DotLoader", "the input shows the chosen label");
+  check(input.getAttribute("aria-expanded") === "false", "choosing closes the list");
+
+  input.value = "";
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+  check(h1.querySelectorAll(".tcb-option").length === 3, "an empty query shows every option");
+  input.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+  var active1 = input.getAttribute("aria-activedescendant");
+  input.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
+  var activeEnd = input.getAttribute("aria-activedescendant");
+  check(active1 !== activeEnd, "End moves the highlight to the last option");
+  input.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  check(input.getAttribute("aria-expanded") === "false", "Escape closes without choosing");
+
+  input.value = "zzz";
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+  check(h1.querySelectorAll(".tcb-option").length === 0, "no match renders no options");
+  check(h1.querySelector(".tcb-empty") !== null, "an empty state is shown");
+
+  c1.setValue("ChaseLoader");
+  check(input.value === "ChaseLoader", "setValue() fills the input");
+  check(c1.value() === "ChaseLoader", "setValue() updates the value");
+
+  c1.setOptions(["OnlyOne"]);
+  input.value = "";
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+  check(h1.querySelectorAll(".tcb-option").length === 1, "setOptions() replaces the list");
+
+  check(C.wrap === C.create, "wrap() and create() are the same function");
+  c1.destroy();
+  check(h1.children.length === 0, "destroy() empties the host");
+  check(!h1.classList.contains("orbit-loader-combobox"), "destroy() removes the host class");
+  finish();
+})();
+</script>
+</body>
+</html>

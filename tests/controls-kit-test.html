@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>CONTROLS KIT: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/chip.css">
+<link rel="stylesheet" href="../src/css/toggletip.css">
+<link rel="stylesheet" href="../src/css/themeswitch.css">
+<link rel="stylesheet" href="../src/css/copybutton.css">
+<link rel="stylesheet" href="../src/css/bookmark.css">
+<link rel="stylesheet" href="../src/css/iconbutton.css">
+<link rel="stylesheet" href="../src/css/stepperinput.css">
+<link rel="stylesheet" href="../src/css/taginput.css">
+<link rel="stylesheet" href="../src/css/voting.css">
+<link rel="stylesheet" href="../src/css/subscribe.css">
+<link rel="stylesheet" href="../src/css/fab.css">
+<link rel="stylesheet" href="../src/css/charcounter.css">
+<style>
+  body { font: 400 13px/1.5 system-ui, sans-serif; background: #141413; color: #faf9f5; margin: 0; padding: 24px; }
+  h1 { font-size: 15px; margin: 0 0 16px; }
+  #log { font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+  .ok { color: #788c5d; } .bad { color: #d97757; }
+  .host { width: 280px; margin-bottom: 10px; padding: 10px; background: #262420; border: 1px solid #33312c; border-radius: 8px; }
+  textarea { width: 100%; height: 44px; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<h1>Controls kit — twelve interactive components</h1>
+<div id="h-chip" class="host"></div>
+<div id="h-tip" class="host"><span id="tip-trigger"></span></div>
+<div id="h-theme" class="host"></div>
+<div id="h-copy" class="host"></div>
+<div id="h-bm" class="host"></div>
+<div id="h-ib" class="host"></div>
+<div id="h-step" class="host"></div>
+<div id="h-tags" class="host"></div>
+<div id="h-vote" class="host"></div>
+<div id="h-sub" class="host"></div>
+<div id="h-fab" class="host"></div>
+<div id="h-cc" class="host"><textarea id="cc-field" aria-label="Message">hello</textarea><div id="cc-host"></div></div>
+<div id="log"></div>
+<script src="../src/styles/chip-loader.js"></script>
+<script src="../src/styles/toggletip-loader.js"></script>
+<script src="../src/styles/themeswitch-loader.js"></script>
+<script src="../src/styles/copybutton-loader.js"></script>
+<script src="../src/styles/bookmark-loader.js"></script>
+<script src="../src/styles/iconbutton-loader.js"></script>
+<script src="../src/styles/stepperinput-loader.js"></script>
+<script src="../src/styles/taginput-loader.js"></script>
+<script src="../src/styles/voting-loader.js"></script>
+<script src="../src/styles/subscribe-loader.js"></script>
+<script src="../src/styles/fab-loader.js"></script>
+<script src="../src/styles/charcounter-loader.js"></script>
+<script>
+window.addEventListener("error", function (e) {
+  document.getElementById("log").textContent = "RUNTIME ERROR: " + e.message + " @" + e.lineno;
+  document.title = "CONTROLS KIT: ERROR";
+});
+(function () {
+  var pass = 0, fail = 0, out = [];
+  function check(c, m) { if (c) pass++; else { fail++; out.push("FAIL " + m); } }
+  function $(s) { return document.querySelector(s); }
+  function finish() {
+    var t = fail ? "CONTROLS KIT: " + fail + " FAILED" : "CONTROLS KIT: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML =
+      "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + out.join("\n");
+  }
+
+  /* ---- chip ---- */
+  var removed = null;
+  var chip = ChipLoader.create($("#h-chip"), {
+    label: "Design", removable: true, tone: "ok",
+    onRemove: function (l) { removed = l; }
+  });
+  check($("#h-chip").textContent.indexOf("Design") >= 0, "the chip shows its label");
+  check($("#h-chip").querySelectorAll("button").length === 1, "one dismiss button");
+  check($("#h-chip").querySelector("button").getAttribute("aria-label").indexOf("Design") > 0,
+    "the dismiss button names what it removes");
+  chip.setLabel("Motion");
+  check($("#h-chip").textContent.indexOf("Motion") >= 0, "setLabel rewrites it");
+  chip.setTone("warn");
+  check($("#h-chip").getAttribute("data-tone") === "warn", "the tone reaches CSS");
+
+  /* ---- toggletip: a button, not a hover ---- */
+  var tip = ToggletipLoader.create($("#tip-trigger"), { content: "Only members can see this." });
+  var trigger = $("#tip-trigger");
+  check(trigger.getAttribute("role") === "button", "the trigger is a button");
+  check(trigger.getAttribute("aria-expanded") === "false", "it starts collapsed");
+  check(tip.bubble.hidden === true, "the bubble is hidden");
+  tip.open();
+  check(tip.isOpen() === true && trigger.getAttribute("aria-expanded") === "true", "open() expands it");
+  trigger.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  check(tip.isOpen() === false, "Escape closes it");
+  trigger.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+  check(tip.isOpen() === true, "Enter opens it from the keyboard");
+  tip.close();
+
+  /* ---- theme switch ---- */
+  var theme = ThemeSwitchLoader.create($("#h-theme"), { value: "dark" });
+  check($("#h-theme").querySelectorAll(".tts-btn").length === 3, "three modes");
+  check($("#h-theme").querySelectorAll('[aria-checked="true"]').length === 1, "exactly one is checked");
+  check(theme.value() === "dark", "the starting mode holds");
+  var thumb = $("#h-theme").querySelector(".tts-thumb");
+  check(parseFloat(thumb.style.width) > 0, "the indicator has a measured width");
+  theme.set("light");
+  check($("#h-theme").getAttribute("data-mode") === "light", "set() repaints the mode");
+
+  /* ---- copy button ---- */
+  var copy = CopyButtonLoader.create($("#h-copy"), { text: "npm i traceloop", holdMs: 400 });
+  check($("#h-copy").getAttribute("role") === "button", "it is a button");
+  copy.copy();   // the clipboard API resolves asynchronously, asserted at the end
+
+  /* ---- bookmark ---- */
+  var bm = BookmarkLoader.create($("#h-bm"), { saved: false });
+  check($("#h-bm").getAttribute("aria-pressed") === "false", "unsaved is announced");
+  bm.toggle();
+  check(bm.value() === true, "toggle() saves");
+  check($("#h-bm").getAttribute("aria-pressed") === "true", "aria-pressed follows");
+  check(bm.svg.querySelector(".tbm-fill").style.opacity === "1", "the fill is painted");
+
+  /* ---- icon button ---- */
+  var ib = IconButtonLoader.create($("#h-ib"), { label: "Settings" });
+  check($("#h-ib").getAttribute("aria-label") === "Settings", "the icon button is named");
+  check($("#h-ib").querySelectorAll(".tib-ring").length === 1, "the press ring exists");
+
+  /* ---- stepper input ---- */
+  var step = StepperInputLoader.create($("#h-step"), { value: 2, min: 1, max: 4 });
+  check(step.value() === 2, "it starts at the value");
+  step.set(9);
+  check(step.value() === 4, "set() clamps to max (got " + step.value() + ")");
+  check(step.el.querySelector(".tsi-plus").disabled === true, "the plus disables at the limit");
+  step.set(0);
+  check(step.value() === 1, "set() clamps to min");
+  check(step.el.querySelector(".tsi-minus").disabled === true, "the minus disables at the floor");
+
+  /* ---- tag input ---- */
+  var tags = TagInputLoader.create($("#h-tags"), { tags: ["motion"] });
+  check(tags.tags().length === 1, "it starts with the given tag");
+  check(tags.add("css") === true, "add() accepts a new tag");
+  check(tags.add("css") === false, "a duplicate is refused");
+  tags.add("  ");
+  check(tags.tags().length === 2, "blank input is not a tag");
+  check($("#h-tags").querySelectorAll(".tti-chip").length === 2, "chips render");
+  tags.remove(0);
+  check(tags.tags()[0] === "css", "remove() drops the right one");
+
+  /* ---- voting ---- */
+  var vote = VotingLoader.create($("#h-vote"), { value: 24 });
+  check(vote.value() === 24, "the score starts where it was given");
+  vote.vote(1);
+  check(vote.value() === 25, "an upvote adds one");
+  check(vote.state() === 1, "the direction is remembered");
+  vote.vote(1);
+  check(vote.value() === 24, "the same arrow again takes it back");
+  vote.vote(-1);
+  check(vote.value() === 23, "a downvote subtracts");
+
+  /* ---- subscribe ---- */
+  var sub = SubscribeLoader.create($("#h-sub"), {});
+  sub.submit("not-an-email");
+  check(sub.isDone() === false, "a bad address does not complete");
+  check($("#h-sub").querySelector(".tsub-error").hidden === false, "and it says why");
+  sub.submit("someone@example.com");
+  check(sub.isDone() === true, "a good address completes");
+  check($("#h-sub").querySelectorAll(".tsub-done").length === 1, "the confirmation replaces the form");
+
+  /* ---- fab: closed actions are out of reach ---- */
+  var fab = FabLoader.create($("#h-fab"), { actions: [{ label: "Note" }, { label: "Task" }] });
+  check(fab.items.length === 2, "two actions");
+  check(fab.items[0].getAttribute("tabindex") === "-1", "closed actions are out of the tab order");
+  check(fab.trigger.getAttribute("aria-expanded") === "false", "the trigger reports collapsed");
+  fab.open();
+  check(fab.isOpen() === true, "open() opens");
+  check(fab.items[0].getAttribute("tabindex") === "0", "open actions are reachable");
+  fab.close();
+  check(fab.trigger.getAttribute("aria-expanded") === "false", "closing updates the trigger");
+
+  /* ---- character counter ---- */
+  var cc = CharCounterLoader.create($("#cc-host"), { target: "#cc-field", max: 10, warnAt: 0.5 });
+  check(cc.count() === 5, "it counts the existing text (got " + cc.count() + ")");
+  check($("#cc-host").textContent.indexOf("/ 10") >= 0, "the limit is shown");
+  $("#cc-field").value = "abcdefgh";
+  $("#cc-field").dispatchEvent(new Event("input", { bubbles: true }));
+  check(cc.count() === 8, "typing updates the count");
+  check($("#cc-host").classList.contains("is-warm"), "past the warn fraction it turns warm");
+  $("#cc-field").value = "abcdefghijklmno";
+  $("#cc-field").dispatchEvent(new Event("input", { bubbles: true }));
+  check($("#cc-host").classList.contains("is-over"), "past the limit it turns red");
+
+  /* ---- teardown ---- */
+  tip.destroy();
+  check(trigger.getAttribute("role") === null, "destroy() removes the trigger role");
+  chip.destroy();
+  check($("#h-chip").textContent === "", "destroy() empties the chip");
+
+  /* the clipboard promise resolves on a microtask, so it is checked last */
+  setTimeout(function () {
+    check(copy.copied() === true, "copy() confirms");
+    check($("#h-copy").textContent.indexOf("Copied") >= 0, "the label says so");
+    finish();
+  }, 60);
+})();
+</script>
+</body>
+</html>

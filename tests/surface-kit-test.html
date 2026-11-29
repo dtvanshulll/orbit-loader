@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>SURFACE KIT: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/dropzone.css">
+<link rel="stylesheet" href="../src/css/attachment.css">
+<link rel="stylesheet" href="../src/css/popover.css">
+<link rel="stylesheet" href="../src/css/creditcard.css">
+<link rel="stylesheet" href="../src/css/cookiebar.css">
+<link rel="stylesheet" href="../src/css/sharebar.css">
+<link rel="stylesheet" href="../src/css/blurup.css">
+<link rel="stylesheet" href="../src/css/ripplebutton.css">
+<link rel="stylesheet" href="../src/css/textmask.css">
+<link rel="stylesheet" href="../src/css/maskinput.css">
+<link rel="stylesheet" href="../src/css/swatch.css">
+<link rel="stylesheet" href="../src/css/progresspills.css">
+<link rel="stylesheet" href="../src/css/scrollshadow.css">
+<link rel="stylesheet" href="../src/css/stickyheader.css">
+<link rel="stylesheet" href="../src/css/emptystate.css">
+<style>
+  body { font: 400 13px/1.5 system-ui, sans-serif; background: #141413; color: #faf9f5; margin: 0; padding: 24px; }
+  h1 { font-size: 15px; margin: 0 0 16px; }
+  #log { font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+  .ok { color: #788c5d; } .bad { color: #d97757; }
+  .host { width: 280px; margin-bottom: 10px; padding: 10px; background: #262420; border: 1px solid #33312c; border-radius: 8px; }
+  .scroll { height: 70px; overflow: auto; }
+  .scroll p { margin: 0; line-height: 2; }
+</style>
+</head>
+<body>
+<h1>Surface kit — the final fifteen</h1>
+<div id="h-drop" class="host"></div>
+<div id="h-att" class="host"></div>
+<div id="h-pop" class="host"><span id="pop-trigger">Filters</span></div>
+<div id="h-card" class="host"></div>
+<div id="h-cookie" class="host"></div>
+<div id="h-share" class="host"></div>
+<div id="h-blur" class="host"></div>
+<div id="h-ripple" class="host"><button id="rb">Publish</button></div>
+<div id="h-mask" class="host"><h3 id="mask-title" style="margin:0">A heading uncovered</h3></div>
+<div id="h-minput" class="host"></div>
+<div id="h-swatch" class="host"></div>
+<div id="h-pills" class="host"></div>
+<div id="h-shadow" class="host scroll"><p>one</p><p>two</p><p>three</p><p>four</p><p>five</p><p>six</p></div>
+<div id="h-sticky" class="host scroll"><div id="sticky-head">Inbox</div><p>a</p><p>b</p><p>c</p><p>d</p><p>e</p><p>f</p></div>
+<div id="h-empty" class="host"></div>
+<div id="log"></div>
+<script src="../src/styles/dropzone-loader.js"></script>
+<script src="../src/styles/attachment-loader.js"></script>
+<script src="../src/styles/popover-loader.js"></script>
+<script src="../src/styles/creditcard-loader.js"></script>
+<script src="../src/styles/cookiebar-loader.js"></script>
+<script src="../src/styles/sharebar-loader.js"></script>
+<script src="../src/styles/blurup-loader.js"></script>
+<script src="../src/styles/ripplebutton-loader.js"></script>
+<script src="../src/styles/textmask-loader.js"></script>
+<script src="../src/styles/maskinput-loader.js"></script>
+<script src="../src/styles/swatch-loader.js"></script>
+<script src="../src/styles/progresspills-loader.js"></script>
+<script src="../src/styles/scrollshadow-loader.js"></script>
+<script src="../src/styles/stickyheader-loader.js"></script>
+<script src="../src/styles/emptystate-loader.js"></script>
+<script>
+window.addEventListener("error", function (e) {
+  document.getElementById("log").textContent = "RUNTIME ERROR: " + e.message + " @" + e.lineno;
+  document.title = "SURFACE KIT: ERROR";
+});
+(function () {
+  var pass = 0, fail = 0, out = [];
+  function check(c, m) { if (c) pass++; else { fail++; out.push("FAIL " + m); } }
+  function $(s) { return document.querySelector(s); }
+  function finish() {
+    var t = fail ? "SURFACE KIT: " + fail + " FAILED" : "SURFACE KIT: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML =
+      "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + out.join("\n");
+  }
+
+  /* ---- drop zone ---- */
+  var dz = DropzoneLoader.create($("#h-drop"), { hint: "Drop files here" });
+  check($("#h-drop").getAttribute("role") === "button", "the drop zone is a button");
+  check($("#h-drop").tabIndex === 0, "and it takes focus");
+  $("#h-drop").dispatchEvent(new Event("dragenter", { bubbles: true, cancelable: true }));
+  check(dz.isOver() === true, "dragging over it lights up");
+  $("#h-drop").dispatchEvent(new Event("dragleave", { bubbles: true }));
+  check(dz.isOver() === false, "leaving puts it out");
+  check(!!$("#h-drop input[type=file]"), "there is a real file input behind it");
+
+  /* ---- attachment ---- */
+  var att = AttachmentLoader.create($("#h-att"), { name: "brief.pdf", size: "1 MB", progress: 40 });
+  check($("#h-att").getAttribute("data-progress") === "40", "the progress is reported");
+  check($("#h-att").querySelector(".tat-track").hidden === false, "the track is visible while uploading");
+  att.progress(100);
+  check($("#h-att").classList.contains("is-done"), "100% marks it done");
+  check($("#h-att").getAttribute("aria-label").indexOf("brief.pdf") > 0, "it is named by its file");
+
+  /* ---- popover ---- */
+  var pop = PopoverLoader.create($("#pop-trigger"), { content: "<input aria-label='Query'>" });
+  check(pop.isOpen() === false, "the popover starts closed");
+  check($("#pop-trigger").getAttribute("aria-expanded") === "false", "and says so");
+  pop.open();
+  check(pop.isOpen() === true, "open() opens it");
+  check(document.activeElement === pop.panel.querySelector("input"), "focus moves inside the panel");
+  pop.close();
+  check(pop.panel.hidden === true, "close() hides the panel");
+
+  /* ---- credit card ---- */
+  var card = CreditCardLoader.create($("#h-card"), { number: "4242 4242 4242 4242" });
+  check($("#h-card").querySelectorAll(".tcc-face").length === 2, "two faces");
+  check(card.flipped() === false, "it starts face up");
+  card.flip();
+  check(card.flipped() === true && $("#h-card").classList.contains("is-flipped"), "flip() turns it over");
+  card.flip();
+  check(card.flipped() === false, "and back");
+
+  /* ---- consent bar ---- */
+  var cookie = CookieBarLoader.create($("#h-cookie"), {});
+  check(cookie.isVisible() === true, "it rises on creation");
+  cookie.hide();
+  check(cookie.isVisible() === false, "and can be put away");
+  var chosen = null;
+  var cookie2 = CookieBarLoader.create(document.createElement("div"), { onChoose: function (c) { chosen = c; } });
+  cookie2.el.querySelector(".tcb-btn.is-primary").click();
+  check(chosen === "accept", "accepting is reported");
+
+  /* ---- share bar ---- */
+  var share = ShareBarLoader.create($("#h-share"), { targets: [{ label: "Copy" }, { label: "Email" }] });
+  check(share.items.length === 2, "two destinations");
+  check(share.items[0].tabIndex === -1, "closed targets are out of the tab order");
+  share.open();
+  check(share.isOpen() === true, "open() fans them out");
+  check(share.items[0].tabIndex === 0, "open targets are reachable");
+
+  /* ---- blur up ---- */
+  var blur = BlurUpLoader.create($("#h-blur"), { width: 240, height: 120, alt: "Cover" });
+  check(blur.loaded() === false, "nothing has loaded yet");
+  check($("#h-blur").style.aspectRatio.indexOf("240") === 0, "the box is reserved before the image lands");
+  blur.img.dispatchEvent(new Event("load"));
+  check(blur.loaded() === true, "a load reveals it");
+
+  /* ---- ripple button ---- */
+  var rb = RippleButtonLoader.create($("#rb"), {});
+  check(rb.isRunning() === false, "no ripple at rest");
+  var rect = $("#rb").getBoundingClientRect();
+  rb.ripple(rect.left + 5, rect.top + 5);
+  check($("#rb").querySelectorAll(".trb-ripple").length === 1, "a ripple element is created");
+  check(rb.isRunning() === true, "and is reported as running");
+
+  /* ---- text mask ---- */
+  var tm = TextMaskLoader.create($("#mask-title"), { durationMs: 80 });
+  check(tm.isRunning() === true, "the mask is travelling");
+  check($("#mask-title").classList.contains("orbit-loader-textmask"), "the style is applied");
+
+  /* ---- mask input ---- */
+  var mi = MaskInputLoader.create($("#h-minput"), { pattern: "(###) ###-####" });
+  mi.set("5551234567");
+  check(mi.formatted() === "(555) 123-4567", "it formats the digits (got " + mi.formatted() + ")");
+  check(mi.value() === "5551234567", "and keeps the raw value");
+  mi.set("555123456789");
+  check(mi.value() === "5551234567", "extra digits are dropped at the mask's length");
+
+  /* ---- swatches ---- */
+  var sw = SwatchLoader.create($("#h-swatch"), {
+    colors: [{ value: "#d97757", name: "Terracotta" }, { value: "#6a9bcc", name: "Sky" }, { value: "#788c5d", name: "Moss" }]
+  });
+  check(sw.buttons.length === 3, "three swatches");
+  check($("#h-swatch").querySelectorAll('[aria-checked="true"]').length === 1, "exactly one is checked");
+  check(sw.buttons[0].getAttribute("aria-label") === "Terracotta", "the swatch has a name");
+  sw.select(2);
+  check(sw.value() === "#788c5d", "select() returns the chosen colour");
+  check(sw.index() === 2, "and the index");
+
+  /* ---- progress pills ---- */
+  var pills = ProgressPillsLoader.create($("#h-pills"), { steps: 5, done: 3 });
+  check(pills.pills.length === 5, "five segments");
+  check($("#h-pills").querySelectorAll(".tpp-pill.is-done").length === 3, "three are filled");
+  check($("#h-pills").getAttribute("aria-valuetext") === "3 of 5 complete", "the value text is spoken");
+  pills.set(5);
+  check($("#h-pills").querySelectorAll(".tpp-pill.is-done").length === 5, "set(5) fills them all");
+
+  /* ---- scroll shadow ---- */
+  var shadow = ScrollShadowLoader.create($("#h-shadow"), { target: $("#h-shadow") });
+  check($("#h-shadow").classList.contains("has-bottom"), "an overflowing list shows the bottom edge");
+  check($("#h-shadow").classList.contains("has-top") === false, "and not the top one at rest");
+  $("#h-shadow").scrollTop = 40;
+  $("#h-shadow").dispatchEvent(new Event("scroll"));
+
+  /* ---- sticky header ---- */
+  var sticky = StickyHeaderLoader.create($("#sticky-head"), { target: $("#h-sticky"), after: 10 });
+  check(sticky.compact() === false, "the header starts full height");
+  $("#h-sticky").scrollTop = 40;
+  $("#h-sticky").dispatchEvent(new Event("scroll"));
+
+  /* ---- empty state ---- */
+  var empty = EmptyStateLoader.create($("#h-empty"), { title: "No boards yet", text: "Boards keep work together.", action: "Create a board" });
+  check($("#h-empty").textContent.indexOf("No boards yet") >= 0, "the title renders");
+  check($("#h-empty").querySelectorAll(".tes-action").length === 1, "one action");
+  check($("#h-empty").querySelector(".tes-icon path").getAttribute("d").length > 10, "the icon is a real path");
+
+  /* async: rAF scroll checks and the finished entrance animations */
+  setTimeout(function () {
+    check($("#h-shadow").classList.contains("has-top"), "scrolling shows the top edge");
+    check(sticky.compact() === true, "scrolling compacts the header");
+    check(tm.isRunning() === false, "the mask finishes");
+    finish();
+  }, 600);
+})();
+</script>
+</body>
+</html>

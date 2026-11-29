@@ -1,0 +1,30 @@
+/* DockLoader — items scale toward the pointer. Transform only, so the row
+   never reflows and the neighbours are never nudged. */
+
+.orbit-loader-dock {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.orbit-loader-dock.tdock-no-anim {
+  align-items: center;
+}
+
+.tdock-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* The settle is the transition above; with reduced motion the scale is
+   refused altogether (JS checks once at creation) and this keeps the row
+   from inheriting a transform from a stale stylesheet. */
+@media (prefers-reduced-motion: reduce) {
+  .tdock-item {
+    transition: none;
+    transform: none !important;
+  }
+}

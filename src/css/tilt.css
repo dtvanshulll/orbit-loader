@@ -1,0 +1,25 @@
+/* tilt: the element leans in 3D toward the pointer. The transform is
+   written per frame; this file only sets up the 3D context and the
+   optional glare that follows the pointer. */
+.orbit-loader-tilt {
+  transform-style: preserve-3d;
+  transition: box-shadow 200ms ease;
+  will-change: transform;
+}
+.orbit-loader-tilt .ttilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms linear;
+  background: radial-gradient(
+    240px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(250, 249, 245, 0.12),
+    transparent 60%
+  );
+}
+.orbit-loader-tilt.ttilt-no-anim { will-change: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader-tilt { will-change: auto; }
+}

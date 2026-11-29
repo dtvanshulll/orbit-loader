@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>SPLIT TESTS: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/split.css?v=20261210">
+<style>
+  body { font: 400 13px/1.5 system-ui, sans-serif; background: #141413; color: #faf9f5; margin: 0; padding: 24px; }
+  h1 { font-size: 15px; margin: 0 0 16px; }
+  #log { font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+  .ok { color: #788c5d; } .bad { color: #d97757; }
+  .host { width: 320px; margin-bottom: 14px; padding: 12px; background: #262420; border: 1px solid #33312c; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>SPLIT TESTS</h1>
+<div id="host1" class="host"></div>
+<div id="host2" class="host"></div>
+<div id="log"></div>
+<script src="../src/styles/split-loader.js?v=20261210"></script>
+<script>
+window.addEventListener("error", function (e) {
+  document.getElementById("log").textContent = "RUNTIME ERROR: " + e.message + " @" + e.lineno;
+  document.title = "SPLIT TESTS: ERROR";
+});
+(function () {
+  var pass = 0, fail = 0, out = [];
+  function check(c, m) { if (c) pass++; else { fail++; out.push("FAIL " + m); } }
+  function finish() {
+    var t = fail ? "SPLIT TESTS: " + fail + " FAILED" : "SPLIT TESTS: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML = "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + out.join("\n");
+  }
+
+  var S = window.SplitLoader;
+  var h = document.getElementById("host1");
+  h.style.height = "120px";
+  h.innerHTML = "<div class='pane-a'>left</div><div class='pane-b'>right</div>";
+  var split = S.create(h, { defaultSize: 40, min: 20, max: 80 });
+  var divider = h.querySelector(".tsplit-divider");
+  check(divider !== null, "a divider is created");
+  check(divider.getAttribute("role") === "separator", "the divider is a separator");
+  check(divider.getAttribute("aria-orientation") === "vertical", "a horizontal split uses a vertical separator");
+  check(divider.getAttribute("aria-valuenow") === "40", "it reports the current share (got " + divider.getAttribute("aria-valuenow") + ")");
+  check(divider.getAttribute("tabindex") === "0", "it is keyboard reachable");
+  check(h.querySelectorAll(".tsplit-pane").length === 2, "both panes are marked");
+
+  split.setSize(65);
+  check(split.size() === 65, "setSize() moves the ratio");
+  check(divider.getAttribute("aria-valuenow") === "65", "aria-valuenow follows");
+
+  split.setSize(99);
+  check(split.size() === 80, "the ratio is clamped to max (got " + split.size() + ")");
+  split.setSize(-10);
+  check(split.size() === 20, "and to min (got " + split.size() + ")");
+
+  divider.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true }));
+  check(split.size() === 22, "ArrowRight nudges by step (got " + split.size() + ")");
+  divider.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", shiftKey: true, bubbles: true, cancelable: true }));
+  check(split.size() === 32, "Shift takes a bigger step (got " + split.size() + ")");
+  divider.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true, cancelable: true }));
+  check(split.size() === 80, "End goes to the limit");
+  divider.dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true, cancelable: true }));
+  check(split.size() === 20, "Home goes to the other limit");
+
+  check(split.isRunning() === false, "nothing animates on its own");
+
+  /* the panes actually trade width */
+  var a = h.querySelector(".pane-a").getBoundingClientRect().width;
+  split.setSize(70);
+  var b = h.querySelector(".pane-a").getBoundingClientRect().width;
+  check(b > a, "the first pane grows when the share grows");
+
+  var h2 = document.getElementById("host2");
+  h2.style.height = "120px";
+  var s2 = S.create(h2, { direction: "vertical" });
+  check(h2.querySelector(".tsplit-divider").getAttribute("aria-orientation") === "horizontal",
+    "a vertical split uses a horizontal separator");
+  check(h2.querySelectorAll(".tsplit-pane").length === 2, "empty hosts get two panes built for them");
+
+  check(S.wrap === S.create, "wrap() and create() are the same function");
+  split.destroy();
+  s2.destroy();
+  check(h.querySelector(".tsplit-divider") === null, "destroy() removes the divider");
+  check(!h.classList.contains("orbit-loader-split"), "destroy() removes the host class");
+  finish();
+})();
+</script>
+</body>
+</html>

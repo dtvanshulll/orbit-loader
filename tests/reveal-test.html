@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>REVEAL TESTS: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/reveal.css?v=20261210">
+<style>
+  body { font: 400 13px/1.5 system-ui, sans-serif; background: #141413; color: #faf9f5; margin: 0; padding: 24px; }
+  h1 { font-size: 15px; margin: 0 0 16px; }
+  #log { font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+  .ok { color: #788c5d; } .bad { color: #d97757; }
+  .host { width: 320px; margin-bottom: 14px; padding: 12px; background: #262420; border: 1px solid #33312c; border-radius: 8px; }
+  .row { display: block; padding: 8px 10px; margin-bottom: 6px; background: #1c1b19; border: 1px solid #33312c; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>REVEAL TESTS</h1>
+<div id="host1" class="host"></div>
+<div id="host2" class="host"></div>
+<div id="log"></div>
+<script src="../src/styles/reveal-loader.js?v=20261210"></script>
+<script>
+window.addEventListener("error", function (e) {
+  document.getElementById("log").textContent = "RUNTIME ERROR: " + e.message + " @" + e.lineno;
+  document.title = "REVEAL TESTS: ERROR";
+});
+(function () {
+  var pass = 0, fail = 0, out = [];
+  function check(c, m) { if (c) pass++; else { fail++; out.push("FAIL " + m); } }
+  function finish() {
+    var t = fail ? "REVEAL TESTS: " + fail + " FAILED" : "REVEAL TESTS: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML =
+      "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + out.join("\n");
+  }
+  var R = window.RevealLoader;
+  var h1 = document.getElementById("host1");
+  h1.innerHTML = "<div class='row'>One</div><div class='row'>Two</div><div class='row'>Three</div>";
+  var r1 = R.create(h1, { autoStart: false, staggerMs: 0, durationMs: 120 });
+  check(h1.querySelectorAll(".orbit-loader-reveal > *").length === 3, "three items adopted from the children");
+  check(h1.querySelectorAll(".is-revealed").length === 0, "nothing is revealed before it plays");
+  check(r1.isRunning() === false, "idle before reveal");
+
+  r1.reveal();
+  check(h1.querySelectorAll(".is-revealed").length === 3, "reveal() marks every item");
+  check(r1.isRunning() === true, "isRunning() is true while the stagger plays");
+
+  r1.reset();
+  check(h1.querySelectorAll(".is-revealed").length === 0, "reset() clears the state");
+  check(r1.isRunning() === false, "reset() leaves nothing running");
+
+  r1.reveal();
+  var first = h1.children[0];
+  check(getComputedStyle(first).opacity === "1", "a revealed item is opaque (got " + getComputedStyle(first).opacity + ")");
+
+  var h2 = document.getElementById("host2");
+  var only = [document.createElement("div"), document.createElement("div")];
+  only.forEach(function (n) { n.className = "row"; h2.appendChild(n); });
+  var r2 = R.create(h2, { items: only, autoStart: false });
+  check(r2.items.length === 2, "the items option limits the set");
+
+  check(R.wrap === R.create, "wrap() and create() are the same function");
+
+  setTimeout(function () {
+    check(r1.isRunning() === false, "the stagger has finished by itself");
+    r1.destroy();
+    r2.destroy();
+    check(h1.querySelectorAll(".is-revealed").length === 0, "destroy() clears the revealed state");
+    check(!h1.classList.contains("orbit-loader-reveal"), "destroy() removes the host class");
+    finish();
+  }, 500);
+})();
+</script>
+</body>
+</html>

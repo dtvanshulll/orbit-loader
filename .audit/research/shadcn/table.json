@@ -1,0 +1,27 @@
+{
+ "slug": "table",
+ "url": "https://ui.shadcn.com/docs/components/table",
+ "ok": true,
+ "title": "Table",
+ "description": "Use the following composition to build a Table :",
+ "headings": [
+  "Installation #",
+  "Usage #",
+  "Composition #",
+  "Footer #",
+  "Actions #",
+  "Data Table #",
+  "RTL #"
+ ],
+ "subcomponents": [
+  "Installation",
+  "Usage",
+  "Composition",
+  "Footer",
+  "Actions",
+  "Data",
+  "RTL"
+ ],
+ "examples": [],
+ "bytes": 847395
+}

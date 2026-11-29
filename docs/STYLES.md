@@ -170,6 +170,52 @@ Controller exposes: `el`, `svg`, `dots` (the elements), plus `start()`
 `position: relative` if static and restored on `destroy()`. Reduced
 motion: nothing runs, dots stay invisible.
 
+## SkeletonLoader — `src/styles/skeleton-loader.js`
+
+The skeleton placeholder: gray blocks stand in for not-yet-loaded
+content while a highlight band sweeps each one, staggered — the
+classic "content is coming" state. Container-based, ambient/looping
+(plays until stopped or destroyed; a stopped skeleton still reads as
+a placeholder). Blocks are `aria-hidden`; the host carries
+`aria-busy="true"` while the loader exists — announce loading in
+your app's own markup.
+
+| option | default | meaning |
+|---|---|---|
+| `rows` | `3` | how many bars to render |
+| `avatar` | `false` | lead with a round avatar block |
+| `shortLast` | `true` | the last bar ends short — the classic silhouette |
+| `color` | `null` | tints the shimmer band (rides currentColor) |
+| `durationMs` | `1400` | one sweep across a bar |
+| `staggerMs` | `180` | the delay between bars' sweeps |
+| `autoStart` | `true` | run the shimmer immediately |
+
+Controller exposes: `el`, `frame`, `bars`, plus `start()` / `stop()`
+/ `destroy()` / `isRunning()`. Reduced motion: static placeholder
+blocks, no sweep at all.
+
+## MarqueeLoader — `src/styles/marquee-loader.js`
+
+The ticker: content scrolls past endlessly and the wrap is seamless —
+the track carries two copies of the caller's children and travels
+exactly the first copy's width per cycle, so copy two lands where
+copy one began. The host masks its edges so the loop reads as endless
+rather than clipped. Container-based, ambient/looping; the second
+copy is `aria-hidden` so nothing is announced twice.
+
+| option | default | meaning |
+|---|---|---|
+| `speed` | `60` | pixels per second (loop length derives from content width) |
+| `direction` | `'left'` | `'left'` or `'right'` |
+| `gap` | `32` | pixels between items and between the two copies |
+| `pauseOnHover` | `true` | hover/focus pauses the scroll |
+| `color` | `null` | accent; omit for currentColor |
+| `autoStart` | `true` | start scrolling immediately |
+
+Controller exposes: `el`, `track`, plus `start()` / `stop()` /
+`pause()` / `resume()` / `destroy()` / `isRunning()`. Reduced
+motion: the items render as a plain row and nothing scrolls.
+
 ## HandshakeLoader — `src/styles/handshake-loader.js`
 
 Two segments crawl from opposite ends, overlap and flash at the

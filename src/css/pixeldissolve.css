@@ -1,0 +1,38 @@
+/* PixelDissolveLoader — a cell grid over the content, dissolving on touch. */
+
+.orbit-loader-pixeldissolve {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 80px;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.tpd-field {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--tpd-cols, 10), 1fr);
+  grid-template-rows: repeat(var(--tpd-rows, 6), 1fr);
+  gap: 1px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.tpd-cell {
+  display: block;
+  background: var(--tpd-color, #2c2a25);
+  border-radius: 1px;
+  will-change: opacity;
+}
+
+.orbit-loader-pixeldissolve.is-revealed { cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader-pixeldissolve.is-revealed .tpd-field { display: none; }
+  .tpd-cell { will-change: auto; }
+}

@@ -68,6 +68,8 @@
     trigger.type = "button";
     trigger.className = "orbit-loader-dropdown-trigger";
     trigger.textContent = options.trigger != null ? options.trigger : "Options";
+    trigger.setAttribute("aria-haspopup", "listbox");
+    trigger.setAttribute("aria-expanded", "false");
     // A dropdown trigger without a chevron doesn't read as a dropdown.
     // Lucide chevron-down, rotating 180° while the panel is open.
     var chevron = document.createElementNS(SVG_NS, "svg");
@@ -83,11 +85,17 @@
 
     var panel = document.createElement("div");
     panel.className = "orbit-loader-dropdown-panel";
+    panel.setAttribute("role", "listbox");
+    panel.setAttribute("aria-label", options.trigger != null ? options.trigger : "Options");
     var rows = [];
+    var activeRow = -1;
     for (var i = 0; i < items.length; i++) {
       var row = document.createElement("div");
       row.className = "orbit-loader-dropdown-row";
       row.textContent = items[i];
+      row.setAttribute("role", "option");
+      row.setAttribute("aria-selected", "false");
+      row.setAttribute("tabindex", "-1");
       // The check: Lucide `check` geometry, one stroke path per row,
       // drawn only when that row is selected.
       var check = document.createElementNS(SVG_NS, "svg");
@@ -160,6 +168,11 @@
       if (isOpen) return;
       isOpen = true;
       trigger.classList.add("tl-open");
+      trigger.setAttribute("aria-expanded", "true");
+      // Keyboard entry point: the first (or selected) row takes focus
+      // so arrow keys work immediately, like a real menu button.
+      activeRow = selected >= 0 ? selected : 0;
+      paintActive();
       // Flip decision: measure the panel's natural height against the
       // space below the trigger. A hidden panel has no height, so
       // measure it visibly for one frame first.
@@ -217,6 +230,9 @@
       if (!isOpen) return;
       isOpen = false;
       trigger.classList.remove("tl-open");
+      trigger.setAttribute("aria-expanded", "false");
+      if (activeRow >= 0 && rows[activeRow]) rows[activeRow].classList.remove("is-active");
+      activeRow = -1;
       if (reducedMotion) {
         panel.classList.remove("tl-open");
         return;
@@ -225,6 +241,41 @@
       trigger.classList.remove("tl-open");
       frame.style.opacity = 0;
     }
+
+    /** Keyboard row walking: ArrowUp/Down move the active row, Home/
+        End jump, Enter/Space select. Focus stays on the trigger — the
+        rows are aria-options, not tab stops — so Tab still leaves the
+        control naturally. */
+    function paintActive() {
+      for (var i = 0; i < rows.length; i++) {
+        rows[i].classList.toggle("is-active", i === activeRow);
+      }
+    }
+    function onTriggerKey(e) {
+      if (!isOpen) return;
+      var handled = true;
+      if (e.key === "ArrowDown") {
+        activeRow = Math.min(rows.length - 1, activeRow + 1);
+      } else if (e.key === "ArrowUp") {
+        activeRow = Math.max(0, activeRow - 1);
+      } else if (e.key === "Home") {
+        activeRow = 0;
+      } else if (e.key === "End") {
+        activeRow = rows.length - 1;
+      } else if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+        if (activeRow >= 0) select(activeRow);
+      } else if (e.key === "Escape") {
+        close();
+      } else {
+        handled = false;
+      }
+      if (handled) {
+        e.preventDefault();
+        e.stopPropagation();
+        paintActive();
+      }
+    }
+    trigger.addEventListener("keydown", onTriggerKey);
 
     /** Select row i: its check draws, then the menu closes. */
     function select(i) {
@@ -235,6 +286,7 @@
       var cp = rows[i].querySelector(".orbit-loader-dropdown-check path");
       rows.forEach(function (r, ri) {
         r.classList.toggle("is-selected", ri === i);
+        r.setAttribute("aria-selected", ri === i ? "true" : "false");
         var p = r.querySelector(".orbit-loader-dropdown-check path");
         if (ri !== i) p.style.opacity = 0;
       });

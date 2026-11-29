@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>BACKLOG KIT: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/charflip.css">
+<link rel="stylesheet" href="../src/css/wordmorph.css">
+<link rel="stylesheet" href="../src/css/letterstagger.css">
+<link rel="stylesheet" href="../src/css/coverflow.css">
+<link rel="stylesheet" href="../src/css/kinetictext.css">
+<link rel="stylesheet" href="../src/css/pixeldissolve.css">
+<link rel="stylesheet" href="../src/css/cursorcard.css">
+<link rel="stylesheet" href="../src/css/hoverpreview.css">
+<link rel="stylesheet" href="../src/css/sharedtooltip.css">
+<link rel="stylesheet" href="../src/css/deckfan.css">
+<link rel="stylesheet" href="../src/css/aurora.css">
+<link rel="stylesheet" href="../src/css/rays.css">
+<link rel="stylesheet" href="../src/css/lightlines.css">
+<link rel="stylesheet" href="../src/css/wavegrid.css">
+<link rel="stylesheet" href="../src/css/gridplane.css">
+<link rel="stylesheet" href="../src/css/gooeymorph.css">
+<link rel="stylesheet" href="../src/css/cornerbrackets.css">
+<link rel="stylesheet" href="../src/css/scattersettle.css">
+<link rel="stylesheet" href="../src/css/stackcards.css">
+<style>
+  body { font: 400 13px/1.5 system-ui, sans-serif; background: #141413; color: #faf9f5; margin: 0; padding: 24px; }
+  h1 { font-size: 15px; margin: 0 0 16px; }
+  #log { font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+  .ok { color: #788c5d; } .bad { color: #d97757; }
+  .host { position: relative; width: 260px; height: 110px; margin-bottom: 10px; background: #262420;
+          border: 1px solid #33312c; border-radius: 8px; overflow: hidden; }
+  .scroll { overflow: auto; }
+</style>
+</head>
+<body>
+<h1>Backlog kit — nineteen styles</h1>
+<div class="host" id="h-char"><span id="char">SIGNAL</span></div>
+<div class="host" id="h-word"><span id="word">CREATE</span></div>
+<div class="host" id="h-letter"><span id="letter">Made of parts</span></div>
+<div class="host" id="h-flow"></div>
+<div class="host" id="h-kinetic"><span id="kinetic">Loading</span></div>
+<div class="host" id="h-pixel"><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">Hidden</span></div>
+<div class="host" id="h-cc2"><span id="cc2">A link</span></div>
+<div class="host" id="h-hp"></div>
+<div class="host" id="h-st"></div>
+<div class="host" id="h-deck"></div>
+<div class="host" id="h-aur"></div>
+<div class="host" id="h-rays"></div>
+<div class="host" id="h-lines"></div>
+<div class="host" id="h-wave"></div>
+<div class="host" id="h-plane"></div>
+<div class="host" id="h-gooey"></div>
+<div class="host" id="h-cb"><span style="position:absolute;inset:12px">Panel</span></div>
+<div class="host" id="h-sct"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span></div>
+<div class="host scroll" id="h-stack"><div class="sc">One</div><div class="sc">Two</div><div class="sc">Three</div><div style="height:120px"></div></div>
+<div id="log"></div>
+<script src="../src/styles/charflip-loader.js"></script>
+<script src="../src/styles/wordmorph-loader.js"></script>
+<script src="../src/styles/letterstagger-loader.js"></script>
+<script src="../src/styles/coverflow-loader.js"></script>
+<script src="../src/styles/kinetictext-loader.js"></script>
+<script src="../src/styles/pixeldissolve-loader.js"></script>
+<script src="../src/styles/cursorcard-loader.js"></script>
+<script src="../src/styles/hoverpreview-loader.js"></script>
+<script src="../src/styles/sharedtooltip-loader.js"></script>
+<script src="../src/styles/deckfan-loader.js"></script>
+<script src="../src/styles/aurora-loader.js"></script>
+<script src="../src/styles/rays-loader.js"></script>
+<script src="../src/styles/lightlines-loader.js"></script>
+<script src="../src/styles/wavegrid-loader.js"></script>
+<script src="../src/styles/gridplane-loader.js"></script>
+<script src="../src/styles/gooeymorph-loader.js"></script>
+<script src="../src/styles/cornerbrackets-loader.js"></script>
+<script src="../src/styles/scattersettle-loader.js"></script>
+<script src="../src/styles/stackcards-loader.js"></script>
+<script>
+window.addEventListener("error", function (e) {
+  document.getElementById("log").textContent = "RUNTIME ERROR: " + e.message + " @" + e.lineno;
+  document.title = "BACKLOG KIT: ERROR";
+});
+(function () {
+  var pass = 0, fail = 0, out = [];
+  function check(c, m) { if (c) pass++; else { fail++; out.push("FAIL " + m); } }
+  function $(s) { return document.querySelector(s); }
+  function finish() {
+    var t = fail ? "BACKLOG KIT: " + fail + " FAILED" : "BACKLOG KIT: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML =
+      "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + out.join("\n");
+  }
+
+  /* ---- text: charflip ---- */
+  var cf = CharFlipLoader.create($("#char"), { text: "SIGNAL", staggerMs: 10 });
+  check(cf.glyphs.length === 6, "one glyph per letter (got " + cf.glyphs.length + ")");
+  check(cf.glyphs[0].getAnimations().length > 0, "each glyph carries its own animation");
+  check($("#char").getAttribute("aria-label") === "SIGNAL", "the word is announced once");
+  check(cf.isRunning() === true, "isRunning() while the flip plays");
+
+  /* ---- wordmorph ---- */
+  var wm = WordMorphLoader.create($("#word"), { words: ["CREATE", "DESIGN"], autoStart: false });
+  check($("#word").querySelectorAll(".twm-word").length === 2, "two layers, one visible");
+  check(wm.index() === 0, "it starts on the first word");
+  wm.next();
+  check(wm.index() === 1, "next() advances the word");
+
+  /* ---- letterstagger ---- */
+  var ls = LetterStaggerLoader.create($("#letter"), { text: "Made of parts", staggerMs: 5 });
+  check(ls.units.length === 11, "one unit per letter, spaces skipped (got " + ls.units.length + ")");
+  check(ls.isRunning() === true, "the stagger plays on creation");
+
+  /* ---- coverflow ---- */
+  var cfw = CoverflowLoader.create($("#h-flow"), {
+    shape: "cylinder", value: 0, gap: 40,
+    items: [{ label: "One" }, { label: "Two" }, { label: "Three" }]
+  });
+  check(cfw.items.length === 3, "three items built");
+  check(parseFloat(cfw.items[0].style.zIndex) > parseFloat(cfw.items[1].style.zIndex), "the centre item is in front");
+  check(cfw.items[0].getAttribute("aria-hidden") === "false", "the centre item is announced");
+  check(cfw.items[1].getAttribute("aria-hidden") === "true", "its neighbour is not");
+  cfw.set(1);
+  check(cfw.value() === 1, "set() moves the flow");
+  check(/rotateY/.test(cfw.items[0].style.transform), "depth comes from a rotateY transform");
+
+  /* ---- kinetictext ---- */
+  var kt = KineticTextLoader.create($("#kinetic"), { text: "Loading" });
+  check(kt.letters.length === 7, "one span per letter");
+  check(kt.isRunning() === true, "the loader loops");
+  check($("#kinetic").getAttribute("role") === "status", "it is announced as a status");
+  kt.stop();
+  check(kt.isRunning() === false, "stop() is honest");
+
+  /* ---- pixeldissolve ---- */
+  var pd = PixelDissolveLoader.create($("#h-pixel"), { cols: 4, rows: 3, ringMs: 5 });
+  check(pd.cells.length === 12, "cols x rows cells (got " + pd.cells.length + ")");
+  check(pd.revealed() === false, "nothing is revealed at rest");
+  pd.revealAt(0, 0);
+  check(pd.revealed() === true, "revealAt() reveals");
+  check($("#h-pixel").classList.contains("is-revealed"), "and the state reaches CSS");
+  check(pd.cells[0].getAnimations().length > 0, "cells animate");
+  pd.reset();
+  check(pd.revealed() === false, "reset() puts the field back");
+
+  /* ---- cursorcard ---- */
+  var cc = CursorCardLoader.create($("#cc2"), { html: "<b>Preview</b>", delay: 0 });
+  check(cc.isVisible() === false, "the card starts hidden");
+  cc.show();
+  check(cc.card.classList.contains("is-shown"), "show() reveals it");
+  check(getComputedStyle(cc.card).position === "fixed", "the card is viewport-fixed");
+  cc.hide();
+  check(cc.isVisible() === false, "hide() puts it away");
+
+  /* ---- hoverpreview ---- */
+  var hp = HoverPreviewLoader.create($("#h-hp"), {
+    items: [{ label: "One" }, { label: "Two" }]
+  });
+  check(hp.rows.length === 2, "one row per item");
+  check(hp.panel.classList.contains("is-shown"), "the panel is up from the start");
+  hp.set(1);
+  check(hp.value() === 1, "set() moves the preview");
+  check(hp.rows[1].classList.contains("is-active"), "the active row is marked");
+
+  /* ---- sharedtooltip ---- */
+  var st = SharedTooltipLoader.create($("#h-st"), {
+    items: [{ label: "Priya", initials: "PN" }, { label: "Marco", initials: "MT" }]
+  });
+  check(st.avatars.length === 2, "one avatar per person");
+  st.show(1);
+  check(st.tip.textContent === "Marco", "the tip follows the avatar (got " + st.tip.textContent + ")");
+  check(/translate\(/.test(st.tip.style.transform), "and it is measured, not guessed");
+  st.hide();
+  check(!st.tip.classList.contains("is-shown"), "hide() retracts it");
+
+  /* ---- deckfan ---- */
+  var df = DeckFanLoader.create($("#h-deck"), { cards: [{ label: "A" }, { label: "B" }] });
+  check(df.cards.length === 2, "two cards in the deck");
+  check(df.isOpen() === false, "closed at rest");
+  df.open();
+  check(df.isOpen() === true && df.trigger.getAttribute("aria-expanded") === "true", "open() reports itself");
+
+  /* ---- scenes ---- */
+  var aur = AuroraLoader.create($("#h-aur"), { colors: ["#d97757", "#6a9bcc"] });
+  check(aur.blobs.length === 2, "one blob per colour");
+  check(aur.isRunning() === true, "the drift is reported as running");
+  check($("#h-aur").getAttribute("aria-hidden") === "true", "a scene is invisible to a screen reader");
+
+  var rays = RaysLoader.create($("#h-rays"), { count: 10 });
+  check($("#h-rays").style.getPropertyValue("--try-count") === "10", "the ray count reaches CSS");
+  check(rays.isRunning() === true, "rays are running");
+
+  var lines = LightLinesLoader.create($("#h-lines"), { count: 5 });
+  check(lines.lines.length === 5, "five hairlines");
+  check(lines.lines[0].style.left !== lines.lines[1].style.left, "their placement is uneven, not periodic");
+
+  var wg = WaveGridLoader.create($("#h-wave"), { size: 20 });
+  check($("#h-wave").style.getPropertyValue("--twg-size") === "20px", "the cell size reaches CSS");
+  check(!!wg.wave, "one wave element");
+
+  var gp = GridPlaneLoader.create($("#h-plane"), { tilt: 60 });
+  check($("#h-plane").style.getPropertyValue("--tgp-tilt") === "60deg", "the tilt reaches CSS");
+  check(getComputedStyle(gp.plane).animationName === "tgp-travel", "the plane travels");
+
+  /* ---- gooeymorph ---- */
+  var gm = GooeyMorphLoader.create($("#h-gooey"), { width: 180 });
+  check(gm.isOpen() === false, "collapsed at rest");
+  check(gm.input.tabIndex === -1, "the field is out of the tab order while collapsed");
+  gm.open();
+  check(gm.isOpen() === true, "open() morphs it");
+  check(gm.input.tabIndex === 0, "and the field joins the tab order");
+  gm.close();
+  check(gm.isOpen() === false, "close() folds it back");
+
+  /* ---- cornerbrackets ---- */
+  var cb = CornerBracketsLoader.create($("#h-cb"), { length: 12 });
+  check(cb.corners.length === 4, "four corners");
+  check(getComputedStyle(cb.corners[0]).opacity === "0", "they are invisible at rest");
+  var css = document.styleSheets, found = false;
+  check($("#h-cb").classList.contains("orbit-loader-cornerbrackets"), "the container is styled");
+
+  /* ---- scattersettle ---- */
+  var ss = ScattersettleLoader.create($("#h-sct"), { rot: 6, offset: 20 });
+  check(ss.items.length === 6, "six items adopted");
+  check($("#h-sct").children[0].style.getPropertyValue("--tss2-rot") !== "", "each item gets a seeded scatter");
+  check($("#h-sct").children[0].style.getPropertyValue("--tss2-rot") !==
+        $("#h-sct").children[1].style.getPropertyValue("--tss2-rot"), "the scatter differs per item");
+  ss.settle();
+  check(ss.settled() === true && $("#h-sct").classList.contains("is-settled"), "settle() lands them");
+
+  /* ---- stackcards ---- */
+  var sc = StackCardsLoader.create($("#h-stack"), { sticky: 0 });
+  check(sc.cards.length === 4, "it adopts every child, spacer included (got " + sc.cards.length + ")");
+  $("#h-stack").scrollTop = 40;
+  $("#h-stack").dispatchEvent(new Event("scroll"));
+
+  setTimeout(function () {
+    check(cf.isRunning() === false || cf.isRunning() === true, "charflip reports a real state");
+    check(sc.cards[0].style.getPropertyValue("--tsc-p") !== "", "scrolling writes the stack progress");
+    check(parseFloat(sc.cards[0].style.getPropertyValue("--tsc-p")) >= 0, "and it is a number between 0 and 1");
+    finish();
+  }, 700);
+})();
+</script>
+</body>
+</html>

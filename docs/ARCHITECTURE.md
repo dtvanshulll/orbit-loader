@@ -206,3 +206,44 @@ on the ESM entry, and the CSS order is semantic rather than
 alphabetical. The lists stay explicit and hand-synced — if you add a
 style, change all four in the same commit. A grep for the style's key
 across `src/ scripts/ playground/` finds them all.
+
+## Playground categories: one primary category per card
+
+Every playground card belongs to exactly ONE browsing category,
+decided by `primaryKeyOf`/`matchPrimary` in `playground/js/pg-data.js`
+and nowhere else: a config with a `category` (Login, Banner,
+Checkout…) is a component scene and belongs to that category only;
+a config without one belongs to its style's section. A scene's
+`style` field names the loader that powers its demo — it must never
+pull the card into that style's browsing category (a Login built on
+the input loader is Login, never Input). Filters, sidebar badge
+counts and search ranking all go through those two functions.
+Search is the one cross-category surface: it matches names, styles,
+categories, notes and optional config `tags` with ranked, fuzzy
+matching, but never changes what section a card lives in.
+`tests/playground-registry.js` loads the real configs under node and
+fails on any violation (scene card matching a style filter, category
+without a section, uncategorized config on a sectionless style); it
+runs as part of `npm test`.
+
+## Caching — what is cached and how it expires
+
+The library is static files, so caching lives in two places:
+
+- **The browser.** `dist/` and `src/` are static assets; the dev
+  server runs with `-c-1` (no cache) so edits show up, and any real
+  host should serve them with content hashes. Nothing about the
+  catalog is fetched at runtime — the playground's configs are
+  `<script>` IIFEs evaluated once at load.
+- **The MCP server.** `mcp/src/catalog.ts` builds the catalog (cards,
+  loader docs, categories) once and memoizes it, with an mtime stamp
+  over `animations/` and `src/styles/`: if either directory changes,
+  the next `getCatalog()` rebuilds. A resident server therefore never
+  serves a stale catalog after a `git pull`, and invalidation needs no
+  watchers or TTLs — one or two `stat` calls per request.
+
+Deliberately not cached: playground demo state (each card's Tune
+edits are per-card instance state — sharing it globally would leak
+configurations between demos), and search results (scanning 163
+in-memory configs is microseconds; a search cache would outlive the
+filters it was built under).

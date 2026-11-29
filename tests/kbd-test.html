@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>KBD TESTS: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/kbd.css">
+<style>
+  body { font: 400 13px/1.5 system-ui, sans-serif; background: #141413; color: #faf9f5; margin: 0; padding: 24px; }
+  h1 { font-size: 15px; margin: 0 0 16px; }
+  #log { font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+  .ok { color: #788c5d; } .bad { color: #d97757; }
+  .host { display: flex; gap: 10px; padding: 12px; margin-bottom: 10px; border: 1px solid #33312c; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>KbdLoader</h1>
+<div id="host1" class="host"></div>
+<div id="host2" class="host"></div>
+<div id="host3" class="host"></div>
+<div id="log"></div>
+<script src="../src/styles/kbd-loader.js"></script>
+<script>
+(function () {
+  var pass = 0, fail = 0, out = [];
+  function check(cond, msg) {
+    if (cond) { pass++; }
+    else { fail++; out.push("FAIL " + msg); }
+  }
+  function log(line) { out.push(line); }
+  var K = window.KbdLoader;
+
+  /* 1 — caps are real <kbd> elements, one per key, with a separator */
+  var h1 = document.getElementById("host1");
+  var c1 = K.create(h1, { keys: "Cmd+K" });
+  var caps = h1.querySelectorAll("kbd");
+  check(caps.length === 2, "two caps for Cmd+K (got " + caps.length + ")");
+  check(h1.querySelectorAll(".orbit-loader-kbd-sep").length === 1, "one separator between caps");
+  check(caps[0].textContent === "\u2318", "Cmd renders as the command legend (got " + caps[0].textContent + ")");
+  check(caps[1].textContent === "K", "K renders as the letter (got " + caps[1].textContent + ")");
+
+  /* 2 — the spoken description names the keys, not the glyphs */
+  check(h1.getAttribute("aria-label") === "Keyboard shortcut: Command K",
+    "aria-label describes the shortcut (got " + h1.getAttribute("aria-label") + ")");
+  check(c1.describe() === "Keyboard shortcut: Command K", "describe() mirrors aria-label");
+
+  /* 3 — combo() is the normalised form a caller can compare against */
+  check(c1.combo() === "meta+k", "combo() normalises Cmd to meta (got " + c1.combo() + ")");
+
+  /* 4 — press() puts every cap down, then lifts them, and isRunning() tells the truth */
+  check(c1.isRunning() === false, "idle before press");
+  c1.press();
+  check(c1.isRunning() === true, "isRunning() true while caps are down");
+  check(h1.querySelectorAll(".is-down").length === 2, "both caps are down during a press");
+  var pressed = 0;
+  c1.destroy();
+
+  /* 5 — sizes and variants are classes, not inline styles */
+  var h2 = document.getElementById("host2");
+  var c2 = K.create(h2, { keys: "Shift+Enter", size: "lg", variant: "flat" });
+  check(h2.classList.contains("orbit-loader-kbd-lg"), "size class applied");
+  check(h2.classList.contains("orbit-loader-kbd-flat"), "variant class applied");
+  var caps2 = h2.querySelectorAll("kbd");
+  check(caps2.length === 2, "Shift+Enter is two caps");
+  check(caps2[0].textContent === "\u21E7", "Shift renders as the shift legend");
+  check(caps2[1].textContent === "\u21B5", "Enter renders as the return legend");
+
+  /* 6 — an array of keys works the same as a string */
+  var h3 = document.getElementById("host3");
+  var c3 = K.create(h3, { keys: ["Ctrl", "K"] });
+  check(h3.querySelectorAll("kbd").length === 2, "array keys render two caps");
+  check(c3.combo() === "ctrl+k", "Ctrl normalises to ctrl (got " + c3.combo() + ")");
+
+  /* 7 — setKeys() rebuilds without leaving stale caps or a stale combo */
+  c3.setKeys("Esc");
+  check(h3.querySelectorAll("kbd").length === 1, "setKeys() leaves exactly one cap");
+  check(h3.querySelectorAll(".orbit-loader-kbd-sep").length === 0, "setKeys() drops the separator for one key");
+  check(c3.combo() === "esc", "setKeys() updates combo()");
+  check(h3.getAttribute("aria-label") === "Keyboard shortcut: Escape", "setKeys() updates the label");
+
+  /* 8 — a real keystroke drives the caps when listen:true, and only the exact combo */
+  var fired = 0;
+  var h4 = document.createElement("div");
+  document.body.appendChild(h4);
+  var c4 = K.create(h4, {
+    keys: "Cmd+K", listen: true,
+    onPress: function (combo) { fired++; check(combo === "meta+k", "onPress receives the combo"); }
+  });
+  function key(init) {
+    var e = new KeyboardEvent("keydown", Object.assign({ bubbles: true, cancelable: true }, init));
+    window.dispatchEvent(e);
+    return e;
+  }
+  var wrong = key({ key: "k", metaKey: false });
+  check(fired === 0, "plain K does not fire Cmd+K");
+  check(wrong.defaultPrevented === false, "a non-matching key is not swallowed");
+  key({ key: "k", metaKey: true, shiftKey: true });
+  check(fired === 0, "Cmd+Shift+K does not fire Cmd+K (strict modifiers)");
+  var right = key({ key: "k", metaKey: true });
+  check(fired === 1, "Cmd+K fires exactly once (got " + fired + ")");
+  check(right.defaultPrevented === true, "a matching shortcut is prevented");
+
+  /* 9 — a listener is removed on destroy: the caps stop responding */
+  c4.destroy();
+  key({ key: "k", metaKey: true });
+  check(fired === 1, "destroy() removes the keydown listener (fired=" + fired + ")");
+  check(h4.querySelectorAll("kbd").length === 0, "destroy() clears the caps");
+  check(!h4.classList.contains("orbit-loader-kbd"), "destroy() removes the host class");
+
+  /* 10 — reduced motion keeps the state, so the class still goes down */
+  var h5 = document.createElement("div");
+  document.body.appendChild(h5);
+  var c5 = K.create(h5, { keys: "K", durationMs: 60 });
+  c5.press();
+  check(h5.querySelector(".orbit-loader-kbd-cap").classList.contains("is-down"),
+    "the pressed class survives without motion");
+  c5.destroy();
+
+  /* 11 — wrap() is the same call (container-based style) */
+  check(K.wrap === K.create, "wrap() and create() are the same function");
+
+  setTimeout(function () {
+    // let the press timers finish, then confirm the controller settles down
+    c1 = null; pressed = null;
+    var settled = !document.querySelector(".orbit-loader-kbd .is-down");
+    check(settled, "caps return up after the press duration");
+
+    var title = fail ? "KBD TESTS: " + fail + " FAILED" : "KBD TESTS: " + pass + "/" + pass + " PASS";
+    document.title = title;
+    document.getElementById("log").innerHTML =
+      "<span class='" + (fail ? "bad" : "ok") + "'>" + title + "</span>\n" + out.join("\n");
+  }, 500);
+})();
+</script>
+</body>
+</html>

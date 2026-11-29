@@ -16,7 +16,9 @@
   {
     name: "Logo Box",
     style: "orbit",
+    motion: "showcase",
     note: "The original: a glowing segment chasing the edge of an app-icon tile",
+    tags: ['logo','brand','icon','tile'],
     // A stroke icon, not an emoji: the same Lucide geometry every style animates.
     box: { width: 84, height: 84, background: "#201f1c", borderRadius: 24, html: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#e8e6dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464l3.02 3.956M20.2 6L3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3zM3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm3.18-5.724l3.1 3.899"/></svg>' },
     options: {
@@ -29,6 +31,7 @@
   {
     name: "Letter Trace",
     style: "orbit",
+    motion: "showcase",
     note: "The crawler rides the OUTER silhouette of a letter \u2014 type any letter",
     box: { width: 48, height: 80 },
     options: {
@@ -42,6 +45,7 @@
   {
     name: "Letter Crawl",
     style: "orbit",
+    motion: "showcase",
     note: "The crawler rides the pen stroke inside a letter \u2014 type any letter",
     box: { width: 48, height: 80 },
     options: {
@@ -55,8 +59,9 @@
   {
     name: "Alphabet Run",
     style: "orbit",
+    motion: "showcase",
     note: "The line crawls A to Z in order \u2014 type any word or sequence",
-    box: { width: 462, height: 20, background: "#1c1b19", border: "1px solid #3a3831", borderRadius: 6 },
+    box: { width: 462, height: 20 },
     options: {
       d: { shape: "text", args: ["ABCDEFGHIJKLMNOPQRSTUVWXYZ", 20, 6] },
       durationMs: 9000,
@@ -69,7 +74,9 @@
   {
     name: "Loading Box",
     style: "orbit",
+    motion: "showcase",
     note: "The outline is measured from real text at runtime \u2014 any label works",
+    tags: ['box','text','outline','loading'],
     box: { padding: "10px 14px", fontSize: 20, fontWeight: 600, content: "Loading\u2026" },
     options: {
       d: { shape: "textBox", args: [8, 10] },
@@ -82,6 +89,7 @@
   {
     name: "Triangle Orbit",
     style: "orbit",
+    motion: "showcase",
     note: "A sharp triangle from the new polygon() shape \u2014 any n-gon works",
     box: { width: 72, height: 72 },
     options: {
@@ -97,6 +105,7 @@
   {
     name: "Square Orbit",
     style: "orbit",
+    motion: "showcase",
     note: "The classic logo box, traced with rounded corners",
     box: { width: 72, height: 72 },
     options: {
@@ -112,6 +121,7 @@
   {
     name: "Pentagon Trace",
     style: "orbit",
+    motion: "showcase",
     note: "Five sharp corners from polygon(5) \u2014 any n-gon, one call",
     box: { width: 72, height: 72 },
     options: {
@@ -127,6 +137,7 @@
   {
     name: "Word Orbit",
     style: "orbit",
+    motion: "showcase",
     note: "A whole word as one path \u2014 type anything into the word box",
     box: { width: 106, height: 30 },
     options: {
@@ -141,6 +152,7 @@
   {
     name: "Breathing Outline",
     style: "orbit",
+    motion: "showcase",
     note: "The traced shape inhales and exhales while the crawler rides it",
     box: { width: 72, height: 72 },
     options: {
@@ -158,6 +170,7 @@
   {
     name: "Breadcrumbs",
     style: "dot",
+    motion: "showcase",
     note: "A trail of dying footprints follows the dot along the infinity",
     box: { width: 120, height: 60 },
     options: {
@@ -174,6 +187,7 @@
   {
     name: "Crossing Ghosts",
     style: "dot",
+    motion: "showcase",
     note: "Two runners, opposite directions, flashing every time they pass",
     box: { width: 84, height: 84 },
     options: {
@@ -190,6 +204,7 @@
   {
     name: "Handshake",
     style: "handshake",
+    motion: "showcase",
     note: "Two segments cross the square, flash where they meet, retract",
     box: { width: 72, height: 72 },
     options: {

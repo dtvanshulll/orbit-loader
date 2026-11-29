@@ -1,0 +1,31 @@
+/* LightLinesLoader — vertical hairlines falling at uneven speeds. */
+
+.orbit-loader-lightlines {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: var(--tll-opacity, 0.4);
+  contain: strict;
+}
+
+.tll-line {
+  position: absolute;
+  top: -60%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--tll-color, #d97757), transparent);
+  animation: tll-fall var(--tll-dur, 7000ms) linear infinite;
+  animation-delay: var(--tll-delay, 0ms);
+  will-change: transform;
+}
+
+@keyframes tll-fall {
+  from { transform: translateY(0); }
+  to   { transform: translateY(230%); }
+}
+
+.orbit-loader-lightlines.is-still .tll-line { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tll-line { animation: none; }
+}

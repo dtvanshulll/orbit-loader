@@ -1,0 +1,77 @@
+/* radio: the group, its rings and dots. The ring's on-color rides
+   currentColor (or the `color` option) and the dot is the same
+   accent — one color, one state change, matching the checkbox and
+   switch family. Rings rest gray and hollow; only the chosen one
+   turns accent. */
+.orbit-loader-radio .trd-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.orbit-loader-radio .trd-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  /* buttons get the UA's color: buttontext, which would break the
+     currentColor accent — inherit the container's color explicitly */
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.orbit-loader-radio .trd-option:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.orbit-loader-radio .trd-circle {
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.orbit-loader-radio .trd-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: rgba(128, 128, 128, 0.55);
+  stroke-width: 2;
+  transition: stroke 180ms ease;
+}
+.orbit-loader-radio .trd-option.is-on .trd-ring {
+  stroke: currentColor;
+}
+.orbit-loader-radio .trd-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: currentColor;
+  transform: scale(0);
+  opacity: 0;
+  transition:
+    transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 140ms ease;
+}
+.orbit-loader-radio .trd-option.is-on .trd-dot {
+  transform: scale(1);
+  opacity: 1;
+}
+.orbit-loader-radio .trd-text {
+  line-height: 22px;
+}
+
+/* reduced motion: the loader checks once at creation and marks the
+   host, so the ring appears without drawing and the dot snaps in */
+.orbit-loader-radio.trd-no-anim .trd-ring,
+.orbit-loader-radio.trd-no-anim .trd-dot {
+  transition: none !important;
+}

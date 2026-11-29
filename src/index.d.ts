@@ -26,6 +26,7 @@ export interface LoaderOptions {
   triggers?: Array<{ sel: string; to: number }>;
   label?: string;
   value?: string;
+  step?: number;
   closedHeight?: number;
   thickness?: number;
   enter?: string;
@@ -45,6 +46,25 @@ export interface LoaderController {
   destroy(): void;
   isRunning(): boolean;
   [key: string]: unknown;
+}
+
+export interface LikeController extends LoaderController {
+  heart: SVGSVGElement;
+  toggle(): void;
+  like(): void;
+  unlike(): void;
+  isLiked(): boolean;
+  count(): number;
+}
+export interface FlipController extends LoaderController {
+  play(): void;
+  reset(): void;
+}
+export interface CompareController extends LoaderController {
+  handle: HTMLElement;
+  set(v: number): void;
+  value(): number;
+  play(): void;
 }
 
 export interface ShapeResult {
@@ -69,6 +89,18 @@ export const RippleLoader: {
   wrap(container: HTMLElement | string, options?: LoaderOptions): LoaderController;
 };
 export const TypingLoader: {
+  create(container: HTMLElement | string, options?: LoaderOptions): LoaderController;
+  wrap(container: HTMLElement | string, options?: LoaderOptions): LoaderController;
+};
+export const MarqueeLoader: {
+  create(container: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    pause(): void; resume(): void;
+  };
+  wrap(container: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    pause(): void; resume(): void;
+  };
+};
+export const SkeletonLoader: {
   create(container: HTMLElement | string, options?: LoaderOptions): LoaderController;
   wrap(container: HTMLElement | string, options?: LoaderOptions): LoaderController;
 };
@@ -172,6 +204,318 @@ export const DrawerLoader: {
   };
   wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
     open(): void; close(): void; toggle(): void;
+  };
+};
+
+export const StepperLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    setStep(n: number): void; next(): void; previous(): void;
+    setError(idx?: number): void; clearError(idx?: number): void;
+    readonly step: number;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    setStep(n: number): void; next(): void; previous(): void;
+    setError(idx?: number): void; clearError(idx?: number): void;
+    readonly step: number;
+  };
+};
+
+export const TooltipLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    show(): void; hide(): void; toggle(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    show(): void; hide(): void; toggle(): void;
+  };
+};
+
+export const TimelineLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    reveal(n: number): void; revealAll(): void; reset(): void;
+    readonly revealed: number;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    reveal(n: number): void; revealAll(): void; reset(): void;
+    readonly revealed: number;
+  };
+};
+
+export const CommandLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    open(): void; close(): void; toggle(): void;
+    query(q: string): void; choose(i?: number): void; highlight(): number;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    open(): void; close(): void; toggle(): void;
+    query(q: string): void; choose(i?: number): void; highlight(): number;
+  };
+};
+
+export const SwitchLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    on(): void; off(): void; toggle(): void; onOff(v: boolean): void; isOn(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    on(): void; off(): void; toggle(): void; onOff(v: boolean): void; isOn(): boolean;
+  };
+};
+
+export const CheckboxLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    check(): void; uncheck(): void; toggle(): void; setChecked(v: boolean): void; isChecked(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    check(): void; uncheck(): void; toggle(): void; setChecked(v: boolean): void; isChecked(): boolean;
+  };
+};
+
+export const RadioLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    select(i: number): void; value(): number;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    select(i: number): void; value(): number;
+  };
+};
+
+export const SliderLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    set(v: number): void; value(): number;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    set(v: number): void; value(): number;
+  };
+};
+
+export const AvatarLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    discs: HTMLElement[]; setPresence(s: string): void; presence(): string | null;
+    spread(on: boolean): void; play(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    discs: HTMLElement[]; setPresence(s: string): void; presence(): string | null;
+    spread(on: boolean): void; play(): void;
+  };
+};
+export const PaginationLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    go(i: number): void; next(): void; prev(): void; index(): number;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    go(i: number): void; next(): void; prev(): void; index(): number;
+  };
+};
+export const RatingLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    set(v: number): void; value(): number; readOnly(): boolean; setReadOnly(on: boolean): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    set(v: number): void; value(): number; readOnly(): boolean; setReadOnly(on: boolean): void;
+  };
+};
+export const KbdLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    press(): void; stop(): void; setKeys(keys: string | string[]): void;
+    describe(): string | null; combo(): string;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    press(): void; stop(): void; setKeys(keys: string | string[]): void;
+    describe(): string | null; combo(): string;
+  };
+};
+export const ContextMenuLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    menu: HTMLElement; open(x: number, y: number): void; close(): void;
+    openAtCenter(): void; isOpen(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    menu: HTMLElement; open(x: number, y: number): void; close(): void;
+    openAtCenter(): void; isOpen(): boolean;
+  };
+};
+export const SplitLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    divider: HTMLElement; panes: HTMLElement[]; setSize(pct: number): void; size(): number;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    divider: HTMLElement; panes: HTMLElement[]; setSize(pct: number): void; size(): number;
+  };
+};
+export const ChatLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    bubble: HTMLElement; avatar: HTMLElement; replay(): void;
+    setText(t: string): void; setTime(t: string): void; text(): string;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    bubble: HTMLElement; avatar: HTMLElement; replay(): void;
+    setText(t: string): void; setTime(t: string): void; text(): string;
+  };
+};
+export const ThreadLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    target: HTMLElement; append(html: string | HTMLElement): HTMLElement;
+    stick(): void; stop(): void; atBottom(): boolean; isSticky(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    target: HTMLElement; append(html: string | HTMLElement): HTMLElement;
+    stick(): void; stop(): void; atBottom(): boolean; isSticky(): boolean;
+  };
+};
+export const SegmentLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    buttons: HTMLElement[]; select(v: number | number[]): void; toggle(i: number): void;
+    value(): number | number[]; label(): string | string[]; next(): void; prev(): void; refresh(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    buttons: HTMLElement[]; select(v: number | number[]): void; toggle(i: number): void;
+    value(): number | number[]; label(): string | string[]; next(): void; prev(): void; refresh(): void;
+  };
+};
+export const RevealLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    items: HTMLElement[]; reveal(): void; reset(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    items: HTMLElement[]; reveal(): void; reset(): void;
+  };
+};
+export const MagneticLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    pull(x: number, y: number): void; release(): void; isPulled(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    pull(x: number, y: number): void; release(): void; isPulled(): boolean;
+  };
+};
+export const DockLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    items: HTMLElement[]; reset(): void; isActive(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    items: HTMLElement[]; reset(): void; isActive(): boolean;
+  };
+};
+export const BeamsLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    svg: SVGElement; refresh(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    svg: SVGElement; refresh(): void;
+  };
+};
+export const ScrollProgressLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    fill: HTMLElement; update(): void; value(): number;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    fill: HTMLElement; update(): void; value(): number;
+  };
+};
+export const TextRotateLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    next(): void; index(): number;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    next(): void; index(): number;
+  };
+};
+export const ComboboxLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    input: HTMLInputElement; list: HTMLElement; open(): void; close(): void;
+    value(): string; setValue(v: string): void; setOptions(o: unknown[]): void;
+    focus(): void; isOpen(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    input: HTMLInputElement; list: HTMLElement; open(): void; close(): void;
+    value(): string; setValue(v: string): void; setOptions(o: unknown[]): void;
+    focus(): void; isOpen(): boolean;
+  };
+};
+export const CarouselLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    slides: HTMLElement[]; go(i: number): void; next(): void; prev(): void;
+    index(): number; refresh(): void; start(): void; stop(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    slides: HTMLElement[]; go(i: number): void; next(): void; prev(): void;
+    index(): number; refresh(): void; start(): void; stop(): void;
+  };
+};
+export const TiltLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    tilt(rx: number, ry: number): void; flatten(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    tilt(rx: number, ry: number): void; flatten(): void;
+  };
+};
+export const OtpLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    boxes: HTMLElement[]; verify(): void; reset(): void; setValue(v: string): void;
+    value(): string; state(): string;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    boxes: HTMLElement[]; verify(): void; reset(): void; setValue(v: string): void;
+    value(): string; state(): string;
+  };
+};
+export const ShimmerLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    start(): void; stop(): void; pause(): void; sweep(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    start(): void; stop(): void; pause(): void; sweep(): void;
+  };
+};
+export const FlipLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): FlipController;
+  wrap(el: HTMLElement | string, options?: LoaderOptions): FlipController;
+};
+export const LikeLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LikeController;
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LikeController;
+};
+export const CompareLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    set(v: number): void; value(): number; play(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    set(v: number): void; value(): number; play(): void;
+  };
+};
+export const HighlightLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    sweep(): void; clear(): void; toggle(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    sweep(): void; clear(): void; toggle(): void;
+  };
+};
+
+export const ZoomLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    open(): void; close(): void; toggle(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    open(): void; close(): void; toggle(): void;
+  };
+};
+
+export const SpeedDialLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    open(): void; close(): void; toggle(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    open(): void; close(): void; toggle(): void;
+  };
+};
+
+export const BannerLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    show(): void; dismiss(): void; toggle(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    show(): void; dismiss(): void; toggle(): void;
   };
 };
 
@@ -281,6 +625,15 @@ export declare const Progress: React.FC<ComponentProps>;
 export declare const Search: React.FC<ComponentProps>;
 export declare const Modal: React.FC<ComponentProps>;
 export declare const Accordion: React.FC<ComponentProps>;
+export declare const Stepper: React.FC<ComponentProps>;
+export declare const Tooltip: React.FC<ComponentProps>;
+export declare const Timeline: React.FC<ComponentProps>;
+export declare const Command: React.FC<ComponentProps>;
+export declare const Switch: React.FC<ComponentProps>;
+export declare const Highlight: React.FC<ComponentProps>;
+export declare const Zoom: React.FC<ComponentProps>;
+export declare const SpeedDial: React.FC<ComponentProps>;
+export declare const Banner: React.FC<ComponentProps>;
 export declare const Drawer: React.FC<ComponentProps>;
 export declare const Dropdown: React.FC<ComponentProps>;
 export declare const Input: React.FC<ComponentProps>;
@@ -356,6 +709,14 @@ export interface ShuffleOptions {
   easing?: string;
   autoStart?: boolean;
 }
+export const TypewriterLoader: {
+  create(container: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    type(): void; finish(): void; clear(): void;
+  };
+  wrap(container: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    type(): void; finish(): void; clear(): void;
+  };
+};
 export const ShuffleLoader: {
   create(container: HTMLElement | string, options?: ShuffleOptions): {
     container: HTMLElement;
@@ -453,5 +814,583 @@ export const PathWipeLoader: {
     stop(): void;
     destroy(): void;
     isRunning(): boolean;
+  };
+};
+export const StatusDotLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    dot: HTMLElement; state(): string; set(state: "online" | "busy" | "away" | "offline"): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    dot: HTMLElement; state(): string; set(state: "online" | "busy" | "away" | "offline"): void;
+  };
+};
+export const AlertLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    play(): void; setText(next: string): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    play(): void; setText(next: string): void;
+  };
+};
+export const LiftLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    lift(): void; settle(): void; isLifted(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    lift(): void; settle(): void; isLifted(): boolean;
+  };
+};
+export const LinkUnderlineLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & { isActive(): boolean };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & { isActive(): boolean };
+};
+export const TickerLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    bars: HTMLElement[]; start(): void; stop(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    bars: HTMLElement[]; start(): void; stop(): void;
+  };
+};
+export const SparklineLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    svg: SVGSVGElement; play(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    svg: SVGSVGElement; play(): void;
+  };
+};
+export const MeterLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    fill: HTMLElement; value(): number; set(next: number): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    fill: HTMLElement; value(): number; set(next: number): void;
+  };
+};
+export const ProgressRingLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    arc: SVGCircleElement; value(): number; set(next: number): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    arc: SVGCircleElement; value(): number; set(next: number): void;
+  };
+};
+export const NotificationBadgeLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    badge: HTMLElement; value(): number; set(next: number): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    badge: HTMLElement; value(): number; set(next: number): void;
+  };
+};
+export const CountdownLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    start(): void; stop(): void; remaining(): number; set(seconds: number): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    start(): void; stop(): void; remaining(): number; set(seconds: number): void;
+  };
+};
+export const QuoteFadeLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    next(): void; start(): void; stop(): void; index(): number;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    next(): void; start(): void; stop(): void; index(): number;
+  };
+};
+export const ChipLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    label(): string; setLabel(next: string): void; setTone(tone: string): void; remove(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    label(): string; setLabel(next: string): void; setTone(tone: string): void; remove(): void;
+  };
+};
+export const ToggletipLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    bubble: HTMLElement; open(): void; close(): void; toggle(): void; isOpen(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    bubble: HTMLElement; open(): void; close(): void; toggle(): void; isOpen(): boolean;
+  };
+};
+export const ThemeSwitchLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    buttons: HTMLElement[]; value(): string; set(mode: "light" | "dark" | "system"): void; refresh(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    buttons: HTMLElement[]; value(): string; set(mode: "light" | "dark" | "system"): void; refresh(): void;
+  };
+};
+export const CopyButtonLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    copy(): void; text(): string; setText(next: string): void; copied(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    copy(): void; text(): string; setText(next: string): void; copied(): boolean;
+  };
+};
+export const BookmarkLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    svg: SVGSVGElement; toggle(): void; set(saved: boolean): void; value(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    svg: SVGSVGElement; toggle(): void; set(saved: boolean): void; value(): boolean;
+  };
+};
+export const IconButtonLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & { press(): void };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & { press(): void };
+};
+export const StepperInputLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    field: HTMLInputElement; value(): number; set(next: number): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    field: HTMLInputElement; value(): number; set(next: number): void;
+  };
+};
+export const TagInputLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    field: HTMLInputElement; add(tag: string): boolean; remove(index: number): void;
+    tags(): string[]; set(tags: string[]): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    field: HTMLInputElement; add(tag: string): boolean; remove(index: number): void;
+    tags(): string[]; set(tags: string[]): void;
+  };
+};
+export const VotingLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    vote(dir: 1 | -1): void; value(): number; state(): number; set(score: number): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    vote(dir: 1 | -1): void; value(): number; state(): number; set(score: number): void;
+  };
+};
+export const SubscribeLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    field: HTMLInputElement; submit(address?: string): void; isDone(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    field: HTMLInputElement; submit(address?: string): void; isDone(): boolean;
+  };
+};
+export const FabLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    trigger: HTMLElement; items: HTMLElement[]; open(): void; close(): void; toggle(): void; isOpen(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    trigger: HTMLElement; items: HTMLElement[]; open(): void; close(): void; toggle(): void; isOpen(): boolean;
+  };
+};
+export const CharCounterLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    count(): number; update(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    count(): number; update(): void;
+  };
+};
+export const TabBarLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    buttons: HTMLElement[]; value(): number; label(): string; select(i: number): void; refresh(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    buttons: HTMLElement[]; value(): number; label(): string; select(i: number): void; refresh(): void;
+  };
+};
+export const MenuBarLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    buttons: HTMLElement[]; open(i: number): void; close(): void; isOpen(): boolean; openIndex(): number;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    buttons: HTMLElement[]; open(i: number): void; close(): void; isOpen(): boolean; openIndex(): number;
+  };
+};
+export const ActionListLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    rows: HTMLElement[]; toggle(i: number, additive?: boolean): void;
+    selected(): number[]; clear(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    rows: HTMLElement[]; toggle(i: number, additive?: boolean): void;
+    selected(): number[]; clear(): void;
+  };
+};
+export const ActionBarLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    show(n: number): void; hide(): void; isVisible(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    show(n: number): void; hide(): void; isVisible(): boolean;
+  };
+};
+export const ScrollTopLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    goUp(): void; visible(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    goUp(): void; visible(): boolean;
+  };
+};
+export const CoachmarkLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    show(i?: number): void; next(): void; back(): void; finish(): void;
+    index(): number; isOpen(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    show(i?: number): void; next(): void; back(): void; finish(): void;
+    index(): number; isOpen(): boolean;
+  };
+};
+export const BreadcrumbLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    items(): string[]; set(items: string[]): void; play(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    items(): string[]; set(items: string[]): void; play(): void;
+  };
+};
+export const SortHeaderLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    direction(): "none" | "asc" | "desc"; set(d: "none" | "asc" | "desc"): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    direction(): "none" | "asc" | "desc"; set(d: "none" | "asc" | "desc"): void;
+  };
+};
+export const SortableLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    rows: HTMLElement[]; order(): string[]; move(from: number, to: number): void; isDragging(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    rows: HTMLElement[]; order(): string[]; move(from: number, to: number): void; isDragging(): boolean;
+  };
+};
+export const SwipeLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    open(): void; close(): void; offset(): number; isOpen(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    open(): void; close(): void; offset(): number; isOpen(): boolean;
+  };
+};
+export const TreeViewLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    items: HTMLElement[]; expandAll(): void; collapseAll(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    items: HTMLElement[]; expandAll(): void; collapseAll(): void;
+  };
+};
+export const ToastStackLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    push(toast: { text: string; tone?: "success" | "error" | "info"; sticky?: boolean }): string;
+    dismiss(id: string): void; clear(): void; count(): number; ids(): string[];
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    push(toast: { text: string; tone?: "success" | "error" | "info"; sticky?: boolean }): string;
+    dismiss(id: string): void; clear(): void; count(): number; ids(): string[];
+  };
+};
+export const DropzoneLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    input: HTMLInputElement; isOver(): boolean; reset(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    input: HTMLInputElement; isOver(): boolean; reset(): void;
+  };
+};
+export const AttachmentLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    progress(next?: number): number; name(): string;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    progress(next?: number): number; name(): string;
+  };
+};
+export const PopoverLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    panel: HTMLElement; open(): void; close(): void; toggle(): void; isOpen(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    panel: HTMLElement; open(): void; close(): void; toggle(): void; isOpen(): boolean;
+  };
+};
+export const CreditCardLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    flip(): void; set(flipped: boolean): void; flipped(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    flip(): void; set(flipped: boolean): void; flipped(): boolean;
+  };
+};
+export const CookieBarLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    show(): void; hide(): void; isVisible(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    show(): void; hide(): void; isVisible(): boolean;
+  };
+};
+export const ShareBarLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    trigger: HTMLElement; items: HTMLElement[]; open(): void; close(): void; toggle(): void; isOpen(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    trigger: HTMLElement; items: HTMLElement[]; open(): void; close(): void; toggle(): void; isOpen(): boolean;
+  };
+};
+export const BlurUpLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    img: HTMLImageElement; setSrc(src: string, alt?: string): void; loaded(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    img: HTMLImageElement; setSrc(src: string, alt?: string): void; loaded(): boolean;
+  };
+};
+export const RippleButtonLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    ripple(x: number, y: number): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    ripple(x: number, y: number): void;
+  };
+};
+export const TextMaskLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    play(): void; reset(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    play(): void; reset(): void;
+  };
+};
+export const MaskInputLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    input: HTMLInputElement; value(): string; formatted(): string; set(raw: string): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    input: HTMLInputElement; value(): string; formatted(): string; set(raw: string): void;
+  };
+};
+export const SwatchLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    buttons: HTMLElement[]; select(i: number): void; value(): string; index(): number;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    buttons: HTMLElement[]; select(i: number): void; value(): string; index(): number;
+  };
+};
+export const ProgressPillsLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    pills: HTMLElement[]; set(done: number): void; done(): number; total(): number;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    pills: HTMLElement[]; set(done: number): void; done(): number; total(): number;
+  };
+};
+export const ScrollShadowLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & { refresh(): void };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & { refresh(): void };
+};
+export const StickyHeaderLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    refresh(): void; compact(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    refresh(): void; compact(): boolean;
+  };
+};
+export const EmptyStateLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & { play(): void };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & { play(): void };
+};
+export const LiquidHoverLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    blob: HTMLElement; isTracking(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    blob: HTMLElement; isTracking(): boolean;
+  };
+};
+export const GlowFollowLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & { lit(): boolean };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & { lit(): boolean };
+};
+export const CursorTrailLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    nodes: HTMLElement[]; start(): void; stop(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    nodes: HTMLElement[]; start(): void; stop(): void;
+  };
+};
+export const ElasticStackLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    panels: HTMLElement[]; set(i: number): void; value(): number;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    panels: HTMLElement[]; set(i: number): void; value(): number;
+  };
+};
+export const CellGlideLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    cells: HTMLElement[]; set(i: number): void; refresh(): void; value(): number;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    cells: HTMLElement[]; set(i: number): void; refresh(): void; value(): number;
+  };
+};
+export const FlipMoveLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    takeSnapshot(): void; play(): void; mutate(fn: () => void): void; observe(on?: boolean): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    takeSnapshot(): void; play(): void; mutate(fn: () => void): void; observe(on?: boolean): void;
+  };
+};
+export const CharFlipLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    glyphs: HTMLElement[]; play(): void; stop(): void; setText(next: string): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    glyphs: HTMLElement[]; play(): void; stop(): void; setText(next: string): void;
+  };
+};
+export const WordMorphLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    next(): void; start(): void; stop(): void; index(): number;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    next(): void; start(): void; stop(): void; index(): number;
+  };
+};
+export const LetterStaggerLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    units: HTMLElement[]; play(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    units: HTMLElement[]; play(): void;
+  };
+};
+export const CoverflowLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    items: HTMLElement[]; set(i: number): void; next(): void; prev(): void;
+    value(): number; refresh(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    items: HTMLElement[]; set(i: number): void; next(): void; prev(): void;
+    value(): number; refresh(): void;
+  };
+};
+export const KineticTextLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    letters: HTMLElement[]; start(): void; stop(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    letters: HTMLElement[]; start(): void; stop(): void;
+  };
+};
+export const PixelDissolveLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    cells: HTMLElement[]; reveal(): void; revealAt(x: number, y: number): void;
+    reset(): void; revealed(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    cells: HTMLElement[]; reveal(): void; revealAt(x: number, y: number): void;
+    reset(): void; revealed(): boolean;
+  };
+};
+export const CursorCardLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    card: HTMLElement; show(): void; hide(): void; isVisible(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    card: HTMLElement; show(): void; hide(): void; isVisible(): boolean;
+  };
+};
+export const HoverPreviewLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    rows: HTMLElement[]; panel: HTMLElement; img: HTMLImageElement;
+    set(i: number): void; value(): number;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    rows: HTMLElement[]; panel: HTMLElement; img: HTMLImageElement;
+    set(i: number): void; value(): number;
+  };
+};
+export const SharedTooltipLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    avatars: HTMLElement[]; tip: HTMLElement; show(i: number): void; hide(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    avatars: HTMLElement[]; tip: HTMLElement; show(i: number): void; hide(): void;
+  };
+};
+export const DeckFanLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    trigger: HTMLElement; cards: HTMLElement[]; open(): void; close(): void;
+    toggle(): void; isOpen(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    trigger: HTMLElement; cards: HTMLElement[]; open(): void; close(): void;
+    toggle(): void; isOpen(): boolean;
+  };
+};
+export const AuroraLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    blobs: HTMLElement[]; isStill(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    blobs: HTMLElement[]; isStill(): boolean;
+  };
+};
+export const RaysLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+};
+export const LightLinesLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & { lines: HTMLElement[] };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & { lines: HTMLElement[] };
+};
+export const WaveGridLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & { wave: HTMLElement };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & { wave: HTMLElement };
+};
+export const GridPlaneLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & { plane: HTMLElement };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & { plane: HTMLElement };
+};
+export const GooeyMorphLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    input: HTMLInputElement; button: HTMLElement; open(): void; close(): void;
+    isOpen(): boolean; query(): string;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    input: HTMLInputElement; button: HTMLElement; open(): void; close(): void;
+    isOpen(): boolean; query(): string;
+  };
+};
+export const CornerBracketsLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & { corners: HTMLElement[] };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & { corners: HTMLElement[] };
+};
+export const ScattersettleLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    items: HTMLElement[]; settle(): void; reset(): void; settled(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    items: HTMLElement[]; settle(): void; reset(): void; settled(): boolean;
+  };
+};
+export const StackCardsLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    cards: HTMLElement[]; measure(): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController & {
+    cards: HTMLElement[]; measure(): void;
   };
 };

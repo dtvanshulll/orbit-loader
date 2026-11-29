@@ -1,0 +1,71 @@
+/* ToastStackLoader — newest at the bottom of the stack, oldest leaves first. */
+
+.orbit-loader-toaststack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.tts-toast {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  overflow: hidden;
+  padding: 8px 10px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--tl-border, #33312c);
+  background: #1c1b19;
+  color: var(--tl-text, #faf9f5);
+  font: 400 11px/1.5 var(--tl-font-head, "Poppins", Arial, sans-serif);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.tts-toast.is-leaving { opacity: 0; transform: translateY(4px); }
+
+.tts-toast::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #6a9bcc;
+}
+
+.tts-success::before { background: #788c5d; }
+.tts-error::before { background: #e5484d; }
+
+.tts-text { flex: 1 1 auto; min-width: 0; }
+
+.tts-close {
+  flex: none;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: #8f8d84;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tts-close:hover { color: var(--tl-text, #faf9f5); }
+.tts-close:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: 1px; border-radius: 3px; }
+
+/* The timer is a scale-X bar pinned to the bottom edge: no layout cost. */
+.tts-timer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.22);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tts-toast { transition: none; }
+}

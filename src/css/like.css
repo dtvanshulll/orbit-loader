@@ -1,0 +1,71 @@
+/* like: an outlined heart that fills on like, with a burst of particles.
+   The host is the control — it keeps its own background, and only the
+   icon and count are ours, so it drops into a toolbar without fighting
+   whatever button styles are already there. */
+.orbit-loader-like {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.orbit-loader-like:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.orbit-loader-like .tlk-heart {
+  display: block;
+  overflow: visible;
+  transform-origin: 50% 55%;
+}
+.orbit-loader-like .tlk-heart-path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* The fill fades in after the draw covers the outline, so the change
+     of state is legible before the colour arrives. */
+  transition: fill 160ms ease, stroke 160ms ease;
+}
+.orbit-loader-like.is-liked .tlk-heart-path {
+  /* currentColor fills, so one custom property drives both the outline
+     and the solid heart — no second colour to keep in sync. */
+  fill: currentColor;
+}
+/* burst: sits above the heart, centred on it, and never takes pointer
+   events (it is decoration that flies outside the icon's box) */
+.orbit-loader-like .tlk-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  overflow: visible;
+}
+.orbit-loader-like .tlk-dot {
+  fill: currentColor;
+  opacity: 0;
+}
+.orbit-loader-like .tlk-count {
+  font: 600 12px/1 inherit;
+  font-variant-numeric: tabular-nums;
+  color: currentColor;
+  opacity: 0.75;
+  min-width: 1ch;
+}
+.orbit-loader-like.is-liked .tlk-count {
+  opacity: 1;
+}
+
+/* reduced motion: state changes still happen, instantly and quietly */
+.orbit-loader-like.tlk-no-anim .tlk-heart-path {
+  transition: none;
+}

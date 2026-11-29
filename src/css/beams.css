@@ -1,0 +1,35 @@
+/* BeamsLoader — the layer is inert: no pointer events, no layout. The faint
+   guide shows where the connection is, the light shows it is alive. */
+
+.orbit-loader-beams {
+  position: relative;
+}
+
+.tbeam-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 0;
+}
+
+.tbeam-guide {
+  fill: none;
+  stroke: currentColor;
+  opacity: 0.16;
+  stroke-linecap: round;
+}
+
+.tbeam-light {
+  fill: none;
+  stroke: currentColor;
+  opacity: 1;
+  stroke-linecap: round;
+}
+
+/* Reduced motion: the guide stays (the connection still needs to be visible),
+   the travelling light is hidden because nothing travels. */
+.tbeam-layer.tbeam-no-anim .tbeam-light {
+  display: none;
+}

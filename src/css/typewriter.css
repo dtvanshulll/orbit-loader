@@ -1,0 +1,46 @@
+/* typewriter: the line, its characters and the caret. Characters rest
+   invisible and slightly low; landing adds is-on, which fades and
+   lifts them into place. The caret is a drawn SVG line that blinks
+   while typing. */
+.orbit-loader-typewriter .ttw-line {
+  display: inline;
+}
+.orbit-loader-typewriter .ttw-char {
+  display: inline;
+  opacity: 0;
+  transform: translateY(3px);
+  transition:
+    opacity 140ms ease,
+    transform 180ms cubic-bezier(0.2, 0, 0.2, 1);
+}
+.orbit-loader-typewriter .ttw-char.is-on {
+  opacity: 1;
+  transform: none;
+}
+/* A space still occupies width while invisible — keep it selectable
+   and in flow, just unseen until landed. */
+.orbit-loader-typewriter .ttw-caret {
+  display: inline-block;
+  width: 4px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.16em;
+  opacity: 0;
+}
+.orbit-loader-typewriter .ttw-caret.is-on {
+  opacity: 1;
+}
+.orbit-loader-typewriter .ttw-caret svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* reduced motion: the text appears whole and the caret holds still */
+.orbit-loader-typewriter.ttw-no-anim .ttw-char {
+  transition: none !important;
+}
