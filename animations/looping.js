@@ -285,12 +285,12 @@
       width: 320, height: 64, borderRadius: 8, color: '#b0aea5',
       display: "flex", alignItems: "center", padding: "0 4px",
       html:
-        "<span class='tmq-item'>Acme</span>" +
-        "<span class='tmq-item'>Vertice</span>" +
-        "<span class='tmq-item'>Northwind</span>" +
-        "<span class='tmq-item'>Sable &amp; Co</span>" +
-        "<span class='tmq-item'>Kite Labs</span>",
-      styleCss: ".tmq-item{font:600 13px/1 Poppins,Arial,sans-serif;letter-spacing:0.02em;color:#8f8d84;white-space:nowrap}"
+        "<span class='tmq-item' style='font:600 13px/1 Poppins,Arial,sans-serif;letter-spacing:0.02em;color:#8f8d84;white-space:nowrap'>Acme</span>" +
+        "<span class='tmq-item' style='font:600 13px/1 Poppins,Arial,sans-serif;letter-spacing:0.02em;color:#8f8d84;white-space:nowrap'>Vertice</span>" +
+        "<span class='tmq-item' style='font:600 13px/1 Poppins,Arial,sans-serif;letter-spacing:0.02em;color:#8f8d84;white-space:nowrap'>Northwind</span>" +
+        "<span class='tmq-item' style='font:600 13px/1 Poppins,Arial,sans-serif;letter-spacing:0.02em;color:#8f8d84;white-space:nowrap'>Sable &amp; Co</span>" +
+        "<span class='tmq-item' style='font:600 13px/1 Poppins,Arial,sans-serif;letter-spacing:0.02em;color:#8f8d84;white-space:nowrap'>Kite Labs</span>",
+      styleCss: "overflow:hidden"
     },
     options: {
       speed: 70,

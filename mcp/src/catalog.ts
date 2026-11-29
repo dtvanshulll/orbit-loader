@@ -69,13 +69,21 @@ function safeRead(file: string): string {
   return fs.readFileSync(resolved, "utf8");
 }
 
-/** Animation config files, in the playground's own load order. */
-const ANIM_FILES = [
-  "looping.js", "looping-shapes.js", "transitions.js", "components.js",
-  "scenes.js", "scenes-2.js", "scenes-3.js", "scenes-4.js", "scenes-5.js",
-  "scenes-6.js", "scenes-7.js", "scenes-8.js", "scenes-9.js", "scenes-10.js",
-  "scenes-11.js", "scenes-12.js", "scenes-13.js"
-];
+/** Animation config files, in the playground's own load order.
+ *
+ *  Read from the directory rather than listed here: this list used to be a
+ *  second source of truth next to playground/index.html, and every new config
+ *  file had to be added to both or the server silently served a smaller
+ *  catalogue. Order matters only for the base files, which go first. */
+const ANIM_FILES: string[] = (() => {
+  const dir = path.join(repoRoot(), "animations");
+  const all = fs.readdirSync(dir).filter((f) => f.endsWith(".js"));
+  const first = ["looping.js", "looping-shapes.js", "transitions.js", "components.js", "scenes.js"];
+  return [
+    ...first.filter((f) => all.includes(f)),
+    ...all.filter((f) => !first.includes(f)).sort()
+  ];
+})();
 
 /** The styles whose demos are container-based (create(), not wrap()). */
 const CONTAINER_STYLES = new Set([

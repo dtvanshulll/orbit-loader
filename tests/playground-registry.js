@@ -24,13 +24,11 @@ var root = path.join(__dirname, "..");
 global.document = { getElementById: function () { return null; } };
 global.window = global;
 
-/* Load the real config files in the playground's order. */
-var ANIM_FILES = [
-  "looping.js", "looping-shapes.js", "transitions.js", "components.js",
-  "scenes.js", "scenes-2.js", "scenes-3.js", "scenes-4.js", "scenes-5.js",
-  "scenes-6.js", "scenes-7.js", "scenes-8.js", "scenes-9.js", "scenes-10.js",
-  "scenes-11.js", "scenes-12.js", "scenes-13.js"
-];
+/* Load the real config files, read from the directory so a new config file
+   never needs this test edited. */
+var ANIM_FILES = fs.readdirSync(path.join(root, "animations"))
+  .filter(function (f) { return f.slice(-3) === ".js"; })
+  .sort();
 ANIM_FILES.forEach(function (f) {
   /* The config files are plain IIFEs over `global` — eval keeps them
      honest without a module system the library doesn't use. */
