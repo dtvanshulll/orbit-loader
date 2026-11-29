@@ -150,6 +150,10 @@
 
     var rafId = null;
     var lastTs = null;
+    // Shared ticker seat (src/internals/ticker.js); falls back to a private
+    // rAF loop when the style file is loaded without the bundle.
+    var unsub = null;
+    var onTicker = false;
     // Position travels 0..total and wraps; starting at total going
     // backwards is the same visual as starting at 0 going forwards,
     // modulo one lap — either way the dot begins at the path's start.
@@ -222,11 +226,11 @@
           ghosts[m].setAttribute("r", (dotRadius * (0.35 + 0.65 * fade)).toFixed(2));
         }
       }
-      rafId = global.requestAnimationFrame(frame);
+      if (!onTicker) rafId = global.requestAnimationFrame(frame);
     }
 
     function start() {
-      if (reducedMotion || rafId != null) return;
+      if (reducedMotion || unsub != null) return;
       // Restart semantics, matching OrbitLoader's fresh lap: a
       // stop()/start() cycle begins again from the path's start with
       // an empty breadcrumb trail (stop() already cleared the ghosts'
@@ -236,14 +240,22 @@
       for (var i = 0; i < dots.length; i++) dots[i].classList.add(activeClass);
       for (var j = 0; j < twins.length; j++) twins[j].classList.add(activeClass);
       lastTs = null;
-      rafId = global.requestAnimationFrame(frame);
+      rafId = null;
+      if (global.TraceLoopInternals && global.TraceLoopInternals.tickerAdd) {
+        onTicker = true;
+        unsub = global.TraceLoopInternals.tickerAdd(frame);
+      } else {
+        onTicker = false;
+        rafId = global.requestAnimationFrame(frame);
+        unsub = function () {
+          if (rafId != null) { global.cancelAnimationFrame(rafId); rafId = null; }
+        };
+      }
     }
 
     function stop() {
-      if (rafId != null) {
-        global.cancelAnimationFrame(rafId);
-        rafId = null;
-      }
+      if (unsub) { unsub(); unsub = null; }
+      rafId = null;
       for (var i = 0; i < dots.length; i++) {
         dots[i].classList.remove(activeClass);
         dots[i].style.opacity = "";
@@ -283,7 +295,7 @@
       start: start,
       stop: stop,
       destroy: destroy,
-      isRunning: function () { return rafId != null; }
+      isRunning: function () { return unsub != null || rafId != null; }
     };
   }
 

@@ -267,10 +267,13 @@
     }
 
     // ---- 'indeterminate' variant: a chunk sliding around the track.
-    var indRaf = null;
+    // Continuous, so it rides the shared ticker (src/internals/ticker.js);
+    // the eased fill above stays on its own rAF — a 350ms one-shot gains
+    // nothing from a seat on a persistent loop.
+    var indUnsub = null;
     var indPos = 0;
-    function indFrame(ts) {
-      if (!running) { indRaf = null; return; }
+    function indFrame(ts, dt) {
+      if (!running) return;
       if (indT0 == null) indT0 = ts;
       var t = (ts - indT0) / 1000;
       // Constant speed, wrapping; ease is a lie for an indeterminate bar.
@@ -289,19 +292,27 @@
         pathEl.style.strokeDashoffset = -(total * startFrac);
       }
       head.style.opacity = 0;
-      indRaf = global.requestAnimationFrame(indFrame);
     }
     var indT0 = null;
 
     function startIndeterminate() {
       if (reducedMotion) { paint(0.4); return; }
-      if (indRaf != null) return;
+      if (indUnsub != null) return;
       indT0 = null;
-      indRaf = global.requestAnimationFrame(indFrame);
+      if (global.TraceLoopInternals && global.TraceLoopInternals.tickerAdd) {
+        indUnsub = global.TraceLoopInternals.tickerAdd(indFrame);
+      } else {
+        indT0 = null;
+        var indRaf = global.requestAnimationFrame(function loop(ts) {
+          indFrame(ts);
+          if (running) indRaf = global.requestAnimationFrame(loop);
+        });
+        indUnsub = function () { if (indRaf) global.cancelAnimationFrame(indRaf); };
+      }
     }
 
     function stopIndeterminate() {
-      if (indRaf != null) { global.cancelAnimationFrame(indRaf); indRaf = null; }
+      if (indUnsub != null) { indUnsub(); indUnsub = null; }
     }
 
     // Demo loop: fill in uneven steps (like real chunked downloads),

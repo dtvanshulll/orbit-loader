@@ -22,6 +22,7 @@ import './internals/roving.js';
 import './internals/focus-trap.js';
 import './internals/dismissable.js';
 import './internals/positioner.js';
+import './internals/ticker.js';
 import './styles/orbit-loader.js';
 import './styles/dot-loader.js';
 import './styles/ripple-loader.js';

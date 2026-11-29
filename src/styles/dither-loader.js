@@ -160,27 +160,41 @@
       }
     }
 
-    var raf = 0, running = false, paused = false, inView = true, last = 0;
+    var running = false, paused = false, inView = true;
+    // Shared ticker (src/internals/ticker.js): one rAF loop for the whole
+    // library instead of one per instance. unsub is this style's seat.
+    var unsub = null;
 
-    function frame(now) {
+    function frame(now, dt) {
       if (!running) return;
-      var dt = last ? Math.min(64, now - last) : 16;
-      last = now;
-      t += (dt / 1000) * speed;
+      t += (Math.min(64, dt) / 1000) * speed;
       draw();
-      raf = global.requestAnimationFrame(frame);
     }
 
     function start() {
       if (reduced || running || speed === 0) { draw(); return; }
       running = true;
-      last = 0;
-      raf = global.requestAnimationFrame(frame);
+      if (global.TraceLoopInternals && global.TraceLoopInternals.tickerAdd) {
+        unsub = global.TraceLoopInternals.tickerAdd(frame);
+      } else {
+        // no ticker (style file loaded alone): private loop as before
+        var last = 0;
+        var raf = 0;
+        var solo = function (now) {
+          if (!running) return;
+          var dt = last ? Math.min(64, now - last) : 16;
+          last = now;
+          t += (dt / 1000) * speed;
+          draw();
+          raf = global.requestAnimationFrame(solo);
+        };
+        raf = global.requestAnimationFrame(solo);
+        unsub = function () { if (raf) global.cancelAnimationFrame(raf); };
+      }
     }
     function stop() {
       running = false;
-      if (raf) global.cancelAnimationFrame(raf);
-      raf = 0;
+      if (unsub) { unsub(); unsub = null; }
     }
     function pause() { paused = true; stop(); }
     function resume() { paused = false; if (inView && !doc.hidden) start(); }

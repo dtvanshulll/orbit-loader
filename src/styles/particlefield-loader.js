@@ -196,14 +196,11 @@
       ctx.globalAlpha = 1;
     }
 
-    var raf = 0, running = false, paused = false, inView = true, last = 0;
+    var unsub = null, running = false, paused = false, inView = true;
 
-    function frame(now) {
+    function frame(now, dt) {
       if (!running) return;
-      var dt = last ? Math.min(64, now - last) : 16;
-      last = now;
-      step(dt);
-      raf = global.requestAnimationFrame(frame);
+      step(Math.min(64, dt));
     }
 
     function step(ms) {
@@ -217,13 +214,26 @@
     function start() {
       if (reduced || running) { draw(); return; }
       running = true;
-      last = 0;
-      raf = global.requestAnimationFrame(frame);
+      if (global.TraceLoopInternals && global.TraceLoopInternals.tickerAdd) {
+        unsub = global.TraceLoopInternals.tickerAdd(function (now, dt) {
+          step(Math.min(64, dt));
+        });
+      } else {
+        var last = 0, raf = 0;
+        var solo = function (now) {
+          if (!running) return;
+          var dt = last ? Math.min(64, now - last) : 16;
+          last = now;
+          step(dt);
+          raf = global.requestAnimationFrame(solo);
+        };
+        raf = global.requestAnimationFrame(solo);
+        unsub = function () { if (raf) global.cancelAnimationFrame(raf); };
+      }
     }
     function stop() {
       running = false;
-      if (raf) global.cancelAnimationFrame(raf);
-      raf = 0;
+      if (unsub) { unsub(); unsub = null; }
     }
     function pause() { paused = true; stop(); }
     function resume() { paused = false; if (inView && !doc.hidden) start(); }
