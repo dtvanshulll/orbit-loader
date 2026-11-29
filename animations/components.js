@@ -326,7 +326,7 @@
     options: {
       items: ["1080p \u00b7 Full HD", "720p \u00b7 HD", "480p \u00b7 SD", "Auto"],
       trigger: "Quality",
-      durationMs: 320, restMs: 1400, color: "#6a9bcc", placement: "bottom"
+      durationMs: 250, restMs: 1400, color: "#6a9bcc", placement: "bottom"
     }
   },
 
@@ -976,7 +976,7 @@
     note: "Pressing fills the outline and pops once; pressing again empties it quietly. The saved state lives in aria-pressed, not in the fill alone",
     tags: ['bookmark','save','toggle','favourite','aria-pressed'],
     box: { width: 200, height: 96, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center" },
-    options: { saved: false, label: "Save this article", durationMs: 320 }
+    options: { saved: false, label: "Save this article", durationMs: 150 }
   },
 
   {

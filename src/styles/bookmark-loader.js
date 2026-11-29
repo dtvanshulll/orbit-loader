@@ -15,7 +15,7 @@
    *   saved     (default false)
    *   label     (default "Save")
    *   onChange  (default null)  called with the new boolean
-   *   durationMs(default 320)
+   *   durationMs(default 150)
    */
   function create(el, options) {
     options = options || {};
@@ -25,7 +25,7 @@
     var doc = global.document;
     var saved = !!options.saved;
     var label = options.label || "Save";
-    var durationMs = Math.max(0, options.durationMs != null ? options.durationMs : 320);
+    var durationMs = Math.max(0, options.durationMs != null ? options.durationMs : 150);
 
     var reducedMotion = !!(global.matchMedia &&
       global.matchMedia("(prefers-reduced-motion: reduce)").matches);

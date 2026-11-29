@@ -43,7 +43,7 @@
    *                                       set, it replaces the label
    *                                       text and the bubble wraps.
    *   side        (default 'top')         'top'|'bottom'|'left'|'right'
-   *   durationMs  (default 200)           one show
+   *   durationMs  (default 150)           one show
    *   restMs      (default 1400)          the demo loop's pause per state
    *   color       (default null)          bubble background; omit for currentColor
    *   trigger     (default 'hover')       'hover' wires pointer + focus;
@@ -59,7 +59,7 @@
     var label = options.label != null ? options.label : "Tooltip";
     var side = options.side === "bottom" || options.side === "left" ||
       options.side === "right" ? options.side : "top";
-    var durationMs = Math.max(1, options.durationMs != null ? options.durationMs : 200);
+    var durationMs = Math.max(1, options.durationMs != null ? options.durationMs : 150);
     var restMs = options.restMs != null ? options.restMs : 1400;
     var color = options.color != null ? options.color : null;
     var triggerMode = options.trigger === "none" ? "none" : "hover";
@@ -176,7 +176,7 @@
       };
       bubble.style.transformOrigin = origins[side];
       var a = bubble.animate(
-        [{ opacity: 0, transform: "scale(0.86)" },
+        [{ opacity: 0, transform: "scale(0.96)" },
          { opacity: 1, transform: "scale(1)" }],
         { duration: durationMs, easing: "cubic-bezier(0.2, 0, 0.2, 1)",
           fill: "forwards" });
@@ -202,7 +202,7 @@
       }
       var a = bubble.animate(
         [{ opacity: 1, transform: "scale(1)" },
-         { opacity: 0, transform: "scale(0.9)" }],
+         { opacity: 0, transform: "scale(0.96)" }],
         { duration: Math.max(1, durationMs * 0.6),
           easing: "cubic-bezier(0.4, 0, 1, 1)", fill: "forwards" });
       track(a);

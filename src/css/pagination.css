@@ -27,7 +27,10 @@
   padding: 0 6px;
   border: 0;
   border-radius: 6px;
-  background: transparent;
+  /* A page number is a control, but at rest it was indistinguishable from the
+     text beside it: a 4% surface (and a hairline on hover) makes it read as
+     something you press without turning the pager into a row of buttons. */
+  background: rgba(250, 249, 245, 0.04);
   color: inherit;
   font: 500 12.5px/1 var(--pg-font-head, Poppins, Arial, sans-serif);
   font-variant-numeric: tabular-nums;

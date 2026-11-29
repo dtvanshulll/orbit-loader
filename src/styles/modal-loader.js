@@ -36,7 +36,7 @@
    *
    * options:
    *   radius      (default 12)    panel corner radius, px
-   *   durationMs  (default 480)   one open or close
+   *   durationMs  (default 420)   one open or close
    *   restMs      (default 1600)  the demo loop's pause per state
    *   strokeWidth (default 2)     border-trace thickness, px
    *   color       (default null)  trace color; omit for currentColor
@@ -56,7 +56,7 @@
     if (typeof el === "string") el = document.querySelector(el);
     if (!el) throw new Error("ModalLoader.create: container not found");
     var radius = options.radius != null ? options.radius : 12;
-    var durationMs = options.durationMs != null ? options.durationMs : 480;
+    var durationMs = options.durationMs != null ? options.durationMs : 420;
     var restMs = options.restMs != null ? options.restMs : 1600;
     var strokeWidth = options.strokeWidth != null ? options.strokeWidth : 2;
     var color = options.color != null ? options.color : null;

@@ -246,7 +246,7 @@
         ], { duration: 320, easing: "cubic-bezier(0.2, 0, 0.2, 1)" });
       } else if (enter === "pop") {
         el.animate([
-          { opacity: 0, transform: "scale(0.9)" },
+          { opacity: 0, transform: "scale(0.96)" },
           { opacity: 1, transform: "scale(1)" }
         ], { duration: 260, easing: "cubic-bezier(0.2, 0, 0.2, 1)" });
       }

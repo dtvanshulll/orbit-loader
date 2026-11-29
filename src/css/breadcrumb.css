@@ -37,7 +37,21 @@
   margin: -4px -3px;
 }
 
-a.tbc-link:hover { color: var(--tl-text, #faf9f5); }
+/* Trail links are links: they carry the link colour at rest and underline on
+   hover/focus, so a crumb never reads as plain text next to the current page
+   (which stays in the muted text colour). */
+a.tbc-link {
+  color: var(--tl-link, #6a9bcc);
+  text-decoration-color: transparent;
+  text-underline-offset: 2px;
+  transition: color 120ms ease, text-decoration-color 120ms ease;
+}
+a.tbc-link:hover,
+a.tbc-link:focus-visible {
+  color: var(--tl-text, #faf9f5);
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+}
 a.tbc-link:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: 2px; border-radius: 3px; }
 
 .tbc-item:last-child .tbc-link {

@@ -221,6 +221,65 @@
         }
       }
 
+      /* ---- 3e. a control looks like a control ----
+         better-layout's rule: an interactive element needs a background shape,
+         a border or an underline, or it reads as the text beside it. */
+      var chromeLess = [];
+      var hasChrome = function (el2) {
+        var st2 = win.getComputedStyle(el2);
+        var bg2 = st2.backgroundColor && st2.backgroundColor !== "rgba(0, 0, 0, 0)" && st2.backgroundColor !== "transparent";
+        var bd2 = parseFloat(st2.borderTopWidth) > 0 || parseFloat(st2.borderBottomWidth) > 0 ||
+          parseFloat(st2.borderLeftWidth) > 0 || parseFloat(st2.borderRightWidth) > 0;
+        var ul2 = st2.textDecorationLine && st2.textDecorationLine.indexOf("underline") >= 0;
+        var ol2 = st2.outlineStyle !== "none" && parseFloat(st2.outlineWidth) > 0;
+        if (bg2 || bd2 || ul2 || ol2) return true;
+        /* WCAG's link exception: a control told apart by colour alone is
+           identifiable, provided the colour differs from its surroundings and
+           hover/focus adds a second cue. */
+        if (el2.parentNode) {
+          var own = win.getComputedStyle(el2).color;
+          var around = win.getComputedStyle(el2.parentNode).color;
+          if (own !== around) return true;
+        }
+        /* a glyph is chrome too: an X, a star, a dot */
+        if (el2.querySelector("svg")) return true;
+        /* and so is the frame a segmented control or stepper draws around its
+           buttons — check two ancestors up, inside the stage */
+        var up = el2.parentNode, depth = 0;
+        while (up && up !== stage && depth < 2) {
+          var us = win.getComputedStyle(up);
+          if ((us.backgroundColor && us.backgroundColor !== "rgba(0, 0, 0, 0)" && us.backgroundColor !== "transparent") ||
+              parseFloat(us.borderTopWidth) > 0 || parseFloat(us.borderLeftWidth) > 0) return true;
+          up = up.parentNode;
+          depth++;
+        }
+        /* a control may wear its chrome on the child that draws it (a radio's
+           circle, a step's disc) */
+        var kids3 = el2.querySelectorAll("*");
+        for (var kk = 0; kk < kids3.length; kk++) {
+          var ks = win.getComputedStyle(kids3[kk]);
+          if ((ks.backgroundColor && ks.backgroundColor !== "rgba(0, 0, 0, 0)" && ks.backgroundColor !== "transparent") ||
+              parseFloat(ks.borderTopWidth) > 0 || parseFloat(ks.borderLeftWidth) > 0) return true;
+        }
+        return false;
+      };
+      for (var cc = 0; cc < controls.length; cc++) {
+        var ctrl2 = controls[cc];
+        var cr2 = ctrl2.getBoundingClientRect();
+        if (!cr2.width || !cr2.height) continue;
+        var ccs = win.getComputedStyle(ctrl2);
+        /* invisible at rest (a modal's close before it opens) and the
+           playground's own replay wrapper are not controls of this demo */
+        if (ccs.opacity === "0" || ccs.visibility === "hidden") continue;
+        if (typeof ctrl2.className === "string" && ctrl2.className.indexOf("orbit-loader-wrap") === 0) continue;
+        if (hasChrome(ctrl2)) continue;
+        var ccls = typeof ctrl2.className === "string" ? ctrl2.className.split(" ")[0] : ctrl2.tagName;
+        chromeLess.push(ctrl2.tagName.toLowerCase() + (ccls ? "." + ccls : ""));
+      }
+      if (chromeLess.length) {
+        findings.push({ card: name, issue: "control-chrome", detail: chromeLess.slice(0, 3).join(", ") });
+      }
+
       /* ---- 4. icons are stroke geometry, not emoji or filled blobs ---- */
       var svgs = el.querySelectorAll("svg");
       for (var s = 0; s < svgs.length; s++) {
@@ -249,7 +308,7 @@
       (byIssue[f.issue] = byIssue[f.issue] || []).push(f);
     });
     var lines = [];
-    var order = ["contrast", "tap", "focus", "tab-order", "clipped", "cut-text", "icon-fill", "grid"];
+    var order = ["contrast", "tap", "focus", "tab-order", "control-chrome", "clipped", "cut-text", "icon-fill", "grid"];
     var total = 0;
     order.forEach(function (k) {
       var list = byIssue[k] || [];

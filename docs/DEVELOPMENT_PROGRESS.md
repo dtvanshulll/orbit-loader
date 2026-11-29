@@ -3358,3 +3358,38 @@ are back in the token gate as documented roles, and the gate now spells out whic
 values are roles and which are drift.
 
 New gates in `npm test`: `check-grid.js`, `check-radius.js`, `check-tokens.js`.
+
+### Batches 46-55 — driven by two installed skills
+
+Installed into `~/.agents/skills` (provenance in each folder's SKILL.md):
+`better-interface`, `better-layout`, `better-ui`, `better-colors`,
+`better-accessibility`, `better-motion`, `interface-review` (jakubkrehel/skills)
+and `motion-effects`, `motion-brief-writer` (charlie947/motion-graphics-skills).
+They are rule sets with evidence bars, so each one turned into a measurement
+rather than an opinion.
+
+**46-50 — duration follows size** (better-motion's table: tooltip 150ms,
+dropdown/menu 250ms, modal 350-450ms). Five loaders sat outside the bands and
+their defaults, doc comments and demo cards moved together:
+
+| loader | was | now |
+|---|---|---|
+| tooltip | 200ms | 150ms |
+| dropdown | 320ms | 250ms |
+| contextmenu | 140ms | 250ms |
+| modal | 480ms | 420ms |
+| bookmark (small toggle) | 320ms | 150ms |
+
+**51-55 — scale and control chrome** (better-motion: a tooltip or dropdown
+enters from 0.96/0.97, a panel from 0.98; better-layout: a control needs a
+background shape, a border or an underline). Four entrances were shrinking from
+too far (tooltip 0.86 and 0.9, context menu 0.94, toast 0.9) and are 0.96 now.
+The audit gained a `control-chrome` rule, which found two real cases: pagination
+numbers indistinguishable from the text beside them (they carry a 4% surface at
+rest now) and breadcrumb crumbs dressed as plain text (they take the link colour
+and underline on hover/focus).
+
+The rule was refined three times before it stopped over-reporting — glyph
+buttons, controls framed by their container, and WCAG's colour-only link
+exception are all accepted — which is the point: a reviewer that cries wolf is
+worse than none.

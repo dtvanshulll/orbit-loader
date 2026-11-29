@@ -19,7 +19,7 @@
    * options:
    *   items      (default [])      labels, or { label, danger, disabled, value }
    *   label      (default "Menu")  accessible name
-   *   durationMs (default 140)     the open
+   *   durationMs (default 250)     the open
    *   closeOnSelect (default true)
    *   onSelect   (default null)    called with (item, index)
    *   trigger    (default "contextmenu")  "contextmenu" | "click"
@@ -31,7 +31,7 @@
 
     var doc = global.document;
     var label = options.label != null ? options.label : "Menu";
-    var durationMs = Math.max(1, options.durationMs != null ? options.durationMs : 140);
+    var durationMs = Math.max(1, options.durationMs != null ? options.durationMs : 250);
     var onSelect = typeof options.onSelect === "function" ? options.onSelect : null;
     var closeOnSelect = options.closeOnSelect !== false;
     var triggerEvent = options.trigger === "click" ? "click" : "contextmenu";
@@ -100,7 +100,7 @@
       menu.style.transformOrigin = "0 0";
       if (!reducedMotion) {
         menu.animate(
-          [{ opacity: 0, transform: "scale(0.94)" }, { opacity: 1, transform: "none" }],
+          [{ opacity: 0, transform: "scale(0.96)" }, { opacity: 1, transform: "none" }],
           { duration: durationMs, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "none" }
         );
       }

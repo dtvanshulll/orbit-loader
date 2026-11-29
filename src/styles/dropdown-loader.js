@@ -40,7 +40,7 @@
    *     "auto" decides by measured space.
    *   items       (default ['Option 1', 'Option 2', 'Option 3'])
    *   trigger     (default 'Options') the trigger button's label
-   *   durationMs  (default 320)  one open or close
+   *   durationMs  (default 250)  one open or close
    *   restMs      (default 1400) the demo loop's pause per state
    *   color       (default null) border/check color; omit for currentColor
    *   autoStart   (default true) run the demo loop immediately
@@ -53,7 +53,7 @@
     if (typeof el === "string") el = document.querySelector(el);
     if (!el) throw new Error("DropdownLoader.create: trigger not found");
     var items = options.items || ["Option 1", "Option 2", "Option 3"];
-    var durationMs = options.durationMs != null ? options.durationMs : 320;
+    var durationMs = options.durationMs != null ? options.durationMs : 250;
     var restMs = options.restMs != null ? options.restMs : 1400;
     var color = options.color != null ? options.color : null;
     var autoStart = options.autoStart !== false;
