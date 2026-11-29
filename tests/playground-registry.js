@@ -197,6 +197,25 @@ function hasTag(name, term) {
     pair[0] + " is missing the search alias \"" + pair[1] + "\"");
 });
 
+/* Every style the playground's GLOBALS table names must also be loaded by
+   playground/index.html. A style can pass every other gate — loader file, css,
+   entry, docs — and still mount nothing, because the playground renders it with
+   `window[GLOBALS[style]].create(...)` and that global was never loaded. It
+   happened: three harvested styles shipped, registered and documented, and the
+   catalogue threw "Cannot read properties of undefined" for each of them. */
+var pgData = fs.readFileSync(path.join(root, "playground", "js", "pg-data.js"), "utf8");
+var globalBlock = pgData.match(/var GLOBALS = \{([^}]*)\}/);
+var pageHtml = fs.readFileSync(path.join(root, "playground", "index.html"), "utf8");
+if (globalBlock) {
+  for (const m of globalBlock[1].matchAll(/(\w+):\s*"(\w+)"/g)) {
+    const style = m[1];
+    if (style === "static") continue;
+    check(pageHtml.indexOf("src/styles/" + style + "-loader.js") >= 0,
+      "playground/index.html never loads src/styles/" + style + "-loader.js, so \"" +
+      style + "\" would render as undefined");
+  }
+}
+
 if (failures.length) {
   console.error("REGISTRY FAIL — " + failures.length + " violation(s):");
   failures.forEach(function (f) { console.error("  - " + f); });

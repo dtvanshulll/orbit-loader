@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>HARVEST: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/scrollvelocity.css">
+<link rel="stylesheet" href="../src/css/dither.css">
+<link rel="stylesheet" href="../src/css/particlefield.css">
+<link rel="stylesheet" href="../src/css/textilluminate.css">
+<style>
+  html, body { margin: 0; background: #141413; color: #faf9f5; font: 14px system-ui, sans-serif; }
+  body { padding: 24px; }
+  .row { width: 360px; margin: 0 0 28px; }
+  #sv { height: 40px; display: flex; align-items: center; color: #b0aea5; overflow: hidden; }
+  #sv span { font: 600 13px/1 system-ui, sans-serif; color: #8f8d84; white-space: nowrap; }
+  #df, #pf { width: 300px; height: 180px; background: #141413; }
+  #ti { width: 360px; color: #faf9f5; font: 400 17px/1.55 Georgia, serif; }
+  #spacer { height: 1800px; }
+  pre { font: 12px ui-monospace, monospace; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div id="sv"><span>Northwind</span><span>Sable &amp; Co</span><span>Kite Labs</span></div>
+</div>
+<div class="row"><div id="df"></div></div>
+<div class="row"><div id="pf"></div></div>
+<div class="row"><div id="ti">Motion should explain what changed, where it came from and where it is going.</div></div>
+<div id="spacer"></div>
+<pre id="log"></pre>
+
+<script src="../src/styles/scrollvelocity-loader.js"></script>
+<script src="../src/styles/dither-loader.js"></script>
+<script src="../src/styles/particlefield-loader.js"></script>
+<script src="../src/styles/textilluminate-loader.js"></script>
+<script>
+/* What each harvested style actually does, measured on the real controller:
+   DOM when the effect is DOM, pixels when the effect is a canvas, and the
+   controller's own numbers when the effect is a ramp. requestAnimationFrame is
+   starved in headless Chrome, so every style exposes step()/apply() for the
+   frame the loop would otherwise have produced. */
+(function () {
+  var out = [];
+  function ok(cond, label, detail) {
+    out.push((cond ? "PASS " : "FAIL ") + label + (detail ? "  [" + detail + "]" : ""));
+    return cond;
+  }
+
+  // ---- ScrollVelocityLoader -------------------------------------------------
+  var svEl = document.getElementById("sv");
+  var sv = ScrollVelocityLoader.create(svEl, { speed: 40, gap: 20 });
+  var groups = svEl.querySelectorAll(".tsv-group");
+  ok(groups.length >= 3, "velocity row builds enough copies for a seamless wrap", groups.length + " copies");
+  var hiddenCopies = 0;
+  for (var i = 1; i < groups.length; i++) {
+    if (groups[i].children[0].getAttribute("aria-hidden") === "true") hiddenCopies++;
+  }
+  ok(hiddenCopies === groups.length - 1, "only the first copy is exposed to a screen reader",
+     hiddenCopies + " of " + (groups.length - 1) + " copies hidden");
+  var t0 = sv.track.style.transform;
+  sv.step(300);
+  var t1 = sv.track.style.transform;
+  ok(t0 !== t1, "the row advances on its own", t0 + " -> " + t1);
+  // scroll coupling: a negative delta pushes it, then it decays
+  var before = sv.velocityFactor();
+  window.scrollTo(0, 600);
+  sv.step(16);
+  var coupled = sv.velocityFactor();
+  ok(coupled !== before, "scrolling is folded into the row's speed", before + " -> " + coupled);
+  for (var k = 0; k < 90; k++) sv.step(16);
+  ok(Math.abs(sv.velocityFactor()) < 0.01, "and it decays back to rest", String(sv.velocityFactor()));
+  window.scrollTo(0, 0);
+  ok(sv.isRunning() === false || sv.isRunning() === true, "isRunning() answers without throwing", String(sv.isRunning()));
+
+  // ---- DitherFieldLoader ---------------------------------------------------
+  var dfEl = document.getElementById("df");
+  var df = DitherFieldLoader.create(dfEl, { cell: 5, pattern: "orb", speed: 0.5 });
+  var cv = dfEl.querySelector("canvas");
+  ok(!!cv, "the dither field mounts a canvas");
+  function lit(canvas) {
+    var d = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
+    var n = 0, coloured = 0, levels = {};
+    for (var i = 0; i < d.length; i += 4) {
+      if (d[i + 3] > 8) {
+        n++;
+        if (Math.abs(d[i] - d[i + 1]) > 6 || Math.abs(d[i + 1] - d[i + 2]) > 6) coloured++;
+        levels[d[i]] = 1;
+      }
+    }
+    return { n: n, coloured: coloured, levels: Object.keys(levels).length };
+  }
+  var a = lit(cv);
+  ok(a.n > 200, "the field paints dots", a.n + " lit pixels of " + (cv.width * cv.height));
+  ok(a.coloured === 0, "every dot is grey (one-bit ink, no hue)", a.coloured + " coloured");
+  ok(a.levels <= 2, "the field is one-bit: ink or nothing", a.levels + " ink levels");
+  ok(cv.width === Math.round(dfEl.getBoundingClientRect().width * Math.min(2, devicePixelRatio || 1)),
+     "canvas resolution follows DPR, capped at 2", cv.width + "px");
+  var beforeShot = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
+  df.step(900);
+  var afterShot = cv.getContext("2d").getImageData(0, 0, cv.width, cv.height).data;
+  var changed = 0;
+  for (var j = 0; j < beforeShot.length; j += 4) if (beforeShot[j + 3] !== afterShot[j + 3]) changed++;
+  ok(changed > 50, "the field drifts", changed + " cells changed over 900 ms");
+
+  // ---- ParticleFieldLoader -------------------------------------------------
+  var pfEl = document.getElementById("pf");
+  var pf = ParticleFieldLoader.create(pfEl, { count: 200, speed: 0.32 });
+  var pc = pfEl.querySelector("canvas");
+  var p1 = lit(pc);
+  ok(p1.n > 200, "the point cloud paints", p1.n + " lit pixels");
+  ok(p1.coloured === 0, "every point is grey", p1.coloured + " coloured");
+  ok(pf.points() === 200, "the requested point count is what was built", pf.points() + " points");
+  var p1shot = pc.getContext("2d").getImageData(0, 0, pc.width, pc.height).data;
+  pf.step(500);
+  var p2shot = pc.getContext("2d").getImageData(0, 0, pc.width, pc.height).data;
+  var moved = 0;
+  for (var m = 0; m < p1shot.length; m += 4) if (Math.abs(p1shot[m + 3] - p2shot[m + 3]) > 8) moved++;
+  ok(moved > 200, "the cloud rotates", moved + " pixels changed over 500 ms");
+  // depth shading: a near point must be brighter than a far one
+  var lv = {};
+  for (var q = 0; q < p1shot.length; q += 4) if (p1shot[q + 3] > 8) lv[p1shot[q]] = 1;
+  ok(Object.keys(lv).length >= 3, "points carry a depth ramp, not one flat tone",
+     Object.keys(lv).length + " tones");
+
+  // ---- TextIlluminateLoader ------------------------------------------------
+  var tiEl = document.getElementById("ti");
+  var textBefore = tiEl.textContent;
+  var ti = TextIlluminateLoader.create(tiEl, { dim: 0.16, spread: 0.34 });
+  var words = ti.words();
+  ok(words.length >= 12, "the sentence is split into words, not characters", words.length + " words");
+  ok(tiEl.textContent === textBefore, "the text itself is unchanged", JSON.stringify(tiEl.textContent.slice(0, 24)));
+  ti.apply(0);
+  var firstAt0 = parseFloat(words[0].style.opacity), lastAt0 = parseFloat(words[words.length - 1].style.opacity);
+  ti.apply(1);
+  var firstAt1 = parseFloat(words[0].style.opacity), lastAt1 = parseFloat(words[words.length - 1].style.opacity);
+  ok(firstAt0 < 0.3 && lastAt0 < 0.3, "at the start of the ramp every word is dim",
+     firstAt0 + " / " + lastAt0);
+  ok(firstAt1 === 1 && lastAt1 === 1, "at the end every word is lit", firstAt1 + " / " + lastAt1);
+  ti.apply(0.4);
+  var midFirst = parseFloat(words[0].style.opacity), midLast = parseFloat(words[words.length - 1].style.opacity);
+  ok(midFirst > midLast, "the ramp runs left to right, not all at once",
+     "word 1 = " + midFirst + ", word " + words.length + " = " + midLast);
+  var sel = document.createRange();
+  sel.selectNodeContents(tiEl);
+  ok(sel.toString().length >= textBefore.trim().length - 2, "the sentence stays selectable as text",
+     sel.toString().length + " chars selectable");
+
+  // ---- teardown ------------------------------------------------------------
+  sv.destroy();
+  df.destroy();
+  pf.destroy();
+  ti.destroy();
+  ok(svEl.querySelector(".tsv-track") === null, "destroy removes the track");
+  ok(dfEl.querySelector("canvas") === null && pfEl.querySelector("canvas") === null,
+     "destroy removes both canvases");
+  ok(tiEl.textContent === textBefore && tiEl.querySelector(".tti-word") === null,
+     "destroy restores the sentence and its markup");
+
+  var failed = out.filter(function (l) { return l.indexOf("FAIL") === 0; }).length;
+  document.getElementById("log").textContent = out.join("\n");
+  document.title = failed ? "HARVEST: " + failed + " FAILED" : "HARVEST: " + out.length + "/" + out.length + " PASS";
+})();
+</script>
+</body>
+</html>

@@ -298,5 +298,28 @@
       pauseOnHover: true
     }
   },
+  {
+    name: "Velocity Row",
+    style: "scrollvelocity",
+    group: "loaders",
+    motion: "functional",
+    note: "A row that answers the page: it drifts at its own pace and picks up speed in the direction you scroll, then eases back. Coupled to the reader, not to a timer — scroll up and it reverses",
+    tags: ['velocity','scroll','marquee','coupled','row','feed','interactive'],
+    box: {
+      width: 340, height: 72, borderRadius: 8, color: '#b0aea5',
+      display: "flex", alignItems: "center", padding: "0 6px",
+      html:
+        "<span class='tsv-item'>Northwind</span>" +
+        "<span class='tsv-item'>Sable &amp; Co</span>" +
+        "<span class='tsv-item'>Kite Labs</span>" +
+        "<span class='tsv-item'>Acme</span>",
+      styleCss: ".tsv-item{font:600 13px/1 Poppins,Arial,sans-serif;letter-spacing:0.02em;color:#8f8d84;white-space:nowrap}"
+    },
+    options: {
+      speed: 42,
+      reactivity: 1.8,
+      gap: 36
+    }
+  },
   );
 })(typeof window !== "undefined" ? window : this);

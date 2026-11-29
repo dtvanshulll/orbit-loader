@@ -129,6 +129,7 @@ are the per-project one.
 | `src/styles/typing-loader.js` | `TypingLoader` | the chat "typing…" wave — container-based, no path |
 | `src/styles/skeleton-loader.js` | `SkeletonLoader` | gray placeholder blocks with a highlight band sweeping each, staggered — the content-is-coming state |
 | `src/styles/marquee-loader.js` | `MarqueeLoader` | content that scrolls past endlessly with a seamless wrap — logo walls, tickers, announcement feeds |
+| `src/styles/scrollvelocity-loader.js` | `ScrollVelocityLoader` | a marquee coupled to the page: it speeds up in the direction you scroll, then eases back |
 | `src/styles/handshake-loader.js` | `HandshakeLoader` | two segments converge, flash where they meet, retract |
 | `src/styles/tab-loader.js` | `TabLoader` | the tab underline crawls to the tab you clicked — one-shot |
 | `src/styles/page-loader.js` | `PageLoader` | the top progress bar trickles, then sweeps done — one-shot |
@@ -243,6 +244,9 @@ are the per-project one.
 | `src/styles/lightlines-loader.js` | `LightLinesLoader` | hairlines falling at uneven speeds (scene) |
 | `src/styles/wavegrid-loader.js` | `WaveGridLoader` | a hairline grid with a wave crossing it (scene) |
 | `src/styles/gridplane-loader.js` | `GridPlaneLoader` | a perspective floor receding to a horizon (scene) |
+| `src/styles/dither-loader.js` | `DitherFieldLoader` | a light field printed as one-bit dots through an ordered Bayer matrix (scene) |
+| `src/styles/particlefield-loader.js` | `ParticleFieldLoader` | a rotating point cloud in real perspective, leaning toward the pointer (scene) |
+| `src/styles/textilluminate-loader.js` | `TextIlluminateLoader` | a sentence that lights up word by word as it crosses the viewport |
 | `src/styles/gooeymorph-loader.js` | `GooeyMorphLoader` | a round search button that unwinds into a field |
 | `src/styles/cornerbrackets-loader.js` | `CornerBracketsLoader` | corner brackets growing from their dots on hover |
 | `src/styles/scattersettle-loader.js` | `ScattersettleLoader` | scattered photos settling into a grid on view |

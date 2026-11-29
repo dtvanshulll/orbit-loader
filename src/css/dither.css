@@ -1,0 +1,15 @@
+/* dither: a canvas that fills its box and never takes part in layout.
+   The field itself is dots on the canvas, so there is no colour here — only
+   where the canvas sits. */
+.orbit-loader-dither {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  contain: strict;
+}
+.orbit-loader-dither .tdf-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}

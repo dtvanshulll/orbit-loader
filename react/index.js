@@ -25,7 +25,9 @@ import {
   SwitchLoader, CheckboxLoader, RadioLoader, SliderLoader,
   SkeletonLoader, MarqueeLoader,
   CompareLoader, LikeLoader, FlipLoader, AvatarLoader, PaginationLoader, ShimmerLoader, OtpLoader, RatingLoader, KbdLoader, CarouselLoader, RevealLoader, MagneticLoader, DockLoader, BeamsLoader, ScrollProgressLoader, TextRotateLoader, ComboboxLoader, SegmentLoader, ContextMenuLoader, SplitLoader, ChatLoader, ThreadLoader, StatusDotLoader, AlertLoader, LiftLoader, LinkUnderlineLoader, TickerLoader, SparklineLoader, MeterLoader, ProgressRingLoader, NotificationBadgeLoader, CountdownLoader, QuoteFadeLoader, TiltLoader, HighlightLoader, ZoomLoader, SpeedDialLoader, BannerLoader, CharFlipLoader, WordMorphLoader, LetterStaggerLoader, CoverflowLoader, KineticTextLoader, PixelDissolveLoader, CursorCardLoader, HoverPreviewLoader, SharedTooltipLoader, DeckFanLoader, AuroraLoader, RaysLoader, LightLinesLoader, WaveGridLoader, GridPlaneLoader, GooeyMorphLoader, CornerBracketsLoader, ScattersettleLoader, StackCardsLoader, FlipMoveLoader, LiquidHoverLoader, GlowFollowLoader, CursorTrailLoader, ElasticStackLoader, CellGlideLoader, DropzoneLoader, AttachmentLoader, PopoverLoader, CreditCardLoader, CookieBarLoader, ShareBarLoader, BlurUpLoader, RippleButtonLoader, TextMaskLoader, MaskInputLoader, SwatchLoader, ProgressPillsLoader, ScrollShadowLoader, StickyHeaderLoader, EmptyStateLoader, TabBarLoader, MenuBarLoader, ActionListLoader, ActionBarLoader, ScrollTopLoader, CoachmarkLoader, BreadcrumbLoader, SortHeaderLoader, SortableLoader, SwipeLoader, TreeViewLoader, ToastStackLoader, ChipLoader, ToggletipLoader, ThemeSwitchLoader, CopyButtonLoader, BookmarkLoader, IconButtonLoader, StepperInputLoader, TagInputLoader, VotingLoader, SubscribeLoader, FabLoader, CharCounterLoader,
-  PathWipeLoader, ShakeLoader, ShuffleLoader, TypewriterLoader, shapes
+  PathWipeLoader, ShakeLoader, ShuffleLoader, TypewriterLoader,
+  ScrollVelocityLoader, DitherFieldLoader, TextIlluminateLoader, ParticleFieldLoader,
+  shapes
 } from '../src/traceloop.js';
 
 // Resolve the `d` prop: a raw path string passes through; a
@@ -128,6 +130,10 @@ export const Shake = makeComponent(ShakeLoader, 'Shake', true);
 export const Shuffle = makeComponent(ShuffleLoader, 'Shuffle', true);
 export const Typewriter = makeComponent(TypewriterLoader, 'Typewriter', true);
 export const Progress = makeComponent(ProgressLoader, 'Progress', true);
+export const ScrollVelocity = makeComponent(ScrollVelocityLoader, 'ScrollVelocity', true);
+export const Dither = makeComponent(DitherFieldLoader, 'Dither', true);
+export const TextIlluminate = makeComponent(TextIlluminateLoader, 'TextIlluminate', true);
+export const ParticleField = makeComponent(ParticleFieldLoader, 'ParticleField', true);
 export const Search = makeComponent(SearchLoader, 'Search', true);
 export const Modal = makeComponent(ModalLoader, 'Modal', true);
 export const Accordion = makeComponent(AccordionLoader, 'Accordion', true);

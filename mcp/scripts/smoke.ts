@@ -26,6 +26,16 @@ assert.deepEqual(
 const styles = await client.callTool({ name: "traceloop_list_styles", arguments: {} });
 assert.ok(!styles.isError, "list_styles failed");
 assert.ok(styles.content[0].text.includes("OrbitLoader"), "orbit loader documented");
+// Every style id must survive the character limit: the reply used to arrive
+// cut to 15 of 141 with no sign that it had been cut.
+const styleText = styles.content.map((c) => (c as { text: string }).text).join("\n");
+const idLine = styleText.match(/## Every style id\n([^\n]+)/);
+assert.ok(idLine, "list_styles names every style id");
+const ids = idLine![1].split(", ").map((s) => s.trim());
+assert.ok(ids.length > 100, `expected the full library in the index, got ${ids.length}`);
+for (const style of ["scrollvelocity", "dither", "textilluminate", "particlefield"]) {
+  assert.ok(ids.includes(style), `${style} missing from the style index`);
+}
 
 // search: natural language + aliases
 const search = await client.callTool({

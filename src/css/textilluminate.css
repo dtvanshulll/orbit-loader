@@ -1,0 +1,13 @@
+/* illuminate: one inline span per word, and the opacity the loader writes is
+   the whole effect. No transition is declared here — the ramp is computed from
+   scroll, and a CSS transition on top of it would lag the reader's finger. */
+.orbit-loader-illuminate .tti-word {
+  display: inline;
+  will-change: opacity;
+}
+
+/* reduced motion: the loader writes full opacity, and no transition is added,
+   so a still frame is the finished sentence */
+.orbit-loader-illuminate.tti-no-anim .tti-word {
+  will-change: auto;
+}

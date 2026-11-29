@@ -1,0 +1,14 @@
+/* particlefield: a canvas that covers its box and stays out of layout. The
+   points are drawn on the canvas, so nothing here is a colour. */
+.orbit-loader-particlefield {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  contain: strict;
+}
+.orbit-loader-particlefield .tpf-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}

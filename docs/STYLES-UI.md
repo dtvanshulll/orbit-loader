@@ -2662,3 +2662,96 @@ is queued), `destroy()`. One rAF per frame of scrolling writes a single custom
 property per card and the CSS does the arithmetic. JS is used rather than
 `animation-timeline: scroll()` because that is not in every supported browser,
 and this version cannot break a layout — reduced motion makes the cards static.
+
+## ScrollVelocityLoader — `src/styles/scrollvelocity-loader.js`
+
+A marquee that answers the page: at rest it drifts at `speed`, and while
+you scroll it picks up speed in the direction you are going, then eases
+back over roughly a third of a second. Built from the children the
+container already has, like `MarqueeLoader`, but coupled to the reader
+instead of running on a fixed loop.
+
+| option | default | meaning |
+|---|---|---|
+| `speed` | `40` | pixels per second at rest |
+| `direction` | `'left'` | `'left'` or `'right'` |
+| `reactivity` | `1.6` | how hard scrolling pushes it, 0–4; `0` makes it a plain marquee |
+| `gap` | `40` | pixels between items and between copies |
+| `pauseOnHover` | `false` | hover parks the row so a line can be read |
+| `autoStart` | `true` | start immediately |
+
+Controller: `start()`, `stop()`, `pause()`, `resume()`, `destroy()`,
+`isRunning()`, `velocityFactor()` (the current coupling, exposed so a
+test can prove the row reacts to a scroll). Only the first copy of the
+content is exposed to a screen reader; the copies that make the wrap
+seamless are `aria-hidden`. The scroll listener reads the offset once
+per frame, never once per event, and the row is stopped whenever it is
+offscreen or the tab is hidden.
+
+## DitherFieldLoader — `src/styles/dither-loader.js`
+
+A light field printed as one-bit dots: a procedural value is compared
+against a 4×4 Bayer threshold per cell, so each cell is either ink or
+ground. The result is a halftone / 1-bit-display texture that is
+monochrome by construction — there is no colour to get wrong.
+
+| option | default | meaning |
+|---|---|---|
+| `cell` | `6` | dot pitch in CSS pixels; 4 is fine print, 10 a coarse screen |
+| `pattern` | `'orb'` | `'orb'`, `'waves'` or `'dunes'` |
+| `speed` | `0.6` | drift speed; `0` freezes the field |
+| `contrast` | `1` | `0.5` flattens the field, `2` hardens it |
+| `ink` | the ink role | colour of a lit cell |
+| `ground` | `null` | colour of an unlit cell; `null` leaves it transparent |
+| `autoStart` | `true` | start drifting immediately |
+
+Controller: `start()`, `stop()`, `pause()`, `resume()`, `draw()`,
+`step(ms)` (advance and draw once — the deterministic path a test
+uses), `destroy()`, `isRunning()`, `cellSize()`. The canvas is
+`aria-hidden` and `pointer-events: none`, draws at DPR capped to 2, and
+is stopped while offscreen.
+
+## ParticleFieldLoader — `src/styles/particlefield-loader.js`
+
+A rotating cloud of points in real perspective: each point is rotated,
+projected through a camera and drawn larger and brighter the nearer it
+is. The field leans toward the pointer and eases back on leave.
+
+| option | default | meaning |
+|---|---|---|
+| `count` | `220` | points, 8–900 |
+| `speed` | `0.35` | radians per second of spin |
+| `fov` | `1.6` | perspective strength; higher is flatter |
+| `tilt` | `0.35` | radians the cloud is tipped toward the viewer |
+| `pointer` | `1` | how far it leans toward the pointer, 0–3 |
+| `shape` | `'sphere'` | `'sphere'` (a solid ball), `'shell'` (surface only), `'ring'` or `'sheet'` |
+| `dot` | `1.9` | point radius in CSS pixels at the near plane |
+| `near` / `far` | paper / ink roles | the two ends of the depth ramp |
+
+Controller: `start()`, `stop()`, `pause()`, `resume()`, `step(ms)`,
+`destroy()`, `isRunning()`, `points()`. The point set is generated from
+a fixed seed, so the same field appears on every mount and a screenshot
+means something. One canvas pass per frame, no per-frame allocation.
+
+## TextIlluminateLoader — `src/styles/textilluminate-loader.js`
+
+A sentence that lights up word by word as it crosses the viewport. Each
+word is an inline span; one progress number — where the element sits
+between the bottom and the top of the viewport — drives every word's
+opacity, so the line arrives left to right as the reader scrolls.
+
+| option | default | meaning |
+|---|---|---|
+| `dim` | `0.18` | opacity of a word that has not lit yet |
+| `lit` | `1` | opacity of a word that has |
+| `spread` | `0.32` | how much of the ramp one word takes; below 1 words overlap, above 1 they arrive in strict sequence |
+| `dir` | `'up'` | `'up'` lights as the element rises, `'down'` as it descends |
+| `autoStart` | `true` | follow the scroll; `false` reveals immediately |
+
+`reveal()` lights the whole sentence at once (a hero already on screen).
+Text is split into words, never characters: a character split breaks
+screen readers, copy-paste and text selection. Controller: `reveal()`,
+`apply(p)`, `progress()`, `words()`, `destroy()`, `isRunning()`.
+`destroy()` puts the sentence back as plain text. Reduced motion reveals
+immediately, and only opacity changes, so the sentence is selectable at
+every stage.

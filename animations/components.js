@@ -1813,5 +1813,25 @@
             "<div style='height:120px'></div></div>" },
     options: { sticky: 0, scaleStep: 0.05, fadeStep: 0.15 }
   },
+  {
+    name: "Illuminated Sentence",
+    style: "textilluminate",
+    group: "text",
+    motion: "functional",
+    note: "One sentence that lights up word by word as it crosses the viewport — the reader's own scrolling drives the ramp, so the line arrives with them instead of on a timer. Reduced motion shows it lit",
+    tags: ['text','scroll','illuminate','reveal','reading','paragraph','coupled'],
+    box: {
+      width: 340, height: 132, padding: 20, borderRadius: 8,
+      background: "#1c1b19", color: "#faf9f5",
+      html:
+        "<p class='tti-line'>Motion should explain what changed, " +
+        "where it came from and where it is going.</p>",
+      styleCss: ".tti-line{margin:0;font:400 17px/1.55 Lora,Georgia,serif;letter-spacing:0.005em}"
+    },
+    options: {
+      dim: 0.16,
+      spread: 0.34
+    }
+  },
 );
 })(typeof window !== "undefined" ? window : this);

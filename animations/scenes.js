@@ -380,5 +380,44 @@
     ]
   },
 
+  {
+    name: "Dither Field",
+    style: "dither",
+    group: "scenes",
+    motion: "showcase",
+    note: "A light field printed as one-bit dots: every cell is ink or ground, chosen by comparing a procedural value against an ordered Bayer threshold. A halftone orb that reads as texture rather than as a graphic",
+    tags: ['dither','halftone','bayer','1-bit','canvas','background','texture','monochrome'],
+    box: {
+      width: 300, height: 180, borderRadius: 8,
+      background: "#141413",
+      styleCss: "position:relative;overflow:hidden"
+    },
+    options: {
+      cell: 5,
+      pattern: "orb",
+      speed: 0.5,
+      contrast: 1.1
+    }
+  },
+  {
+    name: "Particle Field",
+    style: "particlefield",
+    group: "scenes",
+    motion: "showcase",
+    note: "A rotating cloud of points in real perspective: each one is projected through a camera and drawn larger and brighter the nearer it sits. The whole field leans toward the pointer, and nothing is drawn while it is offscreen",
+    tags: ['particles','3d','perspective','depth','canvas','background','points','interactive'],
+    box: {
+      width: 300, height: 200, borderRadius: 8,
+      background: "#141413",
+      styleCss: "position:relative;overflow:hidden"
+    },
+    options: {
+      count: 200,
+      speed: 0.32,
+      pointer: 1.2,
+      dot: 1.7
+    }
+  },
+
   );
 })(typeof window !== "undefined" ? window : this);

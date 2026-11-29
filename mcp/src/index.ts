@@ -149,10 +149,32 @@ Use this first when exploring the library, or when you know the kind of motion y
             .map((g) => `- \`${g.id}\` — ${g.label} (${g.count} demos)${g.note ? ": " + g.note : ""}`)
             .join("\n") + "\n\nPass one of these ids as \`group\` to traceloop_search.\n\n"
         : "";
-      const text = taxonomy + styles
-        .map((s) => `## ${s.global} (\`${s.style}\`)\n${s.description}\nController: ${s.methods.join(", ")}`)
-        .join("\n\n");
-      return { content: [{ type: "text", text: text.slice(0, CHARACTER_LIMIT) }] };
+      /* A hard slice at the character limit used to drop most of the library
+         silently: 15 of 141 styles arrived with nothing saying so, and a caller
+         could not tell a short list from a truncated one. The compact index
+         comes first now, so every style name is always in the reply, and the
+         detailed sections fill whatever room is left. */
+      const index =
+        "## Every style id\n" +
+        styles.map((s) => s.style).join(", ") +
+        "\n\n## Detail\n";
+      const sections = styles.map(
+        (s) => `## ${s.global} (\`${s.style}\`)\n${s.description}\nController: ${s.methods.join(", ")}`
+      );
+      const head = taxonomy + index;
+      let body = sections.join("\n\n");
+      let shown = sections.length;
+      while (head.length + body.length > CHARACTER_LIMIT && shown > 1) {
+        shown -= 1;
+        body = sections.slice(0, shown).join("\n\n");
+      }
+      const hidden = styles.length - shown;
+      const more =
+        hidden > 0
+          ? "\n\n## " + hidden + " more styles are in the index above\n" +
+            "Ask for one with `traceloop_get_component`, or narrow with `group` in `traceloop_search`."
+          : "";
+      return { content: [{ type: "text", text: (head + body + more).slice(0, CHARACTER_LIMIT) }] };
     }
   );
 

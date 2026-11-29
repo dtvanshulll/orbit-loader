@@ -34,6 +34,10 @@ import './styles/toast-loader.js';
 import './styles/swap-loader.js';
 import './styles/route-loader.js';
 import './styles/pathwipe-loader.js';
+import './styles/scrollvelocity-loader.js';
+import './styles/dither-loader.js';
+import './styles/textilluminate-loader.js';
+import './styles/particlefield-loader.js';
 import './styles/countup-loader.js';
 import './styles/shake-loader.js';
 import './styles/shuffle-loader.js';
@@ -179,6 +183,10 @@ export const RouteLoader = typeof window !== "undefined" ? window.RouteLoader : 
 export const PathWipeLoader = typeof window !== "undefined" ? window.PathWipeLoader : undefined;
 export const CountUpLoader = typeof window !== "undefined" ? window.CountUpLoader : undefined;
 export const ShakeLoader = typeof window !== "undefined" ? window.ShakeLoader : undefined;
+export const ScrollVelocityLoader = typeof window !== "undefined" ? window.ScrollVelocityLoader : undefined;
+export const DitherFieldLoader = typeof window !== "undefined" ? window.DitherFieldLoader : undefined;
+export const TextIlluminateLoader = typeof window !== "undefined" ? window.TextIlluminateLoader : undefined;
+export const ParticleFieldLoader = typeof window !== "undefined" ? window.ParticleFieldLoader : undefined;
 export const ShuffleLoader = typeof window !== "undefined" ? window.ShuffleLoader : undefined;
 export const TypewriterLoader = typeof window !== "undefined" ? window.TypewriterLoader : undefined;
 export const ProgressLoader = typeof window !== "undefined" ? window.ProgressLoader : undefined;
@@ -319,6 +327,10 @@ export const styles = {
   swap: SwapLoader,
   route: RouteLoader,
   pathwipe: PathWipeLoader,
+  scrollvelocity: ScrollVelocityLoader,
+  dither: DitherFieldLoader,
+  textilluminate: TextIlluminateLoader,
+  particlefield: ParticleFieldLoader,
   countup: CountUpLoader,
   shake: ShakeLoader,
   shuffle: ShuffleLoader,

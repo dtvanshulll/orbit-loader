@@ -1,0 +1,23 @@
+/* scrollvelocity: the window a coupled row travels inside.
+   The edge fade is a mask, not a gradient overlay, so it holds on any surface
+   and costs one layer instead of two. */
+.orbit-loader-scrollvelocity {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.orbit-loader-scrollvelocity .tsv-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+.orbit-loader-scrollvelocity .tsv-group {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.orbit-loader-scrollvelocity .tsv-group > * {
+  flex: none;
+}

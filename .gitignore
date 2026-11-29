@@ -4,3 +4,6 @@ dist/
 tests/react-test.b*.js
 # local verification screenshots at repo root only
 /*.png
+
+# temporary research checkouts (never shipped)
+.tmp/

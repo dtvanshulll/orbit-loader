@@ -1394,3 +1394,42 @@ export const StackCardsLoader: {
     cards: HTMLElement[]; measure(): void;
   };
 };
+
+export const ScrollVelocityLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions & {
+    speed?: number; direction?: 'left' | 'right'; reactivity?: number; gap?: number;
+    pauseOnHover?: boolean; autoStart?: boolean;
+  }): LoaderController & {
+    track: HTMLElement; reduced: boolean; velocityFactor(): number; step(ms: number): void;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+};
+export const DitherFieldLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions & {
+    cell?: number; pattern?: 'orb' | 'waves' | 'dunes'; speed?: number; contrast?: number;
+    ink?: string; ground?: string | null; autoStart?: boolean;
+  }): LoaderController & {
+    canvas: HTMLCanvasElement; draw(): void; step(ms: number): void;
+    reduced: boolean; cellSize(): number;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+};
+export const TextIlluminateLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions & {
+    dim?: number; lit?: number; spread?: number; dir?: 'up' | 'down'; autoStart?: boolean;
+  }): LoaderController & {
+    words(): HTMLElement[]; reveal(): void; apply(progress: number): void;
+    progress(): number; reduced: boolean;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+};
+export const ParticleFieldLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions & {
+    count?: number; speed?: number; fov?: number; tilt?: number; pointer?: number;
+    shape?: 'sphere' | 'shell' | 'ring' | 'sheet'; dot?: number;
+    near?: string; far?: string; autoStart?: boolean;
+  }): LoaderController & {
+    canvas: HTMLCanvasElement; step(ms: number): void; reduced: boolean; points(): number;
+  };
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+};

@@ -30,7 +30,7 @@
       styles: [
         "typewriter", "countup", "shuffle", "textrotate", "textmask",
         "wordmorph", "charflip", "letterstagger", "highlight", "quotefade",
-        "linkunderline", "charcounter"
+        "linkunderline", "charcounter", "textilluminate"
       ]
     },
     {
@@ -134,7 +134,7 @@
       note: "waiting, drawn",
       styles: [
         "orbit", "dot", "ripple", "pulse", "chase", "typing", "handshake",
-        "skeleton", "marquee", "kinetictext"
+        "skeleton", "marquee", "scrollvelocity", "kinetictext"
       ]
     },
     {
@@ -149,7 +149,7 @@
       label: "Backgrounds & Effects",
       icon: "sparkles",
       note: "decorative scenes, CSS only",
-      styles: ["aurora", "rays", "lightlines", "wavegrid", "gridplane"]
+      styles: ["aurora", "rays", "lightlines", "wavegrid", "gridplane", "dither", "particlefield"]
     }
   ];
 
