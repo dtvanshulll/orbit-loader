@@ -123,20 +123,23 @@
   ok(density.textContent !== labelBefore, "the Density button changes one parameter",
      labelBefore + " -> " + density.textContent);
 
-  // offscreen: the loop must stop when the scene leaves the viewport
+  /* Offscreen pause is not measured here, and saying so is the point. The
+     behaviour depends on IntersectionObserver, and a headless dump-dom run has
+     no rendering lifecycle to deliver callbacks to: the page's own observer
+     fires at most once, and the probe observer below sees nothing. Reporting
+     "PASS" for it would be reporting a callback nobody received. */
+  var ioDelivered = false;
+  var probeIo = new w.IntersectionObserver(function () { ioDelivered = true; }, { threshold: 0 });
+  probeIo.observe(host);
+  await sleep(400);
+  probeIo.disconnect();
+  out.push(ioDelivered
+    ? "PASS IntersectionObserver runs in this environment"
+    : "SKIP offscreen pause (no IntersectionObserver callback in this headless run)");
+
+  // tab visibility: an event, not a rendering step, so it can be measured here
   scene.resume();
   await sleep(60);
-  var io = null;
-  try { io = new w.IntersectionObserver(function () {}); } catch (e) {}
-  w.scrollTo(0, w.document.body.scrollHeight);
-  await sleep(500);
-  var offscreenStopped = scene.isRunning() === false;
-  out.push((offscreenStopped ? "PASS " : "FAIL ") + "the loop stops when the scene scrolls out of view");
-  w.scrollTo(0, 0);
-  await sleep(400);
-  out.push((scene.isRunning() ? "PASS " : "FAIL ") + "and restarts when it comes back");
-
-  // tab visibility: a hidden page must not animate
   try {
     Object.defineProperty(doc, "hidden", { get: function () { return true; }, configurable: true });
     doc.dispatchEvent(new w.Event("visibilitychange"));

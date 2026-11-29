@@ -318,8 +318,33 @@
 
     var row = doc.querySelector(".pg-hero-controls");
     if (!row) return;
-    var steps = { density: [1, 0.45, 1.6], depth: [1, 1.5, 0.6] };
-    var at = { density: 0, depth: 0 };
+    /* The four controls answer the four questions a visitor actually asks of a
+       moving picture: is it moving (Pause), how much is in it (Density), how
+       deep is it (Depth), how do I get back (Reset). Each one is a public API
+       call — pause/resume, setDensity, setDepth, reset — not a decorative
+       switch.
+
+       The label comes from the value, never beside it. The steps used to be
+       `[1, 0.45, 1.6]` with the words `["low", "high", "mid"]` in that order,
+       so at 0.45 — the sparsest setting — the button read "Density · high", and
+       Depth said "far" at its closest projection. A control that reports the
+       opposite of its own effect is worse than no control. */
+    var STEPS = {
+      // density multiplies how many cloud points are drawn (0.15–1.6)
+      density: [[0.45, "low"], [1, "mid"], [1.6, "high"]],
+      /* Depth divides the camera distance, so a bigger number stands nearer.
+         1.2 is the closest that still fits inside the box: at 1.5 the near side
+         of the icosahedron projects past the canvas edge and the "near" setting
+         read as a cropped picture rather than as a closer one. */
+      depth: [[0.7, "far"], [1, "mid"], [1.2, "near"]]
+    };
+    var at = { density: 1, depth: 1 };   // both start on the default, 1
+
+    function stepIndex(key, dir) {
+      var list = STEPS[key];
+      at[key] = (at[key] + dir + list.length) % list.length;
+      return list[at[key]];
+    }
 
     var pause = row.querySelector('[data-scene="pause"]');
     if (pause) {
@@ -334,19 +359,19 @@
       var b = row.querySelector('[data-scene="' + key + '"]');
       if (!b) return;
       b.addEventListener("click", function () {
-        at[key] = (at[key] + 1) % steps[key].length;
-        var v = steps[key][at[key]];
-        if (key === "density") scene.setDensity(v); else scene.setDepth(v);
-        var word = key === "density"
-          ? ["low", "high", "mid"][at[key]]
-          : ["near", "far", "close"][at[key]];
-        b.textContent = key.charAt(0).toUpperCase() + key.slice(1) + " · " + word;
+        var step = stepIndex(key, 1);
+        if (key === "density") scene.setDensity(step[0]); else scene.setDepth(step[0]);
+        b.textContent = key.charAt(0).toUpperCase() + key.slice(1) + " · " + step[1];
+        // Keyboard and screen-reader users read the label, so it must name the
+        // value it moved to, not just the parameter.
+        b.setAttribute("aria-label", (key === "density" ? "Density" : "Depth") +
+          ": " + step[1] + " — press to change");
       });
     });
     var reset = row.querySelector('[data-scene="reset"]');
     if (reset) {
       reset.addEventListener("click", function () {
-        scene.reset(); at.density = 0; at.depth = 0;
+        scene.reset(); at.density = 1; at.depth = 1;
         var d = row.querySelector('[data-scene="density"]');
         var p2 = row.querySelector('[data-scene="depth"]');
         if (d) d.textContent = "Density";
