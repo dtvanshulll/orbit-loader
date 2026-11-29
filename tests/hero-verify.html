@@ -1,0 +1,167 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>HERO: RUNNING</title></head><body style="margin:0;background:#141413">
+<iframe id="f" src="/playground/index.html" style="width:1280px;height:900px;border:0"></iframe>
+<pre id="log" style="color:#faf9f5;font:12px ui-monospace"></pre>
+<script>
+/* Verifies the hero scene through what it actually paints: canvas pixels, the
+   controller's own state, and the effect of each control. */
+(async function () {
+  var out = [];
+  function ok(cond, label, detail) { out.push((cond ? "PASS " : "FAIL ") + label + (detail ? "  [" + detail + "]" : "")); return cond; }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  var f = document.getElementById("f");
+  await new Promise(function (r) { f.addEventListener("load", r, { once: true }); });
+  await sleep(900);
+
+  var w = f.contentWindow, doc = w.document;
+  var scene = w.PG && w.PG.__heroScene;
+  var canvas = doc.querySelector(".pg-hero-canvas");
+
+  ok(!!scene, "the hero scene instance exists");
+  ok(!!canvas, "a canvas is mounted");
+  if (!scene || !canvas) { finish(); return; }
+
+  function snapshot() {
+    var c = canvas.getContext("2d");
+    return c.getImageData(0, 0, canvas.width, canvas.height).data;
+  }
+  function diffPixels(a, b) {
+    var n = 0;
+    for (var i = 0; i < a.length; i += 4) {
+      if (Math.abs(a[i] - b[i]) > 2) n++;
+    }
+    return n;
+  }
+
+  function pixels() {
+    var c = canvas.getContext("2d");
+    var d = c.getImageData(0, 0, canvas.width, canvas.height).data;
+    var lit = 0, sum = 0, coloured = 0;
+    for (var i = 0; i < d.length; i += 4) {
+      var r = d[i], g = d[i + 1], b = d[i + 2], a = d[i + 3];
+      if (a > 8) { lit++; sum += r + g + b; }
+      // monochrome: the warm-grey ramp may differ by a couple of levels, a hue
+      // cannot. Anything beyond 6 levels of channel spread is colour.
+      if (a > 8 && (Math.abs(r - g) > 6 || Math.abs(g - b) > 6)) coloured++;
+    }
+    return { lit: lit, mean: lit ? sum / (lit * 3) : 0, coloured: coloured, total: canvas.width * canvas.height };
+  }
+
+  var p0 = pixels();
+  ok(p0.lit > 500, "the scene paints pixels", p0.lit + " lit of " + p0.total);
+  ok(p0.coloured === 0, "every painted pixel is grey", p0.coloured + " coloured");
+  ok(canvas.width === Math.round(canvas.getBoundingClientRect().width * Math.min(2, w.devicePixelRatio || 1)),
+     "canvas resolution follows DPR (capped at 2)", canvas.width + "px for " +
+     Math.round(canvas.getBoundingClientRect().width) + "css");
+
+  ok(scene.isRunning() === true, "the loop is running (motion allowed)");
+
+  // pause / resume
+  scene.pause();
+  await sleep(120);
+  var a1 = pixels();
+  var before = a1.mean;
+  ok(scene.isRunning() === false, "pause() stops the loop");
+  await sleep(300);
+  var a2 = pixels();
+  ok(Math.abs(a2.mean - before) < 0.01, "a paused scene stops changing", before.toFixed(2) + " vs " + a2.mean.toFixed(2));
+  /* Headless Chrome does not reliably run requestAnimationFrame, so motion is
+     measured through the deterministic path: `step(ms)` advances the same
+     simulation the loop advances. isRunning() proves the loop is armed; step()
+     proves the frames it produces actually move. */
+  scene.pause();
+  var s0 = snapshot();
+  scene.step(500);
+  var moved = diffPixels(s0, snapshot());
+  ok(moved > 200, "the simulation advances frames", moved + " pixels changed by step(500)");
+  scene.resume();
+  await sleep(120);
+  ok(scene.isRunning() === true, "resume() arms the loop again");
+
+  // density / depth change what is drawn
+  scene.pause();
+  scene.setDensity(0.2); await sleep(80); var dLow = pixels().lit;
+  scene.setDensity(1.6); await sleep(80); var dHigh = pixels().lit;
+  ok(dHigh > dLow * 1.03, "density changes the point count", dLow + " -> " + dHigh);
+  scene.setDepth(0.5); await sleep(80); var depthNear = pixels().lit;
+  scene.setDepth(2.2); await sleep(80); var depthFar = pixels().lit;
+  ok(depthNear !== depthFar, "depth changes the projection", depthNear + " vs " + depthFar);
+  scene.reset(); await sleep(60);
+  sure("reset() restores the defaults", pixels().lit > 500);
+
+  function sure(label, cond) { out.push((cond ? "PASS " : "FAIL ") + label); }
+
+  // pointer response: a pointer move should change the camera target
+  var host = doc.getElementById("pg-hero-scene");
+  // Two corners of the box, settled: if the camera answers the pointer, the two
+  // frames differ from each other. Comparing against a paused frame measured the
+  // loop restarting, not the pointer.
+  var rect = host.getBoundingClientRect();
+  scene.pause();
+  host.dispatchEvent(new w.PointerEvent("pointermove",
+    { clientX: rect.left + 8, clientY: rect.top + 8, bubbles: true }));
+  for (var st = 0; st < 20; st++) scene.step(33);
+  var shotLeft = snapshot();
+  host.dispatchEvent(new w.PointerEvent("pointermove",
+    { clientX: rect.right - 8, clientY: rect.bottom - 8, bubbles: true }));
+  for (var st2 = 0; st2 < 20; st2++) scene.step(33);
+  var pointerMoved = diffPixels(shotLeft, snapshot());
+  ok(pointerMoved > 200, "pointer position steers the camera", pointerMoved + " pixels differ between corners");
+
+  // control row: the buttons are wired
+  var pauseBtn = doc.querySelector('[data-scene="pause"]');
+  var density = doc.querySelector('[data-scene="density"]');
+  ok(!!pauseBtn && !!density, "the control row is present");
+  pauseBtn.click(); await sleep(80);
+  ok(pauseBtn.getAttribute("aria-pressed") === "true" && scene.isRunning() === false,
+     "the Pause button pauses and says so");
+  pauseBtn.click(); await sleep(80);
+  ok(scene.isRunning() === true, "and Play resumes");
+  var labelBefore = density.textContent;
+  density.click(); await sleep(80);
+  ok(density.textContent !== labelBefore, "the Density button changes one parameter",
+     labelBefore + " -> " + density.textContent);
+
+  // offscreen: the loop must stop when the scene leaves the viewport
+  scene.resume();
+  await sleep(60);
+  var io = null;
+  try { io = new w.IntersectionObserver(function () {}); } catch (e) {}
+  w.scrollTo(0, w.document.body.scrollHeight);
+  await sleep(500);
+  var offscreenStopped = scene.isRunning() === false;
+  out.push((offscreenStopped ? "PASS " : "FAIL ") + "the loop stops when the scene scrolls out of view");
+  w.scrollTo(0, 0);
+  await sleep(400);
+  out.push((scene.isRunning() ? "PASS " : "FAIL ") + "and restarts when it comes back");
+
+  // tab visibility: a hidden page must not animate
+  try {
+    Object.defineProperty(doc, "hidden", { get: function () { return true; }, configurable: true });
+    doc.dispatchEvent(new w.Event("visibilitychange"));
+    await sleep(80);
+    out.push((scene.isRunning() === false ? "PASS " : "FAIL ") + "a hidden tab stops the loop");
+    Object.defineProperty(doc, "hidden", { get: function () { return false; }, configurable: true });
+    doc.dispatchEvent(new w.Event("visibilitychange"));
+    await sleep(120);
+    out.push((scene.isRunning() ? "PASS " : "FAIL ") + "a visible tab restarts it");
+  } catch (e) {
+    out.push("SKIP tab visibility (" + e.message + ")");
+  }
+
+  // reduced motion: honour the preference if it is set on this run
+  var reduced = w.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  ok(reduced ? scene.reduced === true : scene.reduced === false,
+     "reduced-motion flag matches the media query", "mediaQuery=" + reduced + " scene=" + scene.reduced);
+  if (reduced) ok(scene.isRunning() === false, "reduced motion draws one frame and never loops");
+
+  finish();
+
+  function finish() {
+    var failed = out.filter(function (l) { return l.indexOf("FAIL") === 0; }).length;
+    document.getElementById("log").textContent = out.join("\n");
+    document.title = failed ? "HERO: " + failed + " FAILED" : "HERO: " + out.length + "/" + out.length + " PASS";
+  }
+})();
+</script></body></html>

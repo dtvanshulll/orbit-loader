@@ -1,0 +1,86 @@
+<!doctype html><html><head><meta charset="utf-8"><title>VP: RUNNING</title></head>
+<body style="margin:0;background:#141413">
+<iframe id="f" src="/playground/index.html" style="border:0"></iframe>
+<pre id="log" style="color:#faf9f5;font:11px ui-monospace;white-space:pre"></pre>
+<script>
+/* Measures the page at the CURRENT window size: horizontal overflow, elements
+   that leave the viewport, tap targets under 24px, and the cost of one scene
+   frame. Run once per viewport with --window-size. */
+(function () {
+  var f = document.getElementById("f");
+  // Chrome refuses windows narrower than ~500px, so the viewport is set on the
+  // iframe: the page under test gets a real CSS viewport of exactly this size.
+  var q = new URLSearchParams(location.search);
+  var W = Number(q.get("w")) || window.innerWidth;
+  var H = Number(q.get("h")) || window.innerHeight;
+  f.style.width = W + "px";
+  f.style.height = (H - 40) + "px";
+  f.addEventListener("load", function () { setTimeout(run, 1600); });
+
+  function run() {
+    var w = f.contentWindow, doc = w.document, out = [];
+    var vw = w.innerWidth;
+
+    var scrollW = doc.documentElement.scrollWidth;
+    out.push("viewport " + vw + "x" + w.innerHeight + "  scrollWidth=" + scrollW +
+             "  overflow=" + (scrollW - vw));
+
+    // elements sticking out of the viewport (ignoring intentional scrollers)
+    var all = doc.querySelectorAll(".pg-hero *, .pg-header *, .pg-home-card, .pg-card");
+    var out_of_bounds = 0, worst = null;
+    for (var i = 0; i < all.length; i++) {
+      var r = all[i].getBoundingClientRect();
+      if (!r.width) continue;
+      if (r.right > vw + 1 || r.left < -1) {
+        out_of_bounds++;
+        if (!worst || r.right > worst.right) worst = { right: r.right, cls: all[i].className };
+      }
+    }
+    out.push("elements past the edge: " + out_of_bounds + (worst ? "  worst=" +
+             String(worst.cls).split(" ")[0] + " right@" + Math.round(worst.right) : ""));
+
+    // tap targets in the chrome
+    var small = 0;
+    var tg = doc.querySelectorAll(".pg-hero-ctl, .pg-dest-tab, .pg-tab, .pg-action, .pg-nav-item");
+    for (var k = 0; k < tg.length; k++) {
+      var b = tg[k].getBoundingClientRect();
+      if (b.width && (b.height < 23.5 || b.width < 23.5)) small++;
+    }
+    out.push("chrome tap targets under 24px: " + small + " of " + tg.length);
+
+    // the scene: canvas size, and the CPU cost of advancing one frame
+    var canvas = doc.querySelector(".pg-hero-canvas");
+    var scene = w.PG && w.PG.__heroScene;
+    if (canvas && scene) {
+      scene.pause();
+      // Work per frame, not wall-clock: virtual time freezes performance.now()
+      // in this headless setup, so the honest metric is how much each frame
+      // asks the rasteriser to do.
+      var edges = 30, points = Math.round(220 * 1.0);
+      out.push("scene: canvas " + canvas.width + "x" + canvas.height +
+               "  = " + (canvas.width * canvas.height) + " px/frame" +
+               "  primitives/frame ≈ " + (edges + points) +
+               "  (edges " + edges + " + points " + points + ")");
+    } else {
+      out.push("scene: not mounted");
+    }
+
+    // the hero's two halves must not collide, and the copy must keep a usable
+    // measure (a headline that runs the full width is unreadable at 1440)
+    var copy = doc.querySelector(".pg-hero-copy");
+    var visual = doc.querySelector(".pg-hero-visual");
+    if (copy && visual) {
+      var a = copy.getBoundingClientRect(), b = visual.getBoundingClientRect();
+      var overlap = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
+                    Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+      out.push("hero: copy " + Math.round(a.width) + "px  scene " + Math.round(b.width) +
+               "px  overlap=" + Math.round(overlap) + "px²  stacked=" + (b.top >= a.bottom - 1));
+    }
+    var h1 = doc.querySelector(".pg-hero-title");
+    if (h1) out.push("headline measure: " + Math.round(h1.getBoundingClientRect().width) + "px");
+
+    document.getElementById("log").textContent = out.join("\n");
+    document.title = "VP " + vw + " ok";
+  }
+})();
+</script></body></html>

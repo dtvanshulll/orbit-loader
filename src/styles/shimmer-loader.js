@@ -55,6 +55,35 @@
     band.style.width = width + "%";
     band.style.opacity = String(intensity);
     band.style.transform = "skewX(" + angle + "deg)";
+    /* A white band is invisible on a white card, and a dark band is invisible
+       on a black one. The band therefore reads the surface it travels over: on
+       a light background it darkens (a shadow crossing a page), on a dark one it
+       lightens (a reflection). Without this the effect simply does not exist on
+       half the surfaces it is used on. */
+    function surfaceIsLight(node) {
+      var up = node;
+      while (up && up !== document.body) {
+        var c = global.getComputedStyle(up).backgroundColor;
+        var m = c && c.match(/rgba?\(([^)]+)\)/);
+        if (m) {
+          var p = m[1].split(",").map(parseFloat);
+          if (p.length < 4 || p[3] > 0.5) {
+            var l = (0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]) / 255;
+            return l > 0.55;
+          }
+        }
+        up = up.parentNode;
+      }
+      return false;
+    }
+    var lightSurface = surfaceIsLight(el);
+    if (lightSurface && options.color == null) {
+      band.style.background =
+        "linear-gradient(90deg, transparent 0%, rgba(20,19,18,0.05) 28%, " +
+        "rgba(20,19,18,0.16) 46%, rgba(20,19,18,0.20) 50%, " +
+        "rgba(20,19,18,0.16) 54%, rgba(20,19,18,0.05) 72%, transparent 100%)";
+      band.style.mixBlendMode = "multiply";
+    }
     if (options.color != null) band.style.background = options.color;
     el.appendChild(band);
 

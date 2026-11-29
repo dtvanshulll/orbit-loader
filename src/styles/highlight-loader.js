@@ -70,7 +70,16 @@
     svg.setAttribute("aria-hidden", "true");
     var band = document.createElementNS(SVG_NS, "path");
     band.setAttribute("class", "tl-highlight-band");
+    /* The band is a stroke, never a fill: a one-dimensional path drawn with the
+       default fill paints nothing at all. The stylesheet says so too, but a
+       stylesheet can be missing its container class, and then the marker is
+       simply invisible — which is exactly how it shipped. */
+    band.style.fill = "none";
     band.style.stroke = color;
+    band.style.strokeLinecap = "round";
+    /* The overlay is positioned against this container, so the container must
+       be a containing block whether or not the caller set one. */
+    if (global.getComputedStyle(el).position === "static") el.style.position = "relative";
     svg.appendChild(band);
     el.appendChild(svg);
 

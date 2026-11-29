@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>FRAME CAPTURE</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/shimmer.css">
+<link rel="stylesheet" href="../src/css/highlight.css">
+<style>
+  html, body { margin: 0; background: #141413; }
+  body { padding: 20px; font: 15px/1.5 system-ui, sans-serif; }
+
+  /* Fixed geometry, so a screenshot row range means the same thing on every
+     capture: dark shimmer 20–120, light shimmer 140–240, marker 260–330. */
+  .card {
+    width: 360px; height: 100px; border-radius: 8px; margin: 0 0 20px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+    font: 600 16px/1 system-ui, sans-serif; letter-spacing: 0.01em;
+  }
+  #dark  { background: #262420; border: 1px solid #33312c; color: #faf9f5; }
+  #light { background: #faf9f5; border: 1px solid #ddd9cd; color: #141413; }
+  #marker {
+    width: 360px; padding: 12px 0; font: 400 18px/1.4 Georgia, serif; color: #faf9f5;
+  }
+</style>
+</head>
+<body>
+<div class="card" id="dark">TraceLoop</div>
+<div class="card" id="light">TraceLoop</div>
+<div id="marker">the quick brown fox jumps</div>
+
+<script src="../src/styles/shimmer-loader.js"></script>
+<script src="../src/styles/highlight-loader.js"></script>
+<script>
+/* One effect per band, at a fixed position, driven to an exact time.
+ *
+ *   ?t=<ms>    seek every animation to that time (paused)
+ *   ?nosweep   leave the effects in their rest state (the baseline a pixel
+ *              diff is measured against)
+ */
+(function () {
+  "use strict";
+  var q = location.search;
+  var t = Number((q.match(/[?&]t=(\d+)/) || [])[1] || 0);
+  var nosweep = /nosweep/.test(q);
+
+  var dark = document.getElementById("dark");
+  var light = document.getElementById("light");
+  var marker = document.getElementById("marker");
+  var cs = [];
+
+  try {
+    cs.push(ShimmerLoader.wrap(dark, { durationMs: 1400, gapMs: 0, intensity: 1, autoStart: false }));
+    cs.push(ShimmerLoader.wrap(light, { durationMs: 1400, gapMs: 0, intensity: 1, autoStart: false }));
+  } catch (e) { document.title = "ERR shimmer: " + e.message; }
+  try {
+    cs.push(HighlightLoader.wrap(marker, { color: "rgba(250, 249, 245, 0.28)", durationMs: 1400 }));
+  } catch (e2) { document.title = "ERR marker: " + e2.message; }
+
+  function collect() {
+    var all = [];
+    [dark, light, marker].forEach(function (host) {
+      [host].concat([].slice.call(host.querySelectorAll("*"))).forEach(function (n) {
+        (n.getAnimations ? n.getAnimations() : []).forEach(function (a) {
+          if (all.indexOf(a) < 0) all.push(a);
+        });
+      });
+    });
+    return all;
+  }
+
+  setTimeout(function () {
+    if (!nosweep) cs.forEach(function (c) { try { c.sweep(); } catch (e) {} });
+    // Pause in the SAME tick the sweep starts: under a virtual-time budget the
+    // clock can run a whole sweep between two timers, and a finished animation
+    // with fill:forwards holds its end state — which is why the first capture
+    // looked like the marker never moved.
+    var anims = collect();
+    anims.forEach(function (a) { try { a.pause(); a.currentTime = t; } catch (e) {} });
+    setTimeout(function () {
+      anims.forEach(function (a) { try { a.pause(); a.currentTime = t; } catch (e) {} });
+      window.__frame = { time: t, animations: anims.length, nosweep: nosweep };
+      document.title = "FRAME t=" + t + " anims=" + anims.length + (nosweep ? " baseline" : "");
+    }, 120);
+  }, 60);
+})();
+</script>
+</body>
+</html>

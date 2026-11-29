@@ -131,9 +131,9 @@
       // Layer 2 (atmosphere): a faint radial falloff so the object sits in
       // space rather than on a flat panel. Greyscale only.
       var g = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.55);
-      g.addColorStop(0, "rgba(250,249,245,0.075)");
-      g.addColorStop(0.55, "rgba(250,249,245,0.018)");
-      g.addColorStop(1, "rgba(250,249,245,0)");
+      g.addColorStop(0, "rgba(250,250,250,0.075)");
+      g.addColorStop(0.55, "rgba(250,250,250,0.018)");
+      g.addColorStop(1, "rgba(250,250,250,0)");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
 
@@ -156,7 +156,7 @@
         if (!a || !b) continue;
         // depth shading: near edges read white, far edges fall to charcoal
         var near = 1 - Math.min(1, Math.max(0, (a[2] + b[2]) / 2 - 1.6) / 2.4);
-        ctx.strokeStyle = "rgba(250,249,245," + (0.10 + near * 0.50).toFixed(3) + ")";
+        ctx.strokeStyle = "rgba(250,250,250," + (0.10 + near * 0.50).toFixed(3) + ")";
         ctx.beginPath();
         ctx.moveTo(a[0], a[1]);
         ctx.lineTo(b[0], b[1]);
@@ -176,7 +176,7 @@
         if (!cp2) continue;
         var near2 = 1 - Math.min(1, Math.max(0, cp2[2] - 1.5) / 2.6);
         var rr = 0.7 + near2 * 1.5;
-        ctx.fillStyle = "rgba(250,249,245," + (0.14 + near2 * 0.70).toFixed(3) + ")";
+        ctx.fillStyle = "rgba(250,250,250," + (0.14 + near2 * 0.70).toFixed(3) + ")";
         ctx.beginPath();
         ctx.arc(cp2[0], cp2[1], rr, 0, Math.PI * 2);
         ctx.fill();
@@ -184,29 +184,38 @@
 
       // one elliptical ring around the solid: a second depth cue, and the thing
       // that makes the object look like it is *in* a space rather than alone
-      ctx.strokeStyle = "rgba(250,249,245,0.16)";
+      ctx.strokeStyle = "rgba(250,250,250,0.16)";
       ctx.beginPath();
       ctx.ellipse(W / 2, H / 2, Math.min(W, H) * 0.38, Math.min(W, H) * 0.11,
         0.35 + spin * 0.4, 0, Math.PI * 2);
       ctx.stroke();
 
       // the anchor dot: the object's centre, one clean point of focus
-      ctx.fillStyle = "rgba(250,249,245,0.9)";
+      ctx.fillStyle = "rgba(250,250,250,0.9)";
       ctx.beginPath();
       ctx.arc(W / 2, H / 2, 1.8, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    function frame() {
-      if (!running) return;
-      spin += 0.0016 * settings.speed;
-      yaw += (targetYaw - yaw) * 0.06;
-      pitch += (targetPitch + scrollTilt - pitch) * 0.06;
+    /* One step of the simulation, split out of the rAF loop so the scene can be
+       advanced by a known amount. Headless browsers do not always run
+       requestAnimationFrame, and a scene that cannot be stepped cannot be
+       verified — only assumed. */
+    function advance(ms) {
+      var dt = (ms || 16.7) / 16.7;
+      spin += 0.0016 * settings.speed * dt;
+      yaw += (targetYaw - yaw) * Math.min(1, 0.06 * dt);
+      pitch += (targetPitch + scrollTilt - pitch) * Math.min(1, 0.06 * dt);
       var baseYaw = yaw + spin;
       var keep = yaw;
       yaw = baseYaw;
       draw();
       yaw = keep;
+    }
+
+    function frame() {
+      if (!running) return;
+      advance(16.7);
       raf = global.requestAnimationFrame(frame);
     }
 
@@ -280,6 +289,9 @@
         draw();
       },
       isRunning: function () { return running; },
+      /** Advance the scene by `ms` and draw once — the deterministic path that
+       *  tests and frame captures use where requestAnimationFrame is starved. */
+      step: function (ms) { advance(ms); },
       destroy: function () {
         stop();
         host.removeEventListener("pointermove", onPointer);
