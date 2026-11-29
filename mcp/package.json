@@ -3,15 +3,22 @@
   "version": "1.0.0",
   "description": "MCP server for the TraceLoop animation library: discover styles, components and blocks, search the catalog, and get real usage code and loader API docs.",
   "type": "module",
-  "bin": { "traceloop-mcp-server": "dist/index.js" },
-  "files": ["dist"],
+  "bin": {
+    "traceloop-mcp-server": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
     "dev": "tsx watch src/index.ts",
-    "smoke": "tsx scripts/smoke.ts"
+    "smoke": "tsx scripts/smoke.ts",
+    "test": "tsx scripts/smoke.ts && tsx scripts/integration.ts && tsx scripts/groups.ts"
   },
-  "engines": { "node": ">=20.3" },
+  "engines": {
+    "node": ">=20.3"
+  },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.3.1",
     "zod": "^4.2.0"

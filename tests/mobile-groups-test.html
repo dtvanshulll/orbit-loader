@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>MOBILE: RUNNING</title>
+<style>
+  body { font: 400 12px/1.5 ui-monospace, monospace; background: #111; color: #eee; margin: 0; padding: 12px; }
+  #frame { width: 375px; height: 812px; border: 1px solid #444; display: block; }
+  #log { white-space: pre-wrap; margin-top: 10px; }
+  .ok { color: #8ab87a; } .bad { color: #e0826a; }
+</style>
+</head>
+<body>
+<!-- The playground is measured at a real 375 x 812 viewport by loading it in a
+     same-origin iframe of exactly that size: the headless browser here cannot
+     resize its own window, but an iframe lays out at any size it is given. -->
+<iframe id="frame" src="/playground/index.html#components"></iframe>
+<div id="log"></div>
+<script>
+(function () {
+  var pass = 0, fail = 0, lines = [];
+  function check(cond, msg) {
+    if (cond) { pass++; } else { fail++; lines.push("FAIL " + msg); }
+  }
+  function finish() {
+    var t = fail ? "MOBILE: " + fail + " FAILED" : "MOBILE: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML =
+      "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + lines.join("\n");
+  }
+
+  var frame = document.getElementById("frame");
+  var tries = 0;
+
+  function measure() {
+    var doc = frame.contentDocument, win = frame.contentWindow;
+    if (!doc) return finish();
+    var groupbar = doc.getElementById("pg-groupbar");
+    var cards = doc.querySelectorAll(".pg-card");
+    if (!groupbar || !groupbar.children.length || cards.length < 20) {
+      if (++tries > 90) { lines.push("playground did not finish rendering"); return finish(); }
+      return setTimeout(measure, 200);
+    }
+
+    /* ---- no horizontal overflow anywhere on the page ---- */
+    var de = doc.documentElement;
+    check(de.scrollWidth <= win.innerWidth + 1,
+      "page scrolls sideways at 375px (scrollWidth " + de.scrollWidth + " vs " + win.innerWidth + ")");
+
+    /* ---- the category bar fits and is reachable ---- */
+    var trigger = groupbar.querySelector(".pg-groupbar-trigger");
+    var tr = trigger.getBoundingClientRect();
+    check(tr.left >= 0 && tr.right <= 375, "the group trigger fits (right " + Math.round(tr.right) + ")");
+    check(tr.height >= 28 && tr.height <= 48, "the trigger is a tappable height (" + Math.round(tr.height) + "px)");
+    check(tr.width > 120, "the trigger is wide enough to read (" + Math.round(tr.width) + ")");
+
+    /* ---- opening it does not overflow the viewport ---- */
+    trigger.click();
+    var panel = groupbar.querySelector(".pg-groupbar-panel");
+    check(!!panel && panel.hidden === false, "the panel opens at 375px");
+    if (panel && !panel.hidden) {
+      var pr = panel.getBoundingClientRect();
+      check(pr.left >= 0 && pr.right <= 375,
+        "the open panel stays on screen (left " + Math.round(pr.left) + ", right " + Math.round(pr.right) + ")");
+      check(pr.width >= 200, "the panel is readable (" + Math.round(pr.width) + "px wide)");
+      var item = panel.querySelector(".pg-groupbar-item");
+      var ir = item.getBoundingClientRect();
+      check(ir.height >= 28, "menu rows are tappable (" + Math.round(ir.height) + "px)");
+    }
+    trigger.click();
+
+    /* ---- a card's Tune panel: fields must not collapse ---- */
+    /* Only a card the page is currently rendering can be measured: the
+       playground deactivates offscreen cards with display:none, and every
+       geometry check would "pass" against zero-sized boxes. */
+    var card = null;
+    for (var i = 0; i < cards.length; i++) {
+      var box = cards[i].getBoundingClientRect();
+      if (box.width > 0 && box.height > 0 &&
+          cards[i].querySelector(".pg-tabs .pg-tab")) { card = cards[i]; break; }
+    }
+    check(!!card, "found a rendered card with a tab strip");
+    if (card) {
+      var tabs = card.querySelectorAll(".pg-tabs .pg-tab");
+      check(tabs.length === 2, "two tabs on the card (" + tabs.length + ")");
+      tabs[1].click();
+      var panel2 = card.querySelector(".pg-controls");
+      check(!!panel2 && panel2.classList.contains("is-open"), "Tune opens on click at 375px");
+      if (panel2) {
+        var grid = win.getComputedStyle(panel2).gridTemplateColumns.split(" ").length;
+        check(grid === 1, "the tune grid collapses to one column at 375px (" + grid + ")");
+        var fields = panel2.querySelectorAll(".pg-field");
+        var worst = null;
+        Array.prototype.forEach.call(fields, function (f) {
+          var r = f.getBoundingClientRect();
+          if (!worst || r.right > worst) worst = r.right;
+        });
+        check(fields.length > 0, "the card has tune fields to measure");
+        check(worst !== null && worst > 0 && worst <= 375,
+          "no tune field escapes the viewport (right " + Math.round(worst) + ")");
+        var input = panel2.querySelector("input[type=range]");
+        if (input) {
+          var irw = input.getBoundingClientRect().width;
+          check(irw >= 60, "a slider keeps usable width at 375px (" + Math.round(irw) + "px)");
+        }
+        var tabsR = card.querySelector(".pg-tabs").getBoundingClientRect();
+        check(tabsR.left >= 0 && tabsR.right <= 375 && tabsR.width > 100,
+          "the tab strip fits the card (" + Math.round(tabsR.width) + "px wide)");
+      }
+      tabs[0].click();
+    }
+
+    /* ---- the code panel is readable, not a horizontal scroll trap ---- */
+    var code = card && card.querySelector(".pg-snippet");
+    if (code) {
+      var cr = code.getBoundingClientRect();
+      check(cr.left >= 0 && cr.right <= 375 && cr.width > 120,
+        "the code block fits the viewport (" + Math.round(cr.width) + "px wide)");
+      /* Long code may either wrap or scroll — both are fine, but the box it
+         lives in must stay inside the viewport and must own the overflow, so
+         the page itself never scrolls sideways. */
+      var cs = win.getComputedStyle(code);
+      var scrolls = cs.overflowX === "auto" || cs.overflowX === "scroll";
+      check(scrolls || cs.whiteSpace === "pre-wrap" || cs.whiteSpace === "pre-line",
+        "long code has a defined strategy (white-space " + cs.whiteSpace + ", overflow-x " + cs.overflowX + ")");
+      check(scrolls ? code.scrollWidth > 0 : code.scrollWidth <= code.clientWidth + 1,
+        "the code box contains its own overflow");
+      check(cr.width <= 375 && cr.width >= 120, "the code panel fits the viewport (" + Math.round(cr.width) + "px)");
+    }
+
+    finish();
+  }
+
+  frame.addEventListener("load", function () { setTimeout(measure, 400); });
+})();
+</script>
+</body>
+</html>

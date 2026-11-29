@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>DISCOVERY: RUNNING</title>
+<style>
+  body { font: 400 12px/1.5 ui-monospace, monospace; background: #111; color: #eee; margin: 0; padding: 12px; }
+  #frame { width: 1280px; height: 900px; border: 1px solid #444; display: block; }
+  #log { white-space: pre-wrap; margin-top: 10px; }
+  .ok { color: #8ab87a; } .bad { color: #e0826a; }
+</style>
+</head>
+<body>
+<!-- Drives the real playground in a same-origin iframe: category + search
+     interaction and the empty states that go with them. -->
+<iframe id="frame" src="/playground/index.html#components"></iframe>
+<div id="log"></div>
+<script>
+(function () {
+  var pass = 0, fail = 0, lines = [];
+  function check(c, m) { if (c) pass++; else { fail++; lines.push("FAIL " + m); } }
+  function finish() {
+    var t = fail ? "DISCOVERY: " + fail + " FAILED" : "DISCOVERY: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML =
+      "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + lines.join("\n");
+  }
+
+  var frame = document.getElementById("frame");
+  var tries = 0;
+
+  function visibleCards(doc) {
+    var n = 0, cards = doc.querySelectorAll(".pg-card");
+    for (var i = 0; i < cards.length; i++) if (cards[i].style.display !== "none") n++;
+    return n;
+  }
+
+  function step() {
+    var doc = frame.contentDocument, win = frame.contentWindow;
+    var PG = win.PG;
+    if (!PG || !PG.groups || !PG.groups.group) {
+      if (++tries > 100) { lines.push("playground never initialised"); return finish(); }
+      return setTimeout(step, 200);
+    }
+    if (!doc.querySelectorAll(".pg-card").length) {
+      if (++tries > 100) { lines.push("no cards rendered"); return finish(); }
+      return setTimeout(step, 200);
+    }
+
+    var bar = doc.getElementById("pg-groupbar");
+    var panel = bar.querySelector(".pg-groupbar-panel");
+    var empty = doc.getElementById("pg-noresults");
+    var input = doc.getElementById("pg-search-input");
+    var all = visibleCards(doc);
+    check(all > 100, "the catalog renders before filtering (" + all + " visible)");
+
+    /* ---- roving tabindex: a menu is one tab stop ---- */
+    var stops = 0;
+    var rows = panel.querySelectorAll(".pg-groupbar-item");
+    for (var i = 0; i < rows.length; i++) if (rows[i].tabIndex === 0) stops++;
+    check(stops === 1, "exactly one row is a tab stop (" + stops + ")");
+
+    /* ---- keys ---- */
+    bar.querySelector(".pg-groupbar-trigger").click();
+    check(panel.hidden === false, "the panel opens");
+    rows[0].focus();
+    rows[0].dispatchEvent(new win.KeyboardEvent("keydown", { key: "End", bubbles: true }));
+    check(doc.activeElement === rows[rows.length - 1], "End moves to the last row");
+    doc.activeElement.dispatchEvent(new win.KeyboardEvent("keydown", { key: "Home", bubbles: true }));
+    check(doc.activeElement === rows[0], "Home moves to the first row");
+    doc.activeElement.dispatchEvent(new win.KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }));
+    check(doc.activeElement === rows[rows.length - 1], "ArrowUp wraps to the last row");
+    doc.activeElement.dispatchEvent(new win.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    check(panel.hidden === true, "Escape closes it");
+    check(doc.activeElement === bar.querySelector(".pg-groupbar-trigger"), "and focus returns to the trigger");
+
+    /* ---- pick a category: the grid narrows, the label and count follow ---- */
+    var scenes = null;
+    for (var r = 0; r < rows.length; r++) {
+      if (rows[r].getAttribute("data-group") === "scenes") scenes = rows[r];
+    }
+    check(!!scenes, "the scenes group is offered");
+    scenes.click();
+    var afterCat = visibleCards(doc);
+    check(afterCat > 0 && afterCat < all, "choosing a category narrows the grid (" + afterCat + "/" + all + ")");
+    check(empty.hidden === true, "no empty state while results exist");
+
+    /* ---- a category plus a sidebar style that do not intersect ---- */
+    var navItem = doc.querySelector('.pg-nav-item[data-style="orbit"]');
+    check(!!navItem, "an orbit entry exists in the sidebar");
+    if (navItem) {
+      navItem.click();
+      check(empty.hidden === false, "an empty combination shows the panel");
+      var title = empty.querySelector(".pg-noresults-title").textContent;
+      var action = empty.querySelector(".pg-noresults-clear").textContent;
+      check(title === "Nothing in Backgrounds & Effects for this filter",
+        "the title names the category and the filter (" + title + ")");
+      check(action === "All components", "the button offers the whole catalog (" + action + ")");
+      empty.querySelector(".pg-noresults-clear").click();
+      check(PG.groups.group() === "all", "that button drops the category");
+      check(visibleCards(doc) > 20, "and the catalog comes back (" + visibleCards(doc) + ")");
+    }
+
+    /* ---- a failed query keeps the query wording and its own action ---- */
+    input.value = "zzzqqq";
+    input.dispatchEvent(new win.KeyboardEvent("keydown", { key: "z", bubbles: true }));
+    var form = doc.getElementById("pg-search-form") || input.closest("form");
+    if (form) form.dispatchEvent(new win.Event("submit", { bubbles: true, cancelable: true }));
+    check(empty.hidden === false, "a failed query shows the panel");
+    var qtitle = empty.querySelector(".pg-noresults-title").textContent;
+    check(qtitle.indexOf("zzzqqq") >= 0, "the query is quoted back (" + qtitle + ")");
+    check(empty.querySelector(".pg-noresults-clear").textContent === "Clear search", "and the action is Clear search");
+    empty.querySelector(".pg-noresults-clear").click();
+    check(input.value === "", "clearing empties the field");
+    check(empty.hidden === true, "and the panel goes away");
+    check(visibleCards(doc) > 100, "the catalog is whole again (" + visibleCards(doc) + ")");
+
+    finish();
+  }
+
+  frame.addEventListener("load", function () { setTimeout(step, 500); });
+})();
+</script>
+</body>
+</html>

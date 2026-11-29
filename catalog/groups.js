@@ -89,7 +89,7 @@
     {
       id: "surfaces",
       label: "Cards & Surfaces",
-      icon: "square",
+      icon: "panels",
       note: "containers that answer the pointer",
       styles: [
         "accordion", "split", "dock", "tilt", "avatar", "zoom", "carousel",

@@ -86,6 +86,17 @@ window.addEventListener("error", function (e) {
   check(labels.indexOf("All components") >= 0, "there is an 'all' option");
   check(labels.indexOf("Loaders") >= 0, "loaders are their own group");
 
+  /* ---- one <svg> per row, and every category has a glyph of its own ---- */
+  var glyphs = [];
+  Array.prototype.forEach.call(panel.querySelectorAll(".pg-groupbar-item"), function (b) {
+    check(b.querySelectorAll("svg svg").length === 0, "row icon is a single svg, not a nested pair");
+    var svg = b.querySelector("svg");
+    glyphs.push(svg ? svg.innerHTML : "");
+  });
+  check(glyphs.every(function (g) { return g.length > 0; }), "every row has icon geometry");
+  check(new Set(glyphs).size === glyphs.length, "no two rows share the same glyph (" +
+    new Set(glyphs).size + "/" + glyphs.length + " distinct)");
+
   /* ---- selecting filters through the shared predicate ---- */
   var formsBtn = null;
   Array.prototype.forEach.call(panel.querySelectorAll(".pg-groupbar-item"), function (b) {
@@ -122,7 +133,27 @@ window.addEventListener("error", function (e) {
   check(PG.groupMatch({ name: "E", category: "Dashboard" }) === true, "and matches its blocks");
   check(PG.groupMatch({ style: "chip", group: "forms" }) === false, "and nothing else");
 
+  /* ---- a category name is text, never markup ---- */
+  dest = "blocks";
+  var hostile = [
+    { cfg: { name: "H", style: "y", category: "<img src=x onerror=alert(1)>Danger" } }
+  ];
+  PG.groups.mount(hostile);
+  var hostileRow = null;
+  Array.prototype.forEach.call(host.querySelectorAll(".pg-groupbar-item"), function (b) {
+    if (b.getAttribute("data-group").indexOf("cat:") === 0) hostileRow = b;
+  });
+  check(!!hostileRow, "a block category row is built");
+  check(!!hostileRow && hostileRow.querySelectorAll("img").length === 0,
+    "markup in a category name is not parsed into an element");
+  check(!!hostileRow && hostileRow.querySelector(".pg-groupbar-item-label").textContent ===
+    "<img src=x onerror=alert(1)>Danger", "it is shown as literal text instead");
+
   /* ---- escape closes ---- */
+  dest = "blocks";
+  PG.groups.build();
+  trigger = host.querySelector(".pg-groupbar-trigger");
+  panel = host.querySelector(".pg-groupbar-panel");
   trigger.click();
   panel.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
   check(panel.hidden === true, "Escape closes the panel");

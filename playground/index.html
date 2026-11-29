@@ -149,7 +149,7 @@
 <link rel="stylesheet" href="css/tabs.css">
 <link rel="stylesheet" href="css/header.css?v=20261128">
 <link rel="stylesheet" href="css/hero.css?v=20261128">
-<link rel="stylesheet" href="css/cards.css?v=20261211">
+<link rel="stylesheet" href="css/cards.css?v=20261212">
 <link rel="stylesheet" href="css/controls.css?v=20261211">
 <link rel="stylesheet" href="css/page.css?v=20261128">
 <link rel="stylesheet" href="css/footer.css?v=20261128">
@@ -292,13 +292,13 @@
     <p class="pg-dest-body"></p>
   </div>
   <div class="pg-groupbar" id="pg-groupbar" hidden></div>
-  <p class="pg-results" id="pg-results" aria-live="polite" hidden></p>
-  <div class="pg-noresults" id="pg-noresults" hidden>
+  <p class="pg-results" id="pg-results" role="status" aria-live="polite" hidden></p>
+  <div class="pg-noresults" id="pg-noresults" role="status" aria-live="polite" hidden>
     <div class="pg-noresults-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21 L16.65 16.65"/><path d="M8.5 11h5"/></svg>
     </div>
-    <p class="pg-noresults-title">Nothing matches “<span class="pg-noresults-q"></span>”</p>
-    <p class="pg-noresults-body">Try a shorter fragment — “orbit”, “toast”, “login” — or browse a category from the sidebar.</p>
+    <p class="pg-noresults-title">Nothing matches</p>
+    <p class="pg-noresults-body">Clear the search or browse a category.</p>
     <button type="button" class="pg-noresults-clear">Clear search</button>
   </div>
 </main>
@@ -333,10 +333,11 @@ nav.to(2);          // crawl the underline to the third tab</code></pre>
       <h3 class="pg-docs-h2">MCP server</h3>
       <p class="pg-docs-p">The repository ships a local <strong>Model Context Protocol</strong> server in <code class="pg-docs-inline">mcp/</code>. It reads the catalog from the repository at request time, so an agent always sees what actually exists, and every tool is read-only.</p>
       <ul class="pg-docs-list">
-        <li><code class="pg-docs-inline">traceloop_search</code> — find components by use case, tag or name.</li>
+        <li><code class="pg-docs-inline">traceloop_search</code> — find components by use case, tag or name, optionally inside one category (<code class="pg-docs-inline">group</code>).</li>
         <li><code class="pg-docs-inline">traceloop_get_component</code> — one demo's real usage code and option list.</li>
         <li><code class="pg-docs-inline">traceloop_get_loader</code> — a style's API: options, defaults, controller methods.</li>
-        <li><code class="pg-docs-inline">traceloop_list_categories</code> — the catalog's categories and counts.</li>
+        <li><code class="pg-docs-inline">traceloop_list_styles</code> — the eleven functional categories with counts, then every style's API.</li>
+        <li><code class="pg-docs-inline">traceloop_list_categories</code> — the block categories (Dashboard, Pricing, …) and their counts.</li>
       </ul>
       <pre class="pg-docs-code"><code>{
   "mcpServers": {
@@ -551,8 +552,8 @@ nav.to(2);          // crawl the underline to the third tab</code></pre>
         }
       })();
     </script>
-<script src="../catalog/groups.js?v=20261210"></script>
-<script src="js/pg-data.js?v=20261210"></script>
+<script src="../catalog/groups.js?v=20261212"></script>
+<script src="js/pg-data.js?v=20261212"></script>
 <script src="js/pg-sections.js?v=20261211"></script>
 <script src="js/pg-interact.js?v=20261208"></script>
 <script src="js/pg-interact-handlers.js?v=20261207"></script>
@@ -562,8 +563,8 @@ nav.to(2);          // crawl the underline to the third tab</code></pre>
 <script src="js/pg-parts.js?v=20261211"></script>
 <script src="js/pg-tabs.js?v=20261210"></script>
           <script src="js/pg-card.js?v=20261211"></script>
-<script src="js/pg-filter.js?v=20261211"></script>
-<script src="js/pg-groups.js?v=20261211"></script>
+<script src="js/pg-filter.js?v=20261212"></script>
+<script src="js/pg-groups.js?v=20261212"></script>
 <script src="js/pg-nav.js?v=20261128"></script>
 <script src="js/pg-dest.js?v=20261210"></script>
 <script src="js/pg-mark.js?v=20261128"></script>

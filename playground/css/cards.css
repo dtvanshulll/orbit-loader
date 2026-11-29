@@ -278,6 +278,9 @@
   align-items: center;
   gap: 8px;
   width: 100%;
+  /* A menu row is a tap target first: 32px minimum height, and the label
+     still truncates rather than pushing the row wider than the panel. */
+  min-height: 32px;
   padding: 6px 8px;
   border: 0;
   border-radius: 6px;
@@ -288,10 +291,19 @@
   cursor: pointer;
 }
 
+/* The icon is wrapped so the row can align three cells; the wrapper must not
+   grow or stretch, or the label loses its space to an empty box. */
+.pg-groupbar-item-icon, .pg-groupbar-icon { display: inline-flex; flex: none; }
+/* One size for every category glyph, whatever pgIcon() defaulted to. */
+.pg-groupbar-item-icon svg, .pg-groupbar-icon svg { width: 14px; height: 14px; }
 .pg-groupbar-item svg { flex: none; color: var(--pg-muted, #8f8d84); }
 .pg-groupbar-item:hover, .pg-groupbar-item:focus-visible { background: #2c2a25; outline: none; }
 .pg-groupbar-item.is-on { background: rgba(217, 119, 87, 0.14); color: #e8a08b; }
 .pg-groupbar-item.is-on svg { color: inherit; }
+/* Coarse pointers get a real finger-sized row; the panel grows with it. */
+@media (pointer: coarse) {
+  .pg-groupbar-item { min-height: 40px; }
+}
 
 .pg-groupbar-item-label { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 

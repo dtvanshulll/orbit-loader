@@ -522,4 +522,12 @@ pattern for the category.
   `npm test` gate, a category dropdown on the catalog, MCP `group` filtering and
   search integration; Tune panel de-generated (hint removed, ruled group heads,
   one control height); docs/motion guide and agent rules documented.
+- Deep audit of the category pass found and fixed: nested-`<svg>` category icons
+  (never painted), 27px menu rows, an empty state that ignored the category
+  axis, no roving tabindex / Home / End, ArrowUp-from-nowhere, listener stacking
+  on rebuild, labels through `innerHTML`, non-boolean `groupMatch`; MCP `group`
+  now takes an id or a label and refuses an unknown one with the real list.
+  New gates: `tests/groups-test.html` (41), `tests/discovery-test.html` (23),
+  `tests/mobile-groups-test.html` (20), `mcp/scripts/groups.ts`, plus
+  `check-mcp-page.js` in `npm test`.
 

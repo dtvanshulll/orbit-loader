@@ -22,6 +22,7 @@
   var panel = null;
   var items = [];
   var cards = [];
+  var mounted = false;
 
   function taxonomy() {
     return global.TraceLoopGroups || { GROUPS: [] };
@@ -61,18 +62,33 @@
     return n;
   }
 
-  /** The predicate pg-filter calls per card. */
+  /**
+   * The predicate pg-filter calls per card.
+   *
+   * A category choice is absolute: with a style group selected a block never
+   * matches (blocks are grouped by their own category), and with a block
+   * category selected a style card never matches. Always returns a boolean, so
+   * a caller can never mistake "no group chosen" for "no card".
+   */
   PG.groupMatch = function (cfg) {
     if (!state.group || state.group === "all") return true;
-    if (state.group.indexOf("cat:") === 0) return cfg && cfg.category === state.group.slice(4);
-    return !cfg || !cfg.category ? cfg && cfg.group === state.group : false;
+    if (!cfg) return false;
+    if (state.group.indexOf("cat:") === 0) return cfg.category === state.group.slice(4);
+    if (cfg.category) return false;
+    return cfg.group === state.group;
   };
 
+  /**
+   * The icon markup for a taxonomy entry.
+   *
+   * `PG.ICONS` entries are already complete `<svg>` elements (see pgIcon in
+   * pg-data.js), so this returns one as it is. Wrapping it again — which is
+   * what this function used to do — puts an `<svg>` inside an `<svg>`, and the
+   * inner one has no viewport of its own, so it paints nothing.
+   */
   function iconSvg(name) {
-    var paths = (PG.ICONS || {})[name] || (PG.ICONS || {}).components || "";
-    return "<svg viewBox='0 0 24 24' width='14' height='14' aria-hidden='true' fill='none'" +
-      " stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>" +
-      paths + "</svg>";
+    var icons = PG.ICONS || {};
+    return icons[name] || icons.components || "";
   }
 
   function currentDest() {
@@ -86,11 +102,13 @@
       var on = items[i].getAttribute("data-group") === state.group;
       items[i].setAttribute("aria-checked", on ? "true" : "false");
       items[i].classList.toggle("is-on", on);
+      items[i].tabIndex = on ? 0 : -1;
       if (on) chosen = items[i];
     }
     if (trigger) {
       trigger.querySelector(".pg-groupbar-label").textContent = chosen
-        ? chosen.getAttribute("data-label") : "All";
+        ? chosen.getAttribute("data-label")
+        : (currentDest() === "blocks" ? "All blocks" : "All components");
       trigger.querySelector(".pg-groupbar-count").textContent = chosen
         ? chosen.getAttribute("data-count") : "";
       trigger.setAttribute("aria-expanded", "false");
@@ -114,6 +132,41 @@
     if (trigger) trigger.setAttribute("aria-expanded", "false");
   }
 
+  /**
+   * One menu row.
+   *
+   * Built from nodes rather than from an HTML string: the icon is our own
+   * static geometry, but the label comes from the taxonomy or from a block's
+   * `category`, and a label is text — it never becomes markup.
+   */
+  function buildRow(option, count) {
+    var btn = doc.createElement("button");
+    btn.type = "button";
+    btn.className = "pg-groupbar-item";
+    btn.setAttribute("role", "menuitemradio");
+    btn.setAttribute("data-group", option.id);
+    btn.setAttribute("data-label", option.label);
+    btn.setAttribute("data-count", String(count));
+    /* Roving tabindex: the menu is one tab stop (the checked row) and the
+       arrow keys move focus among the rest. */
+    btn.tabIndex = -1;
+
+    var icon = doc.createElement("span");
+    icon.className = "pg-groupbar-item-icon";
+    icon.innerHTML = iconSvg(option.icon);   /* static geometry, never data */
+    var label = doc.createElement("span");
+    label.className = "pg-groupbar-item-label";
+    label.textContent = option.label;
+    var num = doc.createElement("span");
+    num.className = "pg-groupbar-item-count";
+    num.textContent = String(count);
+
+    btn.appendChild(icon);
+    btn.appendChild(label);
+    btn.appendChild(num);
+    return btn;
+  }
+
   /** Rebuild the list for the destination currently on screen. */
   function build() {
     if (!bar) return;
@@ -130,15 +183,7 @@
       var o = opts[i];
       var n = countOf(o, dest);
       if (n === 0 && o.id !== "all") continue;
-      var btn = doc.createElement("button");
-      btn.type = "button";
-      btn.className = "pg-groupbar-item";
-      btn.setAttribute("role", "menuitemradio");
-      btn.setAttribute("data-group", o.id);
-      btn.setAttribute("data-label", o.label);
-      btn.setAttribute("data-count", String(n));
-      btn.innerHTML = iconSvg(o.icon) + "<span class='pg-groupbar-item-label'>" + o.label +
-        "</span><span class='pg-groupbar-item-count'>" + n + "</span>";
+      var btn = buildRow(o, n);
       btn.addEventListener("click", function () {
         setGroup(this.getAttribute("data-group"));
         if (trigger) trigger.focus();
@@ -194,15 +239,28 @@
     });
     panel.addEventListener("keydown", function (ev) {
       var list = items;
+      if (!list.length) return;
+      /* -1 when focus is not on a row yet: ArrowUp then has to start at the
+         end of the list, not at (length - 2). */
       var at = list.indexOf(doc.activeElement);
-      if (ev.key === "ArrowDown") { ev.preventDefault(); (list[(at + 1) % list.length] || list[0]).focus(); }
-      else if (ev.key === "ArrowUp") { ev.preventDefault(); (list[(at - 1 + list.length) % list.length] || list[0]).focus(); }
-      else if (ev.key === "Escape") { ev.preventDefault(); close(); if (trigger) trigger.focus(); }
+      var to = null;
+      if (ev.key === "ArrowDown") to = at < 0 ? 0 : (at + 1) % list.length;
+      else if (ev.key === "ArrowUp") to = at < 0 ? list.length - 1 : (at - 1 + list.length) % list.length;
+      else if (ev.key === "Home") to = 0;
+      else if (ev.key === "End") to = list.length - 1;
+      else if (ev.key === "Escape") { ev.preventDefault(); close(); if (trigger) trigger.focus(); return; }
+      else if (ev.key === "Tab") { close(); return; }   /* leaving the menu closes it */
+      if (to !== null) { ev.preventDefault(); list[to].focus(); }
     });
-    doc.addEventListener("pointerdown", function (ev) {
-      if (bar && !bar.contains(ev.target)) close();
-    }, true);
-    doc.addEventListener("pg-dest-change", build);
+    /* mount() runs again whenever the playground rebuilds; document-level
+       listeners are registered exactly once so rebuilds cannot stack them. */
+    if (!mounted) {
+      mounted = true;
+      doc.addEventListener("pointerdown", function (ev) {
+        if (bar && !bar.contains(ev.target)) close();
+      }, true);
+      doc.addEventListener("pg-dest-change", function () { close(); build(); });
+    }
 
     build();
   }

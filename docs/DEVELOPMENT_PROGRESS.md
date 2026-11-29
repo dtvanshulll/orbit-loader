@@ -3202,3 +3202,26 @@ Decisions worth keeping:
   `tests/groups-test.html` 31/31, MCP smoke + integration passed, headless Chrome
   DOM dump: 11 sections, 11 dropdown options, 187 tune panels, no runtime errors.
 
+### Deep audit of the category pass (findings + fixes)
+
+Seven real defects came out of auditing what had just been built, all now fixed
+and covered by tests:
+
+| Finding | Fix | Covered by |
+|---|---|---|
+| Category icons never painted — `iconSvg()` wrapped `PG.ICONS` entries, which are already complete `<svg>` elements, producing a nested `<svg>` with no viewport | return the entry as-is, size it in CSS | groups-test: one `<svg>` per row, every row has geometry, no two rows share a glyph (11 distinct) |
+| Menu rows were 27px — under any tap-target minimum | 32px, 40px on coarse pointers | mobile-test at a real 375px viewport |
+| The empty panel only ever appeared for a failed search; a category, or a category plus a sidebar filter, left a blank page | one painter for three modes (query / category / combination) with copy and a matching action | discovery-test (23 checks) against the live playground |
+| Every menu row was a tab stop inside a `role="menu"` | roving tabindex, Home/End, Tab closes the menu | groups-test, discovery-test |
+| ArrowUp from outside the list landed on the second-to-last row | explicit `at < 0` branch | groups-test |
+| `mount()` registered its document listeners again on every rebuild | registered once behind a `mounted` flag | code |
+| Row labels were interpolated into `innerHTML` | rows built from nodes; a label is text | groups-test (a category containing `<img onerror>` renders as literal text) |
+| `groupMatch()` could return a non-boolean | always boolean, and absolute about blocks vs styles | groups-test |
+
+MCP, while auditing the same metadata: `group` now resolves by id **or label**
+in any casing, an unknown category is refused with the real list (instead of
+being reported as "no matches"), a filtered miss names the filter in force, and
+results print `forms (Inputs & Forms)` rather than a bare id. `mcp/npm test`
+now runs smoke + integration + `scripts/groups.ts`; `check-mcp-page.js` joined
+the root `npm test`.
+

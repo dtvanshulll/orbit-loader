@@ -177,13 +177,13 @@
     <div class="mcp-tools">
       <div class="mcp-tool">
         <span class="mcp-tool-name">traceloop_list_styles</span><span class="mcp-tool-kind">tool · read-only</span>
-        <p>Every animation style with its loader global name, one-line purpose and controller methods. The starting point when exploring, or when you know the kind of motion but not the style name.</p>
-        <p class="mcp-tool-args">arguments: none</p>
+        <p>Every animation style with its loader global name, one-line purpose and controller methods, led by the catalog's eleven functional categories with live demo counts. The starting point when exploring, or when you know the kind of motion but not the style name.</p>
+        <p class="mcp-tool-args">arguments: none — the response opens with <code style="font-size:12px;color:var(--pg-blue);">## Categories</code>, and those ids are what <code style="font-size:12px;color:var(--pg-blue);">group</code> accepts</p>
       </div>
       <div class="mcp-tool">
         <span class="mcp-tool-name">traceloop_search</span><span class="mcp-tool-kind">tool · read-only</span>
-        <p>Search all demos — loaders, transitions, components and blocks — by name, style, category, note text or tag. Words AND together; tags carry natural-language aliases ("sign in", "dismissible"). Ranked results, additive scoring with a strong-hit floor.</p>
-        <p class="mcp-tool-args">arguments: query (2–200 chars, required) · destination "animations|components|blocks|all" (default all) · limit 1–50 (default 20) · response_format "markdown|json"</p>
+        <p>Search all demos — loaders, transitions, components and blocks — by name, style, category, note text or tag. Words AND together; tags carry natural-language aliases ("sign in", "dismissible"). Ranked results, additive scoring with a strong-hit floor. Pass <code style="font-size:12px;color:var(--pg-blue);">group</code> to search inside one functional category; it takes the id or the label, and an unknown one is refused with the real list rather than reported as "no matches".</p>
+        <p class="mcp-tool-args">arguments: query (2–200 chars, required) · destination "animations|components|blocks|all" (default all) · group — a category id or label · limit 1–50 (default 20) · response_format "markdown|json"</p>
       </div>
       <div class="mcp-tool">
         <span class="mcp-tool-name">traceloop_get_component</span><span class="mcp-tool-kind">tool · read-only</span>
@@ -213,6 +213,7 @@
     <div class="mcp-code">
       <pre><span class="mcp-cmt">// 1. find candidates by use case</span>
 traceloop_search { query: "sign in", destination: "blocks" }
+<span class="mcp-cmt">//    (or narrow by category: group: "forms" / "Inputs & Forms")</span>
 <span class="mcp-cmt">//    -> Login Form, Signup Form, Auth Card, Verification Code …</span>
 
 <span class="mcp-cmt">// 2. get the code and the loader API for the best match</span>

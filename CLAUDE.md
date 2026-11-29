@@ -140,6 +140,12 @@ Tools must stay one-per-job: `traceloop_list_styles` (styles + the category
 list), `traceloop_search` (with `destination` and `group` filters),
 `traceloop_get_component`, `traceloop_get_docs`.
 
+`group` accepts a category id or its label, in any casing, because a caller
+reads the label in output and types that. An unknown category is refused with
+the real list — never answered as an empty result, which would blame the query
+for a bad filter. `mcp/npm test` runs the smoke, integration and category
+checks against the built server.
+
 ## Files
 
 - `src/styles/orbit-loader.js` — the core style: `create(pathEl, options)` and
