@@ -214,3 +214,18 @@ several names; the configs are the source of truth and were checked directly.
 The batch-5 sources complete the distinctive one-off patterns in the two big
 template sets. Remaining unmined material: the 96 landing index pages (hero
 and section variants), juice-shop's app patterns, and the docs sites.
+
+## Batch 6 — committed
+
+Seven landing-page sections: Logo Strip, Process Stepper, Company Stats,
+Split Hero, FAQ Section, Split Breakdown, Services Band (atelier, bedrock,
+fixwell, stonebridge, keystone). New categories: Social Proof, Landing,
+Services — 317 cards / 89 categories.
+
+Frames caught: dead space on four cards (heights trimmed) and the stepper's
+inactive segments too close to the track (#2b2a26). The "only one segment
+lit" claim was measured and dismissed — three light runs of 78px then two dim
+runs of 80px, exactly as configured.
+
+Overlaps flagged, kept: Company Stats vs Stats Row (landing band vs chart-card
+framing); FAQ Section vs FAQ Reveal (section layout vs component).
