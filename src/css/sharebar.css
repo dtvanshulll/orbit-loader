@@ -29,7 +29,7 @@
 
 .orbit-loader-sharebar.is-open .tsb-target { opacity: 1; pointer-events: auto; }
 .tsb-target:hover { color: var(--tl-text, #faf9f5); }
-.tsb-target:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: 1px; }
+.tsb-target:focus-visible { outline: 2px solid var(--tl-accent, #faf9f5); outline-offset: 1px; }
 
 .tsb-trigger {
   padding: 5px 10px;
@@ -42,4 +42,4 @@
 }
 
 .tsb-trigger:hover { background: #262420; }
-.tsb-trigger:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: 2px; }
+.tsb-trigger:focus-visible { outline: 2px solid var(--tl-accent, #faf9f5); outline-offset: 2px; }

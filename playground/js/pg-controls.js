@@ -162,7 +162,7 @@
     if (key === "color") {
       var picker = document.createElement("input");
       picker.type = "color";
-      picker.value = /^#[0-9a-f]{6}$/i.test(value) ? value : "#d97757";
+      picker.value = /^#[0-9a-f]{6}$/i.test(value) ? value : "#faf9f5";
       var hex = document.createElement("input");
       hex.type = "text";
       hex.value = value != null ? value : "";

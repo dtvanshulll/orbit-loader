@@ -9,8 +9,16 @@ change doesn't drift. Values are tokens; use the token, not the value.
 Warm dark neutrals carry the chrome; the loaders carry the color.
 One accent per context, never a wash of it. The palette is the
 Anthropic brand set: dark `#141413`, light `#faf9f5`, mid gray
-`#b0aea5`, light gray `#e8e6dc`, and the accent trio orange → blue →
-green.
+`#b0aea5`, light gray `#e8e6dc`.
+
+**The accent is the paper ramp, not a hue.** A near-white solid carries the
+one primary action per view, ink sits on top of it, and one step down
+(`#e8e6dc`) draws the marks and rules so a 5px dot never outshines the text
+beside it. That keeps the interface monochrome — charcoal, paper, hairline —
+and leaves hue free to mean something: orange is a *status* (warning), blue
+is progress, green is success. Two colours that close together cannot both
+mean attention, which is why the old orange accent and the orange warning
+were one bug waiting to happen.
 
 ### Surfaces (warm dark bench)
 
@@ -32,14 +40,19 @@ green.
 
 ### Accents (each tied to a job, not decoration)
 
-The three brand accents cycle: orange leads, blue supports, green
-means alive/success. Never invent a fourth hue.
+Hue is reserved for status; the brand lives in the paper ramp. Never invent
+a fourth hue, and never use a status hue as an accent.
 
 | token | value | assigned to |
 |---|---|---|
-| `--tl-accent` | `#d97757` | the brand crawler; primary interactive accents; error/attention states |
+| `--tl-accent` | `#faf9f5` | the primary action's fill; the crawler; interactive accents |
+| `--tl-accent-ink` | `#141413` | text and glyphs on an accent fill (16.3:1) |
+| `--tl-accent-mark` | `#e8e6dc` | dots, rules and indicators — one step under the text |
+| `--tl-accent-soft` / `--tl-accent-rule` | 10% / 28% paper | tints and hairlines around the accent |
+| `--tl-warn` | `#d97757` | warning and attention status |
 | `--tl-blue` | `#6a9bcc` | progress, navigation, anything moving toward completion |
 | `--tl-green` | `#788c5d` | success, "alive" states, time/countdown highlights |
+| `--tl-danger-text` / `--tl-danger-deep` | `#e88f8a` / `#b8342f` | destructive text / a destructive surface that carries white (5.58:1) |
 | `--tl-light` | `#e8e6dc` | neutral loaders, monochrome demos, icons on dark tiles |
 
 ### Rules

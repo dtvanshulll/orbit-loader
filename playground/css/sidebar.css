@@ -45,7 +45,7 @@
     transition: transform 0.28s var(--pg-ease-out);
     /* The drawer floats over live content — one shadow gives the
        overlay an edge the hairline alone can't. */
-    box-shadow: 24px 0 48px -24px rgba(0, 0, 0, 0.55);
+    box-shadow: var(--pg-shadow-panel);
   }
 }
 
@@ -190,14 +190,14 @@
 }
 .pg-nav-item.is-on .pg-nav-n {
   color: var(--pg-accent);
-  background: rgba(217, 119, 87, 0.12);
+  background: rgba(250, 249, 245, 0.10);
 }
 /* Scrollspy: where the reader IS right now — dimmer than the active
    filter bar, so the two states never read as the same signal. When a
    filter is active the spy lands on the same row anyway. */
 .pg-nav-item.is-here {
   color: var(--pg-text);
-  box-shadow: inset 2px 0 0 rgba(217, 119, 87, 0.45);
+  box-shadow: inset 2px 0 0 rgba(250, 249, 245, 0.45);
 }
 
 /* ---- grouped navigation (pg-groups.js) ----------------------------
@@ -207,6 +207,11 @@
    the count replace the old static label. */
 .pg-nav-facet { margin: 14px 0 2px; }
 .pg-nav-facet-head {
+  /* With thirteen groups, the group you are inside has to stay named while its
+     rows scroll past — the sticky head is the cheap version of a breadcrumb. */
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 7px;
@@ -215,7 +220,7 @@
   margin: 0;
   border: 0;
   border-bottom: 1px solid rgba(51, 49, 44, 0.6);
-  background: transparent;
+  background: var(--pg-rail, #171614);
   color: var(--pg-muted);
   font-family: var(--pg-font-head, system-ui, sans-serif);
   font-size: 11px;

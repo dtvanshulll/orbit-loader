@@ -19,7 +19,7 @@
 .orbit-loader-toggletip:hover { color: var(--tl-text, #faf9f5); }
 
 .orbit-loader-toggletip:focus-visible {
-  outline: 2px solid var(--tl-accent, #d97757);
+  outline: 2px solid var(--tl-accent, #faf9f5);
   outline-offset: 2px;
 }
 

@@ -92,7 +92,7 @@ in use cases, not exact names:
 
 ## Component categories (binding)
 
-`catalog/groups.js` is **the** taxonomy: eleven functional groups, one style per
+`catalog/groups.js` is **the** taxonomy: thirteen functional groups, one style per
 group, chosen by what a style *does* and never by how it looks. It is the only
 place grouping is authored.
 

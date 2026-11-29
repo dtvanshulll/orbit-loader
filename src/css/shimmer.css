@@ -36,7 +36,7 @@
 /* the raised "live" treatment that pairs with the shine: accent border,
    accent icon, one soft shadow. Used by the blocks that mark a live item. */
 .tl-live-raised {
-  border-color: var(--pg-accent, #d97757) !important;
+  border-color: var(--tl-accent, #faf9f5) !important;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 18px -8px rgba(217, 119, 87, 0.55);
 }
-.tl-live-raised svg { color: var(--pg-accent, #d97757); }
+.tl-live-raised svg { color: var(--tl-accent, #faf9f5); }

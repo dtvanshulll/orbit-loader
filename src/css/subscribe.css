@@ -16,7 +16,7 @@
   font: 400 11.5px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
 }
 
-.tsub-field:focus { outline: none; border-color: var(--tl-accent, #d97757); }
+.tsub-field:focus { outline: none; border-color: var(--tl-accent, #faf9f5); }
 .tsub-field::placeholder { color: #8f8d84; }
 .tsub-field[aria-invalid="true"] { border-color: #e5484d; }
 
@@ -25,8 +25,8 @@
   padding: 0 12px;
   border: 0;
   border-radius: 7px;
-  background: var(--tl-accent, #d97757);
-  color: #0f0e0d;
+  background: var(--tl-accent, #faf9f5);
+  color: var(--tl-accent-ink, #141413);
   font: 600 11px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
   cursor: pointer;
 }

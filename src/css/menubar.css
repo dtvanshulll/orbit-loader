@@ -24,7 +24,7 @@
 }
 
 .tmb-btn:hover, .tmb-btn[aria-expanded="true"] { background: #262420; color: var(--tl-text, #faf9f5); }
-.tmb-btn:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: -2px; }
+.tmb-btn:focus-visible { outline: 2px solid var(--tl-accent, #faf9f5); outline-offset: -2px; }
 
 .tmb-pop {
   position: absolute;

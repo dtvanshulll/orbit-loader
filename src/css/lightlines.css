@@ -13,7 +13,7 @@
   position: absolute;
   top: -60%;
   width: 1px;
-  background: linear-gradient(to bottom, transparent, var(--tll-color, #d97757), transparent);
+  background: linear-gradient(to bottom, transparent, var(--tll-color, #e8e6dc), transparent);
   animation: tll-fall var(--tll-dur, 7000ms) linear infinite;
   animation-delay: var(--tll-delay, 0ms);
   will-change: transform;

@@ -44,7 +44,7 @@
 }
 
 .tti-remove:hover { opacity: 1; background: rgba(255, 255, 255, 0.1); }
-.tti-remove:focus-visible { outline: 1px solid var(--tl-accent, #d97757); opacity: 1; }
+.tti-remove:focus-visible { outline: 1px solid var(--tl-accent, #faf9f5); opacity: 1; }
 
 .tti-field {
   flex: 1 1 60px;

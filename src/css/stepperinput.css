@@ -27,7 +27,7 @@
 
 .tsi-btn:hover:not(:disabled) { color: var(--tl-text, #faf9f5); background: #262420; }
 .tsi-btn:disabled { opacity: 0.35; cursor: default; }
-.tsi-btn:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: -2px; }
+.tsi-btn:focus-visible { outline: 2px solid var(--tl-accent, #faf9f5); outline-offset: -2px; }
 
 .tsi-field {
   width: 34px;

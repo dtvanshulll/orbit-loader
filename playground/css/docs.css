@@ -41,7 +41,7 @@ body.pg-intro .pg-mcp-band {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--pg-accent);
+  background: var(--pg-accent-mark);
   flex: none;
 }
 

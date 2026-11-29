@@ -18,7 +18,7 @@
 
 .orbit-loader-iconbutton:hover { color: var(--tl-text, #faf9f5); background: #262420; }
 .orbit-loader-iconbutton.is-pressed { transform: scale(0.96); }
-.orbit-loader-iconbutton:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: 2px; }
+.orbit-loader-iconbutton:focus-visible { outline: 2px solid var(--tl-accent, #faf9f5); outline-offset: 2px; }
 
 .orbit-loader-iconbutton svg { position: relative; z-index: 1; }
 
@@ -31,5 +31,5 @@
   pointer-events: none;
 }
 
-.tib-accent { color: var(--tl-accent, #d97757); }
+.tib-accent { color: var(--tl-accent, #faf9f5); }
 .tib-danger { color: #e5484d; }

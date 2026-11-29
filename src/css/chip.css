@@ -60,7 +60,7 @@
 .tchip-remove:hover { opacity: 1; background: rgba(255, 255, 255, 0.09); }
 
 .tchip-remove:focus-visible {
-  outline: 2px solid var(--tl-accent, #d97757);
+  outline: 2px solid var(--tl-accent, #faf9f5);
   outline-offset: 1px;
   opacity: 1;
 }

@@ -45,14 +45,23 @@
     },
     {
       id: "forms",
-      label: "Inputs & Forms",
+      label: "Inputs & Fields",
       icon: "form",
-      note: "fields, choices and validation",
+      note: "where you type, drop and paste",
       styles: [
-        "input", "search", "combobox", "checkbox", "radio", "slider",
-        "switch", "stepper", "stepperinput", "otp", "rating", "taginput",
-        "maskinput", "subscribe", "swatch", "chip", "gooeymorph",
-        "dropzone", "attachment", "creditcard", "kbd", "segment"
+        "input", "search", "combobox", "otp", "taginput", "maskinput",
+        "stepperinput", "subscribe", "dropzone", "attachment", "creditcard",
+        "kbd"
+      ]
+    },
+    {
+      id: "controls",
+      label: "Selection & Controls",
+      icon: "sliders",
+      note: "controls that pick a value",
+      styles: [
+        "checkbox", "radio", "slider", "switch", "rating", "swatch",
+        "chip", "segment", "stepper", "gooeymorph"
       ]
     },
     {
@@ -87,17 +96,25 @@
       ]
     },
     {
-      id: "surfaces",
-      label: "Cards & Surfaces",
+      id: "cards",
+      label: "Cards & Containers",
       icon: "panels",
       note: "containers that answer the pointer",
       styles: [
-        "accordion", "split", "dock", "tilt", "avatar", "zoom", "carousel",
-        "coverflow", "hoverpreview", "cursorcard", "deckfan", "emptystate",
-        "cellglide", "elasticstack", "lift", "shimmer", "cornerbrackets",
-        "glowfollow", "cursortrail", "blurup", "swipe", "reveal",
-        "flip", "pixeldissolve", "speeddial", "sharedtooltip", "chat",
-        "thread"
+        "accordion", "split", "dock", "emptystate", "cellglide",
+        "elasticstack", "lift", "shimmer", "cornerbrackets", "blurup",
+        "swipe", "flip", "speeddial", "sharedtooltip", "chat", "thread"
+      ]
+    },
+    {
+      id: "media",
+      label: "Media & Galleries",
+      icon: "image",
+      note: "pictures that respond to the pointer",
+      styles: [
+        "tilt", "avatar", "zoom", "carousel", "coverflow", "hoverpreview",
+        "cursorcard", "deckfan", "glowfollow", "cursortrail", "reveal",
+        "pixeldissolve"
       ]
     },
     {

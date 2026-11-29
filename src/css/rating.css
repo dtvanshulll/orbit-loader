@@ -4,7 +4,7 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  color: var(--pg-accent, #d97757);
+  color: var(--tl-accent, #faf9f5);
 }
 .orbit-loader-rating .tstar-btn {
   display: inline-flex;

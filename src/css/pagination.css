@@ -7,7 +7,7 @@
   align-items: center;
   gap: 4px;
   padding: 3px 4px 7px;
-  color: var(--pg-secondary, #b0aea5);
+  color: var(--tl-secondary, #b0aea5);
 }
 
 .orbit-loader-pagination .tpg-list {
@@ -57,7 +57,7 @@
 }
 .orbit-loader-pagination .tpg-num:focus-visible,
 .orbit-loader-pagination .tpg-arrow:focus-visible {
-  outline: 2px solid var(--pg-accent, #d97757);
+  outline: 2px solid var(--tl-accent, #faf9f5);
   outline-offset: 1px;
 }
 

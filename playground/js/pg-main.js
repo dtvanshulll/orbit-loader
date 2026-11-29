@@ -84,7 +84,11 @@
     // prose — they can't drift from reality the way a hardcoded "19
     // styles / 113 demos" did.
     var styleNames = {};
-    for (var n = 0; n < list.length; n++) styleNames[list[n].style] = 1;
+    for (var n = 0; n < list.length; n++) {
+      // "static" is a block's marker, not a style: counting it made the hero
+      // claim one more style than the library ships.
+      if (list[n].style && list[n].style !== "static") styleNames[list[n].style] = 1;
+    }
     var counted = document.querySelectorAll("[data-count]");
     for (var d = 0; d < counted.length; d++) {
       counted[d].textContent = counted[d].getAttribute("data-count") === "styles"

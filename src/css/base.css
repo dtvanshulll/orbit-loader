@@ -9,7 +9,21 @@
   --tl-text: #faf9f5;
   --tl-secondary: #b0aea5;
   --tl-muted: #8f8d84;
-  --tl-accent: #d97757;
+  /* ---- accent ramp ------------------------------------------------------
+     The accent is the paper ramp, not a hue: a near-white solid for the one
+     primary action per view, ink for its label, and one step down for marks
+     and rules so a 5px dot never outshines the text beside it. The warm
+     orange moved to --tl-warn, where it is a status rather than a brand. */
+  --tl-paper: #faf9f5;
+  --tl-paper-dim: #e8e6dc;
+  --tl-ink: #141413;
+  --tl-accent: var(--tl-paper);
+  --tl-accent-hover: var(--tl-paper-dim);
+  --tl-accent-ink: var(--tl-ink);
+  --tl-accent-mark: var(--tl-paper-dim);
+  --tl-accent-soft: rgba(250, 249, 245, 0.10);
+  --tl-accent-rule: rgba(250, 249, 245, 0.28);
+  --tl-warn: #d97757;
   --tl-blue: #6a9bcc;
   --tl-green: #788c5d;
   /* Danger needs two tones, not one: #e5484d fails as text on the raised

@@ -3434,3 +3434,40 @@ surface — the audit had sampled the wrapper.
 
 Result: **0 findings across 119 rendered demos**, with the audit now sharper
 than it was when it last reported zero.
+
+### The accent becomes paper, and the taxonomy gets finer
+
+**A monochrome accent, defined as a ramp.** The library shipped `#d97757` as
+its accent — the same warm hue as its warning status. Two colours that close
+together cannot both mean "attention", so the accent moved to the paper ramp:
+`--tl-accent` `#faf9f5` as the solid fill, `--tl-accent-ink` `#141413` for text
+on it (16.3:1), `--tl-accent-mark` `#e8e6dc` for dots and rules so a 5px dot
+never outshines the label beside it, and `--tl-accent-soft` / `--tl-accent-rule`
+for tints and hairlines. Orange kept its real job as `--tl-warn`.
+
+Seventy fallbacks in the stylesheets followed the token, four "primary" labels
+moved from a hardcoded `#0f0e0d` to the ink role, and the sweep found a class of
+bug worth naming: library CSS reading `var(--pg-accent, #d97757)` — *the
+playground's namespace*, with an orange fallback — in seven files. A component
+stylesheet may only read `--tl-*`; that is now enforced by review and by the
+token gate.
+
+**The taxonomy split where its own rule said it should.** `catalog/groups.js`
+holds the rule "if a group grows past ~25 styles, split it", and `surfaces` had
+28. It became **Cards & Containers** (16) and **Media & Galleries** (12), and
+`forms` (22, the next largest) became **Inputs & Fields** (12) and
+**Selection & Controls** (10). Thirteen groups, the largest 16 rows, every
+style in exactly one. The playground, the sidebar facets, the MCP server and
+`check-groups.js` all read the same array, so the split landed everywhere at
+once — including the two hand-written test fixtures that had to learn the new
+labels.
+
+**Site polish.** The playground chrome lost its last warm rule and wash (a
+monochrome page cannot carry an orange hairline without reading as a warning),
+elevation collapsed to three named recipes — `--pg-shadow-sticky`,
+`--pg-shadow-panel`, and the existing `--pg-shadow` — and every group head in
+the sidebar now sticks while its rows scroll past, which is the cheap version
+of a breadcrumb now that there are thirteen of them.
+
+**One copy bug, measured.** The hero's "N styles" counted the `static` marker
+that blocks carry, so the page claimed 138 styles for a library of 137.

@@ -53,7 +53,7 @@
 }
 
 .tts-close:hover { color: var(--tl-text, #faf9f5); }
-.tts-close:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: 1px; border-radius: 3px; }
+.tts-close:focus-visible { outline: 2px solid var(--tl-accent, #faf9f5); outline-offset: 1px; border-radius: 3px; }
 
 /* The timer is a scale-X bar pinned to the bottom edge: no layout cost. */
 .tts-timer {

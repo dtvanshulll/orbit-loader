@@ -14,7 +14,7 @@
 <meta property="og:title" content="TraceLoop Playground">
 <meta property="og:description" content="Loading animations and UI transitions that trace real SVG paths. Zero dependencies, MIT licensed.">
 <meta property="og:type" content="website">
-<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M25 26C13 28 5 22 6 14C7 8 13 5 18 7C23 9 24 15 20 18C16 21 10 19 11 14C12 10 17 10 18 13" fill="none" stroke="%23d97757" stroke-width="3" stroke-linecap="round"/></svg>'>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M25 26C13 28 5 22 6 14C7 8 13 5 18 7C23 9 24 15 20 18C16 21 10 19 11 14C12 10 17 10 18 13" fill="none" stroke="%23faf9f5" stroke-width="3" stroke-linecap="round"/></svg>'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -323,7 +323,7 @@
       <pre class="pg-docs-code"><code>npm install traceloop</code></pre>
       <pre class="pg-docs-code"><code>import { TabLoader } from 'traceloop';
 
-var nav = TabLoader.create(document.querySelector('.tabs'), { color: '#d97757' });
+var nav = TabLoader.create(document.querySelector('.tabs'), { color: '#faf9f5' });
 nav.to(2);          // crawl the underline to the third tab</code></pre>
       <p class="pg-docs-p">Prefer no bundler? Load the UMD build and use <code class="pg-docs-inline">window.TraceLoop</code>, or include a single style file from <code class="pg-docs-inline">src/styles/</code> directly.</p>
     </section>
@@ -335,7 +335,7 @@ nav.to(2);          // crawl the underline to the third tab</code></pre>
         <li><code class="pg-docs-inline">traceloop_search</code> — find components by use case, tag or name, optionally inside one category (<code class="pg-docs-inline">group</code>).</li>
         <li><code class="pg-docs-inline">traceloop_get_component</code> — one demo's real usage code and option list.</li>
         <li><code class="pg-docs-inline">traceloop_get_loader</code> — a style's API: options, defaults, controller methods.</li>
-        <li><code class="pg-docs-inline">traceloop_list_styles</code> — the eleven functional categories with counts, then every style's API.</li>
+        <li><code class="pg-docs-inline">traceloop_list_styles</code> — the thirteen functional categories with counts, then every style's API.</li>
         <li><code class="pg-docs-inline">traceloop_list_categories</code> — the block categories (Dashboard, Pricing, …) and their counts.</li>
       </ul>
       <pre class="pg-docs-code"><code>{

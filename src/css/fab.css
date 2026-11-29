@@ -43,7 +43,7 @@
 }
 
 .tfab-action:hover { background: #262420; }
-.tfab-action:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: 2px; }
+.tfab-action:focus-visible { outline: 2px solid var(--tl-accent, #faf9f5); outline-offset: 2px; }
 
 .tfab-trigger {
   display: inline-flex;
@@ -53,8 +53,8 @@
   height: 38px;
   border: 0;
   border-radius: 50%;
-  background: var(--tl-accent, #d97757);
-  color: #0f0e0d;
+  background: var(--tl-accent, #faf9f5);
+  color: var(--tl-accent-ink, #141413);
   cursor: pointer;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
 }

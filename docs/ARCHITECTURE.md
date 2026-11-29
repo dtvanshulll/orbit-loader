@@ -250,7 +250,7 @@ filters it was built under).
 
 ## Categories are a shared catalog, not a page feature
 
-The taxonomy lives in `catalog/groups.js` — eleven groups, one style each — and
+The taxonomy lives in `catalog/groups.js` — thirteen groups, one style each — and
 four consumers read that one file: the playground sections, the sidebar's
 grouped navigation, the audit (`scripts/check-groups.js`) and the MCP server.
 Cards are stamped with the resulting `group` so nothing re-derives it.

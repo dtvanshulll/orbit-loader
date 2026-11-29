@@ -41,11 +41,11 @@
   transition: color 140ms ease;
 }
 
-.tts-btn[aria-checked="true"] { color: var(--tl-accent, #d97757); }
+.tts-btn[aria-checked="true"] { color: var(--tl-accent, #faf9f5); }
 .tts-btn:hover { color: var(--tl-text, #faf9f5); }
 
 .tts-btn:focus-visible {
-  outline: 2px solid var(--tl-accent, #d97757);
+  outline: 2px solid var(--tl-accent, #faf9f5);
   outline-offset: -2px;
   border-radius: 999px;
 }

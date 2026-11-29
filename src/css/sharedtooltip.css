@@ -25,7 +25,7 @@
 
 .tst-avatar:first-child { margin-left: 0; }
 .tst-avatar:hover, .tst-avatar:focus-visible { transform: translateY(-2px); }
-.tst-avatar:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: 2px; }
+.tst-avatar:focus-visible { outline: 2px solid var(--tl-accent, #faf9f5); outline-offset: 2px; }
 
 .tst-tip {
   position: absolute;

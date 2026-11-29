@@ -22,13 +22,13 @@
   right: 0;
   height: 2px;
   background: linear-gradient(90deg,
-    rgba(217, 119, 87, 0.9),
-    rgba(217, 119, 87, 0.25) 34%,
+    rgba(250, 249, 245, 0.85),
+    rgba(250, 249, 245, 0.22) 34%,
     rgba(106, 155, 204, 0.18) 70%,
     transparent);
   pointer-events: none;
 }
-.pg-header.is-scrolled { box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32); }
+.pg-header.is-scrolled { box-shadow: var(--pg-shadow-sticky); }
 .pg-header-inner {
   /* Full width, not a centered column: the brand sits above the rail so
      the header and sidebar read as one shell, not two stacked apps. */

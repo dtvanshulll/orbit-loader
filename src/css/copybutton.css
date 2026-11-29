@@ -20,7 +20,7 @@
 }
 
 .orbit-loader-copybutton:focus-visible {
-  outline: 2px solid var(--tl-accent, #d97757);
+  outline: 2px solid var(--tl-accent, #faf9f5);
   outline-offset: 2px;
 }
 

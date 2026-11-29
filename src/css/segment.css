@@ -47,7 +47,7 @@
 .tsg-btn:hover:not(.is-on) { color: var(--tl-text, #faf9f5); }
 
 .tsg-btn:focus-visible {
-  outline: 2px solid var(--tl-accent, #d97757);
+  outline: 2px solid var(--tl-accent, #faf9f5);
   outline-offset: 1px;
 }
 
@@ -56,7 +56,7 @@
 .orbit-loader-segment[aria-multiselectable="true"] .tsg-btn[aria-pressed="true"] {
   background: var(--tl-raised-hi, #33312c);
   color: var(--tl-text, #faf9f5);
-  border: 1px solid var(--tl-accent, #d97757);
+  border: 1px solid var(--tl-accent, #faf9f5);
   padding: 4px 11px;
 }
 

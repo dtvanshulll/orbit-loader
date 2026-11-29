@@ -19,7 +19,7 @@
   width: 44px;
   height: 44px;
   border-radius: 9px;
-  background: var(--pg-raised, #262420);
+  background: var(--tl-raised, #262420);
   border: 1px solid var(--pg-border, #33312c);
   box-sizing: border-box;
   transition: border-color 160ms linear, box-shadow 160ms linear, background 160ms linear;
@@ -95,11 +95,11 @@
 
 /* ---- error: a red glow that shakes, cleared on edit ---- */
 .orbit-loader-otp .totp-box.is-error {
-  border-color: var(--pg-accent, #d97757);
+  border-color: var(--tl-accent, #faf9f5);
   box-shadow: 0 0 0 1px rgba(217, 119, 87, 0.55), 0 0 16px -2px rgba(217, 119, 87, 0.5);
   background: #262420;
 }
-.orbit-loader-otp .totp-box.is-error .totp-input { color: var(--pg-accent, #d97757); }
+.orbit-loader-otp .totp-box.is-error .totp-input { color: var(--tl-accent, #faf9f5); }
 
 /* ---- submit ---- */
 .orbit-loader-otp .totp-foot { display: flex; gap: 8px; }
@@ -108,13 +108,13 @@
   border: 0;
   border-radius: 8px;
   background: var(--pg-text, #faf9f5);
-  color: var(--pg-bg, #0f0e0d);
+  color: var(--tl-stage, #0f0e0d);
   font: 500 12.5px/1 var(--pg-font-head, Poppins, Arial, sans-serif);
   cursor: pointer;
   transition: transform 140ms var(--pg-ease-out, ease-out), background 140ms linear;
 }
 .orbit-loader-otp .totp-btn:hover { transform: translateY(-1px); }
-.orbit-loader-otp .totp-btn:focus-visible { outline: 2px solid var(--pg-accent, #d97757); outline-offset: 2px; }
+.orbit-loader-otp .totp-btn:focus-visible { outline: 2px solid var(--tl-accent, #faf9f5); outline-offset: 2px; }
 .orbit-loader-otp .totp-btn:disabled { opacity: 0.5; cursor: default; transform: none; }
 
 .orbit-loader-otp .totp-note {

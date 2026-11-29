@@ -24,7 +24,7 @@
 
 .tso-row:last-child { border-bottom: 0; }
 .tso-row:hover { background: #262420; }
-.tso-row:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: -2px; }
+.tso-row:focus-visible { outline: 2px solid var(--tl-accent, #faf9f5); outline-offset: -2px; }
 
 .tso-row.is-dragging {
   position: relative;

@@ -18,7 +18,7 @@
 }
 
 .tc-viewport:focus-visible {
-  outline: 2px solid var(--tl-accent, #d97757);
+  outline: 2px solid var(--tl-accent, #faf9f5);
   outline-offset: 2px;
 }
 
@@ -69,7 +69,7 @@
 
 .tc-arrow:hover:not(:disabled) {
   background: var(--tl-raised-hi, #33312c);
-  border-color: var(--tl-accent, #d97757);
+  border-color: var(--tl-accent, #faf9f5);
 }
 
 .tc-arrow:disabled {
@@ -78,7 +78,7 @@
 }
 
 .tc-arrow:focus-visible {
-  outline: 2px solid var(--tl-accent, #d97757);
+  outline: 2px solid var(--tl-accent, #faf9f5);
   outline-offset: 2px;
 }
 
@@ -118,11 +118,11 @@
 .tc-dot.is-on::before {
   width: 16px;
   border-radius: 3px;
-  background: var(--tl-accent, #d97757);
+  background: var(--tl-accent-mark, #e8e6dc);
 }
 
 .tc-dot:focus-visible {
-  outline: 2px solid var(--tl-accent, #d97757);
+  outline: 2px solid var(--tl-accent, #faf9f5);
   outline-offset: 3px;
 }
 

@@ -28,10 +28,10 @@ const search = async (args: Record<string, unknown>) =>
 const list = (await client.callTool({ name: "traceloop_list_styles", arguments: {} } as never)) as never as TextResult;
 const listing = list.content[0].text;
 assert.ok(listing.startsWith("## Categories"), "the listing leads with the taxonomy");
-assert.ok(/`forms` — Inputs & Forms \(\d+ demos\)/.test(listing), "a category is listed with its label and count");
+assert.ok(/`forms` — Inputs & Fields \(\d+ demos\)/.test(listing), "a category is listed with its label and count");
 assert.equal(
-  (listing.match(/^- `/gm) || []).length, 11,
-  "all eleven categories are listed"
+  (listing.match(/^- `/gm) || []).length, 13,
+  "all thirteen categories are listed"
 );
 
 // 2. filtering by id
@@ -43,12 +43,12 @@ assert.ok(
 );
 
 // 3. filtering by label, and by label in another casing
-const byLabel = await search({ query: "input field", group: "Inputs & Forms", limit: 10, response_format: "json" });
+const byLabel = await search({ query: "input field", group: "Inputs & Fields", limit: 10, response_format: "json" });
 assert.equal(
   byLabel.structuredContent.count, byId.structuredContent.count,
   "the label selects the same set as the id"
 );
-const byCase = await search({ query: "input field", group: "INPUTS & FORMS", limit: 10, response_format: "json" });
+const byCase = await search({ query: "input field", group: "INPUTS & FIELDS", limit: 10, response_format: "json" });
 assert.equal(byCase.structuredContent.count, byId.structuredContent.count, "casing does not matter");
 
 // 4. the filter actually narrows: the same query unfiltered is broader
@@ -77,7 +77,7 @@ const md = (await client.callTool({
   name: "traceloop_search",
   arguments: { query: "input field", group: "forms", limit: 3 }
 } as never)) as never as TextResult;
-assert.ok(/Group: forms \(Inputs & Forms\)/.test(md.content[0].text), "results show id and label");
+assert.ok(/Group: forms \(Inputs & Fields\)/.test(md.content[0].text), "results show id and label");
 
 console.log("Group checks passed");
 await client.close();

@@ -14,7 +14,7 @@
 }
 
 .orbit-loader-sortheader:hover { color: var(--tl-text, #faf9f5); }
-.orbit-loader-sortheader:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: 3px; border-radius: 3px; }
+.orbit-loader-sortheader:focus-visible { outline: 2px solid var(--tl-accent, #faf9f5); outline-offset: 3px; border-radius: 3px; }
 .orbit-loader-sortheader[data-direction="asc"],
 .orbit-loader-sortheader[data-direction="desc"] { color: var(--tl-text, #faf9f5); }
 

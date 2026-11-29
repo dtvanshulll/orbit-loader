@@ -40,8 +40,8 @@ window.addEventListener("error", function (e) {
   var PG = window.PG, taxonomy = window.TraceLoopGroups;
 
   /* ---- the taxonomy itself ---- */
-  check(taxonomy.GROUPS.length === 11, "eleven functional groups");
-  check(taxonomy.groupOf("chip") === "forms", "chip is an input");
+  check(taxonomy.GROUPS.length === 13, "thirteen functional groups");
+  check(taxonomy.groupOf("chip") === "controls", "chip is a selector");
   check(taxonomy.groupOf("tabbar") === "nav", "tabbar is navigation");
   check(taxonomy.groupOf("aurora") === "scenes", "aurora is a background");
   check(taxonomy.groupOf("orbit") === "loaders", "orbit is a loader");
@@ -53,8 +53,8 @@ window.addEventListener("error", function (e) {
   /* ---- a fake catalog: two component cards, two loaders, one block ---- */
   var filters = [];
   var cards = [
-    { cfg: { name: "A", style: "chip", group: "forms" } },
-    { cfg: { name: "B", style: "checkbox", group: "forms" } },
+    { cfg: { name: "A", style: "input", group: "forms" } },
+    { cfg: { name: "B", style: "checkbox", group: "controls" } },
     { cfg: { name: "C", style: "orbit", group: "loaders" } },
     { cfg: { name: "D", style: "tabbar", group: "nav" } },
     { cfg: { name: "E", style: "x", category: "Dashboard" } }
@@ -73,9 +73,9 @@ window.addEventListener("error", function (e) {
   var own = document.querySelector('.pg-nav-facets[data-dest="components"]');
   check(!!own, "the components rail gets its own container");
   var heads = own.querySelectorAll(".pg-nav-facet-head");
-  check(heads.length === 2, "two groups have rows on this rail (" + heads.length + ")");
+  check(heads.length === 3, "three groups have rows on this rail (" + heads.length + ")");
   var labels = [].map.call(own.querySelectorAll(".pg-nav-facet-label"), function (n) { return n.textContent; });
-  check(labels.join("|") === "Inputs & Forms|Navigation", "and only the groups that hold cards (" + labels.join(", ") + ")");
+  check(labels.join("|") === "Inputs & Fields|Selection &amp; Controls|Navigation".replace("&amp;", "&"), "and only the groups that hold cards (" + labels.join(", ") + ")");
 
   /* ---- "All" comes first and resets ---- */
   var allRow = own.querySelector(".pg-nav-all");
@@ -100,18 +100,19 @@ window.addEventListener("error", function (e) {
   check(formsList.hidden === false, "clicking again reopens it");
 
   /* ---- a row filters by its style ---- */
-  var chipRow = formsList.querySelector('.pg-nav-item[data-style="chip"]');
-  check(!!chipRow, "the form rows are the group's styles");
-  chipRow.click();
-  check(filters[filters.length - 1] === "chip", "a row filters by its style");
-  check(chipRow.querySelector(".pg-nav-n").textContent === "1", "with its own count");
+  var fieldRow = formsList.querySelector('.pg-nav-item[data-style="input"]');
+  check(!!fieldRow, "the field rows are the group's styles");
+  fieldRow.click();
+  check(filters[filters.length - 1] === "input", "a row filters by its style");
+  check(fieldRow.querySelector(".pg-nav-n").textContent === "1", "with its own count");
 
   /* ---- rebuilding does not duplicate, and remembers a closed group ---- */
   formsHead.click();                       /* close it, then rebuild */
   PG.groups.build(cards, { filter: { applyFilter: function () {} }, exitIntro: function () {}, jumpTo: function () {}, toTop: function () {} });
   var owns = document.querySelectorAll('.pg-nav-facets[data-dest="components"]');
   check(owns.length === 1, "a rebuild keeps one container (" + owns.length + ")");
-  check(owns[0].querySelectorAll(".pg-nav-facet").length === 2, "and one facet per group");
+  check(owns[0].querySelectorAll(".pg-nav-facet").length === 3, "and one facet per group (" +
+    owns[0].querySelectorAll(".pg-nav-facet").length + ")");
   var reopened = owns[0].querySelectorAll(".pg-nav-facet-head")[0];
   check(reopened.getAttribute("aria-expanded") === "false", "the collapsed state survives the rebuild");
   reopened.click();

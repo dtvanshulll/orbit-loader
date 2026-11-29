@@ -44,8 +44,8 @@
   color: var(--tl-secondary, #b0aea5);
 }
 .tl-success .orbit-loader-input-label { color: #788c5d; }
-.tl-error .orbit-loader-input-label { color: #d97757; }
-.tl-error .orbit-loader-input-status path { stroke: #d97757; }
+.tl-error .orbit-loader-input-label { color: var(--tl-danger-text, #e88f8a); }
+.tl-error .orbit-loader-input-status path { stroke: var(--tl-danger-text, #e88f8a); }
 .orbit-loader-input-status {
   position: absolute;
   right: 10px;

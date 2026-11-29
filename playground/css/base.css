@@ -3,8 +3,10 @@
 
    Direction: a dark lab bench with atmosphere. Near-black neutral
    surfaces and hairlines; the loaders in the stages carry all the
-   color. One accent (#d97757) appears only where it means something:
-   the header mark, the primary action's focus, form selection. Depth
+   color. The accent is the paper ramp — a near-white solid and ink —
+   and it appears only where it means something: the header mark, the
+   primary action, focus, selection. Warm orange is a status (warning),
+   never the brand, so attention always reads as one colour. Depth
    comes from two fixed ambient lights (a warm one over the hero, a
    cool one low in the content column) and a faint drafting grid —
    both far below the text contrast, so they read as space, not
@@ -24,16 +26,26 @@
   --pg-text: #faf9f5;
   --pg-secondary: #b0aea5;
   --pg-muted: #8f8d84;
-  --pg-accent: #d97757;
+  --pg-paper: #faf9f5;
+  --pg-paper-dim: #e8e6dc;
+  --pg-ink: #141413;
+  --pg-accent: var(--pg-paper);
+  --pg-accent-mark: var(--pg-paper-dim);
+  --pg-accent-ink: var(--pg-ink);
+  --pg-accent-soft: rgba(250, 249, 245, 0.10);
   --pg-blue: #6a9bcc;
   --pg-green: #788c5d;
   /* Form surfaces: the tuning panel's inputs and selects sit one step
      above the card so fields read as fields. */
   --pg-input: #1b1a17;
   /* The hover tint on the accent (the About button's filled hover). */
-  --pg-accent-hi: #e08b6d;
+  --pg-accent-hi: var(--pg-paper-dim);
   /* Elevation: one shadow recipe, used where a surface truly floats. */
   --pg-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 12px 32px -12px rgba(0, 0, 0, 0.42);
+  /* Three elevations, and only three: a bar that sticks, a panel that slides
+     over the page, and the inset lip that marks a pressed surface. */
+  --pg-shadow-sticky: 0 10px 24px rgba(0, 0, 0, 0.32);
+  --pg-shadow-panel: 24px 0 48px -24px rgba(0, 0, 0, 0.55);
   /* Brand typography: Poppins carries headings, Lora carries long-form
      copy; UI chrome and code stay system/mono so controls read as tools. */
   --pg-font-head: "Poppins", Arial, sans-serif;
@@ -79,7 +91,7 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(1100px 520px at 72% -8%, rgba(217, 119, 87, 0.075), transparent 62%),
+    radial-gradient(1100px 520px at 72% -8%, rgba(250, 249, 245, 0.05), transparent 62%),
     radial-gradient(900px 640px at 8% 112%, rgba(106, 155, 204, 0.05), transparent 60%),
     repeating-linear-gradient(0deg, rgba(250, 249, 245, 0.016) 0 1px, transparent 1px 56px),
     repeating-linear-gradient(90deg, rgba(250, 249, 245, 0.016) 0 1px, transparent 1px 56px);
@@ -130,7 +142,7 @@ input, textarea { caret-color: var(--pg-accent); }
 }
 
 ::selection {
-  background: rgba(217, 119, 87, 0.32);
+  background: rgba(250, 249, 245, 0.32);
   color: var(--pg-text);
 }
 

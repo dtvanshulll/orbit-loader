@@ -52,7 +52,7 @@ a.tbc-link:focus-visible {
   text-decoration: underline;
   text-decoration-color: currentColor;
 }
-a.tbc-link:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: 2px; border-radius: 3px; }
+a.tbc-link:focus-visible { outline: 2px solid var(--tl-accent, #faf9f5); outline-offset: 2px; border-radius: 3px; }
 
 .tbc-item:last-child .tbc-link {
   color: var(--tl-text, #faf9f5);

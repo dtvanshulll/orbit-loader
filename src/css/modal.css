@@ -52,7 +52,7 @@
   stroke-linecap: round;
 }
 .orbit-loader-modal-close:hover { opacity: 0.9; background: rgba(255, 255, 255, 0.07); }
-.orbit-loader-modal-close:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: 1px; }
+.orbit-loader-modal-close:focus-visible { outline: 2px solid var(--tl-accent, #faf9f5); outline-offset: 1px; }
 .tl-open .orbit-loader-modal-close { opacity: 1; }
 .orbit-loader-modal-host {
   opacity: 0;
