@@ -214,6 +214,20 @@ if (globalBlock) {
   }
 }
 
+/* The page must load every config file the directory holds. The file list
+   used to be hand-kept in two places (here and the MCP server) and a new
+   scenes-*.js had to be added to both or the catalogue silently shrank —
+   which is exactly what happened the day scenes-15 was written. */
+var pageList = fs.readFileSync(path.join(root, "playground", "index.html"), "utf8")
+  .match(/var files = \[([^\]]*)\]/);
+if (pageList) {
+  var listed = pageList[1].match(/"([^"]+)"/g).map(function (s) { return s.slice(1, -1); });
+  var onDisk = fs.readdirSync(path.join(root, "animations")).filter(function (f) { return f.slice(-3) === ".js"; });
+  onDisk.forEach(function (f) {
+    check(listed.indexOf(f) >= 0, "playground/index.html never loads animations/" + f);
+  });
+}
+
 if (failures.length) {
   console.error("REGISTRY FAIL — " + failures.length + " violation(s):");
   failures.forEach(function (f) { console.error("  - " + f); });
