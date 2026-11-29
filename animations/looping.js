@@ -16,6 +16,7 @@
   {
     name: "Orbit Ring",
     style: "orbit",
+    group: "loaders",
     motion: "showcase",
     note: "A circle with an inset gap, so the segment never touches the edge",
     tags: ['ring','circle','spinner','orbit'],
@@ -34,6 +35,7 @@
   {
     name: "Underline Sweep",
     style: "orbit",
+    group: "loaders",
     motion: "showcase",
     note: "A progress line sweeping back and forth under content",
     box: { width: 120, height: 16 },
@@ -52,6 +54,7 @@
   {
     name: "Gold Dot",
     style: "dot",
+    group: "loaders",
     motion: "showcase",
     note: "A single gold bead orbiting a faint circle",
     box: { width: 72, height: 72 },
@@ -68,6 +71,7 @@
   {
     name: "Typing Dots",
     style: "typing",
+    group: "loaders",
     motion: "showcase",
     note: "The chat indicator: dots take turns rising and falling",
     tags: ['typing','chat','dots','message','indicator'],
@@ -83,6 +87,7 @@
   {
     name: "Ripple",
     style: "ripple",
+    group: "loaders",
     motion: "showcase",
     note: "Rings are born at the center, grow outward and fade — tune the ring count, tempo and start scale from calm to busy",
     box: { width: 72, height: 72 },
@@ -97,6 +102,7 @@
   {
     name: "Radar Tick",
     style: "orbit",
+    group: "loaders",
     motion: "showcase",
     note: "One short bold dash sprinting the circle \u2014 radar sweep energy",
     box: { width: 72, height: 72 },
@@ -114,6 +120,7 @@
   {
     name: "Solar System",
     style: "dot",
+    group: "loaders",
     motion: "showcase",
     note: "Three dots in formation on one orbit \u2014 the dots option at work",
     box: { width: 84, height: 84 },
@@ -131,6 +138,7 @@
   {
     name: "Bee Line",
     style: "dot",
+    group: "loaders",
     motion: "showcase",
     note: "Four gold dots shuttling back and forth along a line",
     box: { width: 160, height: 16 },
@@ -149,6 +157,7 @@
   {
     name: "Metronome",
     style: "orbit",
+    group: "loaders",
     motion: "showcase",
     note: "The crawler doesn't glide \u2014 it ticks between twelve positions",
     box: { width: 72, height: 72 },
@@ -166,6 +175,7 @@
   {
     name: "Moth",
     style: "dot",
+    group: "loaders",
     motion: "showcase",
     note: "The dot flutters toward and away from the path, along its normal",
     box: { width: 84, height: 84 },
@@ -184,6 +194,7 @@
   {
     name: "Relay",
     style: "dot",
+    group: "loaders",
     motion: "showcase",
     note: "Six dots on the track, one baton \u2014 the light passes dot to dot",
     box: { width: 84, height: 84 },
@@ -201,6 +212,7 @@
   {
     name: "Pulse Halo",
     style: "pulse",
+    group: "loaders",
     motion: "showcase",
     note: "A ring that breathes in place \u2014 swell and soften on the spot, with a steady center dot to anchor the eye",
     tags: ['pulse','ring','breathing','halo','avatar'],
@@ -210,6 +222,7 @@
   {
     name: "Pulse Badge",
     style: "pulse",
+    group: "loaders",
     motion: "showcase",
     note: "The same breath at badge scale \u2014 rings only, no dot, for status dots and idle markers",
     tags: ['pulse','badge','halo','ring','notification'],
@@ -219,6 +232,7 @@
   {
     name: "Chase Triple",
     style: "chase",
+    group: "loaders",
     motion: "showcase",
     note: "Three short dashes in formation around a circle \u2014 the multi-runner take on the chasing segment",
     tags: ['chase','dashes','segments','orbit'],
@@ -233,6 +247,7 @@
   {
     name: "Chase Word",
     style: "chase",
+    group: "loaders",
     motion: "showcase",
     note: "A four-dash formation sweeping a drawn word \u2014 extra runners keep long paths always in motion",
     tags: ['chase','text','word','dashes'],
@@ -247,6 +262,7 @@
   {
     name: "Skeleton Shimmer",
     style: "skeleton",
+    group: "loaders",
     motion: "functional",
     note: "Gray placeholder blocks stand in for loading content while a highlight band sweeps each one, staggered — the classic content-is-coming state",
     tags: ['skeleton','shimmer','placeholder','loading','content','facebook'],
@@ -261,6 +277,7 @@
   {
     name: "Logo Ticker",
     style: "marquee",
+    group: "loaders",
     motion: "showcase",
     note: "Content scrolls past endlessly \u2014 the track carries two copies and travels exactly half its width per loop, so the wrap is invisible. Hover pauses it; the edges fade so the loop reads as endless",
     tags: ['marquee','ticker','scroll','logos','announcement','feed'],

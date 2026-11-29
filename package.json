@@ -1,7 +1,7 @@
 {
   "name": "traceloop",
   "version": "0.1.0",
-  "description": "TraceLoop — a dependency-free UI component, animation and block library driven by real SVG paths: looping loaders and skeleton states, one-shot tab/page/button/toast/progress transitions, interactive components (inputs, steppers, command palettes, toggles, sliders) and composed real-world blocks, plus a sequence API that choreographs them. Import and go. No runtime dependencies.",
+  "description": "TraceLoop \u2014 a dependency-free UI component, animation and block library driven by real SVG paths: looping loaders and skeleton states, one-shot tab/page/button/toast/progress transitions, interactive components (inputs, steppers, command palettes, toggles, sliders) and composed real-world blocks, plus a sequence API that choreographs them. Import and go. No runtime dependencies.",
   "main": "dist/traceloop.umd.js",
   "module": "dist/traceloop.esm.js",
   "unpkg": "dist/traceloop.umd.js",
@@ -37,7 +37,7 @@
     "build:umd": "esbuild src/traceloop.js --bundle --minify --format=iife --global-name=TraceLoop --outfile=dist/traceloop.umd.js --legal-comments=none",
     "build:react": "esbuild react/index.js --bundle --minify --format=esm --external:react --outfile=dist/react.js --legal-comments=none",
     "build:css": "node scripts/build-css.js",
-    "test": "node scripts/smoke.js && node scripts/audit-catalog.js && node tests/playground-registry.js",
+    "test": "node scripts/smoke.js && node scripts/audit-catalog.js && node scripts/check-groups.js && node tests/playground-registry.js",
     "prepare": "npm run build"
   },
   "keywords": [

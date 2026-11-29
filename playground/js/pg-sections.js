@@ -7,11 +7,15 @@
   var PG = global.PG = global.PG || {};
   // Card sections: every animation belongs to one of three groups,
   // rendered as titled sections so the growing library stays scannable.
-  var SECTIONS = [
-    { label: "Looping loaders", styles: ["orbit", "dot", "ripple", "pulse", "chase", "typing", "handshake", "skeleton", "marquee"] },
-    { label: "UI transitions", styles: ["tab", "page", "button", "toast", "progress", "route", "pathwipe"] },
-    { label: "Components", styles: ["search", "modal", "accordion", "drawer", "dropdown", "input", "stepper", "tooltip", "timeline", "command", "checkbox", "radio", "slider", "switch", "highlight", "compare", "like", "flip", "avatar", "pagination", "shimmer", "otp", "rating", "kbd", "carousel", "reveal", "magnetic", "dock", "beams", "scrollprogress", "textrotate", "combobox", "segment", "contextmenu", "split", "chat", "thread", "statusdot", "alert", "lift", "linkunderline", "ticker", "sparkline", "meter", "progressring", "notificationbadge", "countdown", "quotefade", "tilt", "typewriter", "zoom", "speeddial", "chip", "toggletip", "themeswitch", "copybutton", "bookmark", "iconbutton", "stepperinput", "taginput", "voting", "subscribe", "fab", "charcounter", "tabbar", "menubar", "actionlist", "actionbar", "scrolltop", "coachmark", "breadcrumb", "sortheader", "sortable", "swipe", "treeview", "toaststack", "dropzone", "attachment", "popover", "creditcard", "cookiebar", "sharebar", "blurup", "ripplebutton", "textmask", "maskinput", "swatch", "progresspills", "scrollshadow", "stickyheader", "emptystate", "liquidhover", "glowfollow", "cursortrail", "elasticstack", "cellglide", "flipmove", "charflip", "wordmorph", "letterstagger", "coverflow", "kinetictext", "pixeldissolve", "cursorcard", "hoverpreview", "sharedtooltip", "deckfan", "aurora", "rays", "lightlines", "wavegrid", "gridplane", "gooeymorph", "cornerbrackets", "scattersettle", "stackcards", "banner"] }
-  ];
+  // Sections ARE the taxonomy: one section per functional group, in the order
+  // catalog/groups.js declares, so the page, the dropdown, the audit and the
+  // MCP server cannot disagree about what belongs where. If the taxonomy file
+  // failed to load, fall back to one flat section rather than an empty page.
+  var TAXONOMY = (global.TraceLoopGroups && global.TraceLoopGroups.GROUPS) || [];
+  var SECTIONS = TAXONOMY.length
+    ? TAXONOMY.map(function (g) { return { label: g.label, group: g.id, styles: g.styles.slice() }; })
+    : [{ label: "Components", styles: [] }];
+
 
   function sectionFor(style) {
     for (var i = 0; i < SECTIONS.length; i++) {

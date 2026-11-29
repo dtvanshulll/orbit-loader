@@ -59,7 +59,10 @@ function check(ok, message) {
 var src = fs.readFileSync(path.join(root, "playground", "js", "pg-sections.js"), "utf8");
 var sceneNames = src.match(/SCENE_SECTIONS = \[([\s\S]*?)\]/)[1]
   .match(/"[^"]+"/g).map(function (s) { return s.slice(1, -1); });
-var sectionsSrc = src.match(/var SECTIONS = \[([\s\S]*?)\];/)[1];
+/* Sections come from the taxonomy now (catalog/groups.js): one section per
+   functional group. Reading it here keeps the test pointed at the single
+   source instead of a copy that used to live in pg-sections.js. */
+var sectionsSrc = fs.readFileSync(path.join(root, "catalog", "groups.js"), "utf8");
 var styleSections = [];
 sectionsSrc.match(/styles: \[([^\]]*)\]/g).forEach(function (m) {
   m.match(/"[^"]+"/g).forEach(function (s) {

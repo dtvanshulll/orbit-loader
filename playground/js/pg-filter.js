@@ -102,6 +102,15 @@
       applyFilter(style || "all");
     }
     document.addEventListener("pg-dest-change", reapplyForDestination);
+    /* A category change re-applies whatever was active — search or filter. */
+    document.addEventListener("pg-group-change", reapplyForDestination);
+
+    // The category dropdown is a second axis, independent of the sidebar: the
+    // painter narrows what is left, the dropdown narrows where to look. A card
+    // has to pass both, so neither can silently cancel the other.
+    function groupOk(cfg) {
+      return !PG.groupMatch || PG.groupMatch(cfg);
+    }
 
     function applyFilter(style) {
       clearSearch();
@@ -117,7 +126,7 @@
         if (!inScope(cfg)) { cards[k].el.style.display = "none"; continue; }
         // Primary category only: style filters never pick up scene
         // cards, category filters never pick up style demos.
-        var hit = PG.matchPrimary(key, cfg);
+        var hit = PG.matchPrimary(key, cfg) && groupOk(cfg);
         cards[k].el.style.display = hit ? "" : "none";
       }
       // Mirror the state onto the sidebar entries and keep the active
@@ -219,6 +228,7 @@
         var cfg = cards[k].cfg;
         if (!inScope(cfg)) { cards[k].el.style.display = "none"; continue; }
         var score = !tokens.length ? 1 : scoreCard(cfg, tokens);
+        if (!groupOk(cfg)) score = 0;
         cards[k].el.style.display = score ? "" : "none";
         if (score) hits.push({ card: cards[k], score: score });
       }

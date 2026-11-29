@@ -137,11 +137,8 @@
       if (any) grid.appendChild(box);
     }
 
-    if (!grid.children.length) return grid;
-    var hint = document.createElement("div");
-    hint.className = "pg-controls-hint";
-    hint.textContent = "Edits update the demo and the Usage code live.";
-    grid.insertBefore(hint, grid.firstChild);
+    /* No hint line here either: the labelled fields and the live Usage panel
+       say what editing does far better than a sentence at the top. */
     return grid;
   }
 

@@ -247,3 +247,20 @@ edits are per-card instance state — sharing it globally would leak
 configurations between demos), and search results (scanning 163
 in-memory configs is microseconds; a search cache would outlive the
 filters it was built under).
+
+## Categories are a shared catalog, not a page feature
+
+The taxonomy lives in `catalog/groups.js` — eleven groups, one style each — and
+four consumers read that one file: the playground sections, the category
+dropdown, the audit (`scripts/check-groups.js`) and the MCP server. Cards are
+stamped with the resulting `group` so filtering never re-derives it.
+
+The reason it is a file and not a hardcoded list per consumer is the failure we
+had: sections, sidebar and search each grew their own idea of what belonged
+together, and adding a component meant editing three lists and remembering the
+fourth. A single authored list plus a test that fails when a style appears twice
+(or not at all) is the whole fix.
+
+Blocks stay out of it deliberately: a block is a composition with its own
+`category` (Dashboard, Pricing, …), so grouping it by a style's function would
+be a category error.

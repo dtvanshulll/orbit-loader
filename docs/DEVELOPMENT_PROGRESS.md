@@ -3177,3 +3177,28 @@ Decisions worth keeping:
   on the newest message, and offers a jump back. Its `follow()` measures twice
   because an appended node's height is not in `scrollHeight` until layout runs.
 
+## Component organization, Tune redesign, docs & MCP update
+
+- **Taxonomy**: `catalog/groups.js` — 11 functional groups (text, buttons, forms,
+  nav, feedback, overlays, surfaces, data, loaders, transitions, scenes), one style
+  each, function over appearance. One file feeds playground sections, the category
+  dropdown, the audit and the MCP server.
+- **Cards stamped**: `scripts/annotate-groups.js` writes `group:` onto all 156 style
+  cards; blocks keep their own `category` and carry no group.
+- **Gate**: `scripts/check-groups.js` (in `npm test`) fails on ungrouped, duplicated,
+  too-small groups, and on any card whose stamp disagrees with the taxonomy.
+- **Category dropdown**: `playground/js/pg-groups.js` — trigger + menu panel, live
+  counts, keyboard, outside-close, `PG.groupMatch`; combines with search
+  (`pg-filter.js` ANDs the predicate), lists block categories on Blocks.
+- **Tune panel**: generic hint line removed from both builders, group heads get a
+  hairline rule, one 28px control height, 6px radii — reads as an inspector.
+- **Docs**: Loaders & Motion guide (`docs/STYLES-MOTION.md`) section confirmed wired
+  with Overview / Path-Based / Ambient / Transition & Feedback / Controllers &
+  Lifecycle / Config & API / Accessibility.
+- **MCP**: `groups` in the catalog type, `group` on every card summary, `group`
+  filter on `traceloop_search`, "## Categories" block on `traceloop_list_styles`;
+  `catalog/` added to the cache stamp.
+- **Verification**: `npm test` (SMOKE 171 files / AUDIT / GROUPS / REGISTRY),
+  `tests/groups-test.html` 31/31, MCP smoke + integration passed, headless Chrome
+  DOM dump: 11 sections, 11 dropdown options, 187 tune panels, no runtime errors.
+

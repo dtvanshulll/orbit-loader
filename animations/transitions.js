@@ -14,6 +14,7 @@
   {
     name: "Tab Crawl",
     style: "tab",
+    group: "nav",
     motion: "state",
     note: "The tab underline crawls to the tab you clicked, stretchy and alive",
     tags: ['tabs','navigation','underline','navbar'],
@@ -29,6 +30,7 @@
   {
     name: "Page Traverse",
     style: "page",
+    group: "transitions",
     motion: "state",
     note: "The top progress bar trickles while a page loads, then sweeps done and fades — tune the variant for curtain, iris, slide or bars covers",
     tags: ['page','transition','loading','navigation','route','cover'],
@@ -45,6 +47,7 @@
   {
     name: "Button",
     style: "button",
+    group: "buttons",
     motion: "micro",
     note: "While the action pends the button itself is the progress track — the border traces, the fill sweeps, or a ripple radiates: tune the variant; it lights green on success",
     tags: ['button','submit','pending','loading','save','success'],
@@ -62,6 +65,7 @@
   {
     name: "Toast Countdown",
     style: "toast",
+    group: "feedback",
     motion: "state",
     note: "The toast's remaining lifetime drains away — flush along the bottom edge, or as an inset bar with a faint track: tune the variant",
     tags: ['toast','snackbar','notification','countdown','timer'],
@@ -78,6 +82,7 @@
   {
     name: "Path Progress",
     style: "progress",
+    group: "feedback",
     motion: "functional",
     note: "Determinate progress that traces any path: here a circle filling toward 100%",
     tags: ['progress','loading','ring','circle','determinate'],
@@ -93,6 +98,7 @@
   {
     name: "Progress Ring",
     style: "progress",
+    group: "feedback",
     motion: "functional",
     note: "A 270\u00b0 ring fills clockwise with the head dot riding the frontier \u2014 the open gap keeps track and fill distinct",
     tags: ['progress','loading','ring','arc','determinate'],
@@ -108,6 +114,7 @@
   {
     name: "Progress Steps",
     style: "progress",
+    group: "feedback",
     motion: "functional",
     note: "Fill quantizes to four steps \u2014 tick marks sit on the track and the head pops at each one",
     tags: ['progress','steps','bar','determinate'],
@@ -122,6 +129,7 @@
   {
     name: "Progress Indeterminate",
     style: "progress",
+    group: "feedback",
     motion: "functional",
     note: "A chunk slides along the track forever: the honest bar for unknown ETAs",
     tags: ['progress','indeterminate','loading','bar','spinner'],
@@ -138,6 +146,7 @@
   {
     name: "Route Transition",
     style: "route",
+    group: "transitions",
     motion: "state",
     note: "A cover panel sweeps across and the page swaps underneath at the moment of full cover — or the content slides out and in: tune the variant",
     tags: ['route','page','navigation','transition','swap'],
@@ -158,6 +167,7 @@
   {
     name: "PathWipe Reveal",
     style: "pathwipe",
+    group: "transitions",
     motion: "showcase",
     note: "A shaped edge sweeps across and unmasks content that is already there — reveal and conceal, no content swap. Tune the shape (wave, zigzag, diagonal, arc) and the travel direction",
     tags: ['wipe','reveal','mask','wave','zigzag'],

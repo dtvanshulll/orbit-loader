@@ -16,6 +16,7 @@
   {
     name: "Logo Box",
     style: "orbit",
+    group: "loaders",
     motion: "showcase",
     note: "The original: a glowing segment chasing the edge of an app-icon tile",
     tags: ['logo','brand','icon','tile'],
@@ -31,6 +32,7 @@
   {
     name: "Letter Trace",
     style: "orbit",
+    group: "loaders",
     motion: "showcase",
     note: "The crawler rides the OUTER silhouette of a letter \u2014 type any letter",
     box: { width: 48, height: 80 },
@@ -45,6 +47,7 @@
   {
     name: "Letter Crawl",
     style: "orbit",
+    group: "loaders",
     motion: "showcase",
     note: "The crawler rides the pen stroke inside a letter \u2014 type any letter",
     box: { width: 48, height: 80 },
@@ -59,6 +62,7 @@
   {
     name: "Alphabet Run",
     style: "orbit",
+    group: "loaders",
     motion: "showcase",
     note: "The line crawls A to Z in order \u2014 type any word or sequence",
     box: { width: 462, height: 20 },
@@ -74,6 +78,7 @@
   {
     name: "Loading Box",
     style: "orbit",
+    group: "loaders",
     motion: "showcase",
     note: "The outline is measured from real text at runtime \u2014 any label works",
     tags: ['box','text','outline','loading'],
@@ -89,6 +94,7 @@
   {
     name: "Triangle Orbit",
     style: "orbit",
+    group: "loaders",
     motion: "showcase",
     note: "A sharp triangle from the new polygon() shape \u2014 any n-gon works",
     box: { width: 72, height: 72 },
@@ -105,6 +111,7 @@
   {
     name: "Square Orbit",
     style: "orbit",
+    group: "loaders",
     motion: "showcase",
     note: "The classic logo box, traced with rounded corners",
     box: { width: 72, height: 72 },
@@ -121,6 +128,7 @@
   {
     name: "Pentagon Trace",
     style: "orbit",
+    group: "loaders",
     motion: "showcase",
     note: "Five sharp corners from polygon(5) \u2014 any n-gon, one call",
     box: { width: 72, height: 72 },
@@ -137,6 +145,7 @@
   {
     name: "Word Orbit",
     style: "orbit",
+    group: "loaders",
     motion: "showcase",
     note: "A whole word as one path \u2014 type anything into the word box",
     box: { width: 106, height: 30 },
@@ -152,6 +161,7 @@
   {
     name: "Breathing Outline",
     style: "orbit",
+    group: "loaders",
     motion: "showcase",
     note: "The traced shape inhales and exhales while the crawler rides it",
     box: { width: 72, height: 72 },
@@ -170,6 +180,7 @@
   {
     name: "Breadcrumbs",
     style: "dot",
+    group: "loaders",
     motion: "showcase",
     note: "A trail of dying footprints follows the dot along the infinity",
     box: { width: 120, height: 60 },
@@ -187,6 +198,7 @@
   {
     name: "Crossing Ghosts",
     style: "dot",
+    group: "loaders",
     motion: "showcase",
     note: "Two runners, opposite directions, flashing every time they pass",
     box: { width: 84, height: 84 },
@@ -204,6 +216,7 @@
   {
     name: "Handshake",
     style: "handshake",
+    group: "loaders",
     motion: "showcase",
     note: "Two segments cross the square, flash where they meet, retract",
     box: { width: 72, height: 72 },

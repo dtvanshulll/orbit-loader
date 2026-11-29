@@ -15,6 +15,8 @@ import { fileURLToPath } from "node:url";
 export interface CardConfig {
   name: string;
   style: string;
+  /** The functional category from catalog/groups.js (style cards only). */
+  group?: string;
   category?: string;
   note?: string;
   tags?: string[];
@@ -32,10 +34,19 @@ export interface LoaderDoc {
   methods: string[];
 }
 
+export interface GroupDoc {
+  id: string;
+  label: string;
+  note: string;
+  count: number;
+}
+
 export interface Catalog {
   cards: CardConfig[];
   styles: Map<string, LoaderDoc>;
   categories: string[];
+  /** The functional taxonomy, with live counts. Shared with the playground. */
+  groups: GroupDoc[];
 }
 
 /** The repo root: mcp/'s parent, or TRACELOOP_ROOT when set. Paths are
@@ -149,6 +160,29 @@ function parseLoaderDoc(style: string): LoaderDoc | null {
   };
 }
 
+/** The taxonomy lives in catalog/groups.js — one file the playground, the
+ *  audit script and this server all read, so no second list can drift. The
+ *  counts are computed from the cards actually loaded, never authored. */
+function loadGroups(cards: CardConfig[]): GroupDoc[] {
+  const file = path.join(repoRoot(), "catalog", "groups.js");
+  if (!fs.existsSync(file)) return [];
+  const stub: Record<string, unknown> = {};
+  try {
+    const run = new Function("window", "module", safeRead(file));
+    run(stub, { exports: {} });
+  } catch {
+    return [];
+  }
+  const api = (stub as { TraceLoopGroups?: { GROUPS?: Array<{ id: string; label: string; note?: string }> } }).TraceLoopGroups;
+  const groups = api && api.GROUPS ? api.GROUPS : [];
+  return groups.map((g) => ({
+    id: g.id,
+    label: g.label,
+    note: g.note || "",
+    count: cards.filter((c) => c.group === g.id).length
+  }));
+}
+
 let cached: Catalog | null = null;
 let cachedStamp = "";
 
@@ -160,7 +194,8 @@ let cachedStamp = "";
 function catalogStamp(): string {
   const root = repoRoot();
   const parts: string[] = [];
-  for (const dir of [path.join(root, "animations"), path.join(root, "src", "styles")]) {
+  for (const dir of [path.join(root, "animations"), path.join(root, "src", "styles"),
+                     path.join(root, "catalog")]) {
     try {
       const st = fs.statSync(dir);
       parts.push(String(st.mtimeMs));
@@ -185,7 +220,7 @@ export function getCatalog(): Catalog {
   const categories = Array.from(
     new Set(cards.filter((c) => c.category).map((c) => c.category as string))
   ).sort();
-  cached = { cards, styles, categories };
+  cached = { cards, styles, categories, groups: loadGroups(cards) };
   return cached;
 }
 

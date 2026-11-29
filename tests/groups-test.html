@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>GROUPS: RUNNING</title>
+<link rel="stylesheet" href="../playground/css/base.css">
+<link rel="stylesheet" href="../playground/css/cards.css">
+<style>
+  body { font: 400 13px/1.5 system-ui, sans-serif; background: #1c1b19; color: #faf9f5; margin: 0; padding: 24px; }
+  #log { font: 12px/1.6 ui-monospace, monospace; white-space: pre-wrap; margin-top: 16px; }
+  .ok { color: #788c5d; } .bad { color: #d97757; }
+  #pg-groupbar { max-width: 340px; }
+</style>
+</head>
+<body>
+<h1 style="font-size:15px;margin:0 0 14px">Category dropdown</h1>
+<div class="pg-groupbar" id="pg-groupbar" hidden></div>
+<div id="log"></div>
+<script src="../catalog/groups.js"></script>
+<script src="../playground/js/pg-data.js"></script>
+<script src="../playground/js/pg-groups.js"></script>
+<script>
+window.addEventListener("error", function (e) {
+  document.getElementById("log").textContent = "RUNTIME ERROR: " + e.message + " @" + e.lineno;
+  document.title = "GROUPS: ERROR";
+});
+(function () {
+  var pass = 0, fail = 0, out = [];
+  function check(c, m) { if (c) pass++; else { fail++; out.push("FAIL " + m); } }
+  function finish() {
+    var t = fail ? "GROUPS: " + fail + " FAILED" : "GROUPS: " + pass + "/" + pass + " PASS";
+    document.title = t;
+    document.getElementById("log").innerHTML =
+      "<span class='" + (fail ? "bad" : "ok") + "'>" + t + "</span>\n" + out.join("\n");
+  }
+
+  var PG = window.PG;
+  var taxonomy = window.TraceLoopGroups;
+
+  /* ---- the taxonomy itself ---- */
+  check(taxonomy.GROUPS.length === 11, "eleven functional groups (got " + taxonomy.GROUPS.length + ")");
+  check(taxonomy.groupOf("chip") === "forms", "chip is an input");
+  check(taxonomy.groupOf("tabbar") === "nav", "tabbar is navigation");
+  check(taxonomy.groupOf("aurora") === "scenes", "aurora is a background");
+  check(taxonomy.groupOf("orbit") === "loaders", "orbit is a loader");
+  check(taxonomy.groupOf("nope") === "", "an unknown style has no group");
+  var total = 0;
+  for (var g = 0; g < taxonomy.GROUPS.length; g++) total += taxonomy.GROUPS[g].styles.length;
+  check(total === 137, "all 137 styles are placed exactly once (got " + total + ")");
+
+  /* ---- a fake destination so the dropdown can be exercised ---- */
+  var fakeCards = [
+    { cfg: { name: "A", style: "chip", group: "forms" } },
+    { cfg: { name: "B", style: "input", group: "forms" } },
+    { cfg: { name: "C", style: "tabbar", group: "nav" } },
+    { cfg: { name: "D", style: "aurora", group: "scenes" } },
+    { cfg: { name: "F", style: "orbit", group: "loaders" } },
+    { cfg: { name: "E", style: "x", category: "Dashboard" } }
+  ];
+  var dest = "components";
+  PG.currentDest = function () { return dest; };
+  PG.destOfCard = function () { return dest === "blocks" ? "blocks" : "components"; };
+
+  PG.groups.mount(fakeCards);
+  var host = document.getElementById("pg-groupbar");
+  check(host.hidden === false, "the bar is visible on a catalog destination");
+
+  var trigger = host.querySelector(".pg-groupbar-trigger");
+  check(!!trigger, "there is one trigger");
+  check(trigger.getAttribute("aria-expanded") === "false", "it starts collapsed");
+  check(trigger.querySelector(".pg-groupbar-label").textContent === "All components",
+    "it starts on 'All components' (got " + trigger.querySelector(".pg-groupbar-label").textContent + ")");
+
+  trigger.click();
+  var panel = host.querySelector(".pg-groupbar-panel");
+  check(panel.hidden === false, "clicking opens the panel");
+  check(trigger.getAttribute("aria-expanded") === "true", "the trigger reports expanded");
+
+  var labels = Array.prototype.map.call(panel.querySelectorAll(".pg-groupbar-item-label"),
+    function (n) { return n.textContent; });
+  check(labels.indexOf("Inputs & Forms") >= 0, "the dev-facing group names are used");
+  check(labels.indexOf("All components") >= 0, "there is an 'all' option");
+  check(labels.indexOf("Loaders") >= 0, "loaders are their own group");
+
+  /* ---- selecting filters through the shared predicate ---- */
+  var formsBtn = null;
+  Array.prototype.forEach.call(panel.querySelectorAll(".pg-groupbar-item"), function (b) {
+    if (b.getAttribute("data-group") === "forms") formsBtn = b;
+  });
+  check(!!formsBtn, "the forms option exists");
+  formsBtn.click();
+
+  check(PG.groups.group() === "forms", "the state records the choice");
+  check(panel.hidden === true, "choosing closes the panel");
+  check(trigger.querySelector(".pg-groupbar-label").textContent === "Inputs & Forms", "the trigger shows it");
+  check(trigger.querySelector(".pg-groupbar-count").textContent === "2", "and its count (got " +
+    trigger.querySelector(".pg-groupbar-count").textContent + ")");
+
+  check(PG.groupMatch({ style: "chip", group: "forms" }) === true, "a forms card passes");
+  check(PG.groupMatch({ style: "tabbar", group: "nav" }) === false, "a nav card does not");
+  check(PG.groupMatch({ style: "x", category: "Dashboard" }) === false, "a block does not pass a style group");
+
+  /* ---- blocks get their own categories instead of style groups ---- */
+  dest = "blocks";
+  PG.groups.build();
+  var blockLabels = Array.prototype.map.call(
+    host.querySelectorAll(".pg-groupbar-item-label"), function (n) { return n.textContent; });
+  check(blockLabels.indexOf("Dashboard") >= 0, "on Blocks the dropdown lists block categories");
+  check(blockLabels.indexOf("Inputs & Forms") < 0, "and not the style groups");
+  check(PG.groups.group() === "all", "an out-of-scope group falls back to 'all'");
+
+  var dash = null;
+  Array.prototype.forEach.call(host.querySelectorAll(".pg-groupbar-item"), function (b) {
+    if (b.getAttribute("data-group") === "cat:Dashboard") dash = b;
+  });
+  dash.click();
+  check(PG.groups.group() === "cat:Dashboard", "a block category is selected");
+  check(PG.groupMatch({ name: "E", category: "Dashboard" }) === true, "and matches its blocks");
+  check(PG.groupMatch({ style: "chip", group: "forms" }) === false, "and nothing else");
+
+  /* ---- escape closes ---- */
+  trigger.click();
+  panel.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  check(panel.hidden === true, "Escape closes the panel");
+
+  finish();
+})();
+</script>
+</body>
+</html>

@@ -34,6 +34,7 @@ function cardSummary(card: CardConfig) {
     name: card.name,
     slug: cardKey(card),
     style: card.style,
+    group: card.group ?? null,
     category: card.category ?? null,
     destination: destinationOf(card),
     note: card.note ?? null,
@@ -45,7 +46,8 @@ function formatCard(card: CardConfig): string {
   const s = cardSummary(card);
   const lines = [`## ${s.name}`];
   lines.push(`- Style: ${s.style} · Destination: ${s.destination}` +
-    (s.category ? ` · Category: ${s.category}` : ""));
+    (s.category ? ` · Category: ${s.category}` : "") +
+    (s.group ? ` · Group: ${s.group}` : ""));
   if (s.note) lines.push(`- ${s.note}`);
   if (s.tags.length) lines.push(`- Tags: ${s.tags.join(", ")}`);
   return lines.join("\n");
@@ -107,7 +109,12 @@ Use this first when exploring the library, or when you know the kind of motion y
         description: doc.description,
         methods: doc.methods
       }));
-      const text = styles
+      const taxonomy = catalog.groups.length
+        ? "## Categories\n" + catalog.groups
+            .map((g) => `- \`${g.id}\` — ${g.label} (${g.count} demos)${g.note ? ": " + g.note : ""}`)
+            .join("\n") + "\n\nPass one of these ids as \`group\` to traceloop_search.\n\n"
+        : "";
+      const text = taxonomy + styles
         .map((s) => `## ${s.global} (\`${s.style}\`)\n${s.description}\nController: ${s.methods.join(", ")}`)
         .join("\n\n");
       return { content: [{ type: "text", text: text.slice(0, CHARACTER_LIMIT) }] };
@@ -132,19 +139,22 @@ Use traceloop_get_component when you already know the exact name.`,
         query: z.string().min(2).max(200).describe("Space-separated words; every word must match somewhere"),
         destination: z.enum(["animations", "components", "blocks", "all"]).default("all")
           .describe("Restrict to one destination, or 'all'"),
+        group: z.string().min(2).max(40).optional()
+          .describe("Restrict to one category id from traceloop_list_styles: text, buttons, forms, nav, feedback, overlays, surfaces, data, loaders, transitions, scenes"),
         limit: z.number().int().min(1).max(50).default(20).describe("Maximum number of results"),
         response_format: z.enum(ResponseFormat).default(ResponseFormat.MARKDOWN)
           .describe("'markdown' for readable text, 'json' for structured data")
       }),
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
     },
-    async ({ query, destination, limit, response_format }) => {
+    async ({ query, destination, group, limit, response_format }) => {
       const catalog = getCatalog();
       const tokens = query.toLowerCase().split(/\s+/).filter(Boolean);
       const hits = catalog.cards
         .map((card) => ({ card, score: scoreCard(card, tokens) }))
         .filter((h) => h.score > 0)
         .filter((h) => destination === "all" || destinationOf(h.card) === destination)
+        .filter((h) => !group || h.card.group === group)
         .sort((a, b) => b.score - a.score)
         .slice(0, limit)
         .map((h) => h.card);

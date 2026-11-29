@@ -75,6 +75,8 @@
         : list.length;
     }
     var filter = makeFilter(cards, sections);
+    // The category dropdown reads the same cards the filter paints.
+    if (PG.groups) PG.groups.mount(cards);
     startMark();
     startHero();
     wireReveal();

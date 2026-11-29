@@ -518,3 +518,8 @@ they were written as decoration by contract — `aria-hidden`,
 `isRunning()` false when the element leaves the document or motion is reduced.
 That is the difference between a background and a component, and it is now the
 pattern for the category.
+- Component taxonomy landed in `catalog/groups.js` (11 groups, 137 styles) with a
+  `npm test` gate, a category dropdown on the catalog, MCP `group` filtering and
+  search integration; Tune panel de-generated (hint removed, ruled group heads,
+  one control height); docs/motion guide and agent rules documented.
+

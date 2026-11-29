@@ -25,6 +25,7 @@
   {
     name: "Search Bar",
     style: "search",
+    group: "forms",
     motion: "micro",
     note: "The field widens while its underline draws out from the left: open and close in one motion",
     tags: ['search','find','query','expand','magnifier','field'],
@@ -41,6 +42,7 @@
   {
     name: "Modal Arrival",
     style: "modal",
+    group: "overlays",
     motion: "state",
     note: "The backdrop fades, the panel rises, and its border draws itself on arrival",
     tags: ['modal','dialog','popup','overlay','backdrop'],
@@ -69,6 +71,7 @@
   {
     name: "Accordion Reveal",
     style: "accordion",
+    group: "surfaces",
     motion: "state",
     note: "The header stays put while the body grows and the left edge draws downward, so the eye follows the reveal",
     tags: ['accordion','expand','collapse','faq','section'],
@@ -84,6 +87,7 @@
   {
     name: "Checkout Steps",
     style: "stepper",
+    group: "forms",
     motion: "functional",
     note: "The connector crawls from the step you left to the step you reach; each completed step fills and its check draws itself. Moving backward retracts the connectors — the flow visibly unwinds instead of snapping",
     tags: ['stepper','steps','checkout','progress','wizard'],
@@ -100,6 +104,7 @@
   {
     name: "Save Hint",
     style: "tooltip",
+    group: "overlays",
     motion: "state",
     note: "Hover or focus the field's anchor and the bubble scales out of the anchor's edge, its caret popping a beat later; it retracts faster than it appeared. Tune the side to move it around the anchor",
     tags: ['tooltip','hint','hover','popover','anchor'],
@@ -116,6 +121,7 @@
   {
     name: "Order Tracker",
     style: "timeline",
+    group: "data",
     motion: "functional",
     note: "The spine draws down from node to node; each dot pops as the line reaches it and its entry settles in behind. Reset retracts the spine back up the list — the feed visibly unwinds instead of snapping empty",
     tags: ['timeline','tracker','status','shipping','feed'],
@@ -132,6 +138,7 @@
   {
     name: "Command Palette",
     style: "command",
+    group: "overlays",
     motion: "state",
     note: "Click the trigger and the panel rises while its border traces, rows stagger in, and the highlight's accent bar snaps down the list as the arrows walk it — type to filter the rows live",
     tags: ['command','palette','shortcuts','actions','cmd'],
@@ -153,6 +160,7 @@
   {
     name: "Settings Toggle",
     style: "switch",
+    group: "forms",
     motion: "micro",
     note: "The thumb slides the track while it shifts to the accent and a check draws inside the thumb; turning off fades the check instead of un-drawing it. Turn the check off for dense settings rows",
     tags: ['switch','toggle','on off','settings','preference'],
@@ -168,6 +176,7 @@
   {
     name: "Task Checkbox",
     style: "checkbox",
+    group: "forms",
     motion: "micro",
     note: "The check draws itself inside the box while the border shifts to the accent; unticking fades the check instead of un-drawing it. Pair it with the switch on settings pages — same check stroke, same accent",
     tags: ['checkbox','check','tick','task','todo','form','agree'],
@@ -183,6 +192,7 @@
   {
     name: "Plan Radio",
     style: "radio",
+    group: "forms",
     motion: "micro",
     note: "Choosing an option draws that radio's ring the first time and scales its dot in with a slight overshoot; the previous dot fades. Arrows walk the group — real radio semantics, not just looks",
     tags: ['radio','choice','option','plan','pricing','form','select one'],
@@ -199,6 +209,7 @@
   {
     name: "Volume Slider",
     style: "slider",
+    group: "forms",
     motion: "functional",
     note: "The filled track crawls to the thumb's new position on every change while the thumb glides beside it. Click, drag or use the arrow keys — a real slider, not a decoration",
     tags: ['slider','range','volume','price','form','input','drag'],
@@ -217,6 +228,7 @@
   {
     name: "Marker Sweep",
     style: "highlight",
+    group: "text",
     motion: "showcase",
     note: "A translucent band draws across the text like a highlighter pen, then retracts the way it came — tune the color to the cooler tint search matches use",
     tags: ['highlight','marker','selection','text','sweep'],
@@ -231,6 +243,7 @@
   {
     name: "Photo Compare",
     style: "compare",
+    group: "data",
     motion: "static",
     note: "Two layers share one frame and the divider decides how much of each you see — it draws itself in and sweeps to its start, then you drag it or use the arrow keys",
     tags: ['compare','before after','slider','divider','image','drag','diff'],
@@ -254,6 +267,7 @@
   {
     name: "Update Banner",
     style: "banner",
+    group: "feedback",
     motion: "state",
     note: "The banner slides in from its edge while the accent edge draws down and the dismiss X draws itself — tune the tone for info, success, warning or error",
     tags: ['banner','notification','update','alert','dismissible'],
@@ -271,6 +285,7 @@
   {
     name: "Drawer Panel",
     style: "drawer",
+    group: "overlays",
     motion: "state",
     note: "The panel slides over the page while its leading edge draws and the backdrop dims the content — tune the side for the mirrored reveal or the bottom sheet with its grab handle",
     tags: ['drawer','sidebar','panel','slide','menu','left','right','bottom'],
@@ -303,6 +318,7 @@
   {
     name: "Dropdown Menu",
     style: "dropdown",
+    group: "overlays",
     motion: "state",
     note: "The menu drops while its border draws, items stagger in, and a check draws on the chosen row",
     tags: ['dropdown','menu','select','options','picker'],
@@ -317,6 +333,7 @@
   {
     name: "Input Focus",
     style: "input",
+    group: "forms",
     motion: "micro",
     note: "The underline draws as the label floats up, the value types itself in, then success hands the line to mint and draws a check",
     tags: ['input','field','form','text','email','validation'],
@@ -330,6 +347,7 @@
   {
     name: "Flip Card",
     style: "flip",
+    group: "surfaces",
     motion: "state",
     note: "The card arrives edge-on and swings to face you around its own vertical axis — real 3D depth, with a small overshoot so it lands instead of stopping dead",
     tags: ['flip','3d','entrance','card','reveal','rotate','stat'],
@@ -346,6 +364,7 @@
   {
     name: "Like Button",
     style: "like",
+    group: "buttons",
     motion: "state",
     note: "The outline draws itself in, the heart fills with a small overshoot and throws a ring of particles while the count bumps — un-liking settles back quietly",
     tags: ['like','heart','favorite','reaction','burst','feedback','button','count'],
@@ -363,6 +382,7 @@
   {
     name: "Avatar Presence",
     style: "avatar",
+    group: "surfaces",
     motion: "micro",
     note: "The presence ring draws itself once around the disc — online, busy, away — and the status dot pops in at the foot",
     tags: ['avatar','presence','status','online','profile','user','initials'],
@@ -373,6 +393,7 @@
   {
     name: "Avatar Group",
     style: "avatar",
+    group: "surfaces",
     motion: "micro",
     note: "A stack that overlaps at rest and fans out when you reach for it, with a +N disc for the people it is not showing",
     tags: ['avatar','group','stack','team','people','faces','overflow'],
@@ -383,6 +404,7 @@
   {
     name: "Pager",
     style: "pagination",
+    group: "nav",
     motion: "micro",
     note: "The numbers hold still while one indicator crawls underneath to the page you chose — paging reads as a single gesture, not a repaint",
     tags: ['pagination','pager','pages','next','previous','list'],
@@ -393,6 +415,7 @@
   {
     name: "Shine Badge",
     style: "shimmer",
+    group: "surfaces",
     motion: "micro",
     note: "A band of light crosses the badge and is gone: the surface never moves, so it reads as premium instead of demanding",
     tags: ['shimmer','shine','badge','premium','highlight','attention'],
@@ -408,6 +431,7 @@
   {
     name: "Star Rating",
     style: "rating",
+    group: "forms",
     motion: "micro",
     note: "Stars fill in sequence with a small overshoot; half steps clip the same glyph, so the row never changes shape as the value moves",
     tags: ['rating','stars','review','score','feedback','half'],
@@ -421,6 +445,7 @@
   {
     name: "Slide Shelf",
     style: "carousel",
+    group: "surfaces",
     motion: "state",
     note: "Drag the shelf or use the arrows: the release velocity picks the slide, so a flick advances and a slow half-drag settles back",
     tags: ['carousel','slider','gallery','drag','swipe','snap','slides'],
@@ -441,6 +466,7 @@
   {
     name: "Section Reveal",
     style: "reveal",
+    group: "surfaces",
     motion: "showcase",
     note: "Rows enter once, when the section is first seen, staggered down the list — after that the entrance never plays again, however far you scroll",
     tags: ['reveal','in-view','scroll','entrance','stagger','intersection'],
@@ -457,6 +483,7 @@
   {
     name: "Magnetic Button",
     style: "magnetic",
+    group: "buttons",
     motion: "micro",
     note: "The button leans toward the pointer, harder the further you move, then springs back — a pull that is capped so it never leaves its own slot",
     tags: ['magnetic','pointer','hover','button','spring','lean'],
@@ -473,6 +500,7 @@
   {
     name: "Dock Rail",
     style: "dock",
+    group: "surfaces",
     motion: "micro",
     note: "Items grow as the pointer approaches and settle as it passes — the one you are heading for is already bigger before you reach it",
     tags: ['dock','magnify','pointer','rail','icons','macos'],
@@ -491,6 +519,7 @@
   {
     name: "Connected Nodes",
     style: "beams",
+    group: "data",
     motion: "showcase",
     note: "A light travels the measured path between two elements — the path is built from their live positions, so it survives a resize or a reflow",
     tags: ['beams','connect','path','nodes','light','flow','diagram'],
@@ -508,6 +537,7 @@
   {
     name: "Reading Progress",
     style: "scrollprogress",
+    group: "nav",
     motion: "functional",
     note: "The bar is the scroll position itself, not a timer — it eases toward where you actually are, and stops dead the moment the page does",
     tags: ['scroll','progress','reading','position','tracking'],
@@ -531,6 +561,7 @@
   {
     name: "Rotating Word",
     style: "textrotate",
+    group: "text",
     motion: "showcase",
     note: "One word swaps for another with a vertical slide, in a slot measured from the widest word so the sentence around it never moves",
     tags: ['text','rotate','swap','word','headline','loop'],
@@ -547,6 +578,7 @@
   {
     name: "Right-click Menu",
     style: "contextmenu",
+    group: "overlays",
     motion: "state",
     note: "The menu opens at the pointer, clamped inside its own box, and walks with the arrow keys — the other input mode a dropdown cannot cover",
     tags: ['context','menu','right-click','actions','pointer','keyboard'],
@@ -563,6 +595,7 @@
   {
     name: "Split Panes",
     style: "split",
+    group: "surfaces",
     motion: "functional",
     note: "Two panes and a divider you can drag — the divider is a real control with arrow keys and Home/End, not a decorative line",
     tags: ['split','resizable','panes','divider','drag','layout'],
@@ -580,6 +613,7 @@
   {
     name: "Chat Message",
     style: "chat",
+    group: "surfaces",
     motion: "state",
     note: "One message as a real row — avatar, bubble and meta — entering once with a short rise from the side it belongs to",
     tags: ['chat','message','bubble','avatar','conversation','row'],
@@ -599,6 +633,7 @@
   {
     name: "Chat Thread",
     style: "thread",
+    group: "surfaces",
     motion: "functional",
     note: "The transcript follows new messages only while you are at the bottom — scroll up to read and it stops, offering a jump back",
     tags: ['thread','chat','transcript','scroll','sticky','messages'],
@@ -621,6 +656,7 @@
   {
     name: "Segmented Control",
     style: "segment",
+    group: "forms",
     motion: "micro",
     note: "One indicator travels to whichever option you pick — the selection reads as a single choice, not as three separate buttons",
     tags: ['segment','segmented','toggle-group','tabs','switch','choice','control'],
@@ -634,6 +670,7 @@
   {
     name: "Filter Search",
     style: "combobox",
+    group: "forms",
     motion: "state",
     note: "Type to filter a listbox, arrow to move, Enter to pick — the highlighted option is announced through aria-activedescendant, so focus never leaves the input",
     tags: ['combobox','autocomplete','filter','listbox','search','keyboard'],
@@ -651,6 +688,7 @@
   {
     name: "Key Caps",
     style: "kbd",
+    group: "forms",
     motion: "micro",
     note: "A shortcut rendered as real key caps that drop onto their own edge while the keys are held — the caps sit still the rest of the time, because a shortcut that loops is decoration",
     tags: ['kbd','key','shortcut','command','hint','keystroke','hotkey'],
@@ -668,6 +706,7 @@
   {
     name: "Tilt Card",
     style: "tilt",
+    group: "surfaces",
     motion: "micro",
     note: "The card leans toward the pointer inside its own plane and springs flat again — the angle follows how far from the centre you are, clamped so it leans rather than tumbles",
     tags: ['tilt','3d','pointer','hover','card','lean','glare'],
@@ -684,6 +723,7 @@
   {
     name: "OTP Verify",
     style: "otp",
+    group: "forms",
     motion: "state",
     note: "Four digit boxes, a Verify button: a ring draws around each box while it checks, then a tick lands in every one — or they glow red and shake, and the red clears as soon as you type again",
     tags: ['otp','code','verify','2fa','one-time','pin','digits','auth','form'],
@@ -705,6 +745,7 @@
   {
     name: "Typewriter Line",
     style: "typewriter",
+    group: "text",
     motion: "micro",
     note: "Characters arrive left to right, each fading up as it lands, while the caret blinks at the end of the line — the text being written, not resolved from noise",
     tags: ['typewriter','typing','text','terminal','prompt','cursor','caret'],
@@ -720,6 +761,7 @@
   {
     name: "Status Dot",
     style: "statusdot",
+    group: "feedback",
     motion: "state",
     note: "One dot, four states: online, busy, away, offline. It never pulses — the colour and the word carry the meaning, so a roster of twenty stays readable",
     tags: ['status','presence','dot','online','busy','away','indicator'],
@@ -737,6 +779,7 @@
   {
     name: "Inline Alert",
     style: "alert",
+    group: "feedback",
     motion: "micro",
     note: "The accent edge draws top to bottom once, then the message just sits there — an alert is information, not an event",
     tags: ['alert','callout','notice','warning','inline','message'],
@@ -747,6 +790,7 @@
   {
     name: "Card Lift",
     style: "lift",
+    group: "surfaces",
     motion: "micro",
     note: "Hover or focus and the card rises four pixels into a deeper shadow — the smallest possible 'this is a thing you can open'",
     tags: ['lift','hover','card','shadow','raise','hover-state'],
@@ -762,6 +806,7 @@
   {
     name: "Link Underline",
     style: "linkunderline",
+    group: "text",
     motion: "micro",
     note: "The underline draws in from the left on hover and on keyboard focus alike — one class, so a keyboard user never loses the affordance",
     tags: ['link','underline','hover','focus','text','affordance'],
@@ -777,6 +822,7 @@
   {
     name: "Audio Bars",
     style: "ticker",
+    group: "feedback",
     motion: "functional",
     note: "Five bars out of step, reporting a stream that is actually playing — distinct from the typing dots (a wave) and the marquee (content travelling)",
     tags: ['audio','equalizer','bars','playing','stream','ticker'],
@@ -787,6 +833,7 @@
   {
     name: "Trend Spark",
     style: "sparkline",
+    group: "feedback",
     motion: "showcase",
     note: "A twelve-point line that draws itself left to right once, under a faint fill — the shape is the information, the draw only confirms it is fresh",
     tags: ['sparkline','chart','trend','graph','mini','data'],
@@ -797,6 +844,7 @@
   {
     name: "Level Meter",
     style: "meter",
+    group: "feedback",
     motion: "state",
     note: "A quantity, not a goal: the bar fills once to where the value sits and turns warm past 70 and red past 90",
     tags: ['meter','level','gauge','bar','capacity','usage'],
@@ -807,6 +855,7 @@
   {
     name: "Progress Dial",
     style: "progressring",
+    group: "feedback",
     motion: "state",
     note: "The arc closes as the value rises, with the number inside — a tile-sized determinate progress where a line would be too wide",
     tags: ['progress','ring','circular','determinate','arc','percent'],
@@ -817,6 +866,7 @@
   {
     name: "Count Badge",
     style: "notificationbadge",
+    group: "feedback",
     motion: "micro",
     note: "The count bumps once when it changes and then rests — a badge that breathes forever is a demand, a badge that bumps is news",
     tags: ['badge','count','notification','unread','bump','dot'],
@@ -833,6 +883,7 @@
   {
     name: "Countdown",
     style: "countdown",
+    group: "feedback",
     motion: "functional",
     note: "Reads the clock instead of decrementing a variable, so a tab throttled in the background still shows the right time; the last ten seconds turn warm",
     tags: ['countdown','timer','clock','expiry','seconds','resend'],
@@ -847,6 +898,7 @@
   {
     name: "Rotating Quote",
     style: "quotefade",
+    group: "text",
     motion: "showcase",
     note: "One testimonial leaves as the next arrives, and the slot already holds the tallest quote's height — so a longer quote never shoves the page below it",
     tags: ['quote','testimonial','rotate','fade','carousel','social-proof'],
@@ -864,6 +916,7 @@
   {
     name: "Tag Chip",
     style: "chip",
+    group: "forms",
     motion: "state",
     note: "A pill you can dismiss: the remove button is a real keyboard target, and the chip fades out before it leaves the DOM",
     tags: ['chip','tag','pill','dismiss','remove','filter','token'],
@@ -879,6 +932,7 @@
   {
     name: "Toggletip",
     style: "toggletip",
+    group: "overlays",
     motion: "state",
     note: "A bubble you press to open — not hover. Hover tooltips are unreachable by touch and keyboard, so anything with content in it has to be a toggletip",
     tags: ['toggletip','tooltip','disclosure','bubble','info','accessible'],
@@ -895,6 +949,7 @@
   {
     name: "Simple Theme Switch",
     style: "themeswitch",
+    group: "nav",
     motion: "state",
     note: "Light, dark or system in one control, with the indicator measured from the chosen button — it reports the mode and lets the app apply it",
     tags: ['theme','dark','light','system','appearance','switch','toggle'],
@@ -905,6 +960,7 @@
   {
     name: "Copy Button",
     style: "copybutton",
+    group: "buttons",
     motion: "state",
     note: "The label folds to a tick for a moment and comes back — a copy button that says nothing is a button people press three times",
     tags: ['copy','clipboard','button','confirm','code','snippet'],
@@ -915,6 +971,7 @@
   {
     name: "Bookmark Toggle",
     style: "bookmark",
+    group: "buttons",
     motion: "state",
     note: "Pressing fills the outline and pops once; pressing again empties it quietly. The saved state lives in aria-pressed, not in the fill alone",
     tags: ['bookmark','save','toggle','favourite','aria-pressed'],
@@ -925,6 +982,7 @@
   {
     name: "Icon Button",
     style: "iconbutton",
+    group: "buttons",
     motion: "micro",
     note: "The press answers with a ring that expands from the icon and fades — the button itself never moves under the pointer",
     tags: ['icon','button','press','ring','toolbar','action'],
@@ -940,6 +998,7 @@
   {
     name: "Quantity Stepper",
     style: "stepperinput",
+    group: "forms",
     motion: "state",
     note: "Minus, field and plus: the buttons clamp to the range, the field takes typing, and the value is announced politely rather than silently changed",
     tags: ['stepper','quantity','input','number','plus','minus','clamp'],
@@ -950,6 +1009,7 @@
   {
     name: "Tag Field",
     style: "taginput",
+    group: "forms",
     motion: "state",
     note: "Type and press Enter to add a token, Backspace on an empty field to drop the last one — the input half of a chip list",
     tags: ['tag','token','input','chips','enter','keywords'],
@@ -960,6 +1020,7 @@
   {
     name: "Vote Pair",
     style: "voting",
+    group: "buttons",
     motion: "micro",
     note: "Two arrows and a score: a vote bumps the number once in the direction you moved, and pressing the same arrow again takes it back",
     tags: ['vote','upvote','score','like','arrows','counter'],
@@ -974,6 +1035,7 @@
   {
     name: "Subscribe Form",
     style: "subscribe",
+    group: "forms",
     motion: "state",
     note: "Submit and the field is replaced by a drawn tick and a line of confirmation — a form that clears itself silently reads as a failure",
     tags: ['subscribe','newsletter','email','form','success','signup'],
@@ -984,6 +1046,7 @@
   {
     name: "Action FAB",
     style: "fab",
+    group: "buttons",
     motion: "state",
     note: "A floating button that opens into its actions — closed actions leave the tab order, which is what makes an expanding FAB usable on a keyboard",
     tags: ['fab','floating','actions','expand','menu','speed','plus'],
@@ -1000,6 +1063,7 @@
   {
     name: "Character Count",
     style: "charcounter",
+    group: "text",
     motion: "state",
     note: "A live count that turns warm past eighty percent and red when it is over — the limit is what it counts, so it counts characters",
     tags: ['counter','characters','limit','textarea','form','validation'],
@@ -1017,6 +1081,7 @@
   {
     name: "Tab Bar",
     style: "tabbar",
+    group: "nav",
     motion: "state",
     note: "The mobile bottom bar: icons over labels, one ink bar that travels to the destination you chose — a tablist for the reader, buttons for the thumb",
     tags: ['tabbar','bottom','navigation','mobile','tabs','destinations'],
@@ -1034,6 +1099,7 @@
   {
     name: "App Menubar",
     style: "menubar",
+    group: "nav",
     motion: "state",
     note: "File, Edit, View: arrows walk the bar, Down opens, Escape closes, and each menu hangs under its own measured button",
     tags: ['menubar','menu','desktop','app','file','edit','keyboard'],
@@ -1050,6 +1116,7 @@
   {
     name: "Action List",
     style: "actionlist",
+    group: "data",
     motion: "state",
     note: "Selectable rows with a mark on the left — click to select, Cmd-click or Space for several, and the selection is announced, not just tinted",
     tags: ['actionlist','list','select','rows','multiple','primer'],
@@ -1068,6 +1135,7 @@
   {
     name: "Bulk Action Bar",
     style: "actionbar",
+    group: "data",
     motion: "micro",
     note: "Hidden while nothing is selected, it rises with the count when something is — the other half of a selectable list",
     tags: ['actionbar','bulk','selection','toolbar','floating'],
@@ -1079,6 +1147,7 @@
   {
     name: "Back To Top",
     style: "scrolltop",
+    group: "nav",
     motion: "micro",
     note: "It does not exist until you have scrolled past the threshold — a passive listener, one rAF, and a clean unlisten on destroy",
     tags: ['scroll','top','button','progress','navigation'],
@@ -1089,6 +1158,7 @@
   {
     name: "Tour Step",
     style: "coachmark",
+    group: "overlays",
     motion: "state",
     note: "A measured hole of light over one element with a bubble beside it: Next, Back, Done, arrow keys and Escape all work",
     tags: ['coachmark','tour','onboarding','spotlight','guide','overlay'],
@@ -1108,6 +1178,7 @@
   {
     name: "Breadcrumb Path",
     style: "breadcrumb",
+    group: "nav",
     motion: "micro",
     note: "The path to where you are: separators are drawn rather than typed, and the last step carries aria-current instead of only a colour",
     tags: ['breadcrumb','trail','path','navigation','hierarchy'],
@@ -1118,6 +1189,7 @@
   {
     name: "Sort Header",
     style: "sortheader",
+    group: "data",
     motion: "state",
     note: "Press it and an arrow draws itself in the direction chosen — none, ascending, descending — while aria-sort says which",
     tags: ['sort','table','header','column','arrow','order'],
@@ -1133,6 +1205,7 @@
   {
     name: "Reorder List",
     style: "sortable",
+    group: "data",
     motion: "state",
     note: "Drag a row to reorder it, or focus it and press Alt+Arrow — both paths write the same order and the row announces its new position",
     tags: ['sortable','drag','reorder','list','keyboard','order'],
@@ -1143,6 +1216,7 @@
   {
     name: "Swipe Row",
     style: "swipe",
+    group: "surfaces",
     motion: "state",
     note: "Drag to reveal the action; past the threshold it commits. The action is a real button underneath, so the gesture only shortens the route",
     tags: ['swipe','dismiss','delete','row','gesture','mobile'],
@@ -1154,6 +1228,7 @@
   {
     name: "Tree View",
     style: "treeview",
+    group: "data",
     motion: "state",
     note: "A disclosure tree built from data: Right opens, Left closes, arrows walk the visible rows, and aria-expanded carries the state",
     tags: ['tree','treeview','nested','folders','disclosure','hierarchy'],
@@ -1170,6 +1245,7 @@
   {
     name: "Toast Stack",
     style: "toaststack",
+    group: "feedback",
     motion: "state",
     note: "Several toasts at once: newest last, the oldest leaves first past the cap, and each carries its own timer bar",
     tags: ['toast','stack','notification','queue','snackbar','timers'],
@@ -1179,6 +1255,7 @@
   {
     name: "File Drop",
     style: "dropzone",
+    group: "forms",
     motion: "state",
     note: "Drag over it and the dashed edge lights; drop and it hands you the files. It is a role=button with a keyboard route, not a bare div",
     tags: ['dropzone','upload','file','drag','drop','picker'],
@@ -1189,6 +1266,7 @@
   {
     name: "Attachment Chip",
     style: "attachment",
+    group: "forms",
     motion: "state",
     note: "Name, size and a progress track while it uploads — the moment after a file is chosen is the moment a user needs to see it going somewhere",
     tags: ['attachment','file','upload','progress','chip','remove'],
@@ -1199,6 +1277,7 @@
   {
     name: "Anchored Popover",
     style: "popover",
+    group: "overlays",
     motion: "state",
     note: "A panel with an arrow that takes focus when it opens and gives it back on Escape — for a form or a menu, not for a glance",
     tags: ['popover','panel','anchor','form','dialog','disclosure'],
@@ -1219,6 +1298,7 @@
   {
     name: "Payment Card",
     style: "creditcard",
+    group: "forms",
     motion: "state",
     note: "The card turns over when the security code has focus and back when it does not — a visual aid on top of a normal form, not a replacement",
     tags: ['creditcard','payment','card','flip','cvv','checkout'],
@@ -1229,6 +1309,7 @@
   {
     name: "Consent Bar",
     style: "cookiebar",
+    group: "overlays",
     motion: "state",
     note: "It rises once and reports the decision — and Decline is exactly as big as Accept, because a bar that makes no harder than yes is not a choice",
     tags: ['cookie','consent','bar','gdpr','accept','decline'],
@@ -1239,6 +1320,7 @@
   {
     name: "Share Fan",
     style: "sharebar",
+    group: "buttons",
     motion: "micro",
     note: "One button that fans its destinations out beside it — the targets are out of the tab order while closed and real links while open",
     tags: ['share','social','fan','links','toolbar'],
@@ -1255,6 +1337,7 @@
   {
     name: "Blur-Up Image",
     style: "blurup",
+    group: "surfaces",
     motion: "state",
     note: "The box is reserved first, then the real image fades through blur — nothing on the page moves when it arrives",
     tags: ['image','blur','placeholder','load','lazy','fade'],
@@ -1265,6 +1348,7 @@
   {
     name: "Press Ripple",
     style: "ripplebutton",
+    group: "buttons",
     motion: "micro",
     note: "The wave leaves the exact point you pressed — on a real button, so click, focus ring and keyboard all still work",
     tags: ['ripple','press','button','material','touch','feedback'],
@@ -1281,6 +1365,7 @@
   {
     name: "Masked Heading",
     style: "textmask",
+    group: "text",
     motion: "showcase",
     note: "The words are already there; a mask travels across them once and uncovers what was written",
     tags: ['mask','reveal','text','heading','wipe','clip'],
@@ -1292,6 +1377,7 @@
   {
     name: "Masked Input",
     style: "maskinput",
+    group: "forms",
     motion: "state",
     note: "It formats as you type and puts the caret back where it belongs — the part naive masks get wrong. The raw digits are what get submitted",
     tags: ['mask','input','phone','format','caret','form'],
@@ -1302,6 +1388,7 @@
   {
     name: "Colour Swatches",
     style: "swatch",
+    group: "forms",
     motion: "state",
     note: "A row of chips with one ring drawn around the choice — radiogroup semantics, arrows to move, names for a screen reader",
     tags: ['swatch','colour','picker','chips','radiogroup','theme'],
@@ -1316,6 +1403,7 @@
   {
     name: "Step Pills",
     style: "progresspills",
+    group: "feedback",
     motion: "state",
     note: "Three of five done, as segments rather than a bar — it shows where you are in a sequence and how much is left",
     tags: ['progress','steps','wizard','segments','sequence'],
@@ -1326,6 +1414,7 @@
   {
     name: "Scroll Edges",
     style: "scrollshadow",
+    group: "nav",
     motion: "micro",
     note: "The two soft edges that say a list continues both ways — and are absent when it does not, so they never lie",
     tags: ['scroll','shadow','edge','fade','overflow','list'],
@@ -1345,6 +1434,7 @@
   {
     name: "Compacting Header",
     style: "stickyheader",
+    group: "nav",
     motion: "micro",
     note: "The header shortens and gains a shadow once you scroll — one passive listener, one rAF, and it crosses the threshold once per direction",
     tags: ['header','sticky','compact','scroll','shadow','appbar'],
@@ -1364,6 +1454,7 @@
   {
     name: "Nothing Yet",
     style: "emptystate",
+    group: "surfaces",
     motion: "micro",
     note: "A drawn outline of the thing that will be here, one line about it, and one action — the screen before there is anything to show",
     tags: ['empty','state','nothing','placeholder','onboarding','action'],
@@ -1373,6 +1464,7 @@
   {
     name: "Liquid Button",
     style: "liquidhover",
+    group: "buttons",
     motion: "micro",
     note: "An ink body inside the button leans toward the pointer and springs back on leave — the control tracking the cursor before it is pressed",
     tags: ['liquid','hover','pointer','button','ink','blob','spring'],
@@ -1390,6 +1482,7 @@
   {
     name: "Glow Follow",
     style: "glowfollow",
+    group: "surfaces",
     motion: "micro",
     note: "A radial light that lives under the pointer and fades when it leaves — two custom properties and one gradient, so nothing runs per frame",
     tags: ['glow','spotlight','pointer','light','card','radial'],
@@ -1405,6 +1498,7 @@
   {
     name: "Cursor Trail",
     style: "cursortrail",
+    group: "surfaces",
     motion: "functional",
     note: "A short trail of tiles that lags behind the pointer and dims from head to tail — one rAF per frame of movement, transforms only",
     tags: ['trail','cursor','pointer','tiles','follow','decoration'],
@@ -1419,6 +1513,7 @@
   {
     name: "Elastic Panels",
     style: "elasticstack",
+    group: "surfaces",
     motion: "state",
     note: "The panel under the pointer grows and its neighbours yield, so the row keeps its width while the focus moves — arrows walk it too",
     tags: ['elastic','panels','expand','row','flex','hover','stack'],
@@ -1437,6 +1532,7 @@
   {
     name: "Cell Glide",
     style: "cellglide",
+    group: "surfaces",
     motion: "state",
     note: "One highlight glides behind whichever grid cell you point at — measured from the cell's own box, because a grid needs both axes",
     tags: ['grid','highlight','glide','cells','hover','indicator'],
@@ -1451,6 +1547,7 @@
   {
     name: "List Flip",
     style: "flipmove",
+    group: "transitions",
     motion: "functional",
     note: "Insert, remove or reorder and every survivor travels from where it was to where it is — the FLIP technique, measured twice and animated once",
     tags: ['flip','list','insert','remove','reorder','layout','transition'],
@@ -1466,6 +1563,7 @@
   {
     name: "Character Flip",
     style: "charflip",
+    group: "text",
     motion: "showcase",
     note: "Each letter turns on its own axis in sequence, like a split-flap board — text arriving in space rather than sliding into it",
     tags: ['flip', 'text', 'character', '3d', 'stagger', 'sign'],
@@ -1476,6 +1574,7 @@
   {
     name: "Word Morph",
     style: "wordmorph",
+    group: "text",
     motion: "showcase",
     note: "One word blurs out while the next blurs in, in the same slot — the third way to change a word, after sliding and scrambling",
     tags: ['morph', 'blur', 'word', 'rotate', 'text', 'cycle'],
@@ -1486,6 +1585,7 @@
   {
     name: "Letter Stagger",
     style: "letterstagger",
+    group: "text",
     motion: "micro",
     note: "The line assembles letter by letter, each glyph rising with a small overshoot — staggering inside a line, not between elements",
     tags: ['stagger', 'letters', 'text', 'reveal', 'headline', 'entrance'],
@@ -1496,6 +1596,7 @@
   {
     name: "Cover Flow",
     style: "coverflow",
+    group: "surfaces",
     motion: "state",
     note: "The centre card faces you and its neighbours turn away into the depth — perspective, cylinder or diagonal, all dragged and keyed",
     tags: ['carousel', '3d', 'coverflow', 'cylinder', 'perspective', 'diagonal', 'carousel'],
@@ -1513,6 +1614,7 @@
   {
     name: "Kinetic Text",
     style: "kinetictext",
+    group: "loaders",
     motion: "functional",
     note: "A loader made of type: the letters bob out of step with a slight skew, so the wait reads as a rhythm instead of a spinner",
     tags: ['loader', 'text', 'kinetic', 'typography', 'loop', 'bob'],
@@ -1523,6 +1625,7 @@
   {
     name: "Pixel Dissolve",
     style: "pixeldissolve",
+    group: "surfaces",
     motion: "state",
     note: "Content behind a field of cells that dissolve in rings from the exact point you press — a reveal with a cause, not a timer",
     tags: ['reveal', 'pixels', 'dissolve', 'tap', 'grid', 'rings'],
@@ -1535,6 +1638,7 @@
   {
     name: "Cursor Card",
     style: "cursorcard",
+    group: "surfaces",
     motion: "state",
     note: "A link that raises a preview card which follows the cursor — the preview is anchored to the pointer, not the sentence, so it never covers what you are reading",
     tags: ['cursor', 'preview', 'card', 'link', 'hover', 'follow'],
@@ -1549,6 +1653,7 @@
   {
     name: "Hover Preview",
     style: "hoverpreview",
+    group: "surfaces",
     motion: "state",
     note: "Pointing at a row reveals that row's image in a panel beside the list — one measured panel that swaps, not ten that appear",
     tags: ['hover', 'preview', 'list', 'image', 'panel', 'index'],
@@ -1563,6 +1668,7 @@
   {
     name: "Shared Tooltip",
     style: "sharedtooltip",
+    group: "surfaces",
     motion: "state",
     note: "One tooltip that slides between the avatars as you move across them, measured to whoever is under the pointer",
     tags: ['tooltip', 'avatars', 'shared', 'stack', 'slide', 'people'],
@@ -1577,6 +1683,7 @@
   {
     name: "Deck Fan",
     style: "deckfan",
+    group: "surfaces",
     motion: "state",
     note: "A trigger that fans a deck of cards out above it and takes them back on the next press — cards, not buttons",
     tags: ['deck', 'fan', 'cards', 'trigger', 'spread', 'stack'],
@@ -1588,6 +1695,7 @@
   {
     name: "Aurora",
     style: "aurora",
+    group: "scenes",
     motion: "showcase",
     note: "Two soft fields of colour drifting behind the content — a scene, not a component: CSS only, no canvas and no per-frame JavaScript",
     tags: ['background', 'aurora', 'gradient', 'scene', 'drift', 'hero'],
@@ -1600,6 +1708,7 @@
   {
     name: "Rays",
     style: "rays",
+    group: "scenes",
     motion: "showcase",
     note: "Light rays fanning from a horizon: one repeating conic gradient, slowly turning — the cheapest scene there is",
     tags: ['background', 'rays', 'light', 'scene', 'conic', 'rotate'],
@@ -1612,6 +1721,7 @@
   {
     name: "Light Lines",
     style: "lightlines",
+    group: "scenes",
     motion: "showcase",
     note: "Hairlines falling past at uneven speeds and heights, so the field never looks periodic — light, not a pattern",
     tags: ['background', 'lines', 'light', 'scene', 'fall', 'hairline'],
@@ -1624,6 +1734,7 @@
   {
     name: "Wave Grid",
     style: "wavegrid",
+    group: "scenes",
     motion: "showcase",
     note: "A hairline grid with a wave travelling through it — one repeating background and one moving element",
     tags: ['background', 'grid', 'wave', 'scene', 'travel', 'mesh'],
@@ -1636,6 +1747,7 @@
   {
     name: "Grid Plane",
     style: "gridplane",
+    group: "scenes",
     motion: "showcase",
     note: "The perspective floor: a grid on a plane that recedes to a horizon and creeps toward the viewer — a hero with a ground",
     tags: ['background', 'grid', 'plane', 'perspective', 'floor', 'scene', 'horizon'],
@@ -1648,6 +1760,7 @@
   {
     name: "Gooey Search",
     style: "gooeymorph",
+    group: "forms",
     motion: "state",
     note: "A round search button that unwinds into a field and folds back on Escape — the shape changes, not just the width",
     tags: ['search', 'morph', 'gooey', 'button', 'expand', 'shape'],
@@ -1658,6 +1771,7 @@
   {
     name: "Corner Brackets",
     style: "cornerbrackets",
+    group: "surfaces",
     motion: "micro",
     note: "Four corner brackets growing from their dots when the pointer arrives — the cheapest way to say 'this panel is the target'",
     tags: ['corner', 'brackets', 'hover', 'target', 'frame', 'focus'],
@@ -1668,6 +1782,7 @@
   {
     name: "Scatter Settle",
     style: "scattersettle",
+    group: "transitions",
     motion: "state",
     note: "Photos arrive scattered and rotated, then settle into a grid as the section comes into view — the scattered state is the initial state, so nothing jumps",
     tags: ['scatter', 'gallery', 'settle', 'entrance', 'grid', 'photos'],
@@ -1685,6 +1800,7 @@
   {
     name: "Stacking Cards",
     style: "stackcards",
+    group: "transitions",
     motion: "functional",
     note: "Cards pin as you scroll, the ones behind shrink and dim, and the next slides over them — a deck being dealt",
     tags: ['stack', 'cards', 'scroll', 'sticky', 'deck', 'section'],

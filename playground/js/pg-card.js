@@ -164,7 +164,7 @@
       // invented controls: say so plainly.
       var empty = document.createElement("p");
       empty.className = "pg-tune-empty";
-      empty.textContent = "This card has no adjustable options — it runs on its documented defaults.";
+      empty.textContent = "Nothing to tune here — this style runs on its documented defaults.";
       tunePanel.appendChild(empty);
     }
 

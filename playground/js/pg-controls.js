@@ -295,13 +295,11 @@
       grid.classList.add("pg-one");
     }
     used.forEach(function (b) { grid.appendChild(b[1]); });
-    // One honest hint at the top of the panel — what editing here does.
-    if (used.length) {
-      var hint = document.createElement("div");
-      hint.className = "pg-controls-hint";
-      hint.textContent = "Edits update the demo and the Usage code live.";
-      grid.insertBefore(hint, grid.firstChild);
-    }
+    /* No hint line. The panel used to open with "Edits update the demo and
+       the Usage code live." — the kind of sentence a generator writes when it
+       has nothing to say. The controls are labelled, the code panel is visible
+       beside them, and the Reset row only appears once something changed, so
+       the behaviour explains itself. */
     return used.length > 0;
   }
 
