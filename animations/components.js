@@ -14,13 +14,13 @@
   /* One dock tile: a Lucide stroke glyph on a rounded plate. Stroke geometry,
      never an emoji or a CSS-drawn shape. */
   function dockTile(d, color) {
-    return "<span style='width:40px;height:40px;border-radius:11px;background:#1c1b19;border:1px solid #33312c;" +
+    return "<span style='width:40px;height:40px;border-radius:8px;background:#1c1b19;border:1px solid #33312c;" +
       "display:flex;align-items:center;justify-content:center;color:" + color + "'>" +
       "<svg viewBox='0 0 24 24' width='19' height='19' aria-hidden='true' fill='none' stroke='" + color +
       "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='" + d + "'/></svg></span>";
   }
   var BODY = "font-family:var(--pg-font-body,Lora,Georgia,serif);";
-  var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:10px;";
+  var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:8px;";
   list.push(
   {
     name: "Search Bar",
@@ -50,13 +50,13 @@
     // with body copy and its two actions. A modal preview with nothing
     // in it reads as broken until you press the strip button.
     box: {
-      width: 260, height: 168, background: "#262420", borderRadius: 12, padding: "18px 16px",
+      width: 260, height: 168, background: "#262420", borderRadius: 8, padding: "18px 16px",
       color: "#d97757",
       html: "<div style='font:600 13px/1.3 Poppins,Arial,sans-serif;color:#faf9f5'>Delete this workspace?</div>" +
         "<div style='margin-top:6px;font:400 12px/1.55 Lora,Georgia,serif;color:#b0aea5'>Every board and file inside it goes too. This cannot be undone.</div>" +
         "<div style='display:flex;gap:8px;margin-top:14px'>" +
-        "<span class='tl-modal-cancel' style='padding:6px 12px;border:1px solid #45423a;border-radius:7px;font:500 11.5px/1 Poppins,Arial,sans-serif;color:#b0aea5'>Cancel</span>" +
-        "<span class='tl-modal-confirm' style='padding:6px 12px;border-radius:7px;background:#d97757;font:500 11.5px/1 Poppins,Arial,sans-serif;color:#0f0e0d'>Delete</span>" +
+        "<span class='tl-modal-cancel' style='padding:6px 12px;border:1px solid #45423a;border-radius:6px;font:500 11.5px/1 Poppins,Arial,sans-serif;color:#b0aea5'>Cancel</span>" +
+        "<span class='tl-modal-confirm' style='padding:6px 12px;border-radius:6px;background:#d97757;font:500 11.5px/1 Poppins,Arial,sans-serif;color:#0f0e0d'>Delete</span>" +
         "</div>"
     },
     options: {
@@ -142,7 +142,7 @@
     motion: "state",
     note: "Click the trigger and the panel rises while its border traces, rows stagger in, and the highlight's accent bar snaps down the list as the arrows walk it — type to filter the rows live",
     tags: ['command','palette','shortcuts','actions','cmd'],
-    box: { width: 300, height: 300, borderRadius: 10, color: "#d97757", position: "relative" },
+    box: { width: 300, height: 300, borderRadius: 8, color: "#d97757", position: "relative" },
     options: {
       items: [
         { label: "Add file", hint: "⌘N" },
@@ -248,7 +248,7 @@
     note: "Two layers share one frame and the divider decides how much of each you see — it draws itself in and sweeps to its start, then you drag it or use the arrow keys",
     tags: ['compare','before after','slider','divider','image','drag','diff'],
     box: {
-      width: 300, height: 168, borderRadius: 10, color: '#faf9f5', overflow: 'hidden', position: 'relative',
+      width: 300, height: 168, borderRadius: 8, color: '#faf9f5', overflow: 'hidden', position: 'relative',
       html:
         "<div style='background:#1c1b19;display:flex;align-items:center;justify-content:center'>" +
         "<span style='font:600 13px/1 Poppins,Arial,sans-serif;color:#8f8d84'>Original</span></div>" +
@@ -291,7 +291,7 @@
     tags: ['drawer','sidebar','panel','slide','menu','left','right','bottom'],
     box: {
       width: 320, height: 208, position: "relative",
-      html: "<div class='tl-drawer-page' style='position:absolute;inset:0;background:#1c1b19;border-radius:10px;overflow:hidden'>" +
+      html: "<div class='tl-drawer-page' style='position:absolute;inset:0;background:#1c1b19;border-radius:8px;overflow:hidden'>" +
             "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:9px'>" +
             "<span style='" + DISPLAY + "font-size:12px;font-weight:600;color:#faf9f5'>Invoice #2041</span>" +
             "<div style='display:flex;flex-direction:column;gap:7px;margin-top:2px'>" +
@@ -352,7 +352,7 @@
     note: "The card arrives edge-on and swings to face you around its own vertical axis — real 3D depth, with a small overshoot so it lands instead of stopping dead",
     tags: ['flip','3d','entrance','card','reveal','rotate','stat'],
     box: {
-      width: 200, height: 120, borderRadius: 12, color: '#faf9f5',
+      width: 200, height: 120, borderRadius: 8, color: '#faf9f5',
       background: '#262420', border: '1px solid #33312c', display: 'flex',
       flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'center', padding: '0 16px', gap: 6,
       html: "<span style='font:600 22px/1 Poppins,Arial,sans-serif;color:#788c5d'>4,281</span>" +
@@ -490,7 +490,7 @@
     box: {
       width: 260, height: 132, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center",
-      html: "<span class='tm-btn' style='display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:9px;" +
+      html: "<span class='tm-btn' style='display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:8px;" +
             "background:#d97757;" + DISPLAY + "font-size:12px;font-weight:600;color:#0f0e0d'>Get started</span>"
     },
     mount: ".tm-btn",
@@ -586,7 +586,7 @@
       width: 300, height: 168, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px",
       html: "<span class='tcm-target' style='display:flex;flex-direction:column;align-items:center;justify-content:center;width:150px;height:92px;" +
-            "border:1px dashed #45423a;border-radius:9px;" + DISPLAY + "font-size:11px;color:#8f8d84'>right-click here</span>"
+            "border:1px dashed #45423a;border-radius:8px;" + DISPLAY + "font-size:11px;color:#8f8d84'>right-click here</span>"
     },
     mount: ".tcm-target",
     options: { items: ["Copy", "Paste", { label: "Delete", danger: true }], label: "Actions", durationMs: 140 }
@@ -641,12 +641,12 @@
       width: 320, height: 192, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "padding:10px;box-sizing:border-box",
       html: "<div class='tth-scroll' style='height:100%;display:flex;flex-direction:column;gap:8px;padding:8px;box-sizing:border-box;overflow-y:auto;" + BODY + "font-size:11px;line-height:1.6;color:#b0aea5'>" +
-            "<div style='background:#1c1b19;border:1px solid #33312c;border-radius:9px;padding:7px 10px'>Is the trail configurable?</div>" +
-            "<div style='background:#1c1b19;border:1px solid #33312c;border-radius:9px;padding:7px 10px'>Yes — color, width and duration.</div>" +
-            "<div style='background:#1c1b19;border:1px solid #33312c;border-radius:9px;padding:7px 10px'>And the direction?</div>" +
-            "<div style='background:#1c1b19;border:1px solid #33312c;border-radius:9px;padding:7px 10px'>Forward or reverse, per loader.</div>" +
-            "<div style='background:#1c1b19;border:1px solid #33312c;border-radius:9px;padding:7px 10px'>Does it need a bundler?</div>" +
-            "<div style='background:#1c1b19;border:1px solid #33312c;border-radius:9px;padding:7px 10px'>No — plain script tags.</div>" +
+            "<div style='background:#1c1b19;border:1px solid #33312c;border-radius:8px;padding:7px 10px'>Is the trail configurable?</div>" +
+            "<div style='background:#1c1b19;border:1px solid #33312c;border-radius:8px;padding:7px 10px'>Yes — color, width and duration.</div>" +
+            "<div style='background:#1c1b19;border:1px solid #33312c;border-radius:8px;padding:7px 10px'>And the direction?</div>" +
+            "<div style='background:#1c1b19;border:1px solid #33312c;border-radius:8px;padding:7px 10px'>Forward or reverse, per loader.</div>" +
+            "<div style='background:#1c1b19;border:1px solid #33312c;border-radius:8px;padding:7px 10px'>Does it need a bundler?</div>" +
+            "<div style='background:#1c1b19;border:1px solid #33312c;border-radius:8px;padding:7px 10px'>No — plain script tags.</div>" +
             "</div>"
     },
     mount: ".tth-scroll",
@@ -711,7 +711,7 @@
     note: "The card leans toward the pointer inside its own plane and springs flat again — the angle follows how far from the centre you are, clamped so it leans rather than tumbles",
     tags: ['tilt','3d','pointer','hover','card','lean','glare'],
     box: {
-      width: 220, height: 132, borderRadius: 12, background: "#262420", border: "1px solid #33312c",
+      width: 220, height: 132, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", position: "relative", overflow: "hidden",
       styleCss: "display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:0 18px",
       html: "<span style='font:600 13px/1.3 Poppins,Arial,sans-serif;color:#faf9f5'>Hover me</span>" +
@@ -795,7 +795,7 @@
     note: "Hover or focus and the card rises four pixels into a deeper shadow — the smallest possible 'this is a thing you can open'",
     tags: ['lift','hover','card','shadow','raise','hover-state'],
     box: {
-      width: 232, height: 140, borderRadius: 10, background: "#262420", border: "1px solid #33312c",
+      width: 232, height: 140, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", padding: "18px 20px",
       html: "<div style='font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:12.5px;font-weight:600'>Q3 report</div>" +
             "<div style='margin-top:5px;font-family:var(--pg-font-body,Lora,Georgia,serif);font-size:11.5px;line-height:1.55;color:#b0aea5'>Twelve pages, updated an hour ago.</div>"
@@ -873,7 +873,7 @@
     box: {
       width: 232, height: 104, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#b0aea5", styleCss: "display:flex;align-items:center;justify-content:center;gap:26px",
-      html: "<span class='tl-nb' style='display:inline-flex;width:34px;height:34px;border-radius:9px;background:#1c1b19;border:1px solid #33312c;align-items:center;justify-content:center;color:#b0aea5'>" +
+      html: "<span class='tl-nb' style='display:inline-flex;width:34px;height:34px;border-radius:8px;background:#1c1b19;border:1px solid #33312c;align-items:center;justify-content:center;color:#b0aea5'>" +
             "<svg viewBox='0 0 24 24' width='17' height='17' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 4h16v12H5.2L3 18.5V4z'/></svg></span>"
     },
     mount: ".tl-nb",
@@ -1071,7 +1071,7 @@
       width: 264, height: 120, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", padding: "12px 14px",
       html: "<textarea class='tl-ta' aria-label='Message' style='width:100%;height:52px;resize:none;border:1px solid #33312c;" +
-            "border-radius:7px;background:#1c1b19;color:#faf9f5;padding:6px 8px;font-family:var(--pg-font-body,Lora,Georgia,serif);" +
+            "border-radius:6px;background:#1c1b19;color:#faf9f5;padding:6px 8px;font-family:var(--pg-font-body,Lora,Georgia,serif);" +
             "font-size:11.5px;box-sizing:border-box'>Ships Tuesday, all being well.</textarea>" +
             "<div class='tl-cc'></div>"
     },
@@ -1471,7 +1471,7 @@
     box: {
       width: 240, height: 104, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center",
-      html: "<span class='tl-lh' style='display:inline-flex;align-items:center;justify-content:center;padding:9px 18px;border-radius:9px;" +
+      html: "<span class='tl-lh' style='display:inline-flex;align-items:center;justify-content:center;padding:9px 18px;border-radius:8px;" +
             "background:#d97757;color:#0f0e0d;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:11.5px;" +
             "font-weight:600;cursor:pointer'>Get started</span>"
     },
@@ -1487,7 +1487,7 @@
     note: "A radial light that lives under the pointer and fades when it leaves — two custom properties and one gradient, so nothing runs per frame",
     tags: ['glow','spotlight','pointer','light','card','radial'],
     box: {
-      width: 248, height: 120, borderRadius: 9, background: "#262420", border: "1px solid #33312c",
+      width: 248, height: 120, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center;padding:0",
       html: "<span style='position:relative;z-index:1;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);" +
             "font-size:11.5px;color:#b0aea5'>Move the pointer across</span>"
@@ -1807,9 +1807,9 @@
     box: { width: 260, height: 136, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "padding:8px;overflow:auto",
       html: "<div class='tl-sc-box' style='height:100%;overflow:auto'>" +
-            "<div class='tl-sc-card' style='height:44px;border-radius:7px;background:#262420;margin-bottom:8px;display:flex;align-items:center;padding:0 10px;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:10.5px'>One</div>" +
-            "<div class='tl-sc-card' style='height:44px;border-radius:7px;background:#33312c;margin-bottom:8px;display:flex;align-items:center;padding:0 10px;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:10.5px'>Two</div>" +
-            "<div class='tl-sc-card' style='height:44px;border-radius:7px;background:#33312c;margin-bottom:8px;display:flex;align-items:center;padding:0 10px;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:10.5px'>Three</div>" +
+            "<div class='tl-sc-card' style='height:44px;border-radius:6px;background:#262420;margin-bottom:8px;display:flex;align-items:center;padding:0 10px;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:10.5px'>One</div>" +
+            "<div class='tl-sc-card' style='height:44px;border-radius:6px;background:#33312c;margin-bottom:8px;display:flex;align-items:center;padding:0 10px;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:10.5px'>Two</div>" +
+            "<div class='tl-sc-card' style='height:44px;border-radius:6px;background:#33312c;margin-bottom:8px;display:flex;align-items:center;padding:0 10px;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:10.5px'>Three</div>" +
             "<div style='height:120px'></div></div>" },
     options: { sticky: 0, scaleStep: 0.05, fadeStep: 0.15 }
   },

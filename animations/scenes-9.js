@@ -9,7 +9,7 @@
   var list = global.ORBIT_ANIMATIONS = global.ORBIT_ANIMATIONS || [];
 
   var SHADOW = "0 2px 8px rgba(0, 0, 0, 0.22)";
-  var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:10px;box-shadow:" + SHADOW + ";";
+  var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:8px;box-shadow:" + SHADOW + ";";
   var DISPLAY = "font-family:var(--pg-font-head,Poppins,Arial,sans-serif);";
   var BODY = "font-family:var(--pg-font-body,Lora,Georgia,serif);";
   var FIELD = "position:relative;background:#262420;border:1px solid #33312c;border-radius:8px;padding:13px 12px 11px;box-sizing:border-box;";
@@ -186,7 +186,7 @@
       width: 320, height: 152,
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;align-items:center;gap:11px'>" +
-            "<span style='width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,#d97757,#a8543a);display:flex;align-items:center;justify-content:center;flex:none'>" +
+            "<span style='width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#d97757,#a8543a);display:flex;align-items:center;justify-content:center;flex:none'>" +
             ic(DOWNLOAD, 20, 20, "#faf9f5") + "</span>" +
             "<div style='display:flex;flex-direction:column;gap:2px'>" +
             "<span style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>TraceLoop</span>" +

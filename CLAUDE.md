@@ -171,6 +171,18 @@ Two checks keep craft from drifting back:
 Polish proceeds in batches of five: measure, fix five, re-measure. Never claim a
 visual pass on a measurement you did not take.
 
+Radius and grid are gated too:
+
+- `node scripts/check-radius.js` — two scales, no drift: 8px for a surface,
+  6px for a control, 4px for a chip, pills 99/999. `Logo Box` is allowed 24
+  because that box is an app-icon tile. Values outside the scale fail.
+- `node scripts/check-hover-focus.py` — every `:hover` that reveals a descendant
+  needs a `:focus-within`/`:focus-visible` twin. Hover-only affordances are a
+  regression, not a style choice.
+
+Both run beside the token and grid gates; the craft audit in
+`tests/polish-audit-test.html` now also checks tab order against layout.
+
 ## Files
 
 - `src/styles/orbit-loader.js` — the core style: `create(pathEl, options)` and

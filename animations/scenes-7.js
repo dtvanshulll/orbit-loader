@@ -9,7 +9,7 @@
   var list = global.ORBIT_ANIMATIONS = global.ORBIT_ANIMATIONS || [];
 
   var SHADOW = "0 2px 8px rgba(0, 0, 0, 0.22)";
-  var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:10px;box-shadow:" + SHADOW + ";";
+  var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:8px;box-shadow:" + SHADOW + ";";
   var DISPLAY = "font-family:var(--pg-font-head,Poppins,Arial,sans-serif);";
   var BODY = "font-family:var(--pg-font-body,Lora,Georgia,serif);";
 
@@ -87,16 +87,16 @@
       width: 320, height: 176,
       html: "<div style='display:flex;height:100%;box-sizing:border-box'>" +
             "<div style='width:56px;background:#1c1b19;border-right:1px solid #33312c;padding:12px 0;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px'>" +
-            "<span style='width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#8f8d84'>" + ic(HOME, 17, 17, "#8f8d84") + "</span>" +
-            "<span class='tl-rail-active' style='position:relative;width:36px;height:36px;border-radius:9px;background:#262420;display:flex;align-items:center;justify-content:center;color:#d97757'>" + ic(FOLDER, 17, 17, "#d97757") + "</span>" +
-            "<span style='width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#8f8d84'>" + ic(PLUS, 17, 17, "#8f8d84") + "</span>" +
-            "<span style='margin-top:auto;width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#8f8d84'>" + ic(GEAR, 17, 17, "#8f8d84") + "</span>" +
+            "<span style='width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#8f8d84'>" + ic(HOME, 17, 17, "#8f8d84") + "</span>" +
+            "<span class='tl-rail-active' style='position:relative;width:36px;height:36px;border-radius:8px;background:#262420;display:flex;align-items:center;justify-content:center;color:#d97757'>" + ic(FOLDER, 17, 17, "#d97757") + "</span>" +
+            "<span style='width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#8f8d84'>" + ic(PLUS, 17, 17, "#8f8d84") + "</span>" +
+            "<span style='margin-top:auto;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#8f8d84'>" + ic(GEAR, 17, 17, "#8f8d84") + "</span>" +
             "</div>" +
             "<div style='flex:1;padding:16px;display:flex;flex-direction:column;gap:9px'>" +
             "<div style='" + DISPLAY + "font-size:11px;font-weight:600;color:#faf9f5'>Projects</div>" +
             "<div style='" + DISPLAY + "font-size:10px;line-height:1.85;color:#b0aea5'>traceloop<br>playground<br>docs<br>examples</div>" +
             "</div></div>",
-      styleCss: "position:relative;background:#0f0e0d;border:1px solid #33312c;border-radius:10px;box-shadow:" + SHADOW + ";overflow:hidden;"
+      styleCss: "position:relative;background:#0f0e0d;border:1px solid #33312c;border-radius:8px;box-shadow:" + SHADOW + ";overflow:hidden;"
     },
     parts: []
   },
@@ -160,7 +160,7 @@
       html: "<div style='display:flex;align-items:center;justify-content:center;gap:10px;height:100%;box-sizing:border-box'>" +
             iconBtn(BELL, false) +
             iconBtn(PLUS, false) +
-            "<span class='tl-live-btn tl-live-raised' style='position:relative;overflow:hidden;width:38px;height:38px;border-radius:9px;background:#2b2320;border:1px solid #d97757;display:flex;align-items:center;justify-content:center;color:#d97757'>" + ic(GEAR, 17, 17, "#d97757") + "</span>" +
+            "<span class='tl-live-btn tl-live-raised' style='position:relative;overflow:hidden;width:38px;height:38px;border-radius:8px;background:#2b2320;border:1px solid #d97757;display:flex;align-items:center;justify-content:center;color:#d97757'>" + ic(GEAR, 17, 17, "#d97757") + "</span>" +
             iconBtn(FOLDER, false) +
             "</div>",
       styleCss: CARD
@@ -217,7 +217,7 @@
   );
 
   function iconBtn(d, active) {
-    return "<span style='width:38px;height:38px;border-radius:9px;background:#262420;border:1px solid #33312c;display:flex;align-items:center;justify-content:center;color:#8f8d84'>" + ic(d, 17, 17, "#8f8d84") + "</span>";
+    return "<span style='width:38px;height:38px;border-radius:8px;background:#262420;border:1px solid #33312c;display:flex;align-items:center;justify-content:center;color:#8f8d84'>" + ic(d, 17, 17, "#8f8d84") + "</span>";
   }
   function skelRow(n) {
     return "<div style='display:flex;align-items:center;gap:10px'>" +

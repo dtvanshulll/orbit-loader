@@ -9,7 +9,7 @@
   var list = global.ORBIT_ANIMATIONS = global.ORBIT_ANIMATIONS || [];
 
   var SHADOW = "0 2px 8px rgba(0, 0, 0, 0.22)";
-  var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:10px;box-shadow:" + SHADOW + ";";
+  var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:8px;box-shadow:" + SHADOW + ";";
   var DISPLAY = "font-family:var(--pg-font-head,Poppins,Arial,sans-serif);";
   var BODY = "font-family:var(--pg-font-body,Lora,Georgia,serif);";
 
@@ -25,7 +25,7 @@
     var align = mine ? "flex-end" : "flex-start";
     var bg = mine ? "#d97757" : "#262420";
     var color = mine ? "#0f0e0d" : "#faf9f5";
-    return "<div style='display:flex;justify-content:" + align + "'><span style='max-width: 80%;background:" + bg + ";border-radius:10px;padding:7px 10px;" + BODY + "font-size:11px;line-height:1.45;color:" + color + "'>" + text + "</span></div>";
+    return "<div style='display:flex;justify-content:" + align + "'><span style='max-width: 80%;background:" + bg + ";border-radius:8px;padding:7px 10px;" + BODY + "font-size:11px;line-height:1.45;color:" + color + "'>" + text + "</span></div>";
   }
 
   list.push(
@@ -39,7 +39,7 @@
       width: 320, height: 152,
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;align-items:center;gap:10px'>" +
-            "<span class='tl-up-icon' style='position:relative;width:38px;height:38px;border-radius:9px;background:#262420;border:1px solid #33312c;display:flex;align-items:center;justify-content:center;color:#d97757;flex:none'></span>" +
+            "<span class='tl-up-icon' style='position:relative;width:38px;height:38px;border-radius:8px;background:#262420;border:1px solid #33312c;display:flex;align-items:center;justify-content:center;color:#d97757;flex:none'></span>" +
             "<div style='display:flex;flex-direction:column;gap:2px;flex:1'>" +
             "<span style='" + DISPLAY + "font-size:12px;font-weight:600;color:#faf9f5'>demo-loop.mp4</span>" +
             "<span style='" + DISPLAY + "font-size:10px;color:#8f8d84'>18.1 MB &middot; uploading</span></div>" +
@@ -70,7 +70,7 @@
             chatBubble("Hey — did the new trace land?", false) +
             chatBubble("Just pushed it. The drawer edge draws now.", true) +
             chatBubble("Pulling it \u2014 one sec", false) +
-            "<div class='tl-chat-typing' style='position:relative;margin-top:auto;width:100px;height:34px;background:#262420;border:1px solid #33312c;border-radius:10px;box-sizing:border-box'></div>" +
+            "<div class='tl-chat-typing' style='position:relative;margin-top:auto;width:100px;height:34px;background:#262420;border:1px solid #33312c;border-radius:8px;box-sizing:border-box'></div>" +
             "</div>",
       styleCss: CARD
     },

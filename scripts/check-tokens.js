@@ -17,6 +17,10 @@ const TOKENS = new Set([
   // library tints used by the styles themselves
   "#a9b98c", "#e8a08b", "#e0bd7f", "#e5484d", "#d4a27f", "#3a3831", "#4a473e",
   "#e0826a", "#8ab87a",
+  // DESIGN.md's brand set: the page dark and the light grey the loaders stroke
+  // with. They are documented roles, not drift — #141413 is the page, #e8e6dc
+  // is "lighter than secondary" text and stroke.
+  "#141413", "#e8e6dc",
   // neutrals the styles paint at full opacity
   "#000000", "#ffffff"
 ]);

@@ -9,7 +9,7 @@
   var list = global.ORBIT_ANIMATIONS = global.ORBIT_ANIMATIONS || [];
 
   var SHADOW = "0 2px 8px rgba(0, 0, 0, 0.22)";
-  var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:10px;box-shadow:" + SHADOW + ";";
+  var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:8px;box-shadow:" + SHADOW + ";";
   var DISPLAY = "font-family:var(--pg-font-head,Poppins,Arial,sans-serif);";
   var BODY = "font-family:var(--pg-font-body,Lora,Georgia,serif);";
   var TREND = "m22 7l-8.5 8.5l-5-5L2 17" + "M16 7h6v6";
@@ -54,7 +54,7 @@
             "<span style='background:#262420;border:1px solid #33312c;border-radius:6px;padding:4px 8px;font-size:9.5px;color:#8f8d84;" + DISPLAY + "'>4 synced</span>" +
             "<span style='background:#262420;border:1px solid #33312c;border-radius:6px;padding:4px 8px;font-size:9.5px;color:#8f8d84;" + DISPLAY + "'>2 building</span></div>" +
             "</div></div>",
-      styleCss: "position:relative;background:#0f0e0d;border:1px solid #33312c;border-radius:10px;box-shadow:" + SHADOW + ";overflow:hidden;"
+      styleCss: "position:relative;background:#0f0e0d;border:1px solid #33312c;border-radius:8px;box-shadow:" + SHADOW + ";overflow:hidden;"
     },
     parts: []
   },

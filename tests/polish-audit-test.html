@@ -192,6 +192,35 @@
         findings.push({ card: name, issue: "cut-text", detail: cut.slice(0, 2).join(", ") });
       }
 
+      /* ---- 3d. tab order follows the eye ----
+         A demo whose DOM order contradicts its layout sends the keyboard
+         somewhere else than the pointer goes. Rank the focusable controls by
+         position, and count how many move against that order in the DOM. */
+      var focusables = [];
+      var all = stage.querySelectorAll("button, a[href], input, select, textarea, [tabindex]");
+      for (var fz = 0; fz < all.length; fz++) {
+        var fr = all[fz].getBoundingClientRect();
+        if (!fr.width || !fr.height) continue;
+        if (all[fz].tabIndex < 0) continue;
+        focusables.push({ el: all[fz], top: Math.round(fr.top), left: Math.round(fr.left), dom: fz });
+      }
+      if (focusables.length > 1) {
+        var byEye = focusables.slice().sort(function (a, b) {
+          if (Math.abs(a.top - b.top) > 6) return a.top - b.top;
+          return a.left - b.left;
+        });
+        var inversions = 0;
+        for (var w = 1; w < byEye.length; w++) {
+          if (byEye[w].dom < byEye[w - 1].dom) inversions++;
+        }
+        if (inversions > 1) {
+          findings.push({
+            card: name, issue: "tab-order",
+            detail: inversions + " of " + focusables.length + " controls out of visual order"
+          });
+        }
+      }
+
       /* ---- 4. icons are stroke geometry, not emoji or filled blobs ---- */
       var svgs = el.querySelectorAll("svg");
       for (var s = 0; s < svgs.length; s++) {
@@ -220,7 +249,7 @@
       (byIssue[f.issue] = byIssue[f.issue] || []).push(f);
     });
     var lines = [];
-    var order = ["contrast", "tap", "focus", "clipped", "cut-text", "icon-fill", "grid"];
+    var order = ["contrast", "tap", "focus", "tab-order", "clipped", "cut-text", "icon-fill", "grid"];
     var total = 0;
     order.forEach(function (k) {
       var list = byIssue[k] || [];

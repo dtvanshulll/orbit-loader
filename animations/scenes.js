@@ -15,7 +15,7 @@
   var list = global.ORBIT_ANIMATIONS = global.ORBIT_ANIMATIONS || [];
 
   var SHADOW = "0 2px 8px rgba(0, 0, 0, 0.22)";
-  var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:10px;box-shadow:" + SHADOW + ";";
+  var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:8px;box-shadow:" + SHADOW + ";";
   var SEND = "<svg viewBox='0 0 24 24' width='14' height='14' aria-hidden='true'><path d='M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11zm7.318-19.539l-10.94 10.939' fill='none' stroke='#0f0e0d' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>";
   var COOKIE = "<svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><path d='M11 17h.01m.486-15c.324-.016.558.292.529.615a4 4 0 0 0 4.235 4.368a.713.713 0 0 1 .758.757a4 4 0 0 0 4.366 4.237c.323-.03.63.204.614.527a10 10 0 0 1-2.915 6.566A1 1 0 1 1 4.93 4.918A10 10 0 0 1 11.496 2M12 12h.01M16 16h.01M16 3h.01M21 4h.01M21 8h.01M7 14h.01M9 8h.01' fill='none' stroke='#d97757' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>";
   var TREND = "<svg viewBox='0 0 24 24' width='12' height='12' aria-hidden='true'><path d='M16 7h6v6' fill='none' stroke='#788c5d' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/><path d='m22 7l-8.5 8.5l-5-5L2 17' fill='none' stroke='#788c5d' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>";
@@ -181,10 +181,10 @@
             "<span class='tl-online' style='position:relative;width:9px;height:9px;border-radius:50%;background:#788c5d;flex:none'></span>" +
             "<span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>now</span></div>" +
             "<div style='flex:1;padding:12px 16px;display:flex;flex-direction:column;gap:8px'>" +
-            "<div style='align-self:flex-end;max-width: 84%;background:#d97757;border-radius:12px 12px 4px 12px;padding:8px 12px;font-size:11.5px;line-height:1.45;color:#0f0e0d;" + BODY + "'>Hey &mdash; does the trail option work on letters too?</div>" +
+            "<div style='align-self:flex-end;max-width: 84%;background:#d97757;border-radius:8px 12px 4px 12px;padding:8px 12px;font-size:11.5px;line-height:1.45;color:#0f0e0d;" + BODY + "'>Hey &mdash; does the trail option work on letters too?</div>" +
             "<div style='display:flex;align-items:flex-end;gap:7px'>" +
             "<span style='width:20px;height:20px;border-radius:50%;background:#45423a;flex:none'></span>" +
-            "<div class='tl-typing' style='position:relative;align-self:flex-start;width:60px;height:15px;box-sizing:content-box;background:#262420;border:1px solid #33312c;border-radius:12px 12px 12px 4px;padding:10px 14px'></div>" +
+            "<div class='tl-typing' style='position:relative;align-self:flex-start;width:60px;height:15px;box-sizing:content-box;background:#262420;border:1px solid #33312c;border-radius:8px 12px 12px 4px;padding:10px 14px'></div>" +
             "</div></div>" +
             "<div style='display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid #33312c'>" +
             "<span style='flex:1;height:32px;display:flex;align-items:center;background:#262420;border:1px solid #33312c;border-radius:999px;padding:0 12px;box-sizing:border-box;font-size:11px;color:#8f8d84;" + BODY + "'>Write a message&hellip;</span>" +
@@ -330,7 +330,7 @@
     note: "An admin shell: the sidebar slides in from the left while its leading edge draws down the nav",
     box: {
       width: 320, height: 192,
-      styleCss: "position:relative;background:#0f0e0d;border:1px solid #33312c;border-radius:10px;box-shadow:" + SHADOW + ";overflow:hidden;",
+      styleCss: "position:relative;background:#0f0e0d;border:1px solid #33312c;border-radius:8px;box-shadow:" + SHADOW + ";overflow:hidden;",
       html: "<div style='position:absolute;top:0;left:0;right:0;height:34px;background:#1c1b19;border-bottom:1px solid #33312c;display:flex;align-items:center;padding:0 12px;gap:8px'>" +
             "<span style='width:8px;height:8px;border-radius:2px;background:#d97757'></span>" +
             "<span style='" + DISPLAY + "font-size:11px;font-weight:500;color:#b0aea5'>Admin</span></div>" +

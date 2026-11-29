@@ -10,7 +10,7 @@
   var list = global.ORBIT_ANIMATIONS = global.ORBIT_ANIMATIONS || [];
 
   var SHADOW = "0 2px 8px rgba(0, 0, 0, 0.22)";
-  var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:10px;box-shadow:" + SHADOW + ";";
+  var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:8px;box-shadow:" + SHADOW + ";";
   var DISPLAY = "font-family:var(--pg-font-head,Poppins,Arial,sans-serif);";
   var BODY = "font-family:var(--pg-font-body,Lora,Georgia,serif);";
 
@@ -170,7 +170,7 @@
     box: {
       width: 320, height: 100,
       html: "<div style='display:flex;align-items:center;gap:13px;height:100%;padding:0 18px;box-sizing:border-box'>" +
-            "<div class='tl-bell-tile' style='position:relative;width:42px;height:42px;border-radius:10px;background:#262420;border:1px solid #33312c;display:flex;align-items:center;justify-content:center;flex:none;color:#faf9f5'>" +
+            "<div class='tl-bell-tile' style='position:relative;width:42px;height:42px;border-radius:8px;background:#262420;border:1px solid #33312c;display:flex;align-items:center;justify-content:center;flex:none;color:#faf9f5'>" +
             ic(BELL, 19, 19, "#faf9f5") +
             "<span class='tl-bell-badge' style='position:absolute;top:-4px;right:-4px;width:15px;height:15px;display:flex;align-items:center;justify-content:center;background:#d97757;border-radius:50%;" + DISPLAY + "font-size:9px;font-weight:600;color:#0f0e0d'>3</span></div>" +
             "<div style='display:flex;flex-direction:column;gap:2px'>" +

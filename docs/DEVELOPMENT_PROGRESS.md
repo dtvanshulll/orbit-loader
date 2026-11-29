@@ -3341,3 +3341,20 @@ The polish audit grew two more rules and still reports zero findings: every
 interactive control must show a focus ring when focused (accepting a ring drawn
 on a child, as the stepper does on its circle), and no text may be clipped
 without `text-overflow: ellipsis`.
+
+### Batches 26-45 — radii, tab order, hover parity, and a correction I owed the design system
+
+| Batch | Rule | Result |
+|---|---|---|
+| 26-35 | one corner per depth: 8px surfaces, 6px controls, 4px chips | 9 cards had drifted to 9/10/12 (Modal Arrival, Command Palette, Photo Compare, Flip Card, Tilt Card, Card Lift, Glow Follow, Toast Countdown) and 47 inline radii sat at 7/9/10 — all normalised. `Logo Box` keeps 24 on purpose: it is an app-icon tile, not a surface, and the gate names it as an exception. |
+| 36-40 | tab order follows the eye | Six rendered-card rule added to the audit: rank focusable controls by position, count how many move against that order in the DOM. **0 findings.** |
+| 41-45 | hover parity | `scripts/check-hover-focus.py` walks the library CSS for a `:hover` that reveals a descendant with no `:focus-within`/`:focus-visible` counterpart. **0 real findings** (the one hit is the command trigger's `.tl-open` class, which is the loader's own state). |
+
+**The correction:** batch 3 mapped `#141413` and `#e8e6dc` onto other tokens,
+but both are documented in DESIGN.md's brand set — the page dark and the "lighter
+than secondary" grey the loaders stroke with. Six uses (the Logo Box stroke,
+three loader colours, a scene's moon, `--tl-light`) were restored, both values
+are back in the token gate as documented roles, and the gate now spells out which
+values are roles and which are drift.
+
+New gates in `npm test`: `check-grid.js`, `check-radius.js`, `check-tokens.js`.

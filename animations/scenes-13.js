@@ -8,8 +8,8 @@
   var list = global.ORBIT_ANIMATIONS = global.ORBIT_ANIMATIONS || [];
 
   var SHADOW = "0 2px 8px rgba(0, 0, 0, 0.22)";
-  var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:10px;box-shadow:" + SHADOW + ";";
-  var CARD_LIGHT = "background:#faf9f5;border:1px solid #b0aea5;border-radius:10px;box-shadow:" + SHADOW + ";";
+  var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:8px;box-shadow:" + SHADOW + ";";
+  var CARD_LIGHT = "background:#faf9f5;border:1px solid #b0aea5;border-radius:8px;box-shadow:" + SHADOW + ";";
   var DISPLAY = "font-family:var(--pg-font-head,Poppins,Arial,sans-serif);";
   var BODY = "font-family:var(--pg-font-body,Lora,Georgia,serif);";
 
@@ -117,7 +117,7 @@
             "<div style='flex:1;display:flex;flex-direction:column;gap:3px'>" +
             "<span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>TraceLoop Pro</span>" +
             "<span style='" + DISPLAY + "font-size:11px;color:#8f8d84'>$49.00 &middot; one-time</span></div>" +
-            "<div class='tl-cart-badge' style='position:relative;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:9px;background:#262420;border:1px solid #33312c;flex:none'>" +
+            "<div class='tl-cart-badge' style='position:relative;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#262420;border:1px solid #33312c;flex:none'>" +
             ic(CART, 16, 16, "#faf9f5") +
             "<span class='tl-cart-num' style='position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;display:flex;align-items:center;justify-content:center;background:#d97757;border-radius:99px;" + DISPLAY + "font-size:9px;font-weight:600;color:#0f0e0d;padding:0 3px;box-sizing:border-box'>0</span></div>" +
             "<button class='tl-cart-btn' style='position:relative;width:104px;height:36px;background:#d97757;border:0;border-radius:8px;" + DISPLAY + "font-size:11.5px;font-weight:600;color:#0f0e0d;cursor:pointer;overflow:hidden;flex:none'>Add to cart</button>" +
@@ -203,7 +203,7 @@
             "<svg width='118' height='78' viewBox='0 0 118 78' aria-hidden='true'>" +
             "<defs><linearGradient id='zsky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#1c1b19'/><stop offset='1' stop-color='#6a9bcc'/></linearGradient></defs>" +
             "<rect width='118' height='78' fill='url(#zsky)'/>" +
-            "<circle cx='88' cy='22' r='9' fill='#faf9f5' opacity='0.9'/>" +
+            "<circle cx='88' cy='22' r='9' fill='#e8e6dc' opacity='0.9'/>" +
             "<path d='M0,62 L34,34 L58,56 L82,30 L118,58 L118,78 L0,78 Z' fill='#1c2b3a'/>" +
             "<path d='M0,70 L40,50 L74,68 L118,52 L118,78 L0,78 Z' fill='#141f2b'/></svg></div>" +
             "<div style='display:flex;gap:8px'>" +
@@ -211,9 +211,9 @@
             "<div style='width:54px;height:36px;border-radius:6px;background:#3a2c2c'></div>" +
             "</div></div>" +
             "<div style='flex:1.2;display:flex;flex-direction:column;gap:6px'>" +
-            "<div style='height:10px;background:#33312c;border-radius:5px'></div>" +
-            "<div style='height:10px;width:80%;background:#33312c;border-radius:5px'></div>" +
-            "<div style='height:10px;width:60%;background:#33312c;border-radius:5px'></div>" +
+            "<div style='height:10px;background:#33312c;border-radius:4px'></div>" +
+            "<div style='height:10px;width:80%;background:#33312c;border-radius:4px'></div>" +
+            "<div style='height:10px;width:60%;background:#33312c;border-radius:4px'></div>" +
             "<div style='" + BODY + "font-size:11px;color:#8f8d84;margin-top:4px'>Click the photo to zoom it</div>" +
             "</div></div>",
       styleCss: CARD
@@ -232,7 +232,7 @@
     note: "The trigger fans its actions out upward with staggered scale-in; closing reverses the stagger so the last out is the first home",
     box: {
       width: 220, height: 248, position: "relative",
-      html: "<div style='position:relative;width:100%;height:100%;background:#262420;border-radius:10px;overflow:hidden'>" +
+      html: "<div style='position:relative;width:100%;height:100%;background:#262420;border-radius:8px;overflow:hidden'>" +
             "<div style='padding:14px;font-size:11px;color:#8f8d84'>Draft tools live behind the dial</div>" +
             "<div class='tsd-host' style='position:absolute;inset:0'></div></div>",
       styleCss: CARD

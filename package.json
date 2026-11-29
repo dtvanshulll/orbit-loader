@@ -37,7 +37,7 @@
     "build:umd": "esbuild src/traceloop.js --bundle --minify --format=iife --global-name=TraceLoop --outfile=dist/traceloop.umd.js --legal-comments=none",
     "build:react": "esbuild react/index.js --bundle --minify --format=esm --external:react --outfile=dist/react.js --legal-comments=none",
     "build:css": "node scripts/build-css.js",
-    "test": "node scripts/smoke.js && node scripts/audit-catalog.js && node scripts/check-groups.js && node scripts/check-tokens.js && node scripts/check-grid.js && node scripts/check-mcp-page.js && node tests/playground-registry.js",
+    "test": "node scripts/smoke.js && node scripts/audit-catalog.js && node scripts/check-groups.js && node scripts/check-tokens.js && node scripts/check-grid.js && node scripts/check-radius.js && node scripts/check-mcp-page.js && node tests/playground-registry.js",
     "prepare": "npm run build"
   },
   "keywords": [

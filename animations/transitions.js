@@ -71,7 +71,7 @@
     tags: ['toast','snackbar','notification','countdown','timer'],
     box: {
       width: 240, height: 56, background: "#262420",
-      border: "1px solid #33312c", borderRadius: 10,
+      border: "1px solid #33312c", borderRadius: 8,
       boxShadow: "0 2px 8px rgba(0, 0, 0, 0.22)",
       color: "#faf9f5", padding: "10px 14px 12px",
       html: "<span style='display:flex;align-items:center;gap:10px;width:100%'><svg viewBox='0 0 24 24' width='18' height='18' aria-hidden='true' fill='none' stroke='#788c5d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='flex:none'><circle cx='12' cy='12' r='10'/><path d='m9 12 2 2 4-4'/></svg><span style='display:flex;flex-direction:column;gap:2px;flex:1;min-width:0'><span style='font-size:13px;font-weight:500;color:#faf9f5'>File uploaded</span><span style='font-size:11px;color:#b0aea5'>report.pdf \u00b7 2.4 MB</span></span><svg data-dismiss='1' viewBox='0 0 24 24' width='14' height='14' aria-hidden='true' fill='none' stroke='#8f8d84' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='flex:none;cursor:pointer'><path d='M18 6 6 18'/><path d='m6 6 12 12'/></svg></span>"
