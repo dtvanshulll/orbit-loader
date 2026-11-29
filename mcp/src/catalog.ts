@@ -105,6 +105,27 @@ function loadCards(): CardConfig[] {
  *  lines); method mentions survive only from prose — code examples like
  *  `var orbit = OrbitLoader.create(...)` are excluded so shape helpers
  *  don't masquerade as controller methods. */
+/** The global a style is exported as, read from the playground's own GLOBALS
+ *  table — the same source scripts/audit-catalog.js reads. Deriving it from the
+ *  style name produced `ScrollprogressLoader` and `Solid3dLoader` for styles
+ *  actually exported as `ScrollProgressLoader` and `Solid3DLoader`, so the usage
+ *  snippet in traceloop_get_component named an import that does not exist. */
+let globalsCache: Record<string, string> | null = null;
+function styleGlobals(): Record<string, string> {
+  if (globalsCache) return globalsCache;
+  globalsCache = {};
+  try {
+    const src = safeRead(path.join(repoRoot(), "playground", "js", "pg-data.js"));
+    const block = src.match(/var GLOBALS = \{([^}]*)\}/);
+    if (block) {
+      for (const m of block[1].matchAll(/(\w+):\s*"(\w+)"/g)) globalsCache[m[1]] = m[2];
+    }
+  } catch {
+    globalsCache = {};
+  }
+  return globalsCache;
+}
+
 function parseLoaderDoc(style: string): LoaderDoc | null {
   const root = repoRoot();
   const file = path.join(root, "src", "styles", `${style}-loader.js`);
@@ -152,7 +173,7 @@ function parseLoaderDoc(style: string): LoaderDoc | null {
   );
   return {
     style,
-    global: style.charAt(0).toUpperCase() + style.slice(1) + "Loader",
+    global: styleGlobals()[style] || style.charAt(0).toUpperCase() + style.slice(1) + "Loader",
     containerBased: CONTAINER_STYLES.has(style),
     description: descriptionLines.join(" ").trim(),
     options,

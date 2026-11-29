@@ -246,6 +246,7 @@ are the per-project one.
 | `src/styles/gridplane-loader.js` | `GridPlaneLoader` | a perspective floor receding to a horizon (scene) |
 | `src/styles/dither-loader.js` | `DitherFieldLoader` | a light field printed as one-bit dots through an ordered Bayer matrix (scene) |
 | `src/styles/particlefield-loader.js` | `ParticleFieldLoader` | a rotating point cloud in real perspective, leaning toward the pointer (scene) |
+| `src/styles/solid3d-loader.js` | `Solid3DLoader` | an interactive WebGL object — icosahedron, sphere, torus or box in matte, metal, glass or wire, dragged to turn |
 | `src/styles/textilluminate-loader.js` | `TextIlluminateLoader` | a sentence that lights up word by word as it crosses the viewport |
 | `src/styles/gooeymorph-loader.js` | `GooeyMorphLoader` | a round search button that unwinds into a field |
 | `src/styles/cornerbrackets-loader.js` | `CornerBracketsLoader` | corner brackets growing from their dots on hover |

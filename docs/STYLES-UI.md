@@ -2755,3 +2755,41 @@ screen readers, copy-paste and text selection. Controller: `reveal()`,
 `destroy()` puts the sentence back as plain text. Reduced motion reveals
 immediately, and only opacity changes, so the sentence is selectable at
 every stage.
+
+## Solid3DLoader — `src/styles/solid3d-loader.js`
+
+An interactive 3D object drawn in WebGL: a generated mesh, a key light, a
+studio sky it reflects, and a camera that answers the scroll. Drag to turn
+it — the object keeps turning for a beat after release, which is what
+makes it read as an object with mass rather than a slider.
+
+This is the first style built on TraceLoop's own GL foundation
+(`src/webgl/gl-core.js`, `gl-geometry.js`, `gl-shell.js`): WebGL is a
+browser API, so real 3D here costs no dependency. Geometry is generated,
+never loaded, so the whole scene is source and looks identical on every
+mount.
+
+| option | default | meaning |
+|---|---|---|
+| `shape` | `'icosahedron'` | `'icosahedron'`, `'sphere'`, `'torus'` or `'box'` |
+| `detail` | `1` | subdivision / tessellation, 0–3 |
+| `material` | `'matte'` | `'matte'`, `'metal'`, `'glass'` or `'wire'` |
+| `speed` | `0.18` | idle rotation, radians per second; `0` holds still until dragged |
+| `light` | `1` | key-light intensity, 0–2 |
+| `zoom` | `1` | camera distance factor, 0.6–1.8 |
+| `scroll` | `0.6` | how far the scroll tips the object, 0–2 |
+| `pointer` | `true` | drag to turn |
+| `tone` | per material | override the base tone, 0–1 grey |
+
+Controller: `start()`, `stop()`, `pause()`, `resume()`, `step(ms)` (one
+frame, for tests and captures), `isRunning()`, `setShape()`,
+`setMaterial()`, `setSpeed()`, `setLight()`, `setZoom()`, `reset()`,
+`destroy()`. The canvas is `aria-hidden`, DPR is capped at 2, the loop
+stops offscreen and on a hidden tab, and reduced motion draws one lit
+frame at rest — dragging still works there, because that is the user
+asking for movement. Where WebGL is unavailable the host shows a quiet
+"I need WebGL" note instead of a dead rectangle.
+
+Materials are stylised rather than physical: there is no environment map
+and no refraction pass. Metal is a two-lobe specular plus a
+reflection-vector sky; glass is a frosted surface with a bright rim.

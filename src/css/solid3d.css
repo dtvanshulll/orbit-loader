@@ -1,0 +1,33 @@
+/* solid3d: a WebGL canvas that fills its host and stays out of layout. The
+   scene draws on the canvas, so nothing here is a colour except the fallback
+   note shown where WebGL is unavailable. */
+.orbit-loader-solid3d {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  contain: strict;
+  touch-action: pan-y;
+}
+.orbit-loader-solid3d .tl-gl-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* the object is dragged, so the browser must not treat the gesture as a
+     page scroll; vertical panning stays available through touch-action */
+  cursor: grab;
+}
+.orbit-loader-solid3d .tl-gl-canvas:active {
+  cursor: grabbing;
+}
+.orbit-loader-solid3d .tl-gl-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--tl-muted);
+  font: 500 11px/1.4 var(--tl-font-head, system-ui, sans-serif);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}

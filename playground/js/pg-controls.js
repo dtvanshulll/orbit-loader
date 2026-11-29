@@ -36,7 +36,8 @@
     toast: { variant: ["edge", "bar", "ring"] },
     page: { variant: ["default", "curtain", "iris", "slide", "bars"] },
     button: { variant: ["trace", "fill", "ripple"] },
-    route: { variant: ["wipe", "slide"] }
+    route: { variant: ["wipe", "slide"] },
+    solid3d: { shape: ["icosahedron", "sphere", "torus", "box"], material: ["matte", "metal", "glass", "wire"] }
   };
 
   // Groups, in the order they should appear in the panel. An option

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>GL: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/solid3d.css">
+<style>
+  html, body { margin: 0; background: #141413; color: #faf9f5; font: 12px system-ui, sans-serif; }
+  body { padding: 16px; }
+  .host { width: 320px; height: 260px; background: #141413; border-radius: 8px; }
+  pre { font: 11px ui-monospace, monospace; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="host" id="host"></div>
+<pre id="log"></pre>
+
+<script src="../src/palette.js"></script>
+<script src="../src/webgl/gl-core.js"></script>
+<script src="../src/webgl/gl-geometry.js"></script>
+<script src="../src/webgl/gl-shell.js"></script>
+<script src="../src/styles/solid3d-loader.js"></script>
+<script>
+/* What the 3D style actually paints, measured through the canvas buffer: a
+   WebGL frame is verified by reading its pixels, not by trusting that a canvas
+   element exists. One context per page — this environment composites only the
+   first WebGL canvas, so every scene is measured in its own instance. */
+(function () {
+  var out = [];
+  function ok(cond, label, detail) {
+    out.push((cond ? "PASS " : "FAIL ") + label + (detail ? "  [" + detail + "]" : ""));
+    return cond;
+  }
+  function read(scene) {
+    var c = scene.canvas;
+    var gl = c.getContext("webgl2") || c.getContext("webgl");
+    var px = new Uint8Array(c.width * c.height * 4);
+    gl.readPixels(0, 0, c.width, c.height, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    var lit = 0, coloured = 0, min = 255, max = 0, sum = 0;
+    for (var i = 0; i < px.length; i += 4) {
+      if (px[i + 3] <= 8) continue;
+      lit++;
+      var r = px[i], g = px[i + 1], b = px[i + 2];
+      if (Math.abs(r - g) > 6 || Math.abs(g - b) > 6) coloured++;
+      if (r < min) min = r;
+      if (r > max) max = r;
+      sum += r;
+    }
+    return { px: px, lit: lit, coloured: coloured, min: min, max: max, mean: lit ? sum / lit : 0, w: c.width, h: c.height };
+  }
+
+  var host = document.getElementById("host");
+  var scene = null;
+  try {
+    // idle spin on, so "the scene advances" can be measured; the material and
+    // shape comparisons below freeze it first
+    scene = Solid3DLoader.create(host, { shape: "icosahedron", detail: 2, material: "metal", speed: 0.32 });
+  } catch (e) {
+    out.push("FAIL create threw — " + e.message);
+  }
+
+  if (scene && !scene.unsupported) {
+    scene.pause();
+    scene.step(0);
+    var a = read(scene);
+    ok(a.lit > 2000, "the mesh paints", a.lit + " lit px of " + (a.w * a.h));
+    ok(a.coloured === 0, "every painted pixel is grey", a.coloured + " coloured");
+    ok(a.max > 90 && a.min < 60, "it is lit, not a flat fill", "range " + a.min + ".." + a.max);
+    ok(scene.canvas.width === Math.round(host.getBoundingClientRect().width * Math.min(2, devicePixelRatio || 1)),
+       "canvas resolution follows DPR, capped at 2", scene.canvas.width + "px");
+
+    // rotation actually redraws
+    var before = new Uint8Array(a.px);
+    scene.step(700);
+    var b = read(scene);
+    var moved = 0;
+    for (var i = 0; i < before.length; i += 4) if (Math.abs(before[i] - b.px[i]) > 6) moved++;
+    ok(moved > 500, "the object turns when the scene advances", moved + " px changed");
+
+    // drag: pointer down + move turns the object further than idle would
+    scene.pause();
+    scene.setSpeed(0);
+    var r = host.getBoundingClientRect();
+    var preDrag = read(scene).px;
+    host.dispatchEvent(new PointerEvent("pointerdown", { clientX: r.left + 30, clientY: r.top + 30, bubbles: true, pointerId: 1 }));
+    host.dispatchEvent(new PointerEvent("pointermove", { clientX: r.left + 220, clientY: r.top + 120, bubbles: true, pointerId: 1 }));
+    host.dispatchEvent(new PointerEvent("pointerup", { clientX: r.left + 220, clientY: r.top + 120, bubbles: true, pointerId: 1 }));
+    scene.step(16);
+    var postDrag = read(scene).px;
+    var dragged = 0;
+    for (var j = 0; j < preDrag.length; j += 4) if (Math.abs(preDrag[j] - postDrag[j]) > 6) dragged++;
+    ok(dragged > 500, "dragging turns the object", dragged + " px changed");
+
+    // materials differ from each other (the Tune select must change the render)
+    var shots = {};
+    ["matte", "metal", "glass", "wire"].forEach(function (m) {
+      scene.pause();
+      scene.setMaterial(m);
+      scene.step(0);
+      var s = read(scene);
+      shots[m] = { mean: Math.round(s.mean), lit: s.lit, coloured: s.coloured };
+    });
+    var means = Object.keys(shots).map(function (k) { return shots[k].mean; });
+    var distinct = means.filter(function (v, idx) { return means.indexOf(v) === idx; }).length;
+    ok(distinct >= 3, "the four materials look different", means.join(" / ") + " mean grey");
+    ok(Object.keys(shots).every(function (k) { return shots[k].coloured === 0; }),
+       "all four materials stay monochrome",
+       Object.keys(shots).map(function (k) { return k + ":" + shots[k].coloured; }).join(" "));
+
+    // shapes
+    scene.setMaterial("matte");
+    var shapeMeans = [];
+    ["icosahedron", "sphere", "torus", "box"].forEach(function (sh) {
+      scene.pause();
+      scene.setShape(sh);
+      scene.step(0);
+      var s = read(scene);
+      ok(s.lit > 1500, "shape " + sh + " paints", s.lit + " lit px");
+      shapeMeans.push(s.lit);
+    });
+    ok(shapeMeans.filter(function (v, i2) { return shapeMeans.indexOf(v) === i2; }).length >= 3,
+       "the four shapes are different geometry", shapeMeans.join(" / ") + " lit px");
+
+    // lifecycle
+    ok(scene.isRunning() === false, "a paused scene reports not running");
+    scene.resume();
+    ok(scene.isRunning() === true, "resume re-arms the loop");
+    scene.pause();
+    scene.reset();
+    ok(read(scene).lit > 1500, "reset leaves a drawn frame");
+  }
+
+  if (scene) scene.destroy();
+  ok(host.querySelectorAll("canvas").length === 0, "destroy removes the canvas");
+  try {
+    var s2 = Solid3DLoader.create(host, { shape: "torus", material: "wire", speed: 0 });
+    s2.pause();
+    s2.step(0);
+    ok(read(s2).lit > 500, "the style can be mounted again after destroy");
+    s2.destroy();
+  } catch (e2) {
+    out.push("FAIL remount threw — " + e2.message);
+  }
+
+  var failed = out.filter(function (l) { return l.indexOf("FAIL") === 0; }).length;
+  document.getElementById("log").textContent = out.join("\n");
+  document.title = failed ? "GL: " + failed + " FAILED" : "GL: " + out.length + "/" + out.length + " PASS";
+})();
+</script>
+</body>
+</html>

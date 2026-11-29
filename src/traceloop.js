@@ -38,6 +38,10 @@ import './styles/scrollvelocity-loader.js';
 import './styles/dither-loader.js';
 import './styles/textilluminate-loader.js';
 import './styles/particlefield-loader.js';
+import './webgl/gl-core.js';
+import './webgl/gl-geometry.js';
+import './webgl/gl-shell.js';
+import './styles/solid3d-loader.js';
 import './styles/countup-loader.js';
 import './styles/shake-loader.js';
 import './styles/shuffle-loader.js';
@@ -187,6 +191,12 @@ export const ScrollVelocityLoader = typeof window !== "undefined" ? window.Scrol
 export const DitherFieldLoader = typeof window !== "undefined" ? window.DitherFieldLoader : undefined;
 export const TextIlluminateLoader = typeof window !== "undefined" ? window.TextIlluminateLoader : undefined;
 export const ParticleFieldLoader = typeof window !== "undefined" ? window.ParticleFieldLoader : undefined;
+export const Solid3DLoader = typeof window !== "undefined" ? window.Solid3DLoader : undefined;
+/** The WebGL foundation the 3D styles build on: matrices, programs and buffers
+ *  (core), geometry generators, and the lifecycle shell. */
+export const gl = typeof window !== "undefined"
+  ? { core: window.TraceLoopGLCore, geometry: window.TraceLoopGLGeometry }
+  : undefined;
 export const ShuffleLoader = typeof window !== "undefined" ? window.ShuffleLoader : undefined;
 export const TypewriterLoader = typeof window !== "undefined" ? window.TypewriterLoader : undefined;
 export const ProgressLoader = typeof window !== "undefined" ? window.ProgressLoader : undefined;
@@ -331,6 +341,7 @@ export const styles = {
   dither: DitherFieldLoader,
   textilluminate: TextIlluminateLoader,
   particlefield: ParticleFieldLoader,
+  solid3d: Solid3DLoader,
   countup: CountUpLoader,
   shake: ShakeLoader,
   shuffle: ShuffleLoader,

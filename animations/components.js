@@ -1833,5 +1833,26 @@
       spread: 0.34
     }
   },
+  {
+    name: "Interactive Solid",
+    style: "solid3d",
+    group: "scenes",
+    motion: "showcase",
+    note: "A real mesh in WebGL: icosahedron, sphere, torus or box, lit by a key light and a studio sky, in matte, metal, glass or wire. Drag it to turn it — it carries momentum — and it tips as the page scrolls",
+    tags: ['3d','webgl','object','mesh','metal','glass','wireframe','rotate','drag','solid'],
+    box: {
+      width: 320, height: 260, borderRadius: 8,
+      background: "#141413",
+      styleCss: "position:relative;overflow:hidden"
+    },
+    options: {
+      shape: "icosahedron",
+      material: "metal",
+      detail: 2,
+      speed: 0.2,
+      light: 1,
+      zoom: 1.05
+    }
+  },
 );
 })(typeof window !== "undefined" ? window : this);
