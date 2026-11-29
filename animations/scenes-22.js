@@ -84,7 +84,7 @@
             ["Enquiry &amp; visit","Buildability review","Tender submitted","Mobilisation","Handover"].map(function(s,i){
               var on=i<3;
               return "<li style='flex:1;min-width:0'>" +
-                "<div style='height:4px;border-radius:2px;background:"+(on?"#e8e6dc":"#2b2a26")+"'></div>" +
+                "<div style='height:4px;border-radius:2px;background:"+(on?"#e8e6dc":"#262420")+"'></div>" +
                 "<div style='" + HEAD + ";font-size:10px;line-height:1.3;margin-top:6px;"+(on?"color:#faf9f5":"color:#6d6c6a")+"'>"+s+"</div></li>";
             }).join("") +
           "</ol>" +
