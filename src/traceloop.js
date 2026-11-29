@@ -18,6 +18,10 @@
  * nothing touches the DOM. Animations only run client-side.
  */
 import './palette.js';
+import './internals/roving.js';
+import './internals/focus-trap.js';
+import './internals/dismissable.js';
+import './internals/positioner.js';
 import './styles/orbit-loader.js';
 import './styles/dot-loader.js';
 import './styles/ripple-loader.js';

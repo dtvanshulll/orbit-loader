@@ -138,6 +138,13 @@
     var timer = null;
     var running = false;
     var phase = 0;
+    // Shared overlay contracts (src/internals/): Tab stays inside the panel
+    // and Escape closes the topmost layer. Guarded so a style file loaded
+    // without the bundle keeps today's behaviour rather than breaking.
+    var trap = null;
+    var dismissal = global.TraceLoopInternals && global.TraceLoopInternals.dismissable
+      ? global.TraceLoopInternals.dismissable(el, { onEscape: function () { close(); } })
+      : null;
 
     function measureFrame() {
       var w = el.clientWidth, h = el.clientHeight;
@@ -165,6 +172,9 @@
     function open() {
       if (isOpen) return;
       isOpen = true;
+      if (global.TraceLoopInternals && global.TraceLoopInternals.trapFocus) {
+        trap = global.TraceLoopInternals.trapFocus(el);
+      }
       el.classList.add("is-active");
       el.classList.add("tl-open");
       if (backdrop) backdrop.classList.add("is-active");
@@ -200,6 +210,7 @@
     function close() {
       if (!isOpen) return;
       isOpen = false;
+      if (trap) { trap.destroy(); trap = null; }
       if (backdrop) backdrop.classList.remove("is-active");
       if (reducedMotion) {
         el.classList.remove("tl-open", "is-active");
@@ -230,6 +241,8 @@
 
     function destroy() {
       stop();
+      if (trap) { trap.destroy(); trap = null; }
+      if (dismissal) { dismissal.destroy(); dismissal = null; }
       for (var i = 0; i < anims.length; i++) anims[i].cancel();
       anims = [];
       if (backdrop && backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);

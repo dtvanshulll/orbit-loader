@@ -367,7 +367,9 @@
       each(x.el, ".tth-jump", function (b) {
         press(b, function () { if (x.c.stick) x.c.stick(); }, "Jump to the newest message");
       });
-      x.btn("New message", function () { if (x.c.append) x.c.append(); }, "Append a message");
+      x.btn("New message", function () {
+        if (x.c.append) x.c.append("<div style='background:#1c1b19;border:1px solid #33312c;border-radius:9px;padding:7px 10px'>Newest message, appended just now.</div>");
+      }, "Append a message");
     }
   };
 

@@ -105,6 +105,10 @@
 
     function append(html) {
       var node;
+      if (html == null) {
+        // A bare append() still appends: a default message beats a TypeError
+        html = "<div>Newest message, appended just now.</div>";
+      }
       if (typeof html === "string") {
         node = doc.createElement("div");
         node.className = "tth-item";

@@ -149,9 +149,16 @@
     }
 
     /** Open: backdrop fades, panel slides in, leading edge draws. */
+    var trap = null;
     function open() {
       if (isOpen) return;
       isOpen = true;
+      // Shared focus contract (src/internals/): Tab cycles inside the
+      // panel while it is open. Guarded — a style file loaded without
+      // the bundle keeps today's behaviour.
+      if (global.TraceLoopInternals && global.TraceLoopInternals.trapFocus) {
+        trap = global.TraceLoopInternals.trapFocus(el);
+      }
       el.classList.add("is-active");
       el.style.transform = "none";
       if (backdrop) backdrop.classList.add("is-active");
@@ -182,6 +189,7 @@
     function close() {
       if (!isOpen) return;
       isOpen = false;
+      if (trap) { trap.destroy(); trap = null; }
       if (backdrop) backdrop.classList.remove("is-active");
       if (reducedMotion) {
         el.style.transform = CLOSED_TRANSFORM[side];
@@ -233,6 +241,7 @@
 
     function destroy() {
       stop();
+      if (trap) { trap.destroy(); trap = null; }
       for (var i = 0; i < anims.length; i++) anims[i].cancel();
       anims = [];
       if (backdrop && backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);

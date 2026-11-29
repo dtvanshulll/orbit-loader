@@ -45,6 +45,18 @@
       if (open) return;
       open = true;
       panel.hidden = false;
+      // Viewport-aware flip (OPTIMISATIONS.md #9): when the preferred side
+      // has no room, open to the other side instead of off-screen. Measured
+      // while visible, before the entrance transition.
+      var r = el.getBoundingClientRect();
+      var ph = panel.offsetHeight;
+      var roomBelow = window.innerHeight - r.bottom >= ph + 12;
+      var roomAbove = r.top >= ph + 12;
+      var wanted = placement;
+      if (wanted === "bottom" && !roomBelow && roomAbove) wanted = "top";
+      if (wanted === "top" && !roomAbove && roomBelow) wanted = "bottom";
+      el.classList.toggle("tpv-top", wanted === "top");
+      el.classList.toggle("tpv-bottom", wanted === "bottom");
       el.setAttribute("aria-expanded", "true");
       var focusable = panel.querySelector("input, button, a, select, textarea, [tabindex]");
       if (focusable) focusable.focus();

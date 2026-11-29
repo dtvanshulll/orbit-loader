@@ -83,6 +83,7 @@
 
     var open = false;
     var origin = { x: 0, y: 0 };
+    var dismissal = null;
 
     function openAt(x, y) {
       if (!items.length) return;
@@ -106,8 +107,18 @@
       }
       var first = buttons[0];
       if (first) first.focus();
-      doc.addEventListener("pointerdown", onOutside, true);
-      doc.addEventListener("keydown", onKey, true);
+      // Shared dismissal contract (src/internals/): outside pointerdown and
+      // Escape, with nested layers closing inward instead of slamming the
+      // whole stack. Replaces this style's hand-rolled listener pair.
+      if (global.TraceLoopInternals && global.TraceLoopInternals.dismissable) {
+        dismissal = global.TraceLoopInternals.dismissable(el, {
+          onEscape: function () { close(); },
+          onOutside: function () { close(); }
+        });
+      } else {
+        doc.addEventListener("pointerdown", onOutside, true);
+        doc.addEventListener("keydown", onKey, true);
+      }
       global.addEventListener("blur", close);
     }
 
@@ -116,8 +127,11 @@
       open = false;
       menu.hidden = true;
       el.classList.remove("is-open");
-      doc.removeEventListener("pointerdown", onOutside, true);
-      doc.removeEventListener("keydown", onKey, true);
+      if (dismissal) { dismissal.destroy(); dismissal = null; }
+      else {
+        doc.removeEventListener("pointerdown", onOutside, true);
+        doc.removeEventListener("keydown", onKey, true);
+      }
       global.removeEventListener("blur", close);
     }
 
