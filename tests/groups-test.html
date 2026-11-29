@@ -40,6 +40,7 @@ window.addEventListener("error", function (e) {
 
   var PG = window.PG;
   var taxonomy = window.TraceLoopGroups;
+  function panelEl() { return document.getElementById("pg-groupbar-panel"); }
 
   /* ---- the taxonomy itself ---- */
   check(taxonomy.GROUPS.length === 11, "eleven functional groups (got " + taxonomy.GROUPS.length + ")");
@@ -72,6 +73,8 @@ window.addEventListener("error", function (e) {
   var trigger = host.querySelector(".pg-groupbar-trigger");
   check(!!trigger, "there is one trigger");
   check(trigger.getAttribute("aria-expanded") === "false", "it starts collapsed");
+  check(trigger.getAttribute("aria-haspopup") === "menu", "it announces that it opens a menu");
+  check(trigger.getAttribute("aria-controls") === panelEl().id, "and points at the panel it controls");
   check(trigger.querySelector(".pg-groupbar-label").textContent === "All components",
     "it starts on 'All components' (got " + trigger.querySelector(".pg-groupbar-label").textContent + ")");
 

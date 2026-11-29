@@ -212,7 +212,8 @@
     trigger = doc.createElement("button");
     trigger.type = "button";
     trigger.className = "pg-groupbar-trigger";
-    trigger.setAttribute("aria-haspopup", "true");
+    trigger.setAttribute("aria-haspopup", "menu");
+    trigger.setAttribute("aria-controls", "pg-groupbar-panel");
     trigger.setAttribute("aria-expanded", "false");
     trigger.innerHTML =
       "<span class='pg-groupbar-icon'>" + iconSvg("filter") + "</span>" +
@@ -226,6 +227,7 @@
 
     panel = doc.createElement("div");
     panel.className = "pg-groupbar-panel";
+    panel.id = "pg-groupbar-panel";
     panel.setAttribute("role", "menu");
     panel.setAttribute("aria-label", "Component categories");
     panel.hidden = true;

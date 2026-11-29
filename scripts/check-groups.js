@@ -58,7 +58,12 @@ for (const card of stubCards.ORBIT_ANIMATIONS) {
   }
   if (!card.group) { unstamped++; problems.push(`card "${card.name}" has no group — run scripts/annotate-groups.js`); continue; }
   if (byStyle[card.style] !== card.group) {
-    problems.push(`card "${card.name}" says group "${card.group}" but "${card.style}" is in "${byStyle[card.style]}"`);
+    const where = byStyle[card.style];
+    problems.push(
+      where
+        ? `card "${card.name}" says group "${card.group}" but "${card.style}" is in "${where}"`
+        : `card "${card.name}" is stamped "${card.group}" but "${card.style}" is in no group`
+    );
   }
 }
 if (!unstamped) console.log("cards: every style card is stamped with its taxonomy group");
