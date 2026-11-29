@@ -1,0 +1,41 @@
+/* KnobLoader — a radial drag control. Track, fill arc, pointer and readout;
+   the value is the component's, the look is the palette's. */
+
+.orbit-loader-knob {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  touch-action: none;
+  cursor: ns-resize;
+  border-radius: 50%;
+}
+.orbit-loader-knob:focus-visible {
+  outline: 2px solid var(--tl-accent);
+  outline-offset: 3px;
+}
+.tlkn-track {
+  stroke: var(--tl-border);
+  stroke-linecap: round;
+  fill: none;
+}
+.tlkn-fill {
+  stroke: var(--tl-accent);
+  stroke-linecap: round;
+  fill: none;
+}
+.tlkn-pointer {
+  stroke: var(--tl-ink);
+}
+.tlkn-readout {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 600 15px/1 var(--tl-font-display, "Poppins", Arial, sans-serif);
+  color: var(--tl-text);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader-knob { transition: none; }
+}

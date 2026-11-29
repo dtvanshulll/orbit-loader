@@ -247,6 +247,16 @@ are the per-project one.
 | `src/styles/dither-loader.js` | `DitherFieldLoader` | a light field printed as one-bit dots through an ordered Bayer matrix (scene) |
 | `src/styles/particlefield-loader.js` | `ParticleFieldLoader` | a rotating point cloud in real perspective, leaning toward the pointer (scene) |
 | `src/styles/solid3d-loader.js` | `Solid3DLoader` | an interactive WebGL object — icosahedron, sphere, torus or box in matte, metal, glass or wire, dragged to turn |
+| `src/styles/floatingpanel-loader.js` | `FloatingPanelLoader` | a draggable, keyboard-moveable panel |
+| `src/styles/editable-loader.js` | `EditableLoader` | click-to-edit text in place |
+| `src/styles/knob-loader.js` | `KnobLoader` | a radial drag control for values that read as amounts |
+| `src/styles/mention-loader.js` | `MentionLoader` | an input that opens suggestions when you type the trigger |
+| `src/styles/splitbutton-loader.js` | `SplitButtonLoader` | a primary action with a caret menu of related actions |
+| `src/styles/picklist-loader.js` | `PickListLoader` | two panels and a move-between, with a connector that draws on each move |
+| `src/styles/cascade-loader.js` | `CascadeLoader` | a cascading select: each choice draws the next column |
+| `src/styles/lightbox-loader.js` | `LightboxLoader` | a full-screen viewer that opens from the thumbnail's rect |
+| `src/styles/datascroller-loader.js` | `DataScrollerLoader` | an infinite list with a skeleton tail |
+| `src/styles/terminal-loader.js` | `TerminalLoader` | a console that runs commands and prints their output |
 | `src/styles/textilluminate-loader.js` | `TextIlluminateLoader` | a sentence that lights up word by word as it crosses the viewport |
 | `src/styles/gooeymorph-loader.js` | `GooeyMorphLoader` | a round search button that unwinds into a field |
 | `src/styles/cornerbrackets-loader.js` | `CornerBracketsLoader` | corner brackets growing from their dots on hover |

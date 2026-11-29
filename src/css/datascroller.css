@@ -1,0 +1,83 @@
+/* DataScrollerLoader — a growing list with a skeleton tail and a sentinel.
+   The tail gives waiting a shape; the More button works everywhere. */
+
+.orbit-loader-dscroller {
+  position: relative;
+  display: block;
+  overflow-y: auto;
+  max-height: 100%;
+  box-sizing: border-box;
+}
+.tlds-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.tlds-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font: 12px/1.4 var(--tl-font-body, "Lora", Georgia, serif);
+  color: var(--tl-light);
+  background: var(--tl-raised);
+  border: 1px solid var(--tl-border);
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+.tlds-row b {
+  font: 600 12px/1.2 var(--tl-font-display, "Poppins", Arial, sans-serif);
+  color: var(--tl-text);
+}
+.tlds-row span {
+  font: 10.5px/1.2 var(--tl-font-head);
+  color: var(--tl-muted);
+  white-space: nowrap;
+}
+
+.tlds-tail {
+  display: grid;
+  gap: 6px;
+  padding: 6px 0;
+}
+.tlds-tail[hidden] { display: none; }
+.tlds-skeleton {
+  height: 30px;
+  border-radius: 6px;
+  background: var(--tl-sunken);
+  position: relative;
+  overflow: hidden;
+}
+.tlds-tail.is-loading .tlds-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--tl-border), transparent);
+  animation: tlds-shimmer 900ms linear infinite;
+}
+@keyframes tlds-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+.tlds-sentinel { height: 1px; }
+.tlds-more {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  font: 600 11.5px/1 var(--tl-font-display, "Poppins", Arial, sans-serif);
+  color: var(--tl-light);
+  background: transparent;
+  border: 1px solid var(--tl-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.tlds-more:hover { background: var(--tl-sunken); }
+.tlds-more:focus-visible { outline: 2px solid var(--tl-accent); outline-offset: 1px; }
+.tlds-more[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tlds-tail.is-loading .tlds-skeleton::after { animation: none; }
+}

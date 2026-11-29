@@ -2793,3 +2793,152 @@ asking for movement. Where WebGL is unavailable the host shows a quiet
 Materials are stylised rather than physical: there is no environment map
 and no refraction pass. Metal is a two-lobe specular plus a
 reflection-vector sky; glass is a frosted surface with a bright rim.
+
+## FloatingPanelLoader — `src/styles/floatingpanel-loader.js`
+
+A panel that owns its position: drag the title bar, arrow-key it when
+the bar is focused, and it raises above its siblings on press. The body is
+your HTML; the panel never leaves its anchor's bounds.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `title` | `'Panel'` | bar text and accessible name |
+| `html` | `''` | body content |
+| `x`, `y` | `24, 24` | initial offset inside the anchor |
+| `width` | `260` | px |
+| `onClose` | `null` | called when the panel closes |
+
+Controller: `move(x, y)`, `position()`, `close()`, `destroy()`.
+
+## EditableLoader — `src/styles/editable-loader.js`
+
+Text at rest, a real field when active. Enter or blur commits, Escape
+cancels, and a pencil affordance appears on hover so the resting state carries
+no chrome.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `value` | `''` | initial text |
+| `placeholder` | `'Click to edit'` | shown when empty |
+| `multiline` | `false` | textarea instead of input |
+| `maxLength` | `120` | hard cap on the committed value |
+| `onSave` | `null` | called with the committed string |
+
+Controller: `get()`, `set(v)`, `begin()`, `commit()`, `cancel()`, `destroy()`.
+
+## KnobLoader — `src/styles/knob-loader.js`
+
+A dial with a 270-degree arc: drag vertically, arrow keys step,
+Home/End bound. A real aria slider — role, valuemin, valuemax, valuenow —
+with the arc as a stroke path like every other path in the library.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `value` | `0` | 0-100 |
+| `size` | `84` | px, square |
+| `label` | `'Value'` | accessible name |
+| `step` | `2` | keyboard step |
+| `onInput` | `null` | called with the value on change |
+
+Controller: `get()`, `set(v)`, `destroy()`.
+
+## MentionLoader — `src/styles/mention-loader.js`
+
+Type the trigger character and a suggestion card opens below the field:
+arrow keys navigate, Enter inserts the token, Escape closes. A real combobox
+pattern (aria-expanded, listbox, options). The list sits below the field —
+caret-precise positioning needs a mirror div and belongs to a framework.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `trigger` | `'@'` | the character that opens the list |
+| `people` | `[]` | `[{ name, title }]` or strings |
+| `placeholder` | `'Mention with @'` | |
+| `onToken` | `null` | called with the chosen person |
+
+Controller: `get()`, `set(v)`, `openList()`, `closeList()`, `isOpen()`, `destroy()`.
+
+## SplitButtonLoader — `src/styles/splitbutton-loader.js`
+
+The main action fires directly; the caret opens a real menu — arrow
+keys, Enter, Escape, outside-click via the shared dismissable layer.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `label` | `'Action'` | the main button's text |
+| `items` | `[]` | `[{ label, value, danger }]` |
+| `onAction` | `null` | called with the item's value, or `null` for the main action |
+
+Controller: `openMenu()`, `closeMenu()`, `isOpen()`, `destroy()`.
+
+## PickListLoader — `src/styles/picklist-loader.js`
+
+Candidates on the left, chosen on the right. Click a row (or the arrow
+buttons) to move it; the connector stroke draws once per transfer so the move
+reads as a move.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `source` | `[]` | strings or `{ id, label }` |
+| `target` | `[]` | |
+| `labels` | `['Available','Chosen']` | panel headings |
+| `onChange` | `null` | called with `{ source, target }` |
+
+Controller: `get()`, `move(index, direction)`, `destroy()`.
+
+## CascadeLoader — `src/styles/cascade-loader.js`
+
+Columns render beside each other; picking in one reveals its children
+in the next, with a staggered entrance. The chosen path reads in the value
+line.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `tree` | `[]` | `[{ label, children: [same shape] }]` |
+| `placeholder` | `'Choose…'` | |
+| `onSelect` | `null` | called with the labels down the path at a leaf |
+
+Controller: `get()` (index path), `labels()`, `reset()`, `destroy()`.
+
+## LightboxLoader — `src/styles/lightbox-loader.js`
+
+The stage scales out of the thumbnail and closes back into it; arrows
+and Escape work, the backdrop traps focus, and the caption counts.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `items` | `[]` | `[{ src, alt }]` |
+| `index` | `0` | item shown in the trigger strip |
+| `onIndex` | `null` | called with the index on change |
+
+Controller: `open()`, `close()`, `go(dir)`, `index()`, `isOpen()`, `destroy()`.
+
+## DataScrollerLoader — `src/styles/datascroller-loader.js`
+
+The list grows as you approach the bottom; while the next page loads the
+tail is skeleton rows, so waiting has a shape. A sentinel drives it and a
+manual More button works everywhere, including where IntersectionObserver
+does not fire.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `rows` | `[]` | strings or `{ label, meta }` |
+| `pageSize` | `5` | |
+| `loadMore` | `null` | `(done)` — call `done(newRows)`; `done([])` finishes |
+| `rowHtml` | `null` | optional `(row) => html` |
+
+Controller: `append(rows)`, `finish()`, `isLoading()`, `count()`, `destroy()`.
+
+## TerminalLoader — `src/styles/terminal-loader.js`
+
+You own the command handler; this owns the transcript: prompt line,
+typed echo, output lines, and a caret that blinks only while a command runs.
+A handler that never calls done is released after eight seconds.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `prompt` | `'$'` | |
+| `greeting` | `''` | initial line(s) |
+| `onCommand` | `null` | `(cmd, done)` — call `done(lines)` to print |
+
+Controller: `print(text, cls)`, `input`, `focus()`, `clear()`, `isRunning()`, `destroy()`.

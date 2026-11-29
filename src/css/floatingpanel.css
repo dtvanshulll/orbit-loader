@@ -1,0 +1,59 @@
+/* FloatingPanelLoader — a draggable panel. Position and elevation live here;
+   the content is the caller's. */
+
+.orbit-loader-fpanel {
+  position: absolute;
+  background: var(--tl-raised);
+  border: 1px solid var(--tl-border);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  min-width: 180px;
+}
+.tlfp-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--tl-sunken);
+  border-bottom: 1px solid var(--tl-border);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.tlfp-bar:active { cursor: grabbing; }
+.tlfp-bar:focus-visible {
+  outline: 2px solid var(--tl-accent);
+  outline-offset: -2px;
+}
+.tlfp-title {
+  flex: 1;
+  font: 600 12px/1.2 var(--tl-font-display, "Poppins", Arial, sans-serif);
+  color: var(--tl-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tlfp-close {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--tl-muted);
+  font: 600 13px/1 var(--tl-font-display, "Poppins", Arial, sans-serif);
+  cursor: pointer;
+}
+.tlfp-close:hover { background: var(--tl-border); color: var(--tl-text); }
+.tlfp-close:focus-visible { outline: 2px solid var(--tl-accent); outline-offset: 1px; }
+.tlfp-body {
+  padding: 12px;
+  font: 12px/1.5 var(--tl-font-body, "Lora", Georgia, serif);
+  color: var(--tl-light);
+}
+.tlfp-body > :first-child { margin-top: 0; }
+.tlfp-body > :last-child { margin-bottom: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader-fpanel { transition: none; }
+}

@@ -1,0 +1,70 @@
+/* EditableLoader — click-to-edit text. The resting state is plain text with a
+   hover affordance; the editing state is a real field. */
+
+.orbit-loader-editable {
+  display: inline-flex;
+  align-items: baseline;
+  position: relative;
+  max-width: 100%;
+}
+.tled-text {
+  font: inherit;
+  color: inherit;
+  cursor: text;
+  border-bottom: 1px dashed transparent;
+  transition: border-color 140ms ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 2ch;
+}
+.tled-text.tled-multi {
+  white-space: pre-wrap;
+  overflow: visible;
+}
+.tled-text:hover,
+.tled-text:focus-visible {
+  border-bottom-color: var(--tl-border-hi);
+  outline: none;
+}
+/* The pencil: a small stroke glyph after the text, visible on hover/focus. */
+.tled-text::after {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-left: 5px;
+  vertical-align: -1px;
+  opacity: 0;
+  transition: opacity 140ms ease;
+  background: currentColor;
+  /* lucide pencil, masked so it inherits colour */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.tled-text:hover::after,
+.tled-text:focus-visible::after { opacity: 0.55; }
+.tled-text.tled-empty { font-style: italic; opacity: 0.55; }
+
+.tled-input {
+  font: inherit;
+  color: inherit;
+  background: var(--tl-sunken);
+  border: 1px solid var(--tl-border-hi);
+  border-radius: 6px;
+  padding: 2px 6px;
+  margin: -3px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.tled-input:focus-visible {
+  outline: 2px solid var(--tl-accent);
+  outline-offset: 1px;
+}
+.tled-input.tled-multi { min-height: 3.2em; resize: vertical; }
+.tled-input[hidden] { display: none; }
+.tled-text[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tled-text, .tled-text::after { transition: none; }
+}

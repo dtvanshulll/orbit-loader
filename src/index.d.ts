@@ -542,6 +542,46 @@ export interface SequenceStep {
   do(): void;
 }
 
+export const FloatingPanelLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+};
+export const EditableLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+};
+export const KnobLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+};
+export const MentionLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+};
+export const SplitButtonLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+};
+export const PickListLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+};
+export const CascadeLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+};
+export const LightboxLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+};
+export const DataScrollerLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+};
+export const TerminalLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+};
 export const SequenceLoader: {
   create(steps: SequenceStep[], options?: {
     loop?: boolean;

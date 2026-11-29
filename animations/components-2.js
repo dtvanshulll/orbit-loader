@@ -1,0 +1,183 @@
+/*!
+ * TraceLoop — COMPONENT CONFIGS, part two: the ten BACKLOG styles from the
+ * component-library study — floating panel, editable, knob, mention, split
+ * button, pick list, cascade, lightbox, data scroller, terminal.
+ *
+ * Same contract as components.js; every style here is container-based.
+ */
+(function (global) {
+  "use strict";
+  var list = global.ORBIT_ANIMATIONS = global.ORBIT_ANIMATIONS || [];
+
+  list.push(
+
+  {
+    name: "Floating Panel",
+    style: "floatingpanel",
+    group: "overlays",
+    motion: "functional",
+    note: "A panel that owns its position: drag the bar, arrow-key it, raise on press",
+    tags: ['floating','panel','window','drag','palette','toolbar'],
+    box: {
+      width: 320, height: 240, borderRadius: 8, background: "#1c1b19",
+      border: "1px solid #33312c", styleCss: "position:relative;overflow:hidden"
+    },
+    options: { title: "Notes", x: 28, y: 34, width: 240, html: "<p>Drag the title bar, or focus it and use the arrow keys. The panel stays inside its anchor.</p>" }
+  },
+
+  {
+    name: "Editable Text",
+    style: "editable",
+    group: "forms",
+    motion: "state",
+    note: "Text at rest, a real field when active; Enter commits, Escape cancels",
+    tags: ['editable','inplace','text','rename','inline'],
+    box: {
+      width: 320, height: 120, borderRadius: 8, background: "#1c1b19",
+      border: "1px solid #33312c", styleCss: "padding:16px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;justify-content:center"
+    },
+    options: { value: "Project Atlas", placeholder: "Click to edit" }
+  },
+
+  {
+    name: "Knob",
+    style: "knob",
+    group: "controls",
+    motion: "state",
+    note: "A dial for values that read as amounts: drag vertically or arrow-key",
+    tags: ['knob','dial','radial','slider','value','gain'],
+    box: {
+      width: 320, height: 152, borderRadius: 8, background: "#1c1b19",
+      border: "1px solid #33312c", styleCss: "display:flex;align-items:center;justify-content:center;gap:20px"
+    },
+    options: { value: 62, size: 92, label: "Gain", step: 2 }
+  },
+
+  {
+    name: "Mention Input",
+    style: "mention",
+    group: "forms",
+    motion: "state",
+    note: "Type the trigger and a suggestion card opens; arrows navigate, Enter inserts",
+    tags: ['mention','autocomplete','combobox','people','trigger'],
+    box: {
+      width: 320, height: 172, borderRadius: 8, background: "#1c1b19",
+      border: "1px solid #33312c", styleCss: "padding:14px;box-sizing:border-box"
+    },
+    options: { trigger: "@", placeholder: "Mention with @", people: [
+      { name: "Priya", title: "Head of Ops" },
+      { name: "Tomas", title: "Procurement" },
+      { name: "Mira", title: "Studio Manager" },
+      { name: "Jonas", title: "Founder" }
+    ] }
+  },
+
+  {
+    name: "Split Button",
+    style: "splitbutton",
+    group: "buttons",
+    motion: "state",
+    note: "The main action fires directly; the caret opens the related actions",
+    tags: ['split button','menu','actions','export','dropdown'],
+    box: {
+      width: 320, height: 172, borderRadius: 8, background: "#1c1b19",
+      border: "1px solid #33312c", styleCss: "padding:20px;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:center"
+    },
+    options: { label: "Export", items: [
+      { label: "Export as PDF", value: "pdf" },
+      { label: "Export as CSV", value: "csv" },
+      { label: "Copy link", value: "link" }
+    ] }
+  },
+
+  {
+    name: "Pick List",
+    style: "picklist",
+    group: "data",
+    motion: "functional",
+    note: "Two panels and a move-between; the connector draws once per transfer",
+    tags: ['pick list','transfer','dual list','assign','move'],
+    box: {
+      width: 380, height: 212, borderRadius: 8, background: "#141413",
+      styleCss: "position:relative;padding:6px;box-sizing:border-box"
+    },
+    options: {
+      labels: ["Available", "Chosen"],
+      source: ["Heatmaps", "Funnels", "Cohorts", "Streams"],
+      target: ["Revenue"]
+    }
+  },
+
+  {
+    name: "Cascade Select",
+    style: "cascade",
+    group: "forms",
+    motion: "state",
+    note: "Each choice draws the next column; the path reads in the value line",
+    tags: ['cascade','cascader','dependent','region','category'],
+    box: {
+      width: 400, height: 192, borderRadius: 8, background: "#141413",
+      styleCss: "padding:12px;box-sizing:border-box"
+    },
+    options: { placeholder: "Choose a region…", tree: [
+      { label: "North", children: [
+        { label: "Leeds", children: [{ label: "Head office" }, { label: "Depot" }] },
+        { label: "York", children: [{ label: "Studio" }] }
+      ] },
+      { label: "South", children: [
+        { label: "Bristol", children: [{ label: "Depot" }, { label: "Lab" }] }
+      ] }
+    ] }
+  },
+
+  {
+    name: "Lightbox",
+    style: "lightbox",
+    group: "media",
+    motion: "functional",
+    note: "The viewer opens from the thumbnail's rect and closes back into it",
+    tags: ['lightbox','gallery','viewer','zoom','fullscreen'],
+    box: {
+      width: 320, height: 192, borderRadius: 8, background: "#1c1b19",
+      border: "1px solid #33312c", styleCss: "padding:16px;box-sizing:border-box;display:flex;align-items:center;justify-content:center"
+    },
+    options: { items: [
+      { src: "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='120' height='90'><rect width='120' height='90' fill='%23262420'/><text x='60' y='50' text-anchor='middle' fill='%23b0aea5' font-family='monospace' font-size='10'>kettle</text></svg>"), alt: "Ridge copper kettle" },
+      { src: "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='120' height='90'><rect width='120' height='90' fill='%23262420'/><text x='60' y='50' text-anchor='middle' fill='%23b0aea5' font-family='monospace' font-size='10'>handle</text></svg>"), alt: "Handle detail" },
+      { src: "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='120' height='90'><rect width='120' height='90' fill='%23262420'/><text x='60' y='50' text-anchor='middle' fill='%23b0aea5' font-family='monospace' font-size='10'>in use</text></svg>"), alt: "On the hob" }
+    ] }
+  },
+
+  {
+    name: "Data Scroller",
+    style: "datascroller",
+    group: "data",
+    motion: "functional",
+    note: "The list grows as you approach the bottom; the tail is skeleton rows",
+    tags: ['infinite','scroll','lazy','feed','pagination'],
+    box: {
+      width: 320, height: 232, borderRadius: 8, background: "#141413",
+      styleCss: "padding:10px;box-sizing:border-box;overflow-y:auto"
+    },
+    options: { pageSize: 3, rows: [
+      { label: "Night buses, counted properly", meta: "12 Nov" },
+      { label: "The last ticket office", meta: "14 Oct" },
+      { label: "Who pays for the park", meta: "02 Oct" }
+    ] }
+  },
+
+  {
+    name: "Terminal",
+    style: "terminal",
+    group: "data",
+    motion: "state",
+    note: "A console that runs your handler and prints the transcript",
+    tags: ['terminal','console','cli','command','repl'],
+    box: {
+      width: 380, height: 212, borderRadius: 8, background: "#141413",
+      styleCss: "padding:0;overflow:hidden;display:flex"
+    },
+    options: { prompt: "$", greeting: "TraceLoop console — type help" }
+  }
+  );
+})(typeof window !== "undefined" ? window : this);

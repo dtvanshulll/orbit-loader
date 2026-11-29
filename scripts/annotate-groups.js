@@ -45,20 +45,22 @@ for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".js"))) {
     const group = byStyle[style];
     if (!group) { unknown.push(style); continue; }
 
-    // is this card a block? blocks carry `category:` — look ahead a little
+    // is this card a block? blocks carry `category:` — it may sit before or
+    // after the style line, so scan the whole card: from cardStart to the
+    // next card's opening brace. (Looking only ahead misread every scene
+    // card, whose category precedes its style, and stamped them.)
+    let cardEnd = lines.length;
+    for (let k = i + 1; k < lines.length; k++) {
+      if (/^\s{2}\{\s*$/.test(lines[k])) { cardEnd = k; break; }
+    }
     let isBlock = false;
-    for (let k = i + 1; k < Math.min(i + 14, lines.length); k++) {
-      if (/^\s{2}\{\s*$/.test(lines[k])) break;
-      if (/^\s+category:/.test(lines[k])) { isBlock = true; break; }
+    let has = false;
+    for (let k = cardStart; k < cardEnd && k < lines.length; k++) {
+      if (/^\s+category:/.test(lines[k])) isBlock = true;
+      if (/^\s+group:/.test(lines[k])) has = true;
     }
     if (isBlock) { skipped++; continue; }
 
-    // already stamped?
-    let has = false;
-    for (let k = i + 1; k < Math.min(i + 14, lines.length); k++) {
-      if (/^\s{2}\{\s*$/.test(lines[k])) break;
-      if (/^\s+group:/.test(lines[k])) { has = true; break; }
-    }
     if (has && !force) continue;
 
     out.push(m[1] + 'group: "' + group + '",');

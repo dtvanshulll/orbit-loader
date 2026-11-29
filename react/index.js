@@ -255,3 +255,13 @@ export const CharCounter = makeComponent(CharCounterLoader, 'CharCounter', true)
 
 export { shapes };
 export { Tabs } from './tabs.jsx';
+export const FloatingPanel = makeComponent(FloatingPanelLoader, 'FloatingPanel', true);
+export const Editable = makeComponent(EditableLoader, 'Editable', true);
+export const Knob = makeComponent(KnobLoader, 'Knob', true);
+export const Mention = makeComponent(MentionLoader, 'Mention', true);
+export const SplitButton = makeComponent(SplitButtonLoader, 'SplitButton', true);
+export const PickList = makeComponent(PickListLoader, 'PickList', true);
+export const Cascade = makeComponent(CascadeLoader, 'Cascade', true);
+export const Lightbox = makeComponent(LightboxLoader, 'Lightbox', true);
+export const DataScroller = makeComponent(DataScrollerLoader, 'DataScroller', true);
+export const Terminal = makeComponent(TerminalLoader, 'Terminal', true);

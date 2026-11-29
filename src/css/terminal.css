@@ -1,0 +1,60 @@
+/* TerminalLoader — a console transcript. Monospace, prompt always present,
+   caret blinking only while a command "runs". */
+
+.orbit-loader-terminal {
+  display: flex;
+  flex-direction: column;
+  background: var(--tl-page);
+  border: 1px solid var(--tl-border);
+  border-radius: 8px;
+  font: 12px/1.55 var(--tl-font-head);
+  color: var(--tl-light);
+  overflow: hidden;
+}
+.tlte-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px 4px;
+  display: grid;
+  gap: 2px;
+  align-content: start;
+  min-height: 120px;
+}
+.tlte-out { white-space: pre-wrap; word-break: break-word; }
+.tlte-out.tlte-echo { color: var(--tl-text); }
+.tlte-out.tlte-error { color: var(--tl-warn); }
+
+.tlte-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px 10px;
+  border-top: 1px solid var(--tl-border);
+}
+.tlte-prompt {
+  color: var(--tl-muted);
+  user-select: none;
+}
+.tlte-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--tl-text);
+  font: inherit;
+  caret-color: var(--tl-accent);
+}
+.tlte-caret {
+  color: var(--tl-accent);
+  animation: tlte-blink 900ms steps(1) infinite;
+}
+.tlte-caret[hidden] { display: none; }
+@keyframes tlte-blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tlte-caret { animation: none; }
+}

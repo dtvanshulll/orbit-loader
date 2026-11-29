@@ -47,6 +47,16 @@ import './webgl/gl-core.js';
 import './webgl/gl-geometry.js';
 import './webgl/gl-shell.js';
 import './styles/solid3d-loader.js';
+import './styles/floatingpanel-loader.js';
+import './styles/editable-loader.js';
+import './styles/knob-loader.js';
+import './styles/mention-loader.js';
+import './styles/splitbutton-loader.js';
+import './styles/picklist-loader.js';
+import './styles/cascade-loader.js';
+import './styles/lightbox-loader.js';
+import './styles/datascroller-loader.js';
+import './styles/terminal-loader.js';
 import './styles/countup-loader.js';
 import './styles/shake-loader.js';
 import './styles/shuffle-loader.js';
@@ -322,6 +332,16 @@ export const SubscribeLoader = typeof window !== "undefined" ? window.SubscribeL
 export const FabLoader = typeof window !== "undefined" ? window.FabLoader : undefined;
 export const CharCounterLoader = typeof window !== "undefined" ? window.CharCounterLoader : undefined;
 export const SequenceLoader = typeof window !== "undefined" ? window.SequenceLoader : undefined;
+export const FloatingPanelLoader = typeof window !== "undefined" ? window.FloatingPanelLoader : undefined;
+export const EditableLoader = typeof window !== "undefined" ? window.EditableLoader : undefined;
+export const KnobLoader = typeof window !== "undefined" ? window.KnobLoader : undefined;
+export const MentionLoader = typeof window !== "undefined" ? window.MentionLoader : undefined;
+export const SplitButtonLoader = typeof window !== "undefined" ? window.SplitButtonLoader : undefined;
+export const PickListLoader = typeof window !== "undefined" ? window.PickListLoader : undefined;
+export const CascadeLoader = typeof window !== "undefined" ? window.CascadeLoader : undefined;
+export const LightboxLoader = typeof window !== "undefined" ? window.LightboxLoader : undefined;
+export const DataScrollerLoader = typeof window !== "undefined" ? window.DataScrollerLoader : undefined;
+export const TerminalLoader = typeof window !== "undefined" ? window.TerminalLoader : undefined;
 export const shapes = typeof window !== "undefined" ? window.OrbitLoaderShapes : undefined;
 
 /** Every style keyed by name — handy for config-driven UIs. */

@@ -1,0 +1,61 @@
+/* MentionLoader — trigger input with a suggestion card. The list hangs below
+   the field; active row reads as active without colour. */
+
+.orbit-loader-mention {
+  position: relative;
+  display: block;
+}
+.tlmn-input {
+  width: 100%;
+  box-sizing: border-box;
+  font: 13px/1.4 var(--tl-font-body, "Lora", Georgia, serif);
+  color: var(--tl-text);
+  background: var(--tl-sunken);
+  border: 1px solid var(--tl-border);
+  border-radius: 8px;
+  padding: 9px 12px;
+}
+.tlmn-input::placeholder { color: var(--tl-muted); }
+.tlmn-input:focus-visible {
+  outline: 2px solid var(--tl-accent);
+  outline-offset: 1px;
+}
+
+.tlmn-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 30;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--tl-raised);
+  border: 1px solid var(--tl-border);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+.tlmn-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.tlmn-item b {
+  font: 600 12px/1.2 var(--tl-font-display, "Poppins", Arial, sans-serif);
+  color: var(--tl-text);
+}
+.tlmn-item span {
+  font: 11px/1.2 var(--tl-font-body, "Lora", Georgia, serif);
+  color: var(--tl-muted);
+}
+.tlmn-item.is-active {
+  background: var(--tl-sunken);
+  outline: 1px solid var(--tl-border-hi);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tlmn-list { transition: none; }
+}

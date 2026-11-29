@@ -41,6 +41,8 @@
       styles: [
         "button", "like", "bookmark", "copybutton", "iconbutton",
         "ripplebutton", "voting", "magnetic", "fab", "sharebar", "liquidhover"
+      ,
+        "splitbutton"
       ]
     },
     {
@@ -52,6 +54,8 @@
         "input", "search", "combobox", "otp", "taginput", "maskinput",
         "stepperinput", "subscribe", "dropzone", "attachment", "creditcard",
         "kbd"
+      ,
+        "editable", "mention", "cascade"
       ]
     },
     {
@@ -62,6 +66,8 @@
       styles: [
         "checkbox", "radio", "slider", "switch", "rating", "swatch",
         "chip", "segment", "stepper", "gooeymorph"
+      ,
+        "knob"
       ]
     },
     {
@@ -93,6 +99,8 @@
       styles: [
         "modal", "drawer", "tooltip", "toggletip", "popover", "contextmenu",
         "dropdown", "command", "coachmark", "cookiebar"
+      ,
+        "floatingpanel"
       ]
     },
     {
@@ -115,6 +123,8 @@
         "tilt", "avatar", "zoom", "carousel", "coverflow", "hoverpreview",
         "cursorcard", "deckfan", "glowfollow", "cursortrail", "reveal",
         "pixeldissolve"
+      ,
+        "lightbox"
       ]
     },
     {
@@ -125,6 +135,8 @@
       styles: [
         "timeline", "sortheader", "sortable", "treeview", "actionlist",
         "actionbar", "beams", "compare"
+      ,
+        "picklist", "datascroller", "terminal"
       ]
     },
     {

@@ -1,0 +1,71 @@
+/* SplitButtonLoader — primary action plus caret menu. Two halves of one
+   control, sharing a border; the menu hangs from the caret. */
+
+.orbit-loader-splitbtn {
+  position: relative;
+  display: inline-block;
+}
+.tlsb-row {
+  display: inline-flex;
+  align-items: stretch;
+}
+.tlsb-main {
+  font: 600 12.5px/1 var(--tl-font-display, "Poppins", Arial, sans-serif);
+  color: var(--tl-accent-ink);
+  background: var(--tl-accent);
+  border: 1px solid var(--tl-accent);
+  border-radius: 6px 0 0 6px;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+.tlsb-caret {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  color: var(--tl-accent-ink);
+  background: var(--tl-accent);
+  border: 1px solid var(--tl-accent);
+  border-left: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 0 6px 6px 0;
+  cursor: pointer;
+}
+.tlsb-main:hover, .tlsb-caret:hover { filter: brightness(0.94); }
+.tlsb-main:focus-visible, .tlsb-caret:focus-visible {
+  outline: 2px solid var(--tl-accent);
+  outline-offset: 2px;
+}
+
+.tlsb-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 30;
+  min-width: 160px;
+  padding: 4px;
+  background: var(--tl-raised);
+  border: 1px solid var(--tl-border);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+.tlsb-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: 500 12px/1.2 var(--tl-font-display, "Poppins", Arial, sans-serif);
+  color: var(--tl-light);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+.tlsb-item:hover, .tlsb-item:focus-visible {
+  background: var(--tl-sunken);
+  outline: none;
+}
+.tlsb-item:focus-visible { outline: 1px solid var(--tl-border-hi); }
+.tlsb-item.tlsb-danger { color: var(--tl-warn); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tlsb-menu { transition: none; }
+}
