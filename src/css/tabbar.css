@@ -5,8 +5,8 @@
   display: flex;
   align-items: stretch;
   width: 100%;
-  border-top: 1px solid var(--tl-border, #33312c);
-  background: #1c1b19;
+  border-top: 1px solid var(--tl-border);
+  background: var(--tl-card);
 }
 
 .ttb-ink {
@@ -14,7 +14,7 @@
   top: 0;
   left: 0;
   height: 2px;
-  background: var(--tl-accent-mark, #e8e6dc);
+  background: var(--tl-accent-mark);
   border-radius: 0 0 2px 2px;
   transition: transform var(--ttb-duration, 280ms) cubic-bezier(0.22, 1, 0.36, 1),
               width var(--ttb-duration, 280ms) cubic-bezier(0.22, 1, 0.36, 1);
@@ -30,14 +30,14 @@
   padding: 8px 4px 7px;
   border: 0;
   background: transparent;
-  color: var(--tl-muted, #8f8d84);
+  color: var(--tl-muted);
   cursor: pointer;
   transition: color 140ms ease;
 }
 
-.ttb-btn:hover { color: var(--tl-text, #faf9f5); }
-.ttb-btn.is-active { color: var(--tl-accent, #faf9f5); }
-.ttb-btn:focus-visible { outline: 2px solid var(--tl-accent, #faf9f5); outline-offset: -3px; }
+.ttb-btn:hover { color: var(--tl-text); }
+.ttb-btn.is-active { color: var(--tl-accent); }
+.ttb-btn:focus-visible { outline: 2px solid var(--tl-accent); outline-offset: -3px; }
 
 .ttb-label {
   font: 500 9.5px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);

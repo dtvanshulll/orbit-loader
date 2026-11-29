@@ -3,9 +3,9 @@
 .orbit-loader-actionlist {
   display: block;
   width: 100%;
-  border: 1px solid var(--tl-border, #33312c);
+  border: 1px solid var(--tl-border);
   border-radius: 8px;
-  background: var(--tl-raised, #262420);
+  background: var(--tl-raised);
   overflow: hidden;
 }
 
@@ -15,24 +15,24 @@
   gap: 9px;
   padding: 8px 10px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  color: var(--tl-text, #faf9f5);
+  color: var(--tl-text);
   font: 400 11.5px/1.4 var(--tl-font-head, "Poppins", Arial, sans-serif);
   cursor: pointer;
   transition: background-color 120ms ease;
 }
 
 .tal-row:last-child { border-bottom: 0; }
-.tal-row:hover { background: #262420; }
-.tal-row:focus-visible { outline: 2px solid var(--tl-accent, #faf9f5); outline-offset: -2px; }
+.tal-row:hover { background: var(--tl-raised); }
+.tal-row:focus-visible { outline: 2px solid var(--tl-accent); outline-offset: -2px; }
 
 .tal-row.is-selected { background: rgba(217, 119, 87, 0.13); }
-.tal-row.is-selected .tal-mark { border-color: var(--tl-accent, #faf9f5); background: var(--tl-accent, #faf9f5); }
+.tal-row.is-selected .tal-mark { border-color: var(--tl-accent); background: var(--tl-accent); }
 
 .tal-mark {
   width: 12px;
   height: 12px;
   flex: none;
-  border: 1.5px solid #45423a;
+  border: 1.5px solid var(--tl-border-hi);
   border-radius: 4px;
   transition: background-color 120ms ease, border-color 120ms ease;
 }
@@ -42,6 +42,6 @@
 .tal-meta {
   flex: none;
   /* Muted text over the row's accent tint measured 3.86:1. */
-  color: var(--tl-secondary, #b0aea5);
+  color: var(--tl-secondary);
   font: 400 10px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
 }

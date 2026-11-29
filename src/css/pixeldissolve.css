@@ -25,7 +25,7 @@
 
 .tpd-cell {
   display: block;
-  background: var(--tpd-color, #262420);
+  background: var(--tpd-color, var(--tl-raised));
   border-radius: 1px;
   will-change: opacity;
 }

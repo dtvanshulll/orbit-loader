@@ -4,7 +4,7 @@
   display: inline-flex;
   align-items: baseline;
   gap: 4px;
-  color: var(--tl-text, #faf9f5);
+  color: var(--tl-text);
 }
 
 .tcd-value {
@@ -13,5 +13,5 @@
   letter-spacing: 0.02em;
 }
 
-.orbit-loader-countdown.is-low .tcd-value { color: #e0bd7f; }
-.orbit-loader-countdown.is-done .tcd-value { color: #e5484d; }
+.orbit-loader-countdown.is-low .tcd-value { color: var(--tl-gold); }
+.orbit-loader-countdown.is-done .tcd-value { color: var(--tl-danger); }

@@ -6,7 +6,7 @@
   will-change: transform;
 }
 .orbit-loader-drawer-backdrop {
-  background: color-mix(in srgb, var(--tl-stage, #0f0e0d) 72%, transparent);
+  background: color-mix(in srgb, var(--tl-stage) 72%, transparent);
   inset: 0;
   opacity: 0;
   pointer-events: none;

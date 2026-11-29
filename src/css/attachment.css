@@ -6,16 +6,16 @@
   align-items: center;
   gap: 8px;
   padding: 7px 9px 9px;
-  border: 1px solid var(--tl-border, #33312c);
+  border: 1px solid var(--tl-border);
   border-radius: 8px;
-  background: var(--tl-raised, #262420);
-  color: var(--tl-text, #faf9f5);
+  background: var(--tl-raised);
+  color: var(--tl-text);
   transition: opacity 130ms ease, transform 130ms ease;
 }
 
 .orbit-loader-attachment.is-leaving { opacity: 0; transform: translateX(-4px); }
 
-.tat-icon { display: inline-flex; color: #6a9bcc; flex: none; }
+.tat-icon { display: inline-flex; color: var(--tl-blue); flex: none; }
 
 .tat-body { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
 
@@ -26,7 +26,7 @@
   white-space: nowrap;
 }
 
-.tat-meta { font: 400 9.5px/1.3 var(--tl-font-head, "Poppins", Arial, sans-serif); color: var(--tl-muted, #8f8d84); }
+.tat-meta { font: 400 9.5px/1.3 var(--tl-font-head, "Poppins", Arial, sans-serif); color: var(--tl-muted); }
 
 .tat-remove {
   flex: none;
@@ -41,12 +41,12 @@
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: var(--tl-muted, #8f8d84);
+  color: var(--tl-muted);
   cursor: pointer;
 }
 
-.tat-remove:hover { color: #e5484d; background: rgba(229, 72, 77, 0.12); }
-.tat-remove:focus-visible { outline: 1px solid var(--tl-accent, #faf9f5); }
+.tat-remove:hover { color: var(--tl-danger); background: rgba(229, 72, 77, 0.12); }
+.tat-remove:focus-visible { outline: 1px solid var(--tl-accent); }
 
 .tat-track {
   position: absolute;
@@ -55,7 +55,7 @@
   bottom: 4px;
   height: 2px;
   border-radius: 2px;
-  background: #33312c;
+  background: var(--tl-border);
   overflow: hidden;
 }
 
@@ -64,10 +64,10 @@
 .tat-fill {
   display: block;
   height: 100%;
-  background: #6a9bcc;
+  background: var(--tl-blue);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.orbit-loader-attachment.is-done .tat-fill { background: #788c5d; }
+.orbit-loader-attachment.is-done .tat-fill { background: var(--tl-green); }

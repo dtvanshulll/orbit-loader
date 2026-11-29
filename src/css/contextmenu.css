@@ -10,8 +10,8 @@
   z-index: 20;
   min-width: 132px;
   padding: 4px;
-  background: var(--tl-raised, #262420);
-  border: 1px solid var(--tl-border, #33312c);
+  background: var(--tl-raised);
+  border: 1px solid var(--tl-border);
   border-radius: 8px;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
   display: flex;
@@ -24,11 +24,11 @@
 .tcm-item {
   padding: 6px 9px;
   /* Rows carry secondary text: muted over the menu surface measured 3.96:1. */
-  color: var(--tl-secondary, #b0aea5);
+  color: var(--tl-secondary);
   border: 0;
   border-radius: 5px;
   background: none;
-  color: var(--tl-text, #faf9f5);
+  color: var(--tl-text);
   font: 400 11.5px/1.4 var(--tl-font-body, "Lora", Georgia, serif);
   text-align: left;
   cursor: pointer;
@@ -36,15 +36,15 @@
 
 .tcm-item:hover:not(:disabled),
 .tcm-item:focus-visible {
-  background: var(--tl-raised-hi, #33312c);
+  background: var(--tl-raised-hi);
   outline: none;
 }
 
-/* #e5484d as text on the raised surface measures 3.96:1. */
-.tcm-item.is-danger { color: var(--tl-danger-text, #e88f8a); }
+/* var(--tl-danger) as text on the raised surface measures 3.96:1. */
+.tcm-item.is-danger { color: var(--tl-danger-text); }
 
 .tcm-item:disabled {
-  color: var(--tl-muted, #8f8d84);
+  color: var(--tl-muted);
   cursor: default;
   opacity: 0.6;
 }

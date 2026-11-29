@@ -83,6 +83,40 @@ Most loader libraries give you a spinner: a shape rotated by CSS, blind to your 
 
 **What it doesn't do:** spinners, skeleton screens, Lottie-grade character animation, or React components — it's DOM in, DOM out; wrap it yourself.
 
+## Theming
+
+The whole palette lives in one place — `src/css/base.css`, the `:root` block —
+and no component stylesheet holds a colour of its own. Override a role and every
+style that reads it follows:
+
+```css
+:root {
+  --tl-accent: #1d4ed8;       /* the primary action's fill */
+  --tl-accent-ink: #ffffff;   /* text on it */
+  --tl-raised: #23252b;       /* cards, panels, bubbles */
+  --tl-text: #f4f5f7;
+}
+```
+
+That is not a promise the build keeps by luck: `npm test` fails if a hex appears
+outside `base.css`, or if a stylesheet reads a `--tl-` role the palette never
+defines (nine of them used to be carried by their own fallbacks, invisible to
+anyone re-theming). `tests/theme-test.html` proves the property end to end — it
+overrides four roles and asserts the components repainted.
+
+| group | roles | job |
+|---|---|---|
+| surface | `--tl-page` `--tl-card` `--tl-card-hi` `--tl-raised` `--tl-raised-hi` `--tl-field` `--tl-stage` | the bench a component sits on |
+| line | `--tl-border` `--tl-border-hi` | hairlines and separators |
+| text | `--tl-text` `--tl-secondary` `--tl-muted` `--tl-link` | three weights of ink, plus links |
+| accent | `--tl-accent` `--tl-accent-ink` `--tl-accent-mark` `--tl-accent-soft` `--tl-accent-rule` | the paper ramp: fill, ink on it, marks, tints |
+| status | `--tl-warn` `--tl-blue` `--tl-green` `--tl-green-soft` `--tl-gold` `--tl-danger` `--tl-danger-text` `--tl-danger-deep` `--tl-danger-soft` | hue, used only to mean something |
+| type | `--tl-font-display` `--tl-font-head` `--tl-font-body` `--tl-radius` `--tl-ease-out` `--tl-ease-inout` | type, radius and the two easings |
+
+Every style also takes its own `color` option where a single animation should
+differ from the palette — that is the per-instance escape hatch, and the tokens
+are the per-project one.
+
 ## The styles
 
 | File | Global | What it does |

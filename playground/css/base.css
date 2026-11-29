@@ -15,29 +15,30 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 :root {
-  --pg-bg: #141413;
-  --pg-card: #1c1b19;
-  --pg-card-hi: #201e1b;
-  --pg-raised: #262420;
-  --pg-border: #33312c;
-  --pg-border-hi: #45423a;
-  --pg-stage: #0f0e0d;
-  --pg-rail: #171614;
-  --pg-text: #faf9f5;
-  --pg-secondary: #b0aea5;
-  --pg-muted: #8f8d84;
-  --pg-paper: #faf9f5;
-  --pg-paper-dim: #e8e6dc;
-  --pg-ink: #141413;
+  /* Every value below names a role from the library's palette — the
+     playground keeps no second copy of the colours. */
+  --pg-bg: var(--tl-page);
+  --pg-card: var(--tl-card);
+  --pg-card-hi: var(--tl-card-hi);
+  --pg-raised: var(--tl-raised);
+  --pg-border: var(--tl-border);
+  --pg-border-hi: var(--tl-border-hi);
+  --pg-stage: var(--tl-stage);
+  --pg-rail: var(--tl-rail);
+  --pg-text: var(--tl-text);
+  --pg-secondary: var(--tl-secondary);
+  --pg-muted: var(--tl-muted);
+  --pg-paper: var(--tl-paper);
+  --pg-paper-dim: var(--tl-paper-dim);
+  --pg-ink: var(--tl-ink);
   --pg-accent: var(--pg-paper);
   --pg-accent-mark: var(--pg-paper-dim);
   --pg-accent-ink: var(--pg-ink);
-  --pg-accent-soft: rgba(250, 249, 245, 0.10);
-  --pg-blue: #6a9bcc;
-  --pg-green: #788c5d;
+  --pg-blue: var(--tl-blue);
+  --pg-green: var(--tl-green);
   /* Form surfaces: the tuning panel's inputs and selects sit one step
      above the card so fields read as fields. */
-  --pg-input: #1b1a17;
+  --pg-input: var(--tl-field);
   /* The hover tint on the accent (the About button's filled hover). */
   --pg-accent-hi: var(--pg-paper-dim);
   /* Elevation: one shadow recipe, used where a surface truly floats. */
@@ -151,11 +152,11 @@ input, textarea { caret-color: var(--pg-accent); }
    slab sitting on the dark bench. */
 html {
   scrollbar-width: thin;
-  scrollbar-color: #3a3831 transparent;
+  scrollbar-color: var(--tl-raised-hi) transparent;
 }
 html::-webkit-scrollbar { width: 8px; }
-html::-webkit-scrollbar-thumb { background: #3a3831; border-radius: 4px; }
-html::-webkit-scrollbar-thumb:hover { background: #4a473e; }
+html::-webkit-scrollbar-thumb { background: var(--tl-raised-hi); border-radius: 4px; }
+html::-webkit-scrollbar-thumb:hover { background: var(--tl-border-hi); }
 
 /* Anchor, hash and keyboard jumps glide like the JS-driven ones do;
    reduced-motion users keep the instant jump. */

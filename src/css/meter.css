@@ -7,7 +7,7 @@
   width: 100%;
   height: var(--tmeter-thickness, 6px);
   border-radius: 999px;
-  background: var(--tl-border, #33312c);
+  background: var(--tl-border);
   overflow: hidden;
 }
 
@@ -16,14 +16,14 @@
   inset: 0;
   display: block;
   border-radius: inherit;
-  background: #788c5d;
+  background: var(--tl-green);
   transform: scaleX(0);
   transform-origin: left center;
   will-change: transform;
 }
 
-.orbit-loader-meter[data-tone="warn"] .tmeter-fill { background: #e0bd7f; }
-.orbit-loader-meter[data-tone="bad"] .tmeter-fill { background: #e5484d; }
+.orbit-loader-meter[data-tone="warn"] .tmeter-fill { background: var(--tl-gold); }
+.orbit-loader-meter[data-tone="bad"] .tmeter-fill { background: var(--tl-danger); }
 
 @media (prefers-reduced-motion: reduce) {
   .tmeter-fill { will-change: auto; }

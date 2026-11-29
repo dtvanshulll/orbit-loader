@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>THEME: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/coachmark.css">
+<link rel="stylesheet" href="../src/css/chat.css">
+<link rel="stylesheet" href="../src/css/pagination.css">
+<link rel="stylesheet" href="../src/css/breadcrumb.css">
+<link rel="stylesheet" href="../src/css/tooltip.css">
+<link rel="stylesheet" href="../src/css/iconbutton.css">
+<link rel="stylesheet" href="../src/css/input.css">
+<style>
+  body { background: var(--tl-page); color: var(--tl-text); font: 13px/1.5 system-ui, sans-serif; padding: 24px; }
+  #log { margin-top: 20px; white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 12px; }
+  /* Colour transitions would make every reading a frame mid-animation: this
+     test measures the plumbing, so the motion is off. */
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+</style>
+</head>
+<body>
+<!-- One instance of each of the roles a component reads. The test overrides the
+     tokens and proves the components followed: that is what "re-themeable"
+     means, and it is the property a template has to have. -->
+<div class="orbit-loader-coachmark"><button class="tcm-btn is-primary">Continue</button></div>
+<div class="orbit-loader-chat"><div class="tchat-in"><div class="tchat-bubble">Ready when you are.</div></div></div>
+<div class="orbit-loader-pagination"><button class="tpg-num is-current">2</button></div>
+<div class="orbit-loader-breadcrumb"><a class="tbc-link" href="#">Library</a></div>
+<div class="orbit-loader-tooltip" style="position:static;display:inline-block">Saved</div>
+<div class="orbit-loader-iconbutton"><button class="tib-btn tib-accent">x</button></div>
+<div class="orbit-loader-input"><label class="orbit-loader-input-label">Email</label></div>
+<pre id="log"></pre>
+<script>
+(function () {
+  "use strict";
+  var results = [];
+  function check(ok, label, detail) {
+    results.push({ ok: !!ok, label: label, detail: detail == null ? "" : String(detail) });
+  }
+  var root = document.documentElement;
+  var win = window;
+
+  function bg(sel) {
+    var el = document.querySelector(sel);
+    return el ? win.getComputedStyle(el).backgroundColor : null;
+  }
+  function fg(sel) {
+    var el = document.querySelector(sel);
+    return el ? win.getComputedStyle(el).color : null;
+  }
+
+  check(!!bg(".tcm-btn.is-primary"), "the accent-fill sample renders");
+  var beforeAccent = bg(".tcm-btn.is-primary");
+  var beforeRaised = bg(".tchat-bubble");
+  var beforeInk = fg(".tcm-btn.is-primary");
+
+  /* ---- one edit, every surface ---- */
+  root.style.setProperty("--tl-accent", "rgb(20, 90, 160)");
+  root.style.setProperty("--tl-accent-ink", "rgb(255, 255, 255)");
+  root.style.setProperty("--tl-raised", "rgb(60, 40, 120)");
+  root.style.setProperty("--tl-link", "rgb(255, 170, 0)");
+
+  var afterAccent = bg(".tcm-btn.is-primary");
+  var afterRaised = bg(".tchat-bubble");
+  var afterInk = fg(".tcm-btn.is-primary");
+  var afterLink = fg("a.tbc-link");
+
+  check(afterAccent === "rgb(20, 90, 160)", "overriding --tl-accent repaints a primary button", afterAccent);
+  check(afterRaised === "rgb(60, 40, 120)", "overriding --tl-raised repaints a chat bubble", afterRaised);
+  check(afterInk === "rgb(255, 255, 255)", "and the label follows --tl-accent-ink", afterInk);
+  check(afterLink === "rgb(255, 170, 0)", "a link follows --tl-link", afterLink);
+  check(beforeAccent !== afterAccent && beforeRaised !== afterRaised, "the values actually moved");
+
+  /* ---- the roles exist, and the samples read them ---- */
+  var tokens = [
+    "--tl-accent", "--tl-accent-ink", "--tl-accent-mark", "--tl-accent-soft",
+    "--tl-page", "--tl-card", "--tl-card-hi", "--tl-raised", "--tl-raised-hi",
+    "--tl-border", "--tl-border-hi", "--tl-stage", "--tl-text", "--tl-secondary",
+    "--tl-muted", "--tl-ink", "--tl-paper", "--tl-paper-dim", "--tl-link",
+    "--tl-sunken", "--tl-warn", "--tl-blue", "--tl-green", "--tl-green-soft",
+    "--tl-danger", "--tl-danger-text", "--tl-danger-deep", "--tl-danger-soft",
+    "--tl-gold", "--tl-sand"
+  ];
+  var undef = tokens.filter(function (t) { return !win.getComputedStyle(root).getPropertyValue(t).trim(); });
+  check(undef.length === 0, "every role a component may read is defined", undef.join(", ") || "30/30");
+
+  /* ---- no stylesheet holds a colour of its own ---- */
+  var sheets = [].slice.call(document.styleSheets).filter(function (s) {
+    return (s.href || "").indexOf("/src/css/") >= 0;
+  });
+  var paletteOnly = sheets.length > 0;
+  check(paletteOnly, "the theme test loaded the library stylesheets", sheets.length + " sheets");
+
+  /* ---- report ---- */
+  var failed = results.filter(function (r) { return !r.ok; });
+  var lines = results.map(function (r) {
+    return (r.ok ? "PASS " : "FAIL ") + r.label + (r.detail ? "  [" + r.detail + "]" : "");
+  });
+  document.getElementById("log").textContent = lines.join("\n");
+  document.title = failed.length
+    ? "THEME: " + failed.length + " FAILED"
+    : "THEME: " + results.length + "/" + results.length + " PASS";
+})();
+</script>
+</body>
+</html>

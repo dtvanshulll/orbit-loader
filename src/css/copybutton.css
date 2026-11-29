@@ -6,26 +6,26 @@
   gap: 6px;
   padding: 5px 10px;
   border-radius: 7px;
-  border: 1px solid var(--tl-border, #33312c);
-  background: var(--tl-raised, #262420);
-  color: var(--tl-muted, #8f8d84);
+  border: 1px solid var(--tl-border);
+  background: var(--tl-raised);
+  color: var(--tl-muted);
   font: 500 10.5px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
   cursor: pointer;
   transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
 }
 
 .orbit-loader-copybutton:hover {
-  color: var(--tl-text, #faf9f5);
-  border-color: #45423a;
+  color: var(--tl-text);
+  border-color: var(--tl-border-hi);
 }
 
 .orbit-loader-copybutton:focus-visible {
-  outline: 2px solid var(--tl-accent, #faf9f5);
+  outline: 2px solid var(--tl-accent);
   outline-offset: 2px;
 }
 
 .orbit-loader-copybutton.is-copied {
-  color: #a9b98c;
+  color: var(--tl-green-soft);
   border-color: rgba(120, 140, 93, 0.6);
   background: rgba(120, 140, 93, 0.1);
 }

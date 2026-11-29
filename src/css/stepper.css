@@ -92,11 +92,11 @@
    other palettes); the shake itself is a WAAPI transform from the
    loader, so reduced motion gets the color without the shake. */
 .orbit-loader-stepper .is-error .tls-circle {
-  border-color: var(--tls-error, #e5484d);
+  border-color: var(--tls-error, var(--tl-danger));
 }
 .orbit-loader-stepper .is-error .tls-num {
   opacity: 1;
-  color: var(--tls-error, #e5484d);
+  color: var(--tls-error, var(--tl-danger));
 }
 
 /* connectors */

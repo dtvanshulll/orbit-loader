@@ -32,6 +32,34 @@
   --tl-danger-text: #e88f8a;
   --tl-danger-deep: #b8342f;
   --tl-light: #e8e6dc;
+  --tl-border-hi: #45423a;
+  /* ---- roles that only ever existed as fallbacks -------------------------
+     Stripping `var(--role, #hex)` from the components showed that nine of
+     them pointed at roles this file never defined: the fallback was doing the
+     work, so a consumer who re-themed could not reach them at all. */
+  --tl-sunken: var(--tl-card);
+  --tl-field-bg: var(--tl-field);
+  --tl-link: var(--tl-paper-dim);
+  --tl-cmd-bg: var(--tl-raised);
+  --tl-tooltip-bg: var(--tl-raised-hi);
+  --tl-tooltip-fg: var(--tl-text);
+  --tl-font-head: var(--tl-font-display);
+  --tl-radius: 8px;
+  /* ---- tints ------------------------------------------------------------
+     Values that used to be written inline in a handful of components. They
+     are roles: a gold "away" state, a soft green, a raised hover, a softer
+     red, sand and one step of card. Naming them is what lets a re-theme reach
+     the components that had quietly kept their own colour. */
+  --tl-page: #141413;
+  --tl-rail: #171614;
+  --tl-field: #1b1a17;
+  --tl-card-hi: #201e1b;
+  --tl-raised-hi: #3a3831;
+  --tl-gold: #e0bd7f;
+  --tl-green-soft: #a9b98c;
+  --tl-danger-soft: #e8a08b;
+  --tl-sand: #d4a27f;
+
   --tl-font-display: "Poppins", Arial, sans-serif;
   --tl-font-body: "Lora", Georgia, serif;
   --tl-ease-out: cubic-bezier(0.2, 0, 0.2, 1);

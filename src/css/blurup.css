@@ -6,7 +6,7 @@
   width: 100%;
   overflow: hidden;
   border-radius: 9px;
-  background: linear-gradient(120deg, #262420, #201e1b);
+  background: linear-gradient(120deg, var(--tl-raised), var(--tl-card-hi));
 }
 
 .orbit-loader-blurup::after {

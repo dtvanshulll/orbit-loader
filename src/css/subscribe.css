@@ -9,35 +9,35 @@
   min-width: 0;
   height: 30px;
   padding: 0 10px;
-  border: 1px solid var(--tl-border, #33312c);
+  border: 1px solid var(--tl-border);
   border-radius: 7px;
-  background: var(--tl-raised, #262420);
-  color: var(--tl-text, #faf9f5);
+  background: var(--tl-raised);
+  color: var(--tl-text);
   font: 400 11.5px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
 }
 
-.tsub-field:focus { outline: none; border-color: var(--tl-accent, #faf9f5); }
-.tsub-field::placeholder { color: #8f8d84; }
-.tsub-field[aria-invalid="true"] { border-color: #e5484d; }
+.tsub-field:focus { outline: none; border-color: var(--tl-accent); }
+.tsub-field::placeholder { color: var(--tl-muted); }
+.tsub-field[aria-invalid="true"] { border-color: var(--tl-danger); }
 
 .tsub-submit {
   height: 30px;
   padding: 0 12px;
   border: 0;
   border-radius: 7px;
-  background: var(--tl-accent, #faf9f5);
-  color: var(--tl-accent-ink, #141413);
+  background: var(--tl-accent);
+  color: var(--tl-accent-ink);
   font: 600 11px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
   cursor: pointer;
 }
 
 .tsub-submit:hover { filter: brightness(1.06); }
-.tsub-submit:focus-visible { outline: 2px solid #faf9f5; outline-offset: 2px; }
+.tsub-submit:focus-visible { outline: 2px solid var(--tl-text); outline-offset: 2px; }
 
 .tsub-error {
   margin: 6px 0 0;
   font: 400 10.5px/1.4 var(--tl-font-head, "Poppins", Arial, sans-serif);
-  color: #e5484d;
+  color: var(--tl-danger);
 }
 
 .tsub-done {
@@ -45,7 +45,7 @@
   align-items: center;
   gap: 7px;
   height: 30px;
-  color: #a9b98c;
+  color: var(--tl-green-soft);
   font: 500 11.5px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
 }
 

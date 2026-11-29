@@ -48,7 +48,7 @@
   left: 50%;
   transform: translate(-50%, -46%);
   width: min(320px, calc(100% - 24px));
-  background: var(--tl-cmd-bg, #1c1b19);
+  background: var(--tl-cmd-bg);
   border: 1px solid rgba(128, 128, 128, 0.35);
   border-radius: 10px;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);

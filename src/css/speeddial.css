@@ -46,7 +46,7 @@
   padding: 0 12px;
   border: 1px solid rgba(128, 128, 128, 0.35);
   border-radius: 22px;
-  background: var(--tsd-bg, #1c1b19);
+  background: var(--tsd-bg, var(--tl-card));
   color: inherit;
   font: inherit;
   font-size: 12px;

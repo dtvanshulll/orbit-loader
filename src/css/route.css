@@ -26,7 +26,7 @@
 .orbit-loader-route-wipe {
   position: absolute;
   inset: 0;
-  background: var(--tl-card, #1c1b19);
+  background: var(--tl-card);
   border-radius: inherit;
   pointer-events: none;
   z-index: 2;

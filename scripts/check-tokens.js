@@ -1,12 +1,12 @@
-// Colour gate: surfaces use the design tokens, never an ad-hoc hex.
+// Colour gate: one palette, one file.
 //
-// DESIGN.md asks every surface to use the token palette. The catalogue had
-// drifted into 37 values of its own before the polish pass; six batches brought
-// that down to the scene artwork below, which is illustration rather than UI
-// and is allowed to have its own tints.
+// `src/css/base.css` is the only stylesheet allowed to write a colour down.
+// Every other file reads `var(--tl-role)`, and every demo config stays inside
+// the palette (or the ART list, which marks scene illustration).
 //
-// Fails when a new off-token colour appears in the demo configs or in the
-// library CSS, so the drift cannot come back one card at a time.
+// This is what makes the library re-themeable: change a value in base.css and
+// every component follows, because no component kept a copy. A hex anywhere
+// else means a component still holds its own colour, and the gate says so.
 const fs = require("fs");
 const path = require("path");
 
@@ -46,6 +46,7 @@ const files = [
 ];
 
 const problems = [];
+const PALETTE_FILE = path.join("src", "css", "base.css");
 for (const rel of files) {
   const text = fs.readFileSync(path.join(root, rel), "utf8");
   const lines = text.split("\n");
@@ -53,16 +54,42 @@ for (const rel of files) {
     const hits = line.match(/#[0-9a-fA-F]{6}\b/g) || [];
     for (const raw of hits) {
       const hex = raw.toLowerCase();
-      if (TOKENS.has(hex) || ART.has(hex)) continue;
-      problems.push(`${rel}:${i + 1}  ${hex}`);
+      if (rel === PALETTE_FILE) continue;               // the palette itself
+      if (rel.startsWith("animations" + path.sep)) {    // demo configs
+        if (TOKENS.has(hex) || ART.has(hex)) continue;
+        problems.push(`${rel}:${i + 1}  ${hex}  (not in the palette)`);
+        continue;
+      }
+      problems.push(`${rel}:${i + 1}  ${hex}  (a stylesheet must read var(--tl-…))`);
     }
   });
 }
 
 if (problems.length) {
-  console.log("TOKENS FAILED — use a design token (or add the value to the ART list if it is illustration):");
+  console.log("TOKENS FAILED — colours live in src/css/base.css; every other stylesheet reads a role:");
   for (const p of problems.slice(0, 20)) console.log("  " + p);
   if (problems.length > 20) console.log(`  … ${problems.length - 20} more`);
   process.exit(1);
 }
-console.log(`TOKENS OK — no off-token colours in ${files.length} files`);
+// A stylesheet may only read roles the palette actually defines. Before the
+// centralisation, nine `var(--role, #hex)` fallbacks were carrying undefined
+// roles — the fallback worked, so nobody noticed the role did not exist and no
+// consumer could re-theme it.
+const palette = fs.readFileSync(path.join(root, PALETTE_FILE), "utf8");
+const defined = new Set((palette.match(/(--tl-[a-z0-9-]+)\s*:/g) || []).map((d) => d.replace(/\s*:$/, "")));
+const undefinedRoles = [];
+for (const rel of files.filter((f) => f.endsWith(".css") && f !== PALETTE_FILE)) {
+  const text = fs.readFileSync(path.join(root, rel), "utf8");
+  text.split(/\r?\n/).forEach((line, i) => {
+    for (const m of line.matchAll(/var\((--tl-[a-z0-9-]+)/g)) {
+      if (!defined.has(m[1])) undefinedRoles.push(`${rel}:${i + 1}  var(${m[1]})`);
+    }
+  });
+}
+if (undefinedRoles.length) {
+  console.log("TOKENS FAILED — these roles are read but never defined in base.css:");
+  for (const u of undefinedRoles.slice(0, 20)) console.log("  " + u);
+  process.exit(1);
+}
+
+console.log(`TOKENS OK — palette centralised in src/css/base.css: ${defined.size} roles, no component holds a colour (${files.length} files scanned)`);

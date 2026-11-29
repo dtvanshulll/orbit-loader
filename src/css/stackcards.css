@@ -9,8 +9,8 @@
   position: sticky;
   top: calc(var(--tsc-sticky, 24px) + var(--tsc-i, 0) * 6px);
   border-radius: 10px;
-  border: 1px solid var(--tl-border, #33312c);
-  background: var(--tl-raised, #262420);
+  border: 1px solid var(--tl-border);
+  background: var(--tl-raised);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
   /* p goes 0 → 1 as the card passes the pin line */
   transform: scale(calc(1 - var(--tsc-p, 0) * var(--tsc-scale-step, 0.04)));

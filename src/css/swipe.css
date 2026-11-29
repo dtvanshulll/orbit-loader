@@ -5,8 +5,8 @@
   display: block;
   overflow: hidden;
   border-radius: 8px;
-  background: #262420;
-  border: 1px solid var(--tl-border, #33312c);
+  background: var(--tl-raised);
+  border: 1px solid var(--tl-border);
 }
 
 .tsw-content {
@@ -15,7 +15,7 @@
   display: block;
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
   touch-action: pan-y;
-  background: var(--tl-raised, #262420);
+  background: var(--tl-raised);
   will-change: transform;
 }
 
@@ -29,9 +29,9 @@
   width: 96px;
   padding: 0;
   border: 0;
-  /* White on #e5484d measures 3.71:1; a destructive action still has to be
+  /* White on var(--tl-danger) measures 3.71:1; a destructive action still has to be
      readable, so the red steps down to one that carries white at 5.58:1. */
-  background: var(--tl-danger-deep, #b8342f);
+  background: var(--tl-danger-deep);
   color: #fff;
   font: 600 10.5px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
   cursor: pointer;
@@ -39,7 +39,7 @@
 
 .orbit-loader-swipe[data-direction="left"] .tsw-action { right: 0; }
 .orbit-loader-swipe[data-direction="right"] .tsw-action { left: 0; }
-.tsw-action:focus-visible { outline: 2px solid #faf9f5; outline-offset: -3px; }
+.tsw-action:focus-visible { outline: 2px solid var(--tl-text); outline-offset: -3px; }
 
 @media (prefers-reduced-motion: reduce) {
   .tsw-content { transition: none; }

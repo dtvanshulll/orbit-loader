@@ -21,10 +21,10 @@
 .tsw-btn:hover { transform: scale(1.08); }
 
 .tsw-btn.is-selected {
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 0 0 2px #0f0e0d, 0 0 0 3.5px currentColor;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 0 0 2px var(--tl-stage), 0 0 0 3.5px currentColor;
 }
 
-.tsw-btn:focus-visible { outline: 2px solid var(--tl-accent, #faf9f5); outline-offset: 3px; }
+.tsw-btn:focus-visible { outline: 2px solid var(--tl-accent); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   .tsw-btn { transition: none; }

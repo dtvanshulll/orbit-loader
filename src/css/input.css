@@ -25,7 +25,7 @@
   padding: 0 5px;
   font-family: var(--tl-font-display, "Poppins", Arial, sans-serif);
   font-size: 13px;
-  color: var(--tl-muted, #8f8d84);
+  color: var(--tl-muted);
   pointer-events: none;
   transform: translateY(-50%);
   transition: top 0.25s cubic-bezier(0.2, 0, 0.2, 1), font-size 0.25s ease, color 0.25s ease,
@@ -40,12 +40,12 @@
      interrupted, not overlaid. */
   top: 0;
   font-size: 12px;
-  background: var(--tl-field-bg, #262420);
-  color: var(--tl-secondary, #b0aea5);
+  background: var(--tl-field-bg);
+  color: var(--tl-secondary);
 }
-.tl-success .orbit-loader-input-label { color: #788c5d; }
-.tl-error .orbit-loader-input-label { color: var(--tl-danger-text, #e88f8a); }
-.tl-error .orbit-loader-input-status path { stroke: var(--tl-danger-text, #e88f8a); }
+.tl-success .orbit-loader-input-label { color: var(--tl-green); }
+.tl-error .orbit-loader-input-label { color: var(--tl-danger-text); }
+.tl-error .orbit-loader-input-status path { stroke: var(--tl-danger-text); }
 .orbit-loader-input-status {
   position: absolute;
   right: 10px;
@@ -60,7 +60,7 @@
 }
 .orbit-loader-input-status path {
   fill: none;
-  stroke: var(--tl-green, #788c5d);
+  stroke: var(--tl-green);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -124,7 +124,7 @@
   transform: translateY(-50%);
   font-family: var(--tl-font-body, "Lora", Georgia, serif);
   font-size: 13px;
-  color: var(--tl-text, #faf9f5);
+  color: var(--tl-text);
   pointer-events: none;
   white-space: nowrap;
   /* Long values clip at the field edge — never spill past the border. */
@@ -148,7 +148,7 @@
   height: 13px;
   margin-left: 1px;
   vertical-align: -2px;
-  background: var(--tl-text, #faf9f5);
+  background: var(--tl-text);
   animation: orbit-input-caret 1.1s steps(1) infinite;
 }
 .orbit-loader-input-value::after { content: none; }

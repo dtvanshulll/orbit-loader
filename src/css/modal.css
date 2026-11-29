@@ -4,7 +4,7 @@
 .orbit-loader-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: color-mix(in srgb, var(--tl-stage, #0f0e0d) 72%, transparent);
+  background: color-mix(in srgb, var(--tl-stage) 72%, transparent);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease;
@@ -52,7 +52,7 @@
   stroke-linecap: round;
 }
 .orbit-loader-modal-close:hover { opacity: 0.9; background: rgba(255, 255, 255, 0.07); }
-.orbit-loader-modal-close:focus-visible { outline: 2px solid var(--tl-accent, #faf9f5); outline-offset: 1px; }
+.orbit-loader-modal-close:focus-visible { outline: 2px solid var(--tl-accent); outline-offset: 1px; }
 .tl-open .orbit-loader-modal-close { opacity: 1; }
 .orbit-loader-modal-host {
   opacity: 0;

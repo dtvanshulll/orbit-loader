@@ -12,7 +12,7 @@
 }
 .orbit-loader-slider .tsl-row:focus-visible .tsl-thumb {
   box-shadow:
-    0 0 0 2px #0f0e0d,
+    0 0 0 2px var(--tl-stage),
     0 0 0 4px currentColor;
 }
 .orbit-loader-slider .tsl-rail {

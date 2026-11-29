@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/src/css/base.css"><link rel="stylesheet" href="/src/css/breadcrumb.css">
+</head><body>
+<div class="orbit-loader-breadcrumb"><a class="tbc-link" href="#">Library</a></div>
+<pre id="log"></pre>
+<script>
+var root=document.documentElement;
+root.style.setProperty("--tl-link","rgb(255, 170, 0)");
+var a=document.querySelector("a.tbc-link");
+var cs=getComputedStyle(a);
+document.getElementById("log").textContent =
+ "root --tl-link = "+getComputedStyle(root).getPropertyValue("--tl-link").trim()+"\n"+
+ "link color = "+cs.color+"\n"+
+ "link own --tl-link = "+cs.getPropertyValue("--tl-link").trim()+"\n"+
+ "display/var on parent = "+getComputedStyle(a.parentNode).getPropertyValue("--tl-link").trim();
+</script></body></html>

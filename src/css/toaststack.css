@@ -16,9 +16,9 @@
   overflow: hidden;
   padding: 8px 10px 9px;
   border-radius: 8px;
-  border: 1px solid var(--tl-border, #33312c);
-  background: #1c1b19;
-  color: var(--tl-text, #faf9f5);
+  border: 1px solid var(--tl-border);
+  background: var(--tl-card);
+  color: var(--tl-text);
   font: 400 11px/1.5 var(--tl-font-head, "Poppins", Arial, sans-serif);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
   transition: opacity 160ms ease, transform 160ms ease;
@@ -33,11 +33,11 @@
   top: 0;
   bottom: 0;
   width: 2px;
-  background: #6a9bcc;
+  background: var(--tl-blue);
 }
 
-.tts-success::before { background: #788c5d; }
-.tts-error::before { background: #e5484d; }
+.tts-success::before { background: var(--tl-green); }
+.tts-error::before { background: var(--tl-danger); }
 
 .tts-text { flex: 1 1 auto; min-width: 0; }
 
@@ -46,14 +46,14 @@
   padding: 0 2px;
   border: 0;
   background: transparent;
-  color: #8f8d84;
+  color: var(--tl-muted);
   font-size: 13px;
   line-height: 1;
   cursor: pointer;
 }
 
-.tts-close:hover { color: var(--tl-text, #faf9f5); }
-.tts-close:focus-visible { outline: 2px solid var(--tl-accent, #faf9f5); outline-offset: 1px; border-radius: 3px; }
+.tts-close:hover { color: var(--tl-text); }
+.tts-close:focus-visible { outline: 2px solid var(--tl-accent); outline-offset: 1px; border-radius: 3px; }
 
 /* The timer is a scale-X bar pinned to the bottom edge: no layout cost. */
 .tts-timer {

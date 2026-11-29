@@ -16,9 +16,9 @@
   max-width: 220px;
   padding: 9px 11px;
   border-radius: 9px;
-  border: 1px solid var(--tl-border, #33312c);
-  background: #1c1b19;
-  color: var(--tl-text, #faf9f5);
+  border: 1px solid var(--tl-border);
+  background: var(--tl-card);
+  color: var(--tl-text);
   font: 400 10.5px/1.5 var(--tl-font-body, "Lora", Georgia, serif);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
   opacity: 0;

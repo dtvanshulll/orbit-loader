@@ -7,7 +7,7 @@
   align-items: center;
   gap: 6px;
   font-family: var(--tl-font-display, "Poppins", Arial, sans-serif);
-  color: var(--tl-text, #faf9f5);
+  color: var(--tl-text);
   line-height: 1;
 }
 
@@ -17,10 +17,10 @@
   justify-content: center;
   min-width: 1.9em;
   padding: 5px 7px 4px;
-  border: 1px solid var(--tl-border, #33312c);
+  border: 1px solid var(--tl-border);
   border-bottom-width: 2px;
   border-radius: 6px;
-  background: var(--tl-raised, #262420);
+  background: var(--tl-raised);
   color: inherit;
   font: inherit;
   font-size: 11.5px;
@@ -51,30 +51,30 @@
 .orbit-loader-kbd-cap.is-down {
   transform: translateY(1px);
   border-bottom-width: 1px;
-  background: var(--tl-raised-hi, #33312c);
+  background: var(--tl-raised-hi);
   box-shadow: none;
 }
 
 .orbit-loader-kbd-flat .orbit-loader-kbd-cap {
   background: transparent;
-  border-color: var(--tl-border, #33312c);
+  border-color: var(--tl-border);
   border-bottom-width: 1px;
   box-shadow: none;
 }
 
 .orbit-loader-kbd-flat .orbit-loader-kbd-cap.is-down {
-  background: var(--tl-raised, #262420);
+  background: var(--tl-raised);
   transform: translateY(1px);
 }
 
 .orbit-loader-kbd-sep {
-  color: var(--tl-muted, #8f8d84);
+  color: var(--tl-muted);
   font-size: 10px;
   opacity: 0.7;
 }
 
 .orbit-loader-kbd-cap:focus-visible {
-  outline: 2px solid var(--tl-accent, #faf9f5);
+  outline: 2px solid var(--tl-accent);
   outline-offset: 2px;
 }
 

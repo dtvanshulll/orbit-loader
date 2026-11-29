@@ -8,12 +8,12 @@
   width: 100%;
   min-height: 30px;
   padding: 3px 6px;
-  border: 1px solid var(--tl-border, #33312c);
+  border: 1px solid var(--tl-border);
   border-radius: 8px;
-  background: var(--tl-raised, #262420);
+  background: var(--tl-raised);
 }
 
-.orbit-loader-taginput:focus-within { border-color: #45423a; }
+.orbit-loader-taginput:focus-within { border-color: var(--tl-border-hi); }
 
 .tti-chip {
   display: inline-flex;
@@ -22,7 +22,7 @@
   padding: 2px 5px;
   border-radius: 5px;
   background: rgba(217, 119, 87, 0.14);
-  color: #e8a08b;
+  color: var(--tl-danger-soft);
   font: 500 10px/1.6 var(--tl-font-head, "Poppins", Arial, sans-serif);
 }
 
@@ -44,7 +44,7 @@
 }
 
 .tti-remove:hover { opacity: 1; background: rgba(255, 255, 255, 0.1); }
-.tti-remove:focus-visible { outline: 1px solid var(--tl-accent, #faf9f5); opacity: 1; }
+.tti-remove:focus-visible { outline: 1px solid var(--tl-accent); opacity: 1; }
 
 .tti-field {
   flex: 1 1 60px;
@@ -53,11 +53,11 @@
   padding: 0 2px;
   border: 0;
   background: transparent;
-  color: var(--tl-text, #faf9f5);
+  color: var(--tl-text);
   font: 400 11px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
 }
 
 .tti-field:focus { outline: none; }
-.tti-field::placeholder { color: #8f8d84; }
+.tti-field::placeholder { color: var(--tl-muted); }
 
 .orbit-loader-taginput.is-full .tti-field { opacity: 0.4; }

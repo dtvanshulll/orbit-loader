@@ -22,8 +22,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--tl-raised-hi, #33312c);
-  color: var(--tl-text, #faf9f5);
+  background: var(--tl-raised-hi);
+  color: var(--tl-text);
   font: 600 9.5px/1 var(--tl-font-display, "Poppins", Arial, sans-serif);
   letter-spacing: 0.02em;
 }
@@ -36,13 +36,13 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  border: 1.5px solid var(--tl-sunken, #1c1b19);
-  background: var(--tl-muted, #8f8d84);
+  border: 1.5px solid var(--tl-sunken);
+  background: var(--tl-muted);
 }
 
-.tchat-avatar[data-presence="online"]::after { background: #788c5d; }
-.tchat-avatar[data-presence="away"]::after { background: #e0bd7f; }
-.tchat-avatar[data-presence="busy"]::after { background: #e5484d; }
+.tchat-avatar[data-presence="online"]::after { background: var(--tl-green); }
+.tchat-avatar[data-presence="away"]::after { background: var(--tl-gold); }
+.tchat-avatar[data-presence="busy"]::after { background: var(--tl-danger); }
 
 .tchat-body {
   display: flex;
@@ -56,9 +56,9 @@
 .tchat-bubble {
   padding: 8px 11px;
   border-radius: 12px;
-  background: var(--tl-raised, #262420);
-  border: 1px solid var(--tl-border, #33312c);
-  color: var(--tl-text, #faf9f5);
+  background: var(--tl-raised);
+  border: 1px solid var(--tl-border);
+  color: var(--tl-text);
   font: 400 11.5px/1.55 var(--tl-font-body, "Lora", Georgia, serif);
   max-width: 34ch;
   overflow-wrap: anywhere;
@@ -70,11 +70,11 @@
 
 .tchat-out .tchat-bubble {
   /* `background: currentColor` resolved against this element's own colour, so
-     the bubble painted #1c1b19 text on a #1c1b19 surface (1.00:1). The accent
+     the bubble painted var(--tl-card) text on a var(--tl-card) surface (1.00:1). The accent
      is the surface; the sunken colour is the text. */
-  background: var(--tl-accent, #faf9f5);
+  background: var(--tl-accent);
   border-color: transparent;
-  color: var(--tl-sunken, #1c1b19);
+  color: var(--tl-sunken);
 }
 
 .tchat-meta {
@@ -82,8 +82,8 @@
   gap: 6px;
   align-items: baseline;
   font: 400 9.5px/1.3 var(--tl-font-display, "Poppins", Arial, sans-serif);
-  color: var(--tl-muted, #8f8d84);
+  color: var(--tl-muted);
 }
 
-.tchat-author { color: var(--tl-text, #faf9f5); font-weight: 500; }
+.tchat-author { color: var(--tl-text); font-weight: 500; }
 .tchat-out .tchat-meta { flex-direction: row-reverse; }

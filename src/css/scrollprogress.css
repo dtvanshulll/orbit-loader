@@ -6,7 +6,7 @@
   display: block;
   width: 100%;
   height: var(--tsp-thickness, 3px);
-  background: var(--tl-border, #33312c);
+  background: var(--tl-border);
   border-radius: 999px;
   overflow: hidden;
 }

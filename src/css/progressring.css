@@ -10,7 +10,7 @@
 
 .tpr-track {
   fill: none;
-  stroke: var(--tl-border, #33312c);
+  stroke: var(--tl-border);
 }
 
 .tpr-arc {
@@ -28,6 +28,6 @@
   align-items: center;
   justify-content: center;
   font: 600 10.5px/1 var(--tl-font-display, "Poppins", Arial, sans-serif);
-  color: var(--tl-text, #faf9f5);
+  color: var(--tl-text);
   letter-spacing: 0.01em;
 }
