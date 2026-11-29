@@ -1,10 +1,9 @@
 # TraceLoop — loaders and motion
 
-The map, the lifecycle and the rules. This page deliberately does **not**
-repeat the per-style option tables — those live in their own reference
-pages ([STYLES.md](STYLES.md) for the looping loaders, [STYLES-UI.md](STYLES-UI.md)
-for transitions and component styles), and one copy of a default is the
-only copy that can stay true.
+This page deliberately does **not** repeat the per-style option tables — those
+live in their own reference pages ([STYLES.md](STYLES.md) for the looping
+loaders, [STYLES-UI.md](STYLES-UI.md) for transitions and component styles), and
+one copy of a default is the only copy that can stay true.
 
 ## Overview
 

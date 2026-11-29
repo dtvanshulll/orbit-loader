@@ -4,27 +4,21 @@ Every style's options, defaults and controller. Defaults are quoted
 from each file's doc comment — the source is the truth if this file
 and the code ever disagree.
 
-Shared conventions:
-
-- `color: null` means "inherit `currentColor`" — the loader keeps
-  whatever color its container's CSS gives it.
-- `autoStart: true` begins animating at creation; pass `false` and
-  call the controller's `start()` when you're ready.
-- `prefers-reduced-motion: reduce` is checked once at creation in
-  every style; when set, nothing moves and nothing blinks.
-- Controllers always expose `start()`, `stop()`, `destroy()`,
-  `isRunning()`, plus the style-specific members listed below.
+The conventions every style shares — `color: null`, `autoStart`, reduced
+motion, the controller surface — are written down once, in the guide's
+[Configuration & API Reference](STYLES-MOTION.md#configuration--api-reference).
+This file does not repeat them; each section below lists only what is specific
+to that style.
 
 The looping loaders are in this file; the one-shot transitions and
 component styles live in [STYLES-UI.md](STYLES-UI.md).
 
-The playground's **Components library** shows these same styles doing
-real jobs inside finished blocks — navbar, hero, login, stats, FAQ,
-pricing, footer, data table and more (63 categories, 170 demos). Each
-card's usage panel copies a one-call-per-element recipe; see
-`animations/scenes.js` and `animations/scenes-2.js` for the scene
-configs and `playground/js/pg-render.js` (`buildScene`) for how parts
-bind loaders to elements inside a mockup.
+The playground's **Blocks** destination shows these same styles doing real
+jobs inside finished UI — navbar, hero, login, stats, FAQ, pricing, footer, data
+table and more. Each card's usage panel copies a one-call-per-element recipe;
+the scene configs live in `animations/scenes*.js` and
+`playground/js/pg-render.js` (`buildScene`) binds loaders to elements inside a
+mockup.
 
 ## OrbitLoader — `src/styles/orbit-loader.js`
 

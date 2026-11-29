@@ -386,12 +386,12 @@
     if (!global.fetch) {
       fail("pg-docs-loaders-body", "This browser cannot fetch the reference files.");
       fail("pg-docs-ui-body", "This browser cannot fetch the reference files.");
-      buildNav(navHost, [{ label: "Overview", links: baseLinks }]);
+      buildNav(navHost, [{ label: "Getting started", links: baseLinks }]);
       return;
     }
 
     Promise.all(SOURCES.map(loadSource)).then(function (results) {
-      var groups = [{ label: "Overview", links: baseLinks }];
+      var groups = [{ label: "Getting started", links: baseLinks }];
       for (var i = 0; i < results.length; i++) {
         groups.push({ label: results[i].label, links: results[i].links });
       }
