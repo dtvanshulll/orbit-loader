@@ -109,19 +109,11 @@
   var pointerMoved = diffPixels(shotLeft, snapshot());
   ok(pointerMoved > 200, "pointer position steers the camera", pointerMoved + " pixels differ between corners");
 
-  // control row: the buttons are wired
-  var pauseBtn = doc.querySelector('[data-scene="pause"]');
-  var density = doc.querySelector('[data-scene="density"]');
-  ok(!!pauseBtn && !!density, "the control row is present");
-  pauseBtn.click(); await sleep(80);
-  ok(pauseBtn.getAttribute("aria-pressed") === "true" && scene.isRunning() === false,
-     "the Pause button pauses and says so");
-  pauseBtn.click(); await sleep(80);
-  ok(scene.isRunning() === true, "and Play resumes");
-  var labelBefore = density.textContent;
-  density.click(); await sleep(80);
-  ok(density.textContent !== labelBefore, "the Density button changes one parameter",
-     labelBefore + " -> " + density.textContent);
+  /* The hero is decoration, not a settings panel: it must carry no controls at
+     all. The scene's own API (pause/setDensity/setDepth/reset) is still tested
+     above, because the playground cards drive it through Tune. */
+  var strays = doc.querySelectorAll('[data-scene], .pg-hero-ctl, .pg-hero-controls');
+  ok(strays.length === 0, "the hero carries no scene controls", strays.length + " found");
 
   /* Offscreen pause is not measured here, and saying so is the point. The
      behaviour depends on IntersectionObserver, and a headless dump-dom run has

@@ -41,7 +41,7 @@
 
     // tap targets in the chrome
     var small = 0;
-    var tg = doc.querySelectorAll(".pg-hero-ctl, .pg-dest-tab, .pg-tab, .pg-action, .pg-nav-item");
+    var tg = doc.querySelectorAll(".pg-dest-tab, .pg-tab, .pg-action, .pg-nav-item, .pg-hero-cta, .pg-hero-quiet");
     for (var k = 0; k < tg.length; k++) {
       var b = tg[k].getBoundingClientRect();
       if (b.width && (b.height < 23.5 || b.width < 23.5)) small++;

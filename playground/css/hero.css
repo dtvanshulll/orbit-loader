@@ -132,34 +132,6 @@
 }
 .pg-hero-canvas { display: block; }
 
-/* The control row: small, monochrome, and honest — each button changes one
-   parameter of the scene above it. */
-.pg-hero-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 18px 0 0;
-}
-.pg-hero-ctl {
-  appearance: none;
-  padding: 7px 11px;
-  min-height: 30px;
-  border: 1px solid var(--pg-border-hi);
-  border-radius: 6px;
-  background: rgba(250, 249, 245, 0.05);
-  color: var(--pg-text);
-  font: 500 11.5px/1 var(--pg-font-head, system-ui, sans-serif);
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
-}
-.pg-hero-ctl:hover { color: var(--pg-text); border-color: var(--pg-border-hi); background: rgba(250, 249, 245, 0.06); }
-.pg-hero-ctl[aria-pressed="true"] {
-  color: var(--pg-ink);
-  background: var(--pg-accent);
-  border-color: transparent;
-}
-.pg-hero-ctl:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 2px; }
 .pg-hero-orbit {
   position: absolute;
   inset: 46px;

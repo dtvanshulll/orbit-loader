@@ -307,78 +307,14 @@
   global.PG = global.PG || {};
   global.PG.heroScene = { create: create };
 
-  /* Boot: the scene plus its one-line control row. Each button does exactly
-     one thing and says so; nothing here loops for decoration. */
+  /* Boot: the scene, and nothing else. The hero is decoration — it plays, and
+     it is not a settings panel. Every parameter it has (speed, density, depth,
+     pointer) is still on the controller and documented, for the playground
+     cards that do offer Tune controls; the landing page itself just runs. */
   function boot() {
     var host = doc.getElementById("pg-hero-scene");
     if (!host || !global.PG.heroScene) return;
-    var scene;
-    try { scene = create(host, {}); } catch (e) { return; }
-    global.PG.__heroScene = scene;
-
-    var row = doc.querySelector(".pg-hero-controls");
-    if (!row) return;
-    /* The four controls answer the four questions a visitor actually asks of a
-       moving picture: is it moving (Pause), how much is in it (Density), how
-       deep is it (Depth), how do I get back (Reset). Each one is a public API
-       call — pause/resume, setDensity, setDepth, reset — not a decorative
-       switch.
-
-       The label comes from the value, never beside it. The steps used to be
-       `[1, 0.45, 1.6]` with the words `["low", "high", "mid"]` in that order,
-       so at 0.45 — the sparsest setting — the button read "Density · high", and
-       Depth said "far" at its closest projection. A control that reports the
-       opposite of its own effect is worse than no control. */
-    var STEPS = {
-      // density multiplies how many cloud points are drawn (0.15–1.6)
-      density: [[0.45, "low"], [1, "mid"], [1.6, "high"]],
-      /* Depth divides the camera distance, so a bigger number stands nearer.
-         1.2 is the closest that still fits inside the box: at 1.5 the near side
-         of the icosahedron projects past the canvas edge and the "near" setting
-         read as a cropped picture rather than as a closer one. */
-      depth: [[0.7, "far"], [1, "mid"], [1.2, "near"]]
-    };
-    var at = { density: 1, depth: 1 };   // both start on the default, 1
-
-    function stepIndex(key, dir) {
-      var list = STEPS[key];
-      at[key] = (at[key] + dir + list.length) % list.length;
-      return list[at[key]];
-    }
-
-    var pause = row.querySelector('[data-scene="pause"]');
-    if (pause) {
-      pause.addEventListener("click", function () {
-        var on = pause.getAttribute("aria-pressed") === "true";
-        pause.setAttribute("aria-pressed", on ? "false" : "true");
-        pause.textContent = on ? "Pause" : "Play";
-        if (on) scene.resume(); else scene.pause();
-      });
-    }
-    ["density", "depth"].forEach(function (key) {
-      var b = row.querySelector('[data-scene="' + key + '"]');
-      if (!b) return;
-      b.addEventListener("click", function () {
-        var step = stepIndex(key, 1);
-        if (key === "density") scene.setDensity(step[0]); else scene.setDepth(step[0]);
-        b.textContent = key.charAt(0).toUpperCase() + key.slice(1) + " · " + step[1];
-        // Keyboard and screen-reader users read the label, so it must name the
-        // value it moved to, not just the parameter.
-        b.setAttribute("aria-label", (key === "density" ? "Density" : "Depth") +
-          ": " + step[1] + " — press to change");
-      });
-    });
-    var reset = row.querySelector('[data-scene="reset"]');
-    if (reset) {
-      reset.addEventListener("click", function () {
-        scene.reset(); at.density = 1; at.depth = 1;
-        var d = row.querySelector('[data-scene="density"]');
-        var p2 = row.querySelector('[data-scene="depth"]');
-        if (d) d.textContent = "Density";
-        if (p2) p2.textContent = "Depth";
-        if (pause) { pause.setAttribute("aria-pressed", "false"); pause.textContent = "Pause"; }
-      });
-    }
+    try { global.PG.__heroScene = create(host, {}); } catch (e) { return; }
   }
 
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", boot);
