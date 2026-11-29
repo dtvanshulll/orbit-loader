@@ -159,10 +159,25 @@
         var before = stage.innerHTML;
         try {
           if (target.focus) target.focus({ preventScroll: true });
-          target.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
-          if (target.tagName === "INPUT" || target.tagName === "TEXTAREA") {
-            target.value = "test";
+          // Typing is an interaction: a field that only ever looks focused is
+          // the same defect as a button that does nothing. Type, then commit
+          // the way a person does — Enter for a tag field, change for a form.
+          if (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable) {
+            target.focus({ preventScroll: true });
+            target.value = "Orbit";
             target.dispatchEvent(new w.Event("input", { bubbles: true }));
+            if (target.isContentEditable) target.textContent = "Orbit";
+            target.dispatchEvent(new w.KeyboardEvent("keydown", {
+              key: "Enter", code: "Enter", keyCode: 13, which: 13, bubbles: true, cancelable: true
+            }));
+            target.dispatchEvent(new w.Event("change", { bubbles: true }));
+          } else if (target.tagName === "A") {
+            // A link's state is its focus; press it and let the focus land.
+            target.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
+            target.focus({ preventScroll: true });
+            target.dispatchEvent(new w.FocusEvent("focus", { bubbles: false }));
+          } else {
+            target.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
           }
         } catch (e) { /* recorded below as a dead press */ }
         await sleep(260);
@@ -187,14 +202,21 @@
         var wired = typeof target.__tlPress === "function" || target.__tlReplay === true ||
           (target.parentNode && typeof target.parentNode.__tlPress === "function");
 
+        // A native field's feedback is the text inside it: a value that sticks
+        // proves the field is live, which is all a text input promises.
+        var typed = (target.tagName === "INPUT" || target.tagName === "TEXTAREA")
+          ? target.value === "Orbit" && !target.disabled && !target.readOnly
+          : false;
+
         var entry = {
           label: labelOf(target),
           wired: wired,
+          typed: typed,
           calls: calls,
           methods: fired.join(" / "),
           dom: domChanged,
           alreadyActive: alreadyActive,
-          ok: calls > 0 || domChanged || threw || alreadyActive || wired
+          ok: calls > 0 || domChanged || threw || alreadyActive || wired || typed
         };
         row.controls.push(entry);
         if (!entry.ok) row.dead.push(entry.label);

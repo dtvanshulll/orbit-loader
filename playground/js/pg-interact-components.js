@@ -219,7 +219,11 @@
       // Underline crawling is a hover/focus affordance — there is no click
       // behaviour to fake. Focus is how a keyboard user gets it, so the handler
       // makes the link focusable and lets the loader's own hover state answer.
-      each(x.el, "a", function (a) {
+      // The loader can mount on the link itself or on its container; handle
+      // both, or the handler silently wires nothing (which is what a probe
+      // caught here).
+      var links = x.el.tagName === "A" ? [x.el] : [].slice.call(x.el.querySelectorAll("a"));
+      links.forEach(function (a) {
         if (!a.hasAttribute("tabindex")) a.setAttribute("tabindex", "0");
         // A click focuses a real link, and this component's underline is its
         // focus state — so the press is honest rather than decorative.
