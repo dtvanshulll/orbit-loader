@@ -25,7 +25,7 @@
     var align = mine ? "flex-end" : "flex-start";
     var bg = mine ? "#d97757" : "#262420";
     var color = mine ? "#0f0e0d" : "#faf9f5";
-    return "<div style='display:flex;justify-content:" + align + "'><span style='max-width:78%;background:" + bg + ";border-radius:10px;padding:7px 10px;" + BODY + "font-size:11px;line-height:1.45;color:" + color + "'>" + text + "</span></div>";
+    return "<div style='display:flex;justify-content:" + align + "'><span style='max-width: 80%;background:" + bg + ";border-radius:10px;padding:7px 10px;" + BODY + "font-size:11px;line-height:1.45;color:" + color + "'>" + text + "</span></div>";
   }
 
   list.push(
@@ -36,7 +36,7 @@
     motion: "functional",
     note: "A dropzone: the upload arrow draws while the file's bar fills to 70%",
     box: {
-      width: 320, height: 150,
+      width: 320, height: 152,
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;align-items:center;gap:10px'>" +
             "<span class='tl-up-icon' style='position:relative;width:38px;height:38px;border-radius:9px;background:#262420;border:1px solid #33312c;display:flex;align-items:center;justify-content:center;color:#d97757;flex:none'></span>" +
@@ -65,7 +65,7 @@
     motion: "showcase",
     note: "A thread with the typing indicator alive at the bottom — three dots taking turns",
     box: {
-      width: 320, height: 170,
+      width: 320, height: 168,
       html: "<div style='padding:12px 14px;display:flex;flex-direction:column;gap:7px;height:100%;box-sizing:border-box'>" +
             chatBubble("Hey — did the new trace land?", false) +
             chatBubble("Just pushed it. The drawer edge draws now.", true) +
@@ -105,7 +105,7 @@
     motion: "functional",
     note: "A stat card whose trend line plots itself up to the current number",
     box: {
-      width: 320, height: 130,
+      width: 320, height: 128,
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box'>" +
             "<span style='" + DISPLAY + "font-size:10.5px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:#8f8d84'>Traces drawn</span>" +
             "<div style='display:flex;align-items:baseline;gap:8px'>" +
@@ -148,7 +148,7 @@
     motion: "showcase",
     note: "A note that annotates itself — a rough circle loops a phrase, a hand underline stamps the deadline",
     box: {
-      width: 320, height: 150,
+      width: 320, height: 152,
       html: "<div style='padding:16px 18px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
             "<span style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>Sprint note</span>" +
             "<p style='" + BODY + "font-size:12px;line-height:1.6;color:#b0aea5;margin:0'>Ship the trace loop " +
@@ -198,7 +198,7 @@
     motion: "static",
     note: "A struck original price beside a sale price and a quiet discount badge — no motion; the typography does the selling.",
     box: {
-      width: 320, height: 110,
+      width: 320, height: 112,
       html: "<div style='display:flex;align-items:center;gap:12px;height:100%;padding:0 20px;box-sizing:border-box'>" +
             "<span style='" + DISPLAY + "font-size:17px;font-weight:600;color:#8f8d84;" +
             "text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:#8f8d84'>$99</span>" +
@@ -264,7 +264,7 @@
     motion: "showcase",
     note: "The count lands and bounces — the Penner bounce easing lets the number settle like a dropped ball",
     box: {
-      width: 320, height: 130,
+      width: 320, height: 128,
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:6px;height:100%;box-sizing:border-box'>" +
             "<span style='" + DISPLAY + "font-size:10.5px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:#8f8d84'>Stars on GitHub</span>" +
             "<div style='display:flex;align-items:center;gap:10px'>" +
@@ -289,7 +289,7 @@
     motion: "functional",
     note: "Hand-drawn bars: each wobbly stroke fills up its own amount, staggered left to right",
     box: {
-      width: 320, height: 170,
+      width: 320, height: 168,
       html: "<div style='padding:14px 18px;display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box'>" +
             "<span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Weekly traces</span>" +
             "<div style='display:flex;align-items:flex-end;gap:18px;flex:1;padding:0 6px'>" +
@@ -318,7 +318,7 @@
     motion: "micro",
     note: "A Ladda-style save: the button's own border traces the wait while the label holds",
     box: {
-      width: 320, height: 110,
+      width: 320, height: 112,
       html: "<div style='display:flex;align-items:center;justify-content:center;height:100%;padding:0 20px;box-sizing:border-box'>" +
             "<button class='tl-save-btn' style='position:relative;display:flex;align-items:center;justify-content:center;gap:9px;width:200px;height:42px;background:#d97757;border:0;border-radius:8px;" + DISPLAY + "font-size:12.5px;font-weight:600;color:#0f0e0d;cursor:pointer;overflow:hidden'>" +
             "<span>Saving…</span></button>" +

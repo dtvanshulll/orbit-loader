@@ -80,7 +80,7 @@
     motion: "state",
     note: "A sale banner whose ring drains clockwise in the corner \u2014 urgency without a ticking number",
     box: {
-      width: 320, height: 70,
+      width: 320, height: 72,
       html: "<div style='display:flex;align-items:center;gap:12px;height:100%;padding:12px 16px;box-sizing:border-box;padding-right:48px'>" +
             "<span style='" + DISPLAY + "flex:1;font-size:13px;font-weight:600;color:#faf9f5'>Black Friday <span style='color:#d97757'>&middot; 40% off everything</span></span>" +
             "<span style='" + DISPLAY + "font-size:12px;font-weight:500;color:#0f0e0d;background:#d97757;border-radius:6px;padding:6px 12px;flex:none'>View deals</span>" +
@@ -120,7 +120,7 @@
     note: "An announcement bar drops in, counts down and dismisses \u2014 the notes it announces stay",
     tags: ['banner','announcement','release','update','notice','dismissible','alert'],
     box: {
-      width: 320, height: 158,
+      width: 320, height: 160,
       html: "<div style='display:flex;flex-direction:column;height:100%;box-sizing:border-box'>" +
             "<div class='tl-banner' style='position:relative;display:flex;align-items:center;gap:9px;height:44px;padding:0 14px;background:#d97757;flex:none'>" +
             "<span style='" + DISPLAY + "font-size:9.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#d97757;background:#0f0e0d;border-radius:999px;padding:3px 8px;flex:none'>New</span>" +
@@ -149,7 +149,7 @@
     motion: "static",
     note: "A footer with link columns and a hairline rule above the legal row — the rule is a border, not an animation.",
     box: {
-      width: 320, height: 186,
+      width: 320, height: 184,
       html: "<div style='padding:16px 20px;display:flex;flex-direction:column;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;gap:28px'>" +
             "<div style='flex:1'><div style='display:flex;align-items:center;gap:7px'><span style='width:9px;height:9px;border-radius:3px;background:#d97757'></span><span style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>TraceLoop</span></div>" +
@@ -172,7 +172,7 @@
     motion: "functional",
     note: "A project table where each row's bar fills to its progress, summed by an Overall row",
     box: {
-      width: 320, height: 226,
+      width: 320, height: 224,
       html: "<div style='padding:14px 18px;display:flex;flex-direction:column;gap:4px;height:100%;box-sizing:border-box'>" +
             "<div style='" + DISPLAY + "display:flex;font-size:10px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#8f8d84;border-bottom:1px solid #33312c;padding-bottom:6px'><span style='flex:1'>Project</span><span style='width:64px'>Status</span><span style='width:104px'>Progress</span></div>" +
             row("Atlas", "42%", 0.42, "#d97757", "Building", 1) +

@@ -42,7 +42,7 @@
     motion: "micro",
     note: "A contact card where the visitor's details type themselves in before send",
     box: {
-      width: 320, height: 214,
+      width: 320, height: 216,
       html: "<div style='padding:16px 18px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
             "<div style='" + DISPLAY + "font-size:14px;font-weight:600;color:#faf9f5'>Get in touch</div>" +
             "<div class='tl-cf-name' style='position:relative;height:44px;background:#262420;border:1px solid #33312c;border-radius:8px'></div>" +

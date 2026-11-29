@@ -40,7 +40,7 @@
     motion: "static",
     note: "An inbox list with unread rows marked by weight and a dot, and a readable sender/subject/time hierarchy.",
     box: {
-      width: 320, height: 190,
+      width: 320, height: 192,
       html: "<div style='padding:12px 16px;display:flex;flex-direction:column;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;align-items:center;gap:7px;padding-bottom:8px'>" + "<svg viewBox='0 0 24 24' width='14' height='14' aria-hidden='true' fill='none' stroke='#8f8d84' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'>" + MAIL + "</svg>" +
             "<span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Inbox</span>" +
@@ -204,7 +204,7 @@
     motion: "functional",
     note: "An upload list where one file holds at 80% and the rest sit done",
     box: {
-      width: 320, height: 190,
+      width: 320, height: 192,
       html: "<div style='padding:12px 16px;display:flex;flex-direction:column;gap:9px;height:100%;box-sizing:border-box'>" +
             "<div style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Uploads</div>" +
             fileRow("traceloop.zip", "4.2 MB", 1) +
@@ -229,7 +229,7 @@
     motion: "static",
     note: "An empty state with an icon, a short explanation and one primary action.",
     box: {
-      width: 320, height: 190,
+      width: 320, height: 192,
       html: "<div style='padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;height:100%;box-sizing:border-box;text-align:center'>" +
             "<div class='tl-orb' style='position:relative;width:52px;height:52px;display:flex;align-items:center;justify-content:center'>" + lucide(FOLDER, 22, 22, "#8f8d84") + "</div>" +
             "<div style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>No projects yet</div>" +

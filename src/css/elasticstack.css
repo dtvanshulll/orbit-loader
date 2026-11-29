@@ -42,6 +42,11 @@
 }
 
 .tse-text {
+  /* A panel header that runs out of room ends in an ellipsis, not mid-letter
+     (the audit measured 26px of it missing). */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font: 400 9.5px/1.4 var(--tl-font-body, "Lora", Georgia, serif);
   color: #b0aea5;
   opacity: 0;
@@ -52,8 +57,18 @@
   overflow: hidden;
 }
 
-.tse-panel.is-active .tse-text { opacity: 1; }
+.tse-panel.is-active .tse-text {
+  /* A panel header that runs out of room ends in an ellipsis, not mid-letter
+     (the audit measured 26px of it missing). */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap; opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
-  .tse-panel, .tse-text { transition: none; }
+  .tse-panel, .tse-text {
+  /* A panel header that runs out of room ends in an ellipsis, not mid-letter
+     (the audit measured 26px of it missing). */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap; transition: none; }
 }

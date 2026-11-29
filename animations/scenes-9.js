@@ -61,7 +61,7 @@
     note: "Onboarding fields in one accent: name types, then the work email",
     tags: ['signup','sign up','register','form','password','fields'],
     box: {
-      width: 320, height: 150,
+      width: 320, height: 152,
       html: "<div style='padding:14px 18px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
             "<div style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>Create your account</div>" +
             field("tl-su-name", 40) +
@@ -183,7 +183,7 @@
     motion: "micro",
     note: "A store listing: the primary store button fills while it \u201Cdownloads\u201D, the rating sits beside",
     box: {
-      width: 320, height: 150,
+      width: 320, height: 152,
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;align-items:center;gap:11px'>" +
             "<span style='width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,#d97757,#a8543a);display:flex;align-items:center;justify-content:center;flex:none'>" +
@@ -214,7 +214,7 @@
     note: "Three panels cycling: account, workspace, done — the step dots fill as each panel takes over",
     tags: ['auth','signup','register','onboarding','wizard','steps'],
     box: {
-      width: 320, height: 226,
+      width: 320, height: 224,
       html: "<style>" +
             ".tl-wiz-dot{width:8px;height:8px;border-radius:50%;border:1.5px solid #45423a;transition:background-color .25s ease,border-color .25s ease}" +
             ".tl-wiz-dot.is-on{background:#d97757;border-color:#d97757}" +

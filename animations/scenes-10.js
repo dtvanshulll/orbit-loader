@@ -40,7 +40,7 @@
     note: "OAuth first: both provider buttons trace their borders while they wait, email sits below the divider",
     tags: ['login','sign in','social','oauth','sso','auth'],
     box: {
-      width: 320, height: 210,
+      width: 320, height: 208,
       html: "<div style='padding:16px 18px;display:flex;flex-direction:column;gap:9px;height:100%;box-sizing:border-box'>" +
             "<span style='" + DISPLAY + "font-size:13.5px;font-weight:600;color:#faf9f5'>Welcome back</span>" +
             "<div style='display:flex;gap:8px'>" +

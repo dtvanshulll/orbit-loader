@@ -34,7 +34,7 @@
     motion: "state",
     note: "The top progress bar trickles while a page loads, then sweeps done and fades — tune the variant for curtain, iris, slide or bars covers",
     tags: ['page','transition','loading','navigation','route','cover'],
-    box: { width: 220, height: 110, background: "#262420", borderRadius: 8 },
+    box: { width: 220, height: 112, background: "#262420", borderRadius: 8 },
     options: {
       variant: "default",
       thickness: 3,
@@ -52,7 +52,7 @@
     note: "While the action pends the button itself is the progress track — the border traces, the fill sweeps, or a ripple radiates: tune the variant; it lights green on success",
     tags: ['button','submit','pending','loading','save','success'],
     box: {
-      width: 158, height: 44, background: "#262420",
+      width: 160, height: 44, background: "#262420",
       border: "1px solid #33312c", borderRadius: 8,
       boxShadow: "0 2px 8px rgba(0, 0, 0, 0.22)",
       fontSize: 13, fontWeight: 500, color: "#faf9f5",
@@ -150,16 +150,16 @@
     motion: "state",
     note: "A cover panel sweeps across and the page swaps underneath at the moment of full cover — or the content slides out and in: tune the variant",
     tags: ['route','page','navigation','transition','swap'],
-    box: { width: 240, height: 150, background: "#262420", borderRadius: 8, border: "1px solid #33312c" },
+    box: { width: 240, height: 152, background: "#262420", borderRadius: 8, border: "1px solid #33312c" },
     options: {
       variant: "wipe",
       direction: "left",
       durationMs: 340,
       restMs: 2200,
       items: [
-        "<div style='height:100%;display:flex;flex-direction:column;gap:8px;padding:16px'><div style='font:600 13px/1.2 Poppins,Arial,sans-serif;color:#faf9f5'>Workspace</div><div style='height:8px;width:70%;background:#33312c;border-radius:4px'></div><div style='height:8px;width:52%;background:#33312c;border-radius:4px'></div><div style='height:8px;width:63%;background:#33312c;border-radius:4px'></div><div style='margin-top:auto;font:400 11px/1.4 Lora,Georgia,serif;color:#8f8d84'>3 members · synced just now</div></div>",
+        "<div style='height:100%;display:flex;flex-direction:column;gap:8px;padding:16px'><div style='font:600 13px/1.2 Poppins,Arial,sans-serif;color:#faf9f5'>Workspace</div><div style='height:8px;width: 72%;background:#33312c;border-radius:4px'></div><div style='height:8px;width:52%;background:#33312c;border-radius:4px'></div><div style='height:8px;width: 64%;background:#33312c;border-radius:4px'></div><div style='margin-top:auto;font:400 11px/1.4 Lora,Georgia,serif;color:#8f8d84'>3 members · synced just now</div></div>",
         "<div style='height:100%;display:flex;flex-direction:column;gap:8px;padding:16px'><div style='font:600 13px/1.2 Poppins,Arial,sans-serif;color:#faf9f5'>Invitations</div><div style='display:flex;align-items:center;gap:8px'><div style='width:22px;height:22px;border-radius:50%;background:#d97757'></div><div style='height:8px;flex:1;background:#33312c;border-radius:4px'></div></div><div style='display:flex;align-items:center;gap:8px'><div style='width:22px;height:22px;border-radius:50%;background:#6a9bcc'></div><div style='height:8px;flex:1;background:#33312c;border-radius:4px'></div></div><div style='margin-top:auto;font:400 11px/1.4 Lora,Georgia,serif;color:#8f8d84'>2 pending invites</div></div>",
-        "<div style='height:100%;display:flex;flex-direction:column;gap:8px;padding:16px'><div style='font:600 13px/1.2 Poppins,Arial,sans-serif;color:#faf9f5'>Activity</div><div style='height:8px;width:84%;background:#33312c;border-radius:4px'></div><div style='height:8px;width:41%;background:#33312c;border-radius:4px'></div><div style='margin-top:auto;font:400 11px/1.4 Lora,Georgia,serif;color:#788c5d'>All caught up</div></div>"
+        "<div style='height:100%;display:flex;flex-direction:column;gap:8px;padding:16px'><div style='font:600 13px/1.2 Poppins,Arial,sans-serif;color:#faf9f5'>Activity</div><div style='height:8px;width:84%;background:#33312c;border-radius:4px'></div><div style='height:8px;width: 40%;background:#33312c;border-radius:4px'></div><div style='margin-top:auto;font:400 11px/1.4 Lora,Georgia,serif;color:#788c5d'>All caught up</div></div>"
       ]
     }
   },
@@ -171,7 +171,7 @@
     motion: "showcase",
     note: "A shaped edge sweeps across and unmasks content that is already there — reveal and conceal, no content swap. Tune the shape (wave, zigzag, diagonal, arc) and the travel direction",
     tags: ['wipe','reveal','mask','wave','zigzag'],
-    box: { width: 240, height: 150, borderRadius: 8 },
+    box: { width: 240, height: 152, borderRadius: 8 },
     options: {
       shape: "wave",
       direction: "right",

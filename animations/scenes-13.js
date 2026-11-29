@@ -30,7 +30,7 @@
     motion: "showcase",
     note: "Three numbers counting up on offset clocks — a dashboard row arriving",
     box: {
-      width: 320, height: 110,
+      width: 320, height: 112,
       html: "<div style='display:flex;align-items:center;height:100%;padding:0 8px;box-sizing:border-box'>" +
             "<div style='flex:1;display:flex;flex-direction:column;gap:3px;padding:0 12px'>" +
             "<span style='" + DISPLAY + "font-size:9.5px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:#8f8d84'>Traces</span>" +
@@ -62,7 +62,7 @@
     motion: "functional",
     note: "A semicircle gauge filling to 72% while the percentage counts up beneath it",
     box: {
-      width: 320, height: 150,
+      width: 320, height: 152,
       html: "<div style='display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;height:100%;padding:12px 0 14px;box-sizing:border-box'>" +
             "<div class='tl-gauge' style='position:relative;width:120px;height:66px'></div>" +
             "<div style='display:flex;align-items:baseline;gap:6px'>" +
@@ -85,7 +85,7 @@
     motion: "functional",
     note: "Two options, two bars filling to their share — the gap widening as they draw",
     box: {
-      width: 320, height: 150,
+      width: 320, height: 152,
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
             "<span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Which style next?</span>" +
             "<div style='display:flex;flex-direction:column;gap:4px'>" +
@@ -112,7 +112,7 @@
     motion: "micro",
     note: "The button fills while the cart badge counts the item in — purchase as one motion",
     box: {
-      width: 320, height: 130,
+      width: 320, height: 128,
       html: "<div style='display:flex;align-items:center;gap:13px;height:100%;padding:0 18px;box-sizing:border-box'>" +
             "<div style='flex:1;display:flex;flex-direction:column;gap:3px'>" +
             "<span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>TraceLoop Pro</span>" +
@@ -138,7 +138,7 @@
     motion: "state",
     note: "The card turns over between dark and light — sun and moon trading places vertically",
     box: {
-      width: 320, height: 150,
+      width: 320, height: 152,
       html: "<div class='tl-theme' style='position:relative;height:100%'>" +
             "<div style='position:absolute;inset:0;display:flex;align-items:center;gap:13px;padding:0 20px;box-sizing:border-box'>" +
             "<span style='width:42px;height:42px;border-radius:50%;background:#262420;border:1px solid #45423a;display:flex;align-items:center;justify-content:center;flex:none'>" + ic(SUN, 19, 19, "#d97757") + "</span>" +
@@ -195,7 +195,7 @@
     motion: "showcase",
     note: "The thumbnail zooms out of its own rect to the center of the stage while the backdrop fades, and flies back into place on close",
     box: {
-      width: 300, height: 210, position: "relative",
+      width: 300, height: 208, position: "relative",
       html: "<div style='padding:18px;display:flex;gap:10px;height:100%;box-sizing:border-box;align-items:flex-start'>" +
             "<div style='flex:1;display:flex;flex-direction:column;gap:8px'>" +
             "<div style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>Trip photos</div>" +
@@ -231,7 +231,7 @@
     motion: "static",
     note: "The trigger fans its actions out upward with staggered scale-in; closing reverses the stagger so the last out is the first home",
     box: {
-      width: 220, height: 250, position: "relative",
+      width: 220, height: 248, position: "relative",
       html: "<div style='position:relative;width:100%;height:100%;background:#262420;border-radius:10px;overflow:hidden'>" +
             "<div style='padding:14px;font-size:11px;color:#8f8d84'>Draft tools live behind the dial</div>" +
             "<div class='tsd-host' style='position:absolute;inset:0'></div></div>",

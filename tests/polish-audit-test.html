@@ -126,6 +126,72 @@
         }
       }
 
+      /* ---- 3b. every interactive control shows a focus ring ----
+         Keyboard users get no pointer hover, so a control whose only cue is
+         :hover is unreachable by sight. Focus each one and read the outline
+         the browser would actually paint. */
+      var noRing = [];
+      for (var fc = 0; fc < controls.length; fc++) {
+        var ctrl = controls[fc];
+        var box2 = ctrl.getBoundingClientRect();
+        if (!box2.width || !box2.height) continue;
+        if (ctrl.tabIndex < 0) continue;
+        var prev = doc.activeElement;
+        try { ctrl.focus({ preventScroll: true }); } catch (e2) { continue; }
+        var fcs = win.getComputedStyle(ctrl);
+        var hasRing = (fcs.outlineStyle !== "none" && parseFloat(fcs.outlineWidth) > 0) ||
+          (fcs.boxShadow && fcs.boxShadow !== "none");
+        /* A control may put its ring on a child instead of itself (the
+           stepper lights the circle, not the column). Compare the subtree
+           while focused against the same subtree unfocused. */
+        if (!hasRing && doc.activeElement === ctrl) {
+          var sig = function () {
+            var out = [];
+            var scope = [ctrl].concat([].slice.call(ctrl.querySelectorAll("*")));
+            for (var q = 0; q < scope.length; q++) {
+              var qs = win.getComputedStyle(scope[q]);
+              out.push(qs.outlineStyle + "/" + qs.outlineWidth + "/" + qs.boxShadow);
+            }
+            return out.join("|");
+          };
+          var focusedSig = sig();
+          if (prev && prev.focus) { try { prev.focus({ preventScroll: true }); } catch (e4) {} }
+          var restSig = sig();
+          hasRing = focusedSig !== restSig;
+          try { ctrl.focus({ preventScroll: true }); } catch (e5) {}
+        }
+        if (!hasRing && doc.activeElement === ctrl) {
+          var tag = ctrl.tagName.toLowerCase();
+          var cls3 = typeof ctrl.className === "string" ? ctrl.className.split(" ")[0] : "";
+          noRing.push(tag + (cls3 ? "." + cls3 : ""));
+        }
+        if (prev && prev.focus) { try { prev.focus({ preventScroll: true }); } catch (e3) {} }
+      }
+      if (noRing.length) {
+        findings.push({ card: name, issue: "focus", detail: noRing.slice(0, 3).join(", ") });
+      }
+
+      /* ---- 3c. text that is cut without an ellipsis ----
+         Clipping a label mid-word is a defect; clipping it with "…" is a
+         decision. Any element whose text is wider than its box and hides the
+         rest without `text-overflow: ellipsis` counts against the card. */
+      var cut = [];
+      var texts = stage.querySelectorAll("span, p, label, a, button, h1, h2, h3, h4, div");
+      for (var tx = 0; tx < texts.length; tx++) {
+        var tnode = texts[tx];
+        if (!tnode.firstChild || tnode.firstChild.nodeType !== 3) continue;   /* text only */
+        var tcs = win.getComputedStyle(tnode);
+        if (tcs.overflowX === "visible") continue;
+        if (tcs.textOverflow === "ellipsis") continue;
+        if (tnode.scrollWidth > tnode.clientWidth + 2 && tnode.clientWidth > 0) {
+          var cls4 = typeof tnode.className === "string" ? tnode.className.split(" ")[0] : tnode.tagName;
+          cut.push(cls4 + " " + (tnode.scrollWidth - tnode.clientWidth) + "px");
+        }
+      }
+      if (cut.length) {
+        findings.push({ card: name, issue: "cut-text", detail: cut.slice(0, 2).join(", ") });
+      }
+
       /* ---- 4. icons are stroke geometry, not emoji or filled blobs ---- */
       var svgs = el.querySelectorAll("svg");
       for (var s = 0; s < svgs.length; s++) {
@@ -154,7 +220,7 @@
       (byIssue[f.issue] = byIssue[f.issue] || []).push(f);
     });
     var lines = [];
-    var order = ["contrast", "tap", "clipped", "icon-fill", "grid"];
+    var order = ["contrast", "tap", "focus", "clipped", "cut-text", "icon-fill", "grid"];
     var total = 0;
     order.forEach(function (k) {
       var list = byIssue[k] || [];

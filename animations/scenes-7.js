@@ -167,7 +167,7 @@
     },
     parts: [
       { style: "shimmer", el: ".tl-live-btn",
-        options: { durationMs: 1500, gapMs: 1600, width: 70, intensity: 0.45, color: "#ffd9c8" } }
+        options: { durationMs: 1500, gapMs: 1600, width: 72, intensity: 0.45, color: "#ffd9c8" } }
     ]
   },
   {
@@ -223,8 +223,8 @@
     return "<div style='display:flex;align-items:center;gap:10px'>" +
       "<span style='width:26px;height:26px;border-radius:50%;background:#262420;flex:none'></span>" +
       "<div style='flex:1;display:flex;flex-direction:column;gap:6px'>" +
-      "<span class='tl-skl-" + n + "' style='position:relative;display:block;width:70%;height:8px;border-radius:4px;background:#262420'></span>" +
-      "<span style='display:block;width:45%;height:7px;border-radius:4px;background:#262420'></span></div></div>";
+      "<span class='tl-skl-" + n + "' style='position:relative;display:block;width: 72%;height:8px;border-radius:4px;background:#262420'></span>" +
+      "<span style='display:block;width: 44%;height:7px;border-radius:4px;background:#262420'></span></div></div>";
   }
   function page(n) {
     return "<span style='width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;" + DISPLAY + "font-size:11px;color:#8f8d84'>" + n + "</span>";

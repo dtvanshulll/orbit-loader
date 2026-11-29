@@ -91,7 +91,7 @@
     motion: "functional",
     note: "The connector crawls from the step you left to the step you reach; each completed step fills and its check draws itself. Moving backward retracts the connectors — the flow visibly unwinds instead of snapping",
     tags: ['stepper','steps','checkout','progress','wizard'],
-    box: { width: 280, height: 78, borderRadius: 8, color: "#6a9bcc", padding: "12px 10px 6px" },
+    box: { width: 280, height: 80, borderRadius: 8, color: "#6a9bcc", padding: "12px 10px 6px" },
     options: {
       items: ["Account", "Profile", "Team", "Done"],
       durationMs: 480,
@@ -108,7 +108,7 @@
     motion: "state",
     note: "Hover or focus the field's anchor and the bubble scales out of the anchor's edge, its caret popping a beat later; it retracts faster than it appeared. Tune the side to move it around the anchor",
     tags: ['tooltip','hint','hover','popover','anchor'],
-    box: { width: 170, height: 44, background: "#262420", borderRadius: 8, color: "#6a9bcc", html: "<div style=\"height:100%;display:flex;align-items:center;justify-content:center;font-size:13px;color:#faf9f5\">Save changes</div>" },
+    box: { width: 168, height: 44, background: "#262420", borderRadius: 8, color: "#6a9bcc", html: "<div style=\"height:100%;display:flex;align-items:center;justify-content:center;font-size:13px;color:#faf9f5\">Save changes</div>" },
     options: {
       label: "Saved to your drafts",
       side: "top",
@@ -125,7 +125,7 @@
     motion: "functional",
     note: "The spine draws down from node to node; each dot pops as the line reaches it and its entry settles in behind. Reset retracts the spine back up the list — the feed visibly unwinds instead of snapping empty",
     tags: ['timeline','tracker','status','shipping','feed'],
-    box: { width: 220, height: 190, borderRadius: 8, color: "#788c5d", padding: "18px 16px" },
+    box: { width: 220, height: 192, borderRadius: 8, color: "#788c5d", padding: "18px 16px" },
     options: {
       items: ["Order placed", "Shipped", "Out for delivery", "Delivered"],
       revealed: 2,
@@ -196,7 +196,7 @@
     motion: "micro",
     note: "Choosing an option draws that radio's ring the first time and scales its dot in with a slight overshoot; the previous dot fades. Arrows walk the group — real radio semantics, not just looks",
     tags: ['radio','choice','option','plan','pricing','form','select one'],
-    box: { width: 200, height: 150, borderRadius: 8, color: "#788c5d", display: "flex", alignItems: "center", justifyContent: "center" },
+    box: { width: 200, height: 152, borderRadius: 8, color: "#788c5d", display: "flex", alignItems: "center", justifyContent: "center" },
     options: {
       items: ["Basic", "Pro", "Team"],
       value: 0,
@@ -232,7 +232,7 @@
     motion: "showcase",
     note: "A translucent band draws across the text like a highlighter pen, then retracts the way it came — tune the color to the cooler tint search matches use",
     tags: ['highlight','marker','selection','text','sweep'],
-    box: { width: 210, height: 52, borderRadius: 8, color: "#faf9f5", display: "flex", alignItems: "center", justifyContent: "center", html: "<span style=\"font-size:14px;color:#faf9f5\">the quick brown fox</span>" },
+    box: { width: 208, height: 52, borderRadius: 8, color: "#faf9f5", display: "flex", alignItems: "center", justifyContent: "center", html: "<span style=\"font-size:14px;color:#faf9f5\">the quick brown fox</span>" },
     options: {
       color: "rgba(217, 119, 87, 0.4)",
       durationMs: 500,
@@ -248,7 +248,7 @@
     note: "Two layers share one frame and the divider decides how much of each you see — it draws itself in and sweeps to its start, then you drag it or use the arrow keys",
     tags: ['compare','before after','slider','divider','image','drag','diff'],
     box: {
-      width: 300, height: 170, borderRadius: 10, color: '#faf9f5', overflow: 'hidden', position: 'relative',
+      width: 300, height: 168, borderRadius: 10, color: '#faf9f5', overflow: 'hidden', position: 'relative',
       html:
         "<div style='background:#1c1b19;display:flex;align-items:center;justify-content:center'>" +
         "<span style='font:600 13px/1 Poppins,Arial,sans-serif;color:#8f8d84'>Original</span></div>" +
@@ -290,14 +290,14 @@
     note: "The panel slides over the page while its leading edge draws and the backdrop dims the content — tune the side for the mirrored reveal or the bottom sheet with its grab handle",
     tags: ['drawer','sidebar','panel','slide','menu','left','right','bottom'],
     box: {
-      width: 320, height: 210, position: "relative",
+      width: 320, height: 208, position: "relative",
       html: "<div class='tl-drawer-page' style='position:absolute;inset:0;background:#1c1b19;border-radius:10px;overflow:hidden'>" +
             "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:9px'>" +
             "<span style='" + DISPLAY + "font-size:12px;font-weight:600;color:#faf9f5'>Invoice #2041</span>" +
             "<div style='display:flex;flex-direction:column;gap:7px;margin-top:2px'>" +
-            "<div style='height:7px;width:82%;border-radius:4px;background:#262420'></div>" +
+            "<div style='height:7px;width: 80%;border-radius:4px;background:#262420'></div>" +
             "<div style='height:7px;width:64%;border-radius:4px;background:#262420'></div>" +
-            "<div style='height:7px;width:73%;border-radius:4px;background:#262420'></div>" +
+            "<div style='height:7px;width: 72%;border-radius:4px;background:#262420'></div>" +
             "<div style='height:7px;width:52%;border-radius:4px;background:#262420'></div></div>" +
             "<span style='" + DISPLAY + "margin-top:8px;font-size:10px;color:#8f8d84'>Draft saved \u00b7 just now</span></div>" +
             "<div class='tl-drawer-panel' style='position:absolute;top:0;bottom:0;left:0;width:110px;background:#262420;border-radius:0 8px 8px 0'></div></div>",
@@ -322,7 +322,7 @@
     motion: "state",
     note: "The menu drops while its border draws, items stagger in, and a check draws on the chosen row",
     tags: ['dropdown','menu','select','options','picker'],
-    box: { width: 210, height: 208, padding: "16px", color: "#6a9bcc" },
+    box: { width: 208, height: 208, padding: "16px", color: "#6a9bcc" },
     options: {
       items: ["1080p \u00b7 Full HD", "720p \u00b7 HD", "480p \u00b7 SD", "Auto"],
       trigger: "Quality",
@@ -425,7 +425,7 @@
         "font:600 12px/1 var(--pg-font-head)'>POPULAR</span>",
       styleCss: "display:flex;align-items:center;justify-content:center"
     },
-    options: { durationMs: 1400, gapMs: 1200, width: 34, intensity: 0.6, color: "#d97757", autoStart: true }
+    options: { durationMs: 1400, gapMs: 1200, width: 32, intensity: 0.6, color: "#d97757", autoStart: true }
   },
 
   {
@@ -450,7 +450,7 @@
     note: "Drag the shelf or use the arrows: the release velocity picks the slide, so a flick advances and a slow half-drag settles back",
     tags: ['carousel','slider','gallery','drag','swipe','snap','slides'],
     box: {
-      width: 330, height: 150, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
+      width: 328, height: 152, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "display:flex;align-items:center;padding:0 14px"
     },
     options: {
@@ -638,7 +638,7 @@
     note: "The transcript follows new messages only while you are at the bottom — scroll up to read and it stops, offering a jump back",
     tags: ['thread','chat','transcript','scroll','sticky','messages'],
     box: {
-      width: 320, height: 190, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
+      width: 320, height: 192, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "padding:10px;box-sizing:border-box",
       html: "<div class='tth-scroll' style='height:100%;display:flex;flex-direction:column;gap:8px;padding:8px;box-sizing:border-box;overflow-y:auto;" + BODY + "font-size:11px;line-height:1.6;color:#b0aea5'>" +
             "<div style='background:#1c1b19;border:1px solid #33312c;border-radius:9px;padding:7px 10px'>Is the trail configurable?</div>" +
@@ -795,7 +795,7 @@
     note: "Hover or focus and the card rises four pixels into a deeper shadow — the smallest possible 'this is a thing you can open'",
     tags: ['lift','hover','card','shadow','raise','hover-state'],
     box: {
-      width: 230, height: 140, borderRadius: 10, background: "#262420", border: "1px solid #33312c",
+      width: 232, height: 140, borderRadius: 10, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", padding: "18px 20px",
       html: "<div style='font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:12.5px;font-weight:600'>Q3 report</div>" +
             "<div style='margin-top:5px;font-family:var(--pg-font-body,Lora,Georgia,serif);font-size:11.5px;line-height:1.55;color:#b0aea5'>Twelve pages, updated an hour ago.</div>"
@@ -838,7 +838,7 @@
     note: "A twelve-point line that draws itself left to right once, under a faint fill — the shape is the information, the draw only confirms it is fresh",
     tags: ['sparkline','chart','trend','graph','mini','data'],
     box: { width: 220, height: 108, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#788c5d", styleCss: "display:flex;align-items:center;justify-content:center" },
-    options: { values: [4, 6, 5, 9, 7, 11, 10, 14, 12, 16, 15, 19], width: 150, height: 44, durationMs: 780, area: true }
+    options: { values: [4, 6, 5, 9, 7, 11, 10, 14, 12, 16, 15, 19], width: 152, height: 44, durationMs: 780, area: true }
   },
 
   {
@@ -848,7 +848,7 @@
     motion: "state",
     note: "A quantity, not a goal: the bar fills once to where the value sits and turns warm past 70 and red past 90",
     tags: ['meter','level','gauge','bar','capacity','usage'],
-    box: { width: 250, height: 104, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", padding: "22px 20px" },
+    box: { width: 248, height: 104, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", padding: "22px 20px" },
     options: { value: 68, thickness: 7, durationMs: 620, label: "Storage used" },
   },
 
@@ -871,7 +871,7 @@
     note: "The count bumps once when it changes and then rests — a badge that breathes forever is a demand, a badge that bumps is news",
     tags: ['badge','count','notification','unread','bump','dot'],
     box: {
-      width: 230, height: 104, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
+      width: 232, height: 104, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#b0aea5", styleCss: "display:flex;align-items:center;justify-content:center;gap:26px",
       html: "<span class='tl-nb' style='display:inline-flex;width:34px;height:34px;border-radius:9px;background:#1c1b19;border:1px solid #33312c;align-items:center;justify-content:center;color:#b0aea5'>" +
             "<svg viewBox='0 0 24 24' width='17' height='17' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 4h16v12H5.2L3 18.5V4z'/></svg></span>"
@@ -1085,7 +1085,7 @@
     motion: "state",
     note: "The mobile bottom bar: icons over labels, one ink bar that travels to the destination you chose — a tablist for the reader, buttons for the thumb",
     tags: ['tabbar','bottom','navigation','mobile','tabs','destinations'],
-    box: { width: 280, height: 118, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "display:flex;align-items:flex-end" },
+    box: { width: 280, height: 120, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "display:flex;align-items:flex-end" },
     options: {
       value: 0,
       items: [
@@ -1103,7 +1103,7 @@
     motion: "state",
     note: "File, Edit, View: arrows walk the bar, Down opens, Escape closes, and each menu hangs under its own measured button",
     tags: ['menubar','menu','desktop','app','file','edit','keyboard'],
-    box: { width: 280, height: 122, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "align-items:flex-start;padding:10px" },
+    box: { width: 280, height: 120, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "align-items:flex-start;padding:10px" },
     options: {
       menus: [
         { label: "File", items: [{ label: "New board", shortcut: "⌘N" }, { label: "Open…", shortcut: "⌘O" }] },
@@ -1163,7 +1163,7 @@
     note: "A measured hole of light over one element with a bubble beside it: Next, Back, Done, arrow keys and Escape all work",
     tags: ['coachmark','tour','onboarding','spotlight','guide','overlay'],
     box: {
-      width: 280, height: 150, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
+      width: 280, height: 152, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", padding: "14px",
       html: "<div style='font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:12px;margin-bottom:8px'>Boards</div>" +
             "<div class='tl-cm-target' style='height:30px;border:1px dashed #45423a;border-radius:6px;display:flex;align-items:center;padding:0 8px;" +
@@ -1232,7 +1232,7 @@
     motion: "state",
     note: "A disclosure tree built from data: Right opens, Left closes, arrows walk the visible rows, and aria-expanded carries the state",
     tags: ['tree','treeview','nested','folders','disclosure','hierarchy'],
-    box: { width: 260, height: 150, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "padding:10px 12px" },
+    box: { width: 260, height: 152, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "padding:10px 12px" },
     options: {
       nodes: [
         { label: "src", children: [{ label: "styles", children: [{ label: "orbit.js" }] }, { label: "css", children: [{ label: "base.css" }] }] },
@@ -1259,7 +1259,7 @@
     motion: "state",
     note: "Drag over it and the dashed edge lights; drop and it hands you the files. It is a role=button with a keyboard route, not a bare div",
     tags: ['dropzone','upload','file','drag','drop','picker'],
-    box: { width: 260, height: 130, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "padding:12px;display:flex;align-items:stretch" },
+    box: { width: 260, height: 128, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "padding:12px;display:flex;align-items:stretch" },
     options: { hint: "Drop files here or click to browse", multiple: true }
   },
 
@@ -1270,7 +1270,7 @@
     motion: "state",
     note: "Name, size and a progress track while it uploads — the moment after a file is chosen is the moment a user needs to see it going somewhere",
     tags: ['attachment','file','upload','progress','chip','remove'],
-    box: { width: 260, height: 110, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "padding:14px" },
+    box: { width: 260, height: 112, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "padding:14px" },
     options: { name: "brand-brief.pdf", size: "1.2 MB", progress: 62 }
   },
 
@@ -1302,7 +1302,7 @@
     motion: "state",
     note: "The card turns over when the security code has focus and back when it does not — a visual aid on top of a normal form, not a replacement",
     tags: ['creditcard','payment','card','flip','cvv','checkout'],
-    box: { width: 250, height: 160, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center;padding:10px" },
+    box: { width: 248, height: 160, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center;padding:10px" },
     options: { number: "4242 4242 4242 4242", name: "A. OKAFOR", expiry: "04/29", brand: "VISA", durationMs: 520 }
   },
 
@@ -1313,7 +1313,7 @@
     motion: "state",
     note: "It rises once and reports the decision — and Decline is exactly as big as Accept, because a bar that makes no harder than yes is not a choice",
     tags: ['cookie','consent','bar','gdpr','accept','decline'],
-    box: { width: 280, height: 118, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "display:flex;align-items:flex-end;padding:12px" },
+    box: { width: 280, height: 120, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "display:flex;align-items:flex-end;padding:12px" },
     options: { acceptLabel: "Accept", declineLabel: "Decline" }
   },
 
@@ -1341,7 +1341,7 @@
     motion: "state",
     note: "The box is reserved first, then the real image fades through blur — nothing on the page moves when it arrives",
     tags: ['image','blur','placeholder','load','lazy','fade'],
-    box: { width: 260, height: 150, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "padding:10px" },
+    box: { width: 260, height: 152, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "padding:10px" },
     options: { width: 240, height: 120, alt: "Cover", durationMs: 700 }
   },
 
@@ -1381,7 +1381,7 @@
     motion: "state",
     note: "It formats as you type and puts the caret back where it belongs — the part naive masks get wrong. The raw digits are what get submitted",
     tags: ['mask','input','phone','format','caret','form'],
-    box: { width: 250, height: 96, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "display:flex;align-items:center;padding:0 14px" },
+    box: { width: 248, height: 96, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "display:flex;align-items:center;padding:0 14px" },
     options: { pattern: "(###) ###-####", label: "Phone number" }
   },
 
@@ -1419,7 +1419,7 @@
     note: "The two soft edges that say a list continues both ways — and are absent when it does not, so they never lie",
     tags: ['scroll','shadow','edge','fade','overflow','list'],
     box: {
-      width: 250, height: 130, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
+      width: 248, height: 128, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "padding:0;overflow:hidden",
       html: "<div class='tl-sd-box' style='height:100%;overflow:auto;padding:8px 12px;" +
             "font-family:var(--pg-font-body,Lora,Georgia,serif);font-size:11px;line-height:1.9;color:#b0aea5'>" +
@@ -1439,7 +1439,7 @@
     note: "The header shortens and gains a shadow once you scroll — one passive listener, one rAF, and it crosses the threshold once per direction",
     tags: ['header','sticky','compact','scroll','shadow','appbar'],
     box: {
-      width: 260, height: 130, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
+      width: 260, height: 128, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "padding:0;overflow:hidden",
       html: "<div class='tl-sh-box' style='height:100%;overflow:auto'>" +
             "<div class='tl-shd' style='padding:11px 12px;background:#201e1b;border-bottom:1px solid #33312c;" +
@@ -1458,7 +1458,7 @@
     motion: "micro",
     note: "A drawn outline of the thing that will be here, one line about it, and one action — the screen before there is anything to show",
     tags: ['empty','state','nothing','placeholder','onboarding','action'],
-    box: { width: 260, height: 150, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center" },
+    box: { width: 260, height: 152, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center" },
     options: { title: "No boards yet", text: "Boards keep related work together.", action: "Create a board", durationMs: 700 }
   },
   {
@@ -1487,7 +1487,7 @@
     note: "A radial light that lives under the pointer and fades when it leaves — two custom properties and one gradient, so nothing runs per frame",
     tags: ['glow','spotlight','pointer','light','card','radial'],
     box: {
-      width: 250, height: 120, borderRadius: 9, background: "#262420", border: "1px solid #33312c",
+      width: 248, height: 120, borderRadius: 9, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center;padding:0",
       html: "<span style='position:relative;z-index:1;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);" +
             "font-size:11.5px;color:#b0aea5'>Move the pointer across</span>"
@@ -1503,7 +1503,7 @@
     note: "A short trail of tiles that lags behind the pointer and dims from head to tail — one rAF per frame of movement, transforms only",
     tags: ['trail','cursor','pointer','tiles','follow','decoration'],
     box: {
-      width: 250, height: 130, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
+      width: 248, height: 128, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#b0aea5", styleCss: "display:flex;align-items:center;justify-content:center",
       html: "<span style='font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:11px'>Drag around this box</span>"
     },
@@ -1517,7 +1517,7 @@
     motion: "state",
     note: "The panel under the pointer grows and its neighbours yield, so the row keeps its width while the focus moves — arrows walk it too",
     tags: ['elastic','panels','expand','row','flex','hover','stack'],
-    box: { width: 270, height: 132, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "padding:10px" },
+    box: { width: 272, height: 132, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "padding:10px" },
     options: {
       grow: 2.4,
       value: 0,
@@ -1536,7 +1536,7 @@
     motion: "state",
     note: "One highlight glides behind whichever grid cell you point at — measured from the cell's own box, because a grid needs both axes",
     tags: ['grid','highlight','glide','cells','hover','indicator'],
-    box: { width: 250, height: 136, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "padding:8px" },
+    box: { width: 248, height: 136, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "padding:8px" },
     options: {
       columns: 3,
       value: 0,
@@ -1552,7 +1552,7 @@
     note: "Insert, remove or reorder and every survivor travels from where it was to where it is — the FLIP technique, measured twice and animated once",
     tags: ['flip','list','insert','remove','reorder','layout','transition'],
     box: {
-      width: 250, height: 140, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
+      width: 248, height: 140, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "padding:10px;display:flex;flex-direction:column;gap:5px",
       html: "<span class='tl-fm-row' style='padding:6px 9px;border-radius:6px;background:#262420;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:10.5px'>Draft the outline</span>" +
             "<span class='tl-fm-row' style='padding:6px 9px;border-radius:6px;background:#262420;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:10.5px'>Collect feedback</span>" +
@@ -1629,7 +1629,7 @@
     motion: "state",
     note: "Content behind a field of cells that dissolve in rings from the exact point you press — a reveal with a cause, not a timer",
     tags: ['reveal', 'pixels', 'dissolve', 'tap', 'grid', 'rings'],
-    box: { width: 250, height: 132, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
+    box: { width: 248, height: 132, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center;position:relative",
       html: "<span style='position:relative;z-index:0;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:11.5px;color:#b0aea5'>Tap to reveal</span>" },
     options: { cols: 10, rows: 6, cellMs: 520, ringMs: 60 }
@@ -1642,7 +1642,7 @@
     motion: "state",
     note: "A link that raises a preview card which follows the cursor — the preview is anchored to the pointer, not the sentence, so it never covers what you are reading",
     tags: ['cursor', 'preview', 'card', 'link', 'hover', 'follow'],
-    box: { width: 250, height: 116, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
+    box: { width: 248, height: 116, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center",
       html: "<span class='tl-cc2' style='color:#d97757;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:12px;cursor:pointer'>Read the case study</span>" },
     options: { html: "<b style='display:block;margin-bottom:3px;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:10.5px'>Case study</b><span style='color:#b0aea5'>How the catalogue was rebuilt in one pass.</span>",
@@ -1764,8 +1764,8 @@
     motion: "state",
     note: "A round search button that unwinds into a field and folds back on Escape — the shape changes, not just the width",
     tags: ['search', 'morph', 'gooey', 'button', 'expand', 'shape'],
-    box: { width: 250, height: 100, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center" },
-    options: { placeholder: "Search the catalog…", width: 190, durationMs: 460 }
+    box: { width: 248, height: 100, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center" },
+    options: { placeholder: "Search the catalog…", width: 192, durationMs: 460 }
   },
 
   {
@@ -1775,7 +1775,7 @@
     motion: "micro",
     note: "Four corner brackets growing from their dots when the pointer arrives — the cheapest way to say 'this panel is the target'",
     tags: ['corner', 'brackets', 'hover', 'target', 'frame', 'focus'],
-    box: { width: 230, height: 116, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center;padding:0", boxSizing: "border-box" },
+    box: { width: 232, height: 116, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center;padding:0", boxSizing: "border-box" },
     options: { length: 14, thickness: 1.5, dots: true }
   },
 

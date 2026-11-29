@@ -49,7 +49,7 @@
     motion: "static",
     note: "A navigation rail with per-section count badges aligned on the right edge.",
     box: {
-      width: 320, height: 170,
+      width: 320, height: 168,
       html: "<div style='padding:12px 10px;display:flex;flex-direction:column;gap:2px;height:100%;box-sizing:border-box'>" +
             badgeRow("Overview", false, "") +
             badgeRow("Deployments", true, "3") +
@@ -111,7 +111,7 @@
     motion: "functional",
     note: "A donut that fills its own ring while the legend waits",
     box: {
-      width: 320, height: 150,
+      width: 320, height: 152,
       html: "<div style='padding:14px 16px;display:flex;align-items:center;gap:16px;height:100%;box-sizing:border-box'>" +
             "<div style='position:relative;width:96px;height:96px;flex:none;display:flex;align-items:center;justify-content:center'>" +
             "<span class='tl-donut' style='position:absolute;inset:0'></span>" +
@@ -158,7 +158,7 @@
     motion: "static",
     note: "An empty search result with the query echoed back and a clear action.",
     box: {
-      width: 320, height: 150,
+      width: 320, height: 152,
       html: "<div style='display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:100%;box-sizing:border-box;padding:14px'>" +
             "<span class='tl-mag' style='position:relative;width:56px;height:56px;display:flex;align-items:center;justify-content:center;color:#8f8d84'></span>" +
             "<span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>No matches</span>" +

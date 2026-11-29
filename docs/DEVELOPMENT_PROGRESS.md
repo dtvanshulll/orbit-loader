@@ -3324,3 +3324,20 @@ Two new instruments made polish measurable instead of impressionistic:
 After eight batches the catalogue ships one palette: 31 illustration tints remain
 and every one is inside a `scenes-*.js` picture, which the gate allows. The
 polish audit reports **0 findings across 119 rendered demos**.
+
+### Batches 9-25 — the grid, and one clipped label
+
+The audit's grid rule only covered card padding; the demo boxes themselves were
+the bigger offender. **86 dimensions were off-grid** (78, 150, 170, 190, 210,
+330) — the kind of drift nobody can point at but everybody feels: a card 2px
+taller than its neighbour. All 99 dims across 17 config files are rounded to the
+nearest multiple of four, and `scripts/check-grid.js` now fails `npm test` when a
+card leaves the grid again.
+
+One label was cut mid-word: Elastic Panels' header lost 26px of text with no
+ellipsis. It ellipsises now.
+
+The polish audit grew two more rules and still reports zero findings: every
+interactive control must show a focus ring when focused (accepting a ring drawn
+on a child, as the stepper does on its circle), and no text may be clipped
+without `text-overflow: ellipsis`.

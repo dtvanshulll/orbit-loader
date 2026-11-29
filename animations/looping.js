@@ -75,7 +75,7 @@
     motion: "showcase",
     note: "The chat indicator: dots take turns rising and falling",
     tags: ['typing','chat','dots','message','indicator'],
-    box: { width: 110, height: 44 },
+    box: { width: 112, height: 44 },
     options: {
       dots: 3,
       durationMs: 1000,

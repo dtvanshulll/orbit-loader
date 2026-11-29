@@ -31,7 +31,7 @@
     motion: "static",
     note: "A photo gallery grid with one frame selected by border and caption weight.",
     box: {
-      width: 320, height: 190,
+      width: 320, height: 192,
       html: "<div style='padding:12px;display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:12px;font-weight:600;color:#faf9f5'>Studio shots</span><span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>24 items</span></div>" +
             "<div style='display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1'>" +

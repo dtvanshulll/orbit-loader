@@ -119,7 +119,7 @@
     motion: "static",
     note: "A kanban board with three columns, card counts and tickets — density and alignment carry it.",
     box: {
-      width: 330, height: 208,
+      width: 328, height: 208,
       html: "<div style='display:flex;gap:8px;height:100%;padding:12px;box-sizing:border-box'>" +
             kanCol("To do", ["Bulk import CSV", "Drawer focus trap", "Empty-state copy"], false) +
             kanCol("Doing", ["Design tokens", "Checkout step"], true) +

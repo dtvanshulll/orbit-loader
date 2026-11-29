@@ -65,7 +65,7 @@
     group: "loaders",
     motion: "showcase",
     note: "The line crawls A to Z in order \u2014 type any word or sequence",
-    box: { width: 462, height: 20 },
+    box: { width: 464, height: 20 },
     options: {
       d: { shape: "text", args: ["ABCDEFGHIJKLMNOPQRSTUVWXYZ", 20, 6] },
       durationMs: 9000,
@@ -148,7 +148,7 @@
     group: "loaders",
     motion: "showcase",
     note: "A whole word as one path \u2014 type anything into the word box",
-    box: { width: 106, height: 30 },
+    box: { width: 104, height: 32 },
     options: {
       d: { shape: "text", args: ["ORBIT", 30, 4] },
       durationMs: 4000,

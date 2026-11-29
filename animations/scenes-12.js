@@ -103,7 +103,7 @@
     motion: "micro",
     note: "The field types its query while the suggestion list waits below, top match highlighted",
     box: {
-      width: 320, height: 190,
+      width: 320, height: 192,
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:9px;height:100%;box-sizing:border-box'>" +
             "<div class='tl-sug-field' style='position:relative;background:#262420;border:1px solid #33312c;border-radius:8px;padding:13px 12px 11px;height:40px;box-sizing:border-box'></div>" +
             "<div style='display:flex;flex-direction:column;gap:2px'>" +
@@ -125,7 +125,7 @@
     motion: "static",
     note: "A rating row of filled and empty stars with the numeric score beside it.",
     box: {
-      width: 320, height: 110,
+      width: 320, height: 112,
       html: "<div style='padding:14px 18px;display:flex;flex-direction:column;gap:9px;height:100%;box-sizing:border-box;justify-content:center'>" +
             "<span style='" + DISPLAY + "font-size:12px;font-weight:600;color:#faf9f5'>Rate this trace</span>" +
             "<div style='display:flex;gap:8px'>" + starHook(1) + starHook(2) + starHook(3) + starHook(4) + starHook(5) + "</div>" +
@@ -233,7 +233,7 @@
     motion: "micro",
     note: "The follow button fills, then the check draws itself inside — followed, quietly",
     box: {
-      width: 320, height: 110,
+      width: 320, height: 112,
       html: "<div style='display:flex;align-items:center;gap:12px;height:100%;padding:0 18px;box-sizing:border-box'>" +
             "<span style='width:40px;height:40px;border-radius:50%;background:#33312c;display:flex;align-items:center;justify-content:center;" + DISPLAY + "font-size:13px;font-weight:600;color:#b0aea5;flex:none'>TV</span>" +
             "<div style='display:flex;flex-direction:column;gap:2px;flex:1'>" +

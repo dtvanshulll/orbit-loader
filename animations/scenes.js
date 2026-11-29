@@ -97,7 +97,7 @@
     note: "A sign-in card: the email field focuses, the address types itself in, the line hands over to mint",
     tags: ['auth','login','sign in','password','field','credentials'],
     box: {
-      width: 300, height: 210,
+      width: 300, height: 208,
       html: "<div style='padding:20px;display:flex;flex-direction:column;gap:12px;height:100%;box-sizing:border-box'>" +
             "<div style='" + DISPLAY + "font-size:15px;font-weight:600;color:#faf9f5'>Welcome back</div>" +
             "<div class='tl-field' style='position:relative;height:52px;background:#262420;border:1px solid #33312c;border-radius:8px'></div>" +
@@ -173,7 +173,7 @@
     motion: "showcase",
     note: "A support chat: your question sent, the agent online and already typing back",
     box: {
-      width: 320, height: 226,
+      width: 320, height: 224,
       html: "<div style='display:flex;flex-direction:column;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #33312c'>" +
             "<span style='width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#d97757,#6a9bcc);flex:none'></span>" +
@@ -181,7 +181,7 @@
             "<span class='tl-online' style='position:relative;width:9px;height:9px;border-radius:50%;background:#788c5d;flex:none'></span>" +
             "<span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>now</span></div>" +
             "<div style='flex:1;padding:12px 16px;display:flex;flex-direction:column;gap:8px'>" +
-            "<div style='align-self:flex-end;max-width:85%;background:#d97757;border-radius:12px 12px 4px 12px;padding:8px 12px;font-size:11.5px;line-height:1.45;color:#0f0e0d;" + BODY + "'>Hey &mdash; does the trail option work on letters too?</div>" +
+            "<div style='align-self:flex-end;max-width: 84%;background:#d97757;border-radius:12px 12px 4px 12px;padding:8px 12px;font-size:11.5px;line-height:1.45;color:#0f0e0d;" + BODY + "'>Hey &mdash; does the trail option work on letters too?</div>" +
             "<div style='display:flex;align-items:flex-end;gap:7px'>" +
             "<span style='width:20px;height:20px;border-radius:50%;background:#45423a;flex:none'></span>" +
             "<div class='tl-typing' style='position:relative;align-self:flex-start;width:60px;height:15px;box-sizing:content-box;background:#262420;border:1px solid #33312c;border-radius:12px 12px 12px 4px;padding:10px 14px'></div>" +
@@ -304,7 +304,7 @@
     motion: "static",
     note: "A pull quote with attribution and an avatar — the type scale does the work.",
     box: {
-      width: 320, height: 186,
+      width: 320, height: 184,
       html: "<div style='padding:18px 20px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
             "<svg viewBox='0 0 88 16' width='88' height='16' aria-hidden='true' fill='#d97757' style='flex:none'>" +
             "<path d='M2 14 L2 8 Q2 2 8 2 L8 6 Q5 6 5 8 L8 8 L8 14 Z'/><path d='M20 14 L20 8 Q20 2 26 2 L26 6 Q23 6 23 8 L26 8 L26 14 Z'/>" +
@@ -329,7 +329,7 @@
     motion: "state",
     note: "An admin shell: the sidebar slides in from the left while its leading edge draws down the nav",
     box: {
-      width: 320, height: 190,
+      width: 320, height: 192,
       styleCss: "position:relative;background:#0f0e0d;border:1px solid #33312c;border-radius:10px;box-shadow:" + SHADOW + ";overflow:hidden;",
       html: "<div style='position:absolute;top:0;left:0;right:0;height:34px;background:#1c1b19;border-bottom:1px solid #33312c;display:flex;align-items:center;padding:0 12px;gap:8px'>" +
             "<span style='width:8px;height:8px;border-radius:2px;background:#d97757'></span>" +
@@ -360,7 +360,7 @@
     motion: "functional",
     note: "Ranked rows whose score bars hold static fills \u2014 standings, not a demo loop",
     box: {
-      width: 320, height: 190,
+      width: 320, height: 192,
       html: "<div style='padding:14px 18px;display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;align-items:baseline;gap:8px'>" +
             "<span style='" + DISPLAY + "font-size:14px;font-weight:600;color:#faf9f5'>Top contributors</span>" +
