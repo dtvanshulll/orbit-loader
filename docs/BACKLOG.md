@@ -1,10 +1,32 @@
-# Backlog — future work, in priority order
+# Backlog — status register
 
-Candidate work gathered during the template harvest. Component ideas come from
-studying the MIT component libraries (mantine, chakra-ui, primereact, radix,
-nuxt/ui); block ideas come from template pages not yet mined. Every item needs
-the usual gate before it becomes real: check the catalogue for an existing
-match, pick the group, declare motion, verify on frames.
+The component wave is IMPLEMENTED (with corrections below); block candidates
+from this list shipped in harvest batches 5-6; infrastructure items are done.
+Remaining research items stay open.
+
+## Status
+
+- Components: 5 of the 15 candidates already existed in the catalogue
+  (CoachmarkLoader = tour, SplitLoader = splitter, TagInputLoader = tags
+  input, MeterLoader = meter group, TreeViewLoader = tree) — the list was
+  written before a proper catalogue check; the catalogue-first rule exists
+  for exactly this. The other 10 are IMPLEMENTED: FloatingPanelLoader,
+  EditableLoader, KnobLoader, MentionLoader, SplitButtonLoader,
+  PickListLoader, CascadeLoader, LightboxLoader, DataScrollerLoader,
+  TerminalLoader — plus TerminalLoader added as a tenth from the same study.
+- Blocks: all 7 distinctive candidates shipped in harvest batches 5-6
+  (forum thread, lesson plan, order complete, customers, event page, week
+  schedule, styleguide). bs6 micro-pattern mining remains open.
+- Infrastructure: bundle-size gate DONE, shared rAF ticker DONE,
+  traceloop_get_docs DONE (structured per-style API + motion + demos),
+  React adapter mount gate DONE (tests/react-gate.js in npm test).
+
+## Open
+
+- Mine the 96 landing index.html pages for further hero/section variants
+  (only 7 sections harvested so far).
+- juice-shop deeper mining beyond delivery/export patterns.
+- Material study follow-up for Solid3D glass (screen-space refraction).
 
 ## Components (new styles, one file each in `src/styles/`)
 

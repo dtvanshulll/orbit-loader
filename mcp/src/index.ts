@@ -256,6 +256,8 @@ Use traceloop_get_component when you already know the exact name.`,
     }
   );
 
+  const FIELDS = ["name", "style", "destination", "category", "note", "tags", "options", "example", "loader"] as const;
+
   // ---- traceloop_get_component ----
   server.registerTool(
     "traceloop_get_component",
@@ -266,32 +268,32 @@ Use traceloop_get_component when you already know the exact name.`,
 Use traceloop_search to find the exact name first. Names are case-insensitive; "toast countdown" and "Toast Countdown" both work.`,
       inputSchema: z.strictObject({
         name: z.string().min(2).max(80).describe("The demo's name, e.g. 'Toast Countdown' or 'Login Form'"),
-        fields: z.array(z.enum(["name", "style", "destination", "category", "note", "tags", "options", "example", "loader"]))
+        fields: z.array(z.enum(FIELDS))
           .optional()
-          .describe("Return only these fields — smaller responses when an agent needs just the usage code or the option list")
+          .describe("Return only these fields - smaller responses when an agent needs just the usage code or the option list"),
       }),
       outputSchema: z.object({
-        name: z.string(),
-        style: z.string(),
-        destination: z.string(),
-        category: z.string().nullable(),
-        note: z.string().nullable(),
-        tags: z.array(z.string()),
-        options: z.record(z.string(), z.unknown()).nullable(),
-        example: z.string(),
+        name: z.string().optional(),
+        style: z.string().optional(),
+        destination: z.string().optional(),
+        category: z.string().optional().nullable(),
+        note: z.string().optional().nullable(),
+        tags: z.array(z.string()).optional(),
+        options: z.record(z.string(), z.unknown()).nullable().optional(),
+        example: z.string().optional(),
         loader: z.object({
-          global: z.string(),
-          container_based: z.boolean(),
-          description: z.string(),
+          global: z.string().optional(),
+          container_based: z.boolean().optional(),
+          description: z.string().optional(),
           options: z.array(z.object({
-            name: z.string(), default: z.string(), description: z.string()
-          })),
-          methods: z.array(z.string())
-        }).nullable()
+            name: z.string().optional(), default: z.string().optional(), description: z.string().optional()
+          })).optional(),
+          methods: z.array(z.string()).optional()
+        }).nullable().optional()
       }),
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
     },
-    async ({ name, fields }) => {
+    async ({ name, fields }: { name: string; fields?: Array<(typeof FIELDS)[number]> }) => {
       const catalog = getCatalog();
       const wanted = name.toLowerCase();
       const card = catalog.cards.find((c) => c.name.toLowerCase() === wanted) ||
@@ -318,22 +320,22 @@ Use traceloop_search to find the exact name first. Names are case-insensitive; "
           methods: doc.methods
         } : null
       };
-      const result = fields ? Object.fromEntries(
-        Object.entries(full).filter(([k]) => fields.includes(k as keyof typeof full))
-      ) as typeof full : full;
+      const result = fields && Array.isArray(fields)
+        ? Object.fromEntries(
+            Object.entries(full).filter(([k]) => (fields as string[]).includes(k))
+          ) as Partial<typeof full>
+        : full;
+      const want = (k: string) => !fields || (fields as string[]).includes(k);
       const text = [
-        `# ${result.name}`,
-        result.note ? result.note : "",
-        `- Loader: ${result.loader ? result.loader.global : card.style} · Destination: ${result.destination}` +
-          (result.category ? ` · Category: ${result.category}` : ""),
-        result.tags.length ? `- Tags: ${result.tags.join(", ")}` : "",
+        result.name ? `# ${result.name}` : "",
+        want("note") && result.note ? result.note : "",
+        want("loader") && result.loader ? `- Loader: ${result.loader.global} · Destination: ${result.destination}` +
+          (result.category ? ` · Category: ${result.category}` : "") : "",
+        want("tags") && result.tags && result.tags.length ? `- Tags: ${result.tags.join(", ")}` : "",
         "",
-        "## Usage",
-        "```js",
-        result.example,
-        "```",
+        want("example") ? "## Usage\n```js\n" + result.example + "\n```" : "",
         "",
-        result.loader ? "## Loader API\n" +
+        want("loader") && result.loader ? "## Loader API\n" +
           result.loader.options.map((o) => `- \`${o.name}\` (default ${o.default}) — ${o.description}`).join("\n") +
           `\n\nController methods: ${result.loader.methods.join(", ")}` : ""
       ].filter(Boolean).join("\n");
@@ -344,14 +346,12 @@ Use traceloop_search to find the exact name first. Names are case-insensitive; "
     }
   );
 
-  // ---- traceloop_get_docs ----
+  // ---- bisect probe ----
   server.registerTool(
     "traceloop_get_docs",
     {
       title: "Get one TraceLoop style's documented API",
-      description: `Get one loader style's full documented API in structured form: description, every option with default and meaning, controller methods, motion classification, and the demos that use it.
-
-Use this when you know the style name (e.g. 'knob') and want its full API without a demo's tuned options mixed in. Use traceloop_get_component when you want a concrete tuned example instead.`,
+      description: "Get one loader style's full documented API in structured form: description, options with defaults, controller methods, motion class, destination, and the demos that use it. Use when you know the style key and want the API without a demo's tuned options. Use traceloop_get_component for a concrete tuned example instead.",
       inputSchema: z.strictObject({
         style: z.string().min(2).max(40).describe("The style key, e.g. 'knob', 'orbit', 'floatingpanel'")
       }),
@@ -375,10 +375,10 @@ Use this when you know the style name (e.g. 'knob') and want its full API withou
       const wanted = style.toLowerCase();
       const doc = catalog.styles.get(wanted);
       if (!doc) {
-        throw new Error(`No style '${style}'. Use traceloop_list_styles for valid style keys.`);
+        throw new Error("No style '" + style + "'. Use traceloop_list_styles for valid style keys.");
       }
       const demos = catalog.cards.filter((c) => c.style === wanted);
-      const primary = demos[0] ?? null;
+      const primary = demos.length > 0 ? demos[0] : null;
       const result = {
         style: wanted,
         global: doc.global,
@@ -386,25 +386,24 @@ Use this when you know the style name (e.g. 'knob') and want its full API withou
         description: doc.description,
         options: doc.options,
         methods: doc.methods,
-        motion: primary?.motion ?? null,
+        motion: primary && primary.motion ? primary.motion : null,
         destination: primary ? destinationOf(primary) : null,
         demos: demos.map((c) => c.name)
       };
-      const text = [
-        `# ${result.global} (${wanted})`,
-        doc.description,
-        result.motion ? `- Motion class: ${result.motion} · Destination: ${result.destination}` : "",
-        result.demos.length ? `- Demos: ${result.demos.join(", ")}` : "",
-        "",
-        "## Options",
-        result.options.length
-          ? result.options.map((o) => `- \`${o.name}\` (default ${o.default}) — ${o.description}`).join("\n")
-          : "(none documented)",
-        "",
-        `Controller methods: ${result.methods.join(", ")}`
-      ].filter(Boolean).join("\n");
+      const lines = ["# " + result.global + " (" + wanted + ")", doc.description];
+      if (result.motion) lines.push("- Motion class: " + result.motion + " - Destination: " + result.destination);
+      if (result.demos.length) lines.push("- Demos: " + result.demos.join(", "));
+      lines.push("", "## Options");
+      if (result.options.length) {
+        for (const o of result.options) {
+          lines.push("- `" + o.name + "` (default " + o.default + ") - " + o.description);
+        }
+      } else {
+        lines.push("(none documented)");
+      }
+      lines.push("", "Controller methods: " + result.methods.join(", "));
       return {
-        content: [{ type: "text", text: text.slice(0, CHARACTER_LIMIT) }],
+        content: [{ type: "text", text: lines.join("\n").slice(0, CHARACTER_LIMIT) }],
         structuredContent: result
       };
     }

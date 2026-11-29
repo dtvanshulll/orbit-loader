@@ -19,7 +19,7 @@ await client.connect(
 const { tools } = await client.listTools();
 assert.deepEqual(
   tools.map((t) => t.name).sort(),
-  ["traceloop_get_component", "traceloop_list_categories", "traceloop_list_styles", "traceloop_search"]
+  ["traceloop_get_component", "traceloop_get_docs", "traceloop_list_categories", "traceloop_list_styles", "traceloop_search"]
 );
 
 // list_styles: grounded in the real repo
@@ -80,6 +80,11 @@ assert.equal(unknown.isError, true, "unknown name should be a tool error");
 
 // categories list includes the consolidated families
 const cats = await client.callTool({ name: "traceloop_list_categories", arguments: {} });
+const docs = await client.callTool({ name: "traceloop_get_docs", arguments: { style: "knob" } });
+if (!String(docs.content?.[0]?.text ?? "").includes("KnobLoader")) throw new Error("get_docs(knob) did not return the KnobLoader docs");
+const docsFields = await client.callTool({ name: "traceloop_get_component", arguments: { name: "Toast Countdown", fields: ["name", "example"] } });
+const sc = docsFields.structuredContent as Record<string, unknown>;
+if (!sc || !("example" in sc) || "loader" in sc) throw new Error("fields filter did not trim get_component output");
 assert.ok(cats.content[0].text.includes("Authentication"), "auth family listed");
 assert.ok(cats.content[0].text.includes("Banners & Toasts"), "banner family listed");
 

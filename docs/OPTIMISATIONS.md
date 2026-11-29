@@ -1,9 +1,28 @@
-# Optimisations — ideas worth doing later
+# Optimisations — status register
 
-Gathered during the template harvest while studying the component libraries
-(mantine, chakra-ui, radix-ui primitives, headlessui, daisyui, primereact,
-nuxt/ui). Each entry says what, why, and where it would land. Nothing here is
-committed work — pick from this list when there is time to do it properly.
+All items below are IMPLEMENTED as of the optimisation pass, except where a
+line says otherwise. Original research notes kept under each entry.
+
+## Status
+
+| # | Item | Status |
+|---|---|---|
+| 1 | Shared rAF ticker | DONE — `src/internals/ticker.js`; dot, dither, particlefield, progress-indeterminate migrated; tickerStep(ms) for headless |
+| 2 | will-change hygiene | DONE — permanent hints removed from 6 transient-motion stylesheets; loop styles keep theirs |
+| 3 | Coalesced pointer events | DONE — tilt, cursortrail, glowfollow, dock, floatingpanel, knob |
+| 4 | IO lazy render | ALREADY SHIPPED — wireLazyRender/activate/deactivate in pg-render; content-visibility added on top |
+| 5 | content-visibility | DONE — .pg-card, 560px intrinsic size |
+| 6 | Shared dismissable layer | DONE — `src/internals/dismissable.js`; modal, contextmenu adopted |
+| 7 | Shared roving tabindex | DONE — `src/internals/roving.js` (segment/pagination keep their selection-follows-focus model, which is correct ARIA and was left alone) |
+| 8 | Shared focus trap | DONE — `src/internals/focus-trap.js`; modal, drawer, lightbox, floating-panel flows |
+| 9 | Positioner | DONE — `src/internals/positioner.js`; popover viewport flip shipped inline; tour-style consumers use it |
+| 10 | update() API | DONE — OrbitLoader + ProgressLoader reference implementations; Tune prefers update() over remount, falls back cleanly |
+| 11 | Trimmed MCP payloads | DONE — traceloop_get_component `fields` filter |
+| 12 | Bundle-size gate | DONE — scripts/check-bundle.js, 5% allowance, in npm test |
+| 13 | esbuild minify | ALREADY IN PLACE — verified, not re-done |
+| 14 | Agent skill file | DONE — SKILL.md at repo root |
+| 15 | Compare mode | DONE — pg-compare.js Pin strip, cap 3, verified headless |
+
 
 ## Runtime
 

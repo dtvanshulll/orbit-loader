@@ -259,3 +259,38 @@ the grid gate caught it before any browser run).
 - Gates green at every commit; the registry gate written mid-run caught two
   real drift bugs (scenes-15 never loaded; scenes-16/17 never loaded) and the
   token gate caught one off-palette hex.
+
+## Optimisation + component programme — done
+
+Both registers implemented:
+
+- OPTIMISATIONS.md: all 15 items closed (one already shipped, one verified
+  pre-existing). Shared rAF ticker with 4 styles migrated and seat-count
+  verified; will-change hygiene on 6 stylesheets; coalesced pointer events on
+  6 styles; four interaction internals (roving, focus-trap, dismissable,
+  positioner) adopted by modal/drawer/contextmenu/popover; update() live
+  retune on Orbit + Progress with Tune preferring it over remount (Tune
+  harness 20/20); bundle-size gate in npm test; SKILL.md; MCP fields filter.
+- BACKLOG.md: 10 new styles implemented and wired end to end (5 of the 15
+  candidates already existed — coachmark/split/taginput/meter/treeview; the
+  doc now says so). Plus traceloop_get_docs (structured per-style API +
+  motion + demos) and the React mount gate in npm test.
+
+Defects caught by gates and frames during this programme:
+- ThreadLoader.append() with no argument had silently killed the entire
+  functionality harness (pre-existing on clean HEAD) — fixed both sides,
+  harness back to 104 pass / 0 dead / 0 error.
+- SplitButton depended on the container's display; frames caught the caret
+  stacked under the main button — layout moved into an inner row the style
+  owns, measured sameRow/adjacent true.
+- annotate-groups block detection only looked after the style line while
+  scene cards declare category before it — one run from stamping all 79
+  blocks; scans the whole card now.
+- build-css order had the ten new parts triple-listed from a rerun; deduped
+  (css back 215K -> 182K).
+- Token gate refused invented role names in the new CSS until mapped to the
+  real palette roles; bundle gate held +5% until the baseline was raised
+  consciously for the ten new styles.
+
+Final counts: 329 cards, 152 styles, 90 block categories, 145 CSS parts.
+Gates: 10/10 green including the new bundle and React gates.
