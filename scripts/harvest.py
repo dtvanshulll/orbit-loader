@@ -1,18 +1,3 @@
-/*!
- * harvest.py — the template-harvest pipeline, as one runnable harness.
- *
- *   python scripts/harvest.py licences          # verify every seed's licence
- *   python scripts/harvest.py fetch             # shallow-clone the MIT ones
- *   python scripts/harvest.py inventory         # page + component inventory
- *   python scripts/harvest.py all               # the three, in order
- *
- * Everything lands under .tmp/template-harvest/ (gitignored): licences.tsv,
- * repositories/<repo>/ and inventory.json. Nothing from here is ever committed.
- *
- * The licence verdict comes from the repository's own LICENSE file fetched at
- * HEAD — never from GitHub's badge. A popular repository with no licence file
- * is recorded as NONE and rejected, which is the whole point of the step.
- */
 #!/usr/bin/env python3
 import json
 import os

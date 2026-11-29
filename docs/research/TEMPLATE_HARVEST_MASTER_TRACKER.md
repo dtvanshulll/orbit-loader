@@ -123,3 +123,40 @@ Pricing calculator, onboarding wizard, status page, booking slots, article with
 sticky TOC, author profile, pricing comparison matrix, data-grid variant with
 column controls. Sources for all of them are already on disk (bootstrap-templates
 `ledgerline`, `stratos`; the 100-dashboard set).
+
+## Batch 2 — committed (512872f)
+
+Eight blocks from sources already on disk: Pricing Calculator + Pricing Matrix
+(stratos/pricing.html), Onboarding Stages (crew/onboarding.html), Service
+Status (lodgewise/room-status.html), Booking Slots, Article with Contents
+(pressroom/article.html), Author Profile, Data Grid Controls. New categories:
+Onboarding, Status, Booking, Article, Profile. 282 cards / 65 categories.
+
+Defects caught on rendered frames: dead space under calculator + onboarding;
+pricing-matrix highlight running past the last divider; article reading bar
+drawn through the lede (part was anchored to the box — now its own 4px rail).
+Wiring bug the new gate caught: the playground never loaded scenes-15.js —
+the page's config list was a third hand-kept copy; registry gate now diffs the
+page list against the animations directory.
+
+## Batch 3 — committed
+
+Eleven blocks: Help Center, Notification Center, Team Directory, Location
+Finder (map + area table), Environment Monitor (sensor tiles + sparklines),
+Report Page (acreage pages, 100-free-admin-dashboards); Top Content,
+Cohort Retention, Product Detail, Programme Overview, Case Study (northstar,
+commerce, northgate, northmark from ColorlibHQ/bootstrap-templates).
+New categories: Help, Maps, Reports, Media, Product, Programme, Case Study.
+293 cards / 72 categories.
+
+Defects caught on rendered frames: help FAQ clipped (340→400 + trimmed
+answer); team names wrapping (avatar 34→30, chip 8.5px, nowrap+ellipsis);
+report + case-study bottoms clipped (400→424, 380→420); top-content side
+titles wrapping (nowrap); cohort heat steps regraded for contrast
+(#e8e6dc/#141413, #6d6c6a/#faf9f5, #45423a/#e8e6dc); dead space trimmed on
+team/map/top-content/programme. Two suspected clippings (cohort bottom row,
+top-content last row) were measured and are NOT clipped — vision misread
+zoom artifacts; the measurement rule held.
+
+Known overlap flagged, kept per err-toward-duplicates: Top Content vs
+Leaderboard Top (page pattern vs card pattern).
