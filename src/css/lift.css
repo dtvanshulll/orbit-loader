@@ -4,7 +4,6 @@
 .orbit-loader-lift {
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
               box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
 }
 
 .orbit-loader-lift.is-lifted {
@@ -13,4 +12,4 @@
 
 /* Reduced motion keeps the shadow (a lift without travel is still feedback). */
 .orbit-loader-lift.tlift-no-anim { transition: box-shadow 180ms ease; }
-.orbit-loader-lift.tlift-no-anim { will-change: auto; }
+.orbit-loader-lift.tlift-no-anim { }

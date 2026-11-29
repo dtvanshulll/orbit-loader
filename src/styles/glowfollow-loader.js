@@ -29,6 +29,12 @@
     if (options.color) el.style.setProperty("--tgf-color", String(options.color));
 
     function move(ev) {
+      // Coalesced events (OPTIMISATIONS.md #3): the glow tracks the
+      // pointer's latest position within the burst.
+      if (ev.getCoalescedEvents) {
+        var co = ev.getCoalescedEvents();
+        if (co && co.length) ev = co[co.length - 1];
+      }
       var rect = el.getBoundingClientRect();
       el.style.setProperty("--tgf-x", (ev.clientX - rect.left) + "px");
       el.style.setProperty("--tgf-y", (ev.clientY - rect.top) + "px");

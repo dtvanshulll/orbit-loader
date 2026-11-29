@@ -66,6 +66,13 @@
       if (raf) return;
       raf = (global.requestAnimationFrame || global.setTimeout)(function () {
         raf = null;
+        // Coalesced events (OPTIMISATIONS.md #3): take the pointer's latest
+        // position from the burst, not the first event that scheduled the
+        // frame.
+        if (e.getCoalescedEvents) {
+          var co = e.getCoalescedEvents();
+          if (co && co.length) e = co[co.length - 1];
+        }
         if (!rect) rect = el.getBoundingClientRect();
         var px = (e.clientX - rect.left) / rect.width;   // 0..1
         var py = (e.clientY - rect.top) / rect.height;

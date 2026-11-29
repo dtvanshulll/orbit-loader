@@ -57,6 +57,13 @@
     function paint() {
       frame = 0;
       if (!pending) return;
+      // Coalesced events (OPTIMISATIONS.md #3): a burst of pointermoves
+      // arrives between frames; the last coalesced event is the pointer's
+      // true position now, not where the burst started.
+      if (pending.getCoalescedEvents) {
+        var co = pending.getCoalescedEvents();
+        if (co && co.length) pending = co[co.length - 1];
+      }
       var rect = el.getBoundingClientRect();
       var x = pending.clientX - rect.left;
       var y = pending.clientY - rect.top;

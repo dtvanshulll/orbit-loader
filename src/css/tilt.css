@@ -4,7 +4,6 @@
 .orbit-loader-tilt {
   transform-style: preserve-3d;
   transition: box-shadow 200ms ease;
-  will-change: transform;
 }
 .orbit-loader-tilt .ttilt-glare {
   position: absolute;
@@ -19,7 +18,7 @@
     transparent 60%
   );
 }
-.orbit-loader-tilt.ttilt-no-anim { will-change: auto; }
+.orbit-loader-tilt.ttilt-no-anim { }
 @media (prefers-reduced-motion: reduce) {
-  .orbit-loader-tilt { will-change: auto; }
+  .orbit-loader-tilt { }
 }

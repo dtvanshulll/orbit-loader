@@ -20,7 +20,6 @@
   color: var(--tl-stage);
   font: 600 9.5px/1 var(--tl-font-display, "Poppins", Arial, sans-serif);
   box-shadow: 0 0 0 2px var(--tl-raised);
-  will-change: transform;
 }
 
 .orbit-loader-notificationbadge.is-dot .tnb-badge {
@@ -36,5 +35,5 @@
 .tnb-badge[hidden] { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .tnb-badge { will-change: auto; }
+  .tnb-badge { }
 }

@@ -92,6 +92,12 @@
     function onMove(e) {
       if (reducedMotion) return;
       if (!centers.length) measure();
+      // Coalesced events (OPTIMISATIONS.md #3): magnify from the pointer's
+      // latest position within the burst.
+      if (e.getCoalescedEvents) {
+        var co = e.getCoalescedEvents();
+        if (co && co.length) e = co[co.length - 1];
+      }
       paint(axis === "x" ? e.clientX : e.clientY);
     }
 
