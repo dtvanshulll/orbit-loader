@@ -206,15 +206,25 @@
         actual SVG path, never a shape rotated to fake it. Tune any of them
         and copy the code.
       </p>
+      <div class="pg-hero-controls" role="group" aria-label="Hero scene controls">
+        <button type="button" class="pg-hero-ctl" data-scene="pause" aria-pressed="false">Pause</button>
+        <button type="button" class="pg-hero-ctl" data-scene="density">Density</button>
+        <button type="button" class="pg-hero-ctl" data-scene="depth">Depth</button>
+        <button type="button" class="pg-hero-ctl" data-scene="reset">Reset</button>
+      </div>
       <div class="pg-hero-actions">
         <a class="pg-hero-cta" href="#animations" id="pg-browse">Browse the animations</a>
         <a class="pg-hero-quiet" href="#components" data-dest-go="components">Components</a>
         <a class="pg-hero-quiet" href="#blocks" data-dest-go="blocks">Blocks</a>
       </div>
     </div>
-    <div class="pg-hero-visual" aria-hidden="true">
-      <div class="orbit-loader-wrap pg-hero-ring" id="pg-hero-ring"></div>
-      <div class="orbit-loader-wrap pg-hero-orbit" id="pg-hero-orbit"></div>
+    <div class="pg-hero-visual">
+      <!-- Layer 6 of the depth system: the scene. Canvas 2D, no dependencies;
+           it is decorative, so the drawing itself is hidden from assistive
+           tech while the control row beside it is a real, keyboard-reachable
+           set of buttons. -->
+      <div class="pg-hero-scene" id="pg-hero-scene" aria-hidden="true"></div>
+      <div class="pg-hero-orbit orbit-loader-wrap" id="pg-hero-orbit" aria-hidden="true"></div>
     </div>
   </div>
 </section>
@@ -558,6 +568,7 @@ nav.to(2);          // crawl the underline to the third tab</code></pre>
 <script src="js/pg-interact-handlers.js?v=20261207"></script>
 <script src="js/pg-interact-components.js?v=20261129"></script>
 <script src="js/pg-interact-displays.js?v=20261129"></script>
+<script src="js/pg-hero-3d.js?v=20261129"></script>
 <script src="js/pg-render.js?v=20261202"></script>
 <script src="js/pg-snippet.js?v=20261128"></script>
 <script src="js/pg-controls.js?v=20261211"></script>

@@ -35,9 +35,9 @@
   white-space: nowrap;
 }
 
-.orbit-loader-chip[data-tone="accent"] { border-color: rgba(217, 119, 87, 0.5); color: var(--tl-danger-soft); }
-.orbit-loader-chip[data-tone="ok"] { border-color: rgba(120, 140, 93, 0.55); color: var(--tl-green-soft); }
-.orbit-loader-chip[data-tone="warn"] { border-color: rgba(217, 167, 87, 0.55); color: var(--tl-gold); }
+.orbit-loader-chip[data-tone="accent"] { border-color: rgba(147, 146, 144, 0.5); color: var(--tl-danger-soft); }
+.orbit-loader-chip[data-tone="ok"] { border-color: rgba(134, 133, 131, 0.55); color: var(--tl-green-soft); }
+.orbit-loader-chip[data-tone="warn"] { border-color: rgba(176, 175, 173, 0.55); color: var(--tl-gold); }
 
 .tchip-remove {
   display: inline-flex;

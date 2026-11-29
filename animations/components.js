@@ -35,7 +35,7 @@
       expandedWidth: 260,
       durationMs: 450,
       restMs: 1400,
-      color: "#6a9bcc"
+      color: "#989795"
     }
   },
 
@@ -77,11 +77,11 @@
     tags: ['accordion','expand','collapse','faq','section'],
     box: {
       width: 240, borderRadius: 8,
-      color: "#788c5d",
+      color: "#868583",
       html: "<div style=\"height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px\"><span style=\"font-size:13px;font-weight:500;color:#faf9f5\">Session details</span></div>" +
             "<div style=\"padding:2px 14px 14px;font-size:12px;line-height:1.55;color:#b0aea5\">Started 2:14 pm \u00b7 3 edits<br>Autosaved just now</div>"
     },
-    options: { durationMs: 420, restMs: 1500, closedHeight: 48, color: "#788c5d" }
+    options: { durationMs: 420, restMs: 1500, closedHeight: 48, color: "#868583" }
   },
 
   {
@@ -91,13 +91,13 @@
     motion: "functional",
     note: "The connector crawls from the step you left to the step you reach; each completed step fills and its check draws itself. Moving backward retracts the connectors — the flow visibly unwinds instead of snapping",
     tags: ['stepper','steps','checkout','progress','wizard'],
-    box: { width: 280, height: 80, borderRadius: 8, color: "#6a9bcc", padding: "12px 10px 6px" },
+    box: { width: 280, height: 80, borderRadius: 8, color: "#989795", padding: "12px 10px 6px" },
     options: {
       items: ["Account", "Profile", "Team", "Done"],
       durationMs: 480,
       restMs: 1600,
       strokeWidth: 2,
-      color: "#6a9bcc"
+      color: "#989795"
     }
   },
 
@@ -108,13 +108,13 @@
     motion: "state",
     note: "Hover or focus the field's anchor and the bubble scales out of the anchor's edge, its caret popping a beat later; it retracts faster than it appeared. Tune the side to move it around the anchor",
     tags: ['tooltip','hint','hover','popover','anchor'],
-    box: { width: 168, height: 44, background: "#262420", borderRadius: 8, color: "#6a9bcc", html: "<div style=\"height:100%;display:flex;align-items:center;justify-content:center;font-size:13px;color:#faf9f5\">Save changes</div>" },
+    box: { width: 168, height: 44, background: "#262420", borderRadius: 8, color: "#989795", html: "<div style=\"height:100%;display:flex;align-items:center;justify-content:center;font-size:13px;color:#faf9f5\">Save changes</div>" },
     options: {
       label: "Saved to your drafts",
       side: "top",
       durationMs: 200,
       restMs: 1500,
-      color: "#6a9bcc"
+      color: "#989795"
     }
   },
 
@@ -125,13 +125,13 @@
     motion: "functional",
     note: "The spine draws down from node to node; each dot pops as the line reaches it and its entry settles in behind. Reset retracts the spine back up the list — the feed visibly unwinds instead of snapping empty",
     tags: ['timeline','tracker','status','shipping','feed'],
-    box: { width: 220, height: 192, borderRadius: 8, color: "#788c5d", padding: "18px 16px" },
+    box: { width: 220, height: 192, borderRadius: 8, color: "#868583", padding: "18px 16px" },
     options: {
       items: ["Order placed", "Shipped", "Out for delivery", "Delivered"],
       revealed: 2,
       durationMs: 420,
       restMs: 1400,
-      color: "#788c5d"
+      color: "#868583"
     }
   },
 
@@ -164,12 +164,12 @@
     motion: "micro",
     note: "The thumb slides the track while it shifts to the accent and a check draws inside the thumb; turning off fades the check instead of un-drawing it. Turn the check off for dense settings rows",
     tags: ['switch','toggle','on off','settings','preference'],
-    box: { width: 120, height: 56, borderRadius: 8, color: "#788c5d", display: "flex", alignItems: "center", justifyContent: "center" },
+    box: { width: 120, height: 56, borderRadius: 8, color: "#868583", display: "flex", alignItems: "center", justifyContent: "center" },
     options: {
       check: true,
       durationMs: 240,
       restMs: 1500,
-      color: "#788c5d"
+      color: "#868583"
     }
   },
 
@@ -180,12 +180,12 @@
     motion: "micro",
     note: "The check draws itself inside the box while the border shifts to the accent; unticking fades the check instead of un-drawing it. Pair it with the switch on settings pages — same check stroke, same accent",
     tags: ['checkbox','check','tick','task','todo','form','agree'],
-    box: { width: 120, height: 56, borderRadius: 8, color: "#788c5d", display: "flex", alignItems: "center", justifyContent: "center" },
+    box: { width: 120, height: 56, borderRadius: 8, color: "#868583", display: "flex", alignItems: "center", justifyContent: "center" },
     options: {
       check: true,
       durationMs: 260,
       restMs: 1500,
-      color: "#788c5d"
+      color: "#868583"
     }
   },
 
@@ -196,13 +196,13 @@
     motion: "micro",
     note: "Choosing an option draws that radio's ring the first time and scales its dot in with a slight overshoot; the previous dot fades. Arrows walk the group — real radio semantics, not just looks",
     tags: ['radio','choice','option','plan','pricing','form','select one'],
-    box: { width: 200, height: 152, borderRadius: 8, color: "#788c5d", display: "flex", alignItems: "center", justifyContent: "center" },
+    box: { width: 200, height: 152, borderRadius: 8, color: "#868583", display: "flex", alignItems: "center", justifyContent: "center" },
     options: {
       items: ["Basic", "Pro", "Team"],
       value: 0,
       durationMs: 240,
       restMs: 1500,
-      color: "#788c5d"
+      color: "#868583"
     }
   },
 
@@ -213,7 +213,7 @@
     motion: "functional",
     note: "The filled track crawls to the thumb's new position on every change while the thumb glides beside it. Click, drag or use the arrow keys — a real slider, not a decoration",
     tags: ['slider','range','volume','price','form','input','drag'],
-    box: { width: 220, height: 64, borderRadius: 8, color: "#788c5d", display: "flex", alignItems: "center", justifyContent: "center" },
+    box: { width: 220, height: 64, borderRadius: 8, color: "#868583", display: "flex", alignItems: "center", justifyContent: "center" },
     options: {
       value: 40,
       min: 0,
@@ -221,7 +221,7 @@
       step: 1,
       durationMs: 280,
       restMs: 1500,
-      color: "#788c5d"
+      color: "#868583"
     }
   },
 
@@ -234,7 +234,7 @@
     tags: ['highlight','marker','selection','text','sweep'],
     box: { width: 208, height: 52, borderRadius: 8, color: "#faf9f5", display: "flex", alignItems: "center", justifyContent: "center", html: "<span style=\"font-size:14px;color:#faf9f5\">the quick brown fox</span>" },
     options: {
-      color: "rgba(250, 249, 245, 0.4)",
+      color: "rgba(250, 249, 245, 0.28)",
       durationMs: 500,
       restMs: 1500
     }
@@ -252,7 +252,7 @@
       html:
         "<div style='background:#1c1b19;display:flex;align-items:center;justify-content:center'>" +
         "<span style='font:600 13px/1 Poppins,Arial,sans-serif;color:#8f8d84'>Original</span></div>" +
-        "<div style='background:#788c5d;display:flex;align-items:center;justify-content:center'>" +
+        "<div style='background:#868583;display:flex;align-items:center;justify-content:center'>" +
         "<span style='font:600 13px/1 Poppins,Arial,sans-serif;color:#0f0e0d'>Duotone</span></div>",
       styleCss: "position:relative"
     },
@@ -271,7 +271,7 @@
     motion: "state",
     note: "The banner slides in from its edge while the accent edge draws down and the dismiss X draws itself — tune the tone for info, success, warning or error",
     tags: ['banner','notification','update','alert','dismissible'],
-    box: { width: 280, height: 120, position: "relative", color: "#6a9bcc", overflow: "hidden" },
+    box: { width: 280, height: 120, position: "relative", color: "#989795", overflow: "hidden" },
     options: {
       title: "New version available",
       message: "Reload to pick up the update.",
@@ -309,7 +309,7 @@
           side: "left",
           durationMs: 420,
           restMs: 1600,
-          color: "#6a9bcc",
+          color: "#989795",
           backdropPosition: "absolute"
         } }
     ]
@@ -322,11 +322,11 @@
     motion: "state",
     note: "The menu drops while its border draws, items stagger in, and a check draws on the chosen row",
     tags: ['dropdown','menu','select','options','picker'],
-    box: { width: 208, height: 208, padding: "16px", color: "#6a9bcc" },
+    box: { width: 208, height: 208, padding: "16px", color: "#989795" },
     options: {
       items: ["1080p \u00b7 Full HD", "720p \u00b7 HD", "480p \u00b7 SD", "Auto"],
       trigger: "Quality",
-      durationMs: 250, restMs: 1400, color: "#6a9bcc", placement: "bottom"
+      durationMs: 250, restMs: 1400, color: "#989795", placement: "bottom"
     }
   },
 
@@ -340,8 +340,8 @@
     // The border and background are functional here, not decoration:
     // the border is the field outline the underline draws over, and the
     // floated label's notch must match the field's background.
-    box: { width: 240, height: 56, background: "#262420", border: "1px solid #33312c", borderRadius: 8, padding: "14px 12px 12px", color: "#6a9bcc" },
-    options: { label: "Email", value: "hi@traceloop.dev", durationMs: 360, restMs: 1500, color: "#6a9bcc" }
+    box: { width: 240, height: 56, background: "#262420", border: "1px solid #33312c", borderRadius: 8, padding: "14px 12px 12px", color: "#989795" },
+    options: { label: "Email", value: "hi@traceloop.dev", durationMs: 360, restMs: 1500, color: "#989795" }
   },
 
   {
@@ -355,7 +355,7 @@
       width: 200, height: 120, borderRadius: 8, color: '#faf9f5',
       background: '#262420', border: '1px solid #33312c', display: 'flex',
       flexDirection: 'column', alignItems: 'flex-start', justifyContent: 'center', padding: '0 16px', gap: 6,
-      html: "<span style='font:600 22px/1 Poppins,Arial,sans-serif;color:#a9b98c'>4,281</span>" +
+      html: "<span style='font:600 22px/1 Poppins,Arial,sans-serif;color:#b4b3b1'>4,281</span>" +
         "<span style='font:400 11px/1.3 Poppins,Arial,sans-serif;color:#b0aea5'>Installs this week</span>"
     },
     options: { axis: 'y', direction: 'left', angle: 78, durationMs: 620 }
@@ -386,8 +386,8 @@
     motion: "micro",
     note: "The presence ring draws itself once around the disc — online, busy, away — and the status dot pops in at the foot",
     tags: ['avatar','presence','status','online','profile','user','initials'],
-    box: { width: 200, height: 96, borderRadius: 8, color: "#a9b98c", display: "flex", alignItems: "center", justifyContent: "center", gap: 18 },
-    options: { initials: "AS", presence: "online", size: 52, color: "#a9b98c", durationMs: 520 }
+    box: { width: 200, height: 96, borderRadius: 8, color: "#b4b3b1", display: "flex", alignItems: "center", justifyContent: "center", gap: 18 },
+    options: { initials: "AS", presence: "online", size: 52, color: "#b4b3b1", durationMs: 520 }
   },
 
   {
@@ -397,8 +397,8 @@
     motion: "micro",
     note: "A stack that overlaps at rest and fans out when you reach for it, with a +N disc for the people it is not showing",
     tags: ['avatar','group','stack','team','people','faces','overflow'],
-    box: { width: 240, height: 96, borderRadius: 8, color: "#6a9bcc", display: "flex", alignItems: "center", justifyContent: "center" },
-    options: { initials: ["AS", "MK", "JD", "LP"], spill: 4, size: 42, overlap: 0.34, color: "#6a9bcc" }
+    box: { width: 240, height: 96, borderRadius: 8, color: "#989795", display: "flex", alignItems: "center", justifyContent: "center" },
+    options: { initials: ["AS", "MK", "JD", "LP"], spill: 4, size: 42, overlap: 0.34, color: "#989795" }
   },
 
   {
@@ -408,8 +408,8 @@
     motion: "micro",
     note: "The numbers hold still while one indicator crawls underneath to the page you chose — paging reads as a single gesture, not a repaint",
     tags: ['pagination','pager','pages','next','previous','list'],
-    box: { width: 300, height: 80, borderRadius: 8, color: "#6a9bcc", display: "flex", alignItems: "center", justifyContent: "center" },
-    options: { pages: 8, current: 2, color: "#6a9bcc", durationMs: 320 }
+    box: { width: 300, height: 80, borderRadius: 8, color: "#989795", display: "flex", alignItems: "center", justifyContent: "center" },
+    options: { pages: 8, current: 2, color: "#989795", durationMs: 320 }
   },
 
   {
@@ -508,8 +508,8 @@
       width: 300, height: 132, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "display:flex;align-items:flex-end;justify-content:center;padding:18px",
       html: dockTile("M3 12h18 M12 3v18", "#faf9f5") +
-            dockTile("M4 5h16v14H4z M4 10h16", "#6a9bcc") +
-            dockTile("M12 3l9 7-9 11-9-11z", "#788c5d") +
+            dockTile("M4 5h16v14H4z M4 10h16", "#989795") +
+            dockTile("M12 3l9 7-9 11-9-11z", "#868583") +
             dockTile("M5 19l7-14 7 14z", "#b0aea5") +
             dockTile("M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0", "#8f8d84")
     },
@@ -620,7 +620,7 @@
     box: {
       width: 320, height: 132, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "display:flex;flex-direction:column;justify-content:center;gap:10px;padding:14px 16px",
-      html: "<div class='tch-in' style='color:#6a9bcc'></div><div class='tch-out'></div>"
+      html: "<div class='tch-in' style='color:#989795'></div><div class='tch-out'></div>"
     },
     parts: [
       { style: "chat", el: ".tch-in",
@@ -728,7 +728,7 @@
     note: "Four digit boxes, a Verify button: a ring draws around each box while it checks, then a tick lands in every one — or they glow red and shake, and the red clears as soon as you type again",
     tags: ['otp','code','verify','2fa','one-time','pin','digits','auth','form'],
     box: {
-      width: 280, height: 160, borderRadius: 8, color: "#788c5d",
+      width: 280, height: 160, borderRadius: 8, color: "#868583",
       styleCss: "display:flex;align-items:center;justify-content:center"
     },
     options: {
@@ -737,7 +737,7 @@
       label: "Verification code",
       hint: "Sent to hi@traceloop.dev",
       button: "Verify",
-      color: "#788c5d",
+      color: "#868583",
       durationMs: 900
     }
   },
@@ -749,13 +749,13 @@
     motion: "micro",
     note: "Characters arrive left to right, each fading up as it lands, while the caret blinks at the end of the line — the text being written, not resolved from noise",
     tags: ['typewriter','typing','text','terminal','prompt','cursor','caret'],
-    box: { width: 260, height: 64, borderRadius: 8, color: "#788c5d", display: "flex", alignItems: "center", justifyContent: "center", padding: "0 16px" },
+    box: { width: 260, height: 64, borderRadius: 8, color: "#868583", display: "flex", alignItems: "center", justifyContent: "center", padding: "0 16px" },
     options: {
       text: "Deploying to production…",
       typeMs: 55,
       caret: true,
       restMs: 1400,
-      color: "#788c5d"
+      color: "#868583"
     }
   },
   {
@@ -837,7 +837,7 @@
     motion: "showcase",
     note: "A twelve-point line that draws itself left to right once, under a faint fill — the shape is the information, the draw only confirms it is fresh",
     tags: ['sparkline','chart','trend','graph','mini','data'],
-    box: { width: 220, height: 108, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#788c5d", styleCss: "display:flex;align-items:center;justify-content:center" },
+    box: { width: 220, height: 108, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#868583", styleCss: "display:flex;align-items:center;justify-content:center" },
     options: { values: [4, 6, 5, 9, 7, 11, 10, 14, 12, 16, 15, 19], width: 152, height: 44, durationMs: 780, area: true }
   },
 
@@ -859,7 +859,7 @@
     motion: "state",
     note: "The arc closes as the value rises, with the number inside — a tile-sized determinate progress where a line would be too wide",
     tags: ['progress','ring','circular','determinate','arc','percent'],
-    box: { width: 200, height: 132, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#6a9bcc", styleCss: "display:flex;align-items:center;justify-content:center" },
+    box: { width: 200, height: 132, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#989795", styleCss: "display:flex;align-items:center;justify-content:center" },
     options: { value: 72, size: 62, thickness: 5, durationMs: 720, label: "Upload progress", showValue: true }
   },
 
@@ -1395,8 +1395,8 @@
     box: { width: 240, height: 96, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center" },
     options: {
       value: 0, size: 22,
-      colors: [{ value: "#d97757", name: "Terracotta" }, { value: "#6a9bcc", name: "Sky" },
-               { value: "#788c5d", name: "Moss" }, { value: "#e0bd7f", name: "Amber" }]
+      colors: [{ value: "#939290", name: "Terracotta" }, { value: "#989795", name: "Sky" },
+               { value: "#868583", name: "Moss" }, { value: "#c3c2c0", name: "Amber" }]
     }
   },
 
@@ -1492,7 +1492,7 @@
       html: "<span style='position:relative;z-index:1;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);" +
             "font-size:11.5px;color:#b0aea5'>Move the pointer across</span>"
     },
-    options: { color: "rgba(217,119,87,.22)", size: 170, fade: 220 }
+    options: { color: "rgba(147, 146, 144, .22)", size: 170, fade: 220 }
   },
 
   {
@@ -1702,7 +1702,7 @@
     box: { width: 260, height: 128, borderRadius: 8, background: "#1c1b19", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "position:relative;display:flex;align-items:center;justify-content:center",
       html: "<span style='position:relative;z-index:2;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:11.5px;color:#b0aea5'>Aurora behind a hero</span>" },
-    options: { colors: ["#d97757", "#6a9bcc"], durationMs: 18000, blur: 40, opacity: 0.55 }
+    options: { colors: ["#939290", "#989795"], durationMs: 18000, blur: 40, opacity: 0.55 }
   },
 
   {

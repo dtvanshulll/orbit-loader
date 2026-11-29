@@ -73,7 +73,7 @@
     },
     parts: [
       { style: "progress", el: ".tl-gauge",
-        options: { d: "M10,60 A50,50 0 0 1 110,60", viewBox: "0 0 120 70", strokeWidth: 9, headRadius: 4.5, color: "#d97757", guideOpacity: 0.15, to: 0.72 } },
+        options: { d: "M10,60 A50,50 0 0 1 110,60", viewBox: "0 0 120 70", strokeWidth: 9, headRadius: 4.5, color: "#939290", guideOpacity: 0.15, to: 0.72 } },
       { style: "countup", el: ".tl-gauge-num",
         options: { value: 72, durationMs: 2000, suffix: "%", restMs: 2600 } }
     ]
@@ -89,7 +89,7 @@
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
             "<span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Which style next?</span>" +
             "<div style='display:flex;flex-direction:column;gap:4px'>" +
-            "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:11px;font-weight:500;color:#faf9f5'>Page morph</span><span style='" + DISPLAY + "margin-left:auto;font-size:11px;font-weight:600;color:#6a9bcc'>62%</span></div>" +
+            "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:11px;font-weight:500;color:#faf9f5'>Page morph</span><span style='" + DISPLAY + "margin-left:auto;font-size:11px;font-weight:600;color:#989795'>62%</span></div>" +
             "<div class='tl-poll1' style='position:relative;width:100%;height:10px'></div></div>" +
             "<div style='display:flex;flex-direction:column;gap:4px'>" +
             "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:11px;font-weight:500;color:#faf9f5'>Scroll reveals</span><span style='" + DISPLAY + "margin-left:auto;font-size:11px;font-weight:600;color:#8f8d84'>38%</span></div>" +
@@ -100,7 +100,7 @@
     },
     parts: [
       { style: "progress", el: ".tl-poll1",
-        options: { d: "M2,5 H286", viewBox: "0 0 288 10", strokeWidth: 10, headRadius: 4, color: "#6a9bcc", guideOpacity: 0.15, to: 0.62 } },
+        options: { d: "M2,5 H286", viewBox: "0 0 288 10", strokeWidth: 10, headRadius: 4, color: "#989795", guideOpacity: 0.15, to: 0.62 } },
       { style: "progress", el: ".tl-poll2",
         options: { d: "M2,5 H286", viewBox: "0 0 288 10", strokeWidth: 10, headRadius: 4, color: "#8f8d84", guideOpacity: 0.15, to: 0.38, delayMs: 450 } }
     ]
@@ -119,8 +119,8 @@
             "<span style='" + DISPLAY + "font-size:11px;color:#8f8d84'>$49.00 &middot; one-time</span></div>" +
             "<div class='tl-cart-badge' style='position:relative;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#262420;border:1px solid #33312c;flex:none'>" +
             ic(CART, 16, 16, "#faf9f5") +
-            "<span class='tl-cart-num' style='position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;display:flex;align-items:center;justify-content:center;background:#d97757;border-radius:99px;" + DISPLAY + "font-size:9px;font-weight:600;color:#0f0e0d;padding:0 3px;box-sizing:border-box'>0</span></div>" +
-            "<button class='tl-cart-btn' style='position:relative;width:104px;height:36px;background:#d97757;border:0;border-radius:8px;" + DISPLAY + "font-size:11.5px;font-weight:600;color:#0f0e0d;cursor:pointer;overflow:hidden;flex:none'>Add to cart</button>" +
+            "<span class='tl-cart-num' style='position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;display:flex;align-items:center;justify-content:center;background:#939290;border-radius:99px;" + DISPLAY + "font-size:9px;font-weight:600;color:#0f0e0d;padding:0 3px;box-sizing:border-box'>0</span></div>" +
+            "<button class='tl-cart-btn' style='position:relative;width:104px;height:36px;background:#939290;border:0;border-radius:8px;" + DISPLAY + "font-size:11.5px;font-weight:600;color:#0f0e0d;cursor:pointer;overflow:hidden;flex:none'>Add to cart</button>" +
             "</div>",
       styleCss: CARD
     },
@@ -141,14 +141,14 @@
       width: 320, height: 152,
       html: "<div class='tl-theme' style='position:relative;height:100%'>" +
             "<div style='position:absolute;inset:0;display:flex;align-items:center;gap:13px;padding:0 20px;box-sizing:border-box'>" +
-            "<span style='width:42px;height:42px;border-radius:50%;background:#262420;border:1px solid #45423a;display:flex;align-items:center;justify-content:center;flex:none'>" + ic(SUN, 19, 19, "#d97757") + "</span>" +
+            "<span style='width:42px;height:42px;border-radius:50%;background:#262420;border:1px solid #45423a;display:flex;align-items:center;justify-content:center;flex:none'>" + ic(SUN, 19, 19, "#939290") + "</span>" +
             "<div style='display:flex;flex-direction:column;gap:3px'>" +
             "<span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Dark mode</span>" +
             "<span style='" + DISPLAY + "font-size:10.5px;color:#8f8d84'>on since 8:04 pm</span></div>" +
-            "<span style='" + DISPLAY + "margin-left:auto;padding:5px 12px;border-radius:99px;background:#d97757;font-size:10.5px;font-weight:600;color:#0f0e0d'>On</span>" +
+            "<span style='" + DISPLAY + "margin-left:auto;padding:5px 12px;border-radius:99px;background:#939290;font-size:10.5px;font-weight:600;color:#0f0e0d'>On</span>" +
             "</div>" +
             "<div style='position:absolute;inset:0;display:flex;align-items:center;gap:13px;padding:0 20px;box-sizing:border-box'>" +
-            "<span style='width:42px;height:42px;border-radius:50%;background:#33312c;display:flex;align-items:center;justify-content:center;flex:none'>" + ic(MOON, 19, 19, "#6a9bcc") + "</span>" +
+            "<span style='width:42px;height:42px;border-radius:50%;background:#33312c;display:flex;align-items:center;justify-content:center;flex:none'>" + ic(MOON, 19, 19, "#989795") + "</span>" +
             "<div style='display:flex;flex-direction:column;gap:3px'>" +
             "<span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#0f0e0d'>Light mode</span>" +
             "<span style='" + DISPLAY + "font-size:10.5px;color:#8f8d84'>easier on daylight</span></div>" +
@@ -184,7 +184,7 @@
     },
     parts: [
       { style: "progress", el: ".tl-scrub",
-        options: { d: "M2,4 H286", viewBox: "0 0 288 8", strokeWidth: 8, headRadius: 4, color: "#d97757", guideOpacity: 0.18, to: 0.35 } }
+        options: { d: "M2,4 H286", viewBox: "0 0 288 8", strokeWidth: 8, headRadius: 4, color: "#939290", guideOpacity: 0.18, to: 0.35 } }
     ]
   },
 
@@ -201,7 +201,7 @@
             "<div style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>Trip photos</div>" +
             "<div class='tl-zoom-thumb' style='position:relative;width:118px;height:78px;border-radius:8px;overflow:hidden;cursor:zoom-in;box-shadow:0 2px 8px rgba(0,0,0,0.3)'>" +
             "<svg width='118' height='78' viewBox='0 0 118 78' aria-hidden='true'>" +
-            "<defs><linearGradient id='zsky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#1c1b19'/><stop offset='1' stop-color='#6a9bcc'/></linearGradient></defs>" +
+            "<defs><linearGradient id='zsky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#1c1b19'/><stop offset='1' stop-color='#989795'/></linearGradient></defs>" +
             "<rect width='118' height='78' fill='url(#zsky)'/>" +
             "<circle cx='88' cy='22' r='9' fill='#e8e6dc' opacity='0.9'/>" +
             "<path d='M0,62 L34,34 L58,56 L82,30 L118,58 L118,78 L0,78 Z' fill='#1c2b3a'/>" +
@@ -240,7 +240,7 @@
     parts: [
       { style: "speeddial", el: ".tsd-host",
         options: { actions: ["Edit", "Share", "Delete"], direction: "up",
-          durationMs: 300, restMs: 1500, color: "#d97757" } }
+          durationMs: 300, restMs: 1500, color: "#939290" } }
     ]
   },
 

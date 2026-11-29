@@ -26,11 +26,11 @@
 
 .orbit-loader-dropzone.is-over {
   border-color: var(--tl-accent);
-  background: rgba(217, 119, 87, 0.09);
+  background: rgba(147, 146, 144, 0.09);
   color: var(--tl-danger-soft);
 }
 
-.orbit-loader-dropzone.is-filled { border-style: solid; border-color: rgba(120, 140, 93, 0.6); color: var(--tl-green-soft); }
+.orbit-loader-dropzone.is-filled { border-style: solid; border-color: rgba(134, 133, 131, 0.6); color: var(--tl-green-soft); }
 
 .tdz-hint {
   font: 500 10.5px/1.4 var(--tl-font-head, "Poppins", Arial, sans-serif);

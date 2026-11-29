@@ -137,7 +137,7 @@
       viewBox: "0 0 72 72",
       durationMs: 1800,
       strokeWidth: 3,
-      color: "#6a9bcc",
+      color: "#989795",
       guideOpacity: 0.35
     }
   },
@@ -190,7 +190,7 @@
       durationMs: 2600,
       trail: 10,
       dotRadius: 3.5,
-      color: "#788c5d",
+      color: "#868583",
       guideOpacity: 0.3
     }
   },

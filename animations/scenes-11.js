@@ -23,7 +23,7 @@
   }
   function chatBubble(text, mine) {
     var align = mine ? "flex-end" : "flex-start";
-    var bg = mine ? "#d97757" : "#262420";
+    var bg = mine ? "#939290" : "#262420";
     var color = mine ? "#0f0e0d" : "#faf9f5";
     return "<div style='display:flex;justify-content:" + align + "'><span style='max-width: 80%;background:" + bg + ";border-radius:8px;padding:7px 10px;" + BODY + "font-size:11px;line-height:1.45;color:" + color + "'>" + text + "</span></div>";
   }
@@ -39,11 +39,11 @@
       width: 320, height: 152,
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;align-items:center;gap:10px'>" +
-            "<span class='tl-up-icon' style='position:relative;width:38px;height:38px;border-radius:8px;background:#262420;border:1px solid #33312c;display:flex;align-items:center;justify-content:center;color:#d97757;flex:none'></span>" +
+            "<span class='tl-up-icon' style='position:relative;width:38px;height:38px;border-radius:8px;background:#262420;border:1px solid #33312c;display:flex;align-items:center;justify-content:center;color:#939290;flex:none'></span>" +
             "<div style='display:flex;flex-direction:column;gap:2px;flex:1'>" +
             "<span style='" + DISPLAY + "font-size:12px;font-weight:600;color:#faf9f5'>demo-loop.mp4</span>" +
             "<span style='" + DISPLAY + "font-size:10px;color:#8f8d84'>18.1 MB &middot; uploading</span></div>" +
-            "<span style='" + DISPLAY + "font-size:11px;font-weight:600;color:#d97757'>70%</span></div>" +
+            "<span style='" + DISPLAY + "font-size:11px;font-weight:600;color:#939290'>70%</span></div>" +
             "<div class='tl-up-bar' style='position:relative;width:100%;height:8px'></div>" +
             "<div style='border:1.5px dashed #45423a;border-radius:8px;padding:8px;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:auto'>" +
             ic(UPLOAD, 13, 13, "#8f8d84") +
@@ -53,9 +53,9 @@
     },
     parts: [
       { style: "orbit", el: ".tl-up-icon",
-        options: { d: "M19,10 v11 M15,14 l4,4 l4,-4 M5,21 v-11 M1,17 l4,-4 l4,4", viewBox: "0 0 24 26", durationMs: 1600, restMs: 2000, strokeWidth: 1.8, color: "#d97757", guideOpacity: 0.25 } },
+        options: { d: "M19,10 v11 M15,14 l4,4 l4,-4 M5,21 v-11 M1,17 l4,-4 l4,4", viewBox: "0 0 24 26", durationMs: 1600, restMs: 2000, strokeWidth: 1.8, color: "#939290", guideOpacity: 0.25 } },
       { style: "progress", el: ".tl-up-bar",
-        options: { d: "M2,4 H316", strokeWidth: 8, headRadius: 3, color: "#d97757", guideOpacity: 0.18, to: 0.7 } }
+        options: { d: "M2,4 H316", strokeWidth: 8, headRadius: 3, color: "#939290", guideOpacity: 0.18, to: 0.7 } }
     ]
   },
   {
@@ -76,7 +76,7 @@
     },
     parts: [
       { style: "typing", el: ".tl-chat-typing",
-        options: { dots: 3, durationMs: 1000, staggerMs: 180, dotRadius: 4, color: "#d97757" } }
+        options: { dots: 3, durationMs: 1000, staggerMs: 180, dotRadius: 4, color: "#939290" } }
     ]
   },
   {
@@ -110,14 +110,14 @@
             "<span style='" + DISPLAY + "font-size:10.5px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:#8f8d84'>Traces drawn</span>" +
             "<div style='display:flex;align-items:baseline;gap:8px'>" +
             "<span style='" + DISPLAY + "font-size:24px;font-weight:600;color:#faf9f5'>12,480</span>" +
-            "<span style='" + DISPLAY + "font-size:11px;font-weight:600;color:#788c5d'>+18%</span></div>" +
+            "<span style='" + DISPLAY + "font-size:11px;font-weight:600;color:#868583'>+18%</span></div>" +
             "<div class='tl-spark' style='position:relative;flex:1'></div>" +
             "</div>",
       styleCss: CARD
     },
     parts: [
       { style: "orbit", el: ".tl-spark",
-        options: { d: "M2,38 L34,30 L66,34 L98,20 L130,26 L162,12 L194,18 L226,6", viewBox: "0 0 228 42", durationMs: 2200, restMs: 1800, strokeWidth: 2, color: "#788c5d", guideOpacity: 0.2, headRadius: 2.5 } }
+        options: { d: "M2,38 L34,30 L66,34 L98,20 L130,26 L162,12 L194,18 L226,6", viewBox: "0 0 228 42", durationMs: 2200, restMs: 1800, strokeWidth: 2, color: "#868583", guideOpacity: 0.2, headRadius: 2.5 } }
     ]
   },
   {
@@ -129,15 +129,15 @@
     box: {
       width: 320, height: 76,
       html: "<div style='display:flex;align-items:center;gap:12px;height:100%;padding:0 18px;box-sizing:border-box'>" +
-            "<div class='tl-rec' style='position:relative;width:30px;height:30px;display:flex;align-items:center;justify-content:center;flex:none'><span style='width:9px;height:9px;border-radius:50%;background:#d97757'></span></div>" +
-            "<span style='" + DISPLAY + "font-size:12px;font-weight:600;letter-spacing:0.08em;color:#d97757'>REC</span>" +
+            "<div class='tl-rec' style='position:relative;width:30px;height:30px;display:flex;align-items:center;justify-content:center;flex:none'><span style='width:9px;height:9px;border-radius:50%;background:#939290'></span></div>" +
+            "<span style='" + DISPLAY + "font-size:12px;font-weight:600;letter-spacing:0.08em;color:#939290'>REC</span>" +
             "<span style='" + DISPLAY + "margin-left:auto;font-size:13px;font-weight:500;color:#faf9f5;font-variant-numeric:tabular-nums'>00:34</span>" +
             "</div>",
       styleCss: CARD
     },
     parts: [
       { style: "pulse", el: ".tl-rec",
-        options: { rings: 1, dot: false, durationMs: 1600, strokeWidth: 3, maxOpacity: 0.45, color: "#d97757" } }
+        options: { rings: 1, dot: false, durationMs: 1600, strokeWidth: 3, maxOpacity: 0.45, color: "#939290" } }
     ]
   }
   ,
@@ -162,9 +162,9 @@
     },
     parts: [
       { style: "orbit", el: ".tl-ann-circle",
-        options: { d: "M50,2 C74,1 96,5 97,12 C98,19 76,22 50,23 C24,23 3,20 2,12 C1,5 24,2 50,2", viewBox: "0 0 100 24", durationMs: 2400, restMs: 2600, strokeWidth: 2, color: "#d97757", guideOpacity: 0.25 } },
+        options: { d: "M50,2 C74,1 96,5 97,12 C98,19 76,22 50,23 C24,23 3,20 2,12 C1,5 24,2 50,2", viewBox: "0 0 100 24", durationMs: 2400, restMs: 2600, strokeWidth: 2, color: "#939290", guideOpacity: 0.25 } },
       { style: "orbit", el: ".tl-ann-line",
-        options: { d: "M2,8.6 C20,6.2 40,9.2 60,6.8 C75,5.8 88,8.4 98,7.2", viewBox: "0 0 100 10", durationMs: 1300, restMs: 3700, strokeWidth: 2, color: "#6a9bcc", guideOpacity: 0.25, delayMs: 1400 } }
+        options: { d: "M2,8.6 C20,6.2 40,9.2 60,6.8 C75,5.8 88,8.4 98,7.2", viewBox: "0 0 100 10", durationMs: 1300, restMs: 3700, strokeWidth: 2, color: "#989795", guideOpacity: 0.25, delayMs: 1400 } }
     ]
   },
   {
@@ -176,19 +176,19 @@
     box: {
       width: 344,
       html: "<div style='display:flex;align-items:center;gap:14px;padding:22px 20px;box-sizing:border-box'>" +
-            "<div class='tl-burst-tile' style='position:relative;width:56px;height:56px;border-radius:50%;background:#262420;border:1px solid #33312c;display:flex;align-items:center;justify-content:center;flex:none;color:#788c5d'></div>" +
+            "<div class='tl-burst-tile' style='position:relative;width:56px;height:56px;border-radius:50%;background:#262420;border:1px solid #33312c;display:flex;align-items:center;justify-content:center;flex:none;color:#868583'></div>" +
             "<div style='display:flex;flex-direction:column;gap:3px;white-space:nowrap'>" +
             "<span style='" + DISPLAY + "font-size:13.5px;font-weight:600;color:#faf9f5'>Payment confirmed</span>" +
             "<span style='" + DISPLAY + "font-size:11px;color:#8f8d84'>$49.00 &middot; just now</span></div>" +
-            "<span style='" + DISPLAY + "margin-left:auto;white-space:nowrap;" + BODY + "font-style:italic;font-size:10.5px;color:#788c5d'>receipt sent</span>" +
+            "<span style='" + DISPLAY + "margin-left:auto;white-space:nowrap;" + BODY + "font-style:italic;font-size:10.5px;color:#868583'>receipt sent</span>" +
             "</div>",
       styleCss: CARD
     },
     parts: [
       { style: "orbit", el: ".tl-burst-tile",
-        options: { d: "M20,6 L9,17 L5,13", viewBox: "0 0 24 24", durationMs: 1200, restMs: 2400, strokeWidth: 2.5, color: "#788c5d", guideOpacity: 0.3 } },
+        options: { d: "M20,6 L9,17 L5,13", viewBox: "0 0 24 24", durationMs: 1200, restMs: 2400, strokeWidth: 2.5, color: "#868583", guideOpacity: 0.3 } },
       { style: "pulse", el: ".tl-burst-tile",
-        options: { rings: 2, dot: false, durationMs: 2400, strokeWidth: 2, maxOpacity: 0.4, color: "#788c5d" } }
+        options: { rings: 2, dot: false, durationMs: 2400, strokeWidth: 2, maxOpacity: 0.4, color: "#868583" } }
     ]
   },
   {
@@ -202,7 +202,7 @@
       html: "<div style='display:flex;align-items:center;gap:12px;height:100%;padding:0 20px;box-sizing:border-box'>" +
             "<span style='" + DISPLAY + "font-size:17px;font-weight:600;color:#8f8d84;" +
             "text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:#8f8d84'>$99</span>" +
-            "<span style='" + DISPLAY + "font-size:26px;font-weight:600;color:#d97757'>$49</span>" +
+            "<span style='" + DISPLAY + "font-size:26px;font-weight:600;color:#939290'>$49</span>" +
             "<span style='" + DISPLAY + "padding:4px 9px;background:#262420;border:1px solid #45423a;border-radius:99px;font-size:10px;font-weight:500;color:#b0aea5'>launch week</span>" +
             "</div>",
       styleCss: CARD
@@ -228,7 +228,7 @@
     },
     parts: [
       { style: "countup", el: ".tl-live-num",
-        options: { d: "M2,38 L34,30 L66,34 L98,20 L130,26 L162,12 L194,18 L226,6", viewBox: "0 0 228 42", durationMs: 2200, restMs: 2800, strokeWidth: 2, color: "#6a9bcc", guideOpacity: 0.2, headRadius: 2.5 } }
+        options: { d: "M2,38 L34,30 L66,34 L98,20 L130,26 L162,12 L194,18 L226,6", viewBox: "0 0 228 42", durationMs: 2200, restMs: 2800, strokeWidth: 2, color: "#989795", guideOpacity: 0.2, headRadius: 2.5 } }
     ]
   },
   {
@@ -241,10 +241,10 @@
       width: 320, height: 160,
       html: "<div style='padding:16px 18px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
             "<span style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>Create account</span>" +
-            "<div class='tl-bad-field' style='position:relative;background:#262420;border:1px solid #d97757;border-radius:8px;padding:13px 12px 11px;height:40px;box-sizing:border-box'>" +
-            "<span style='position:absolute;top:0;left:8px;transform:translateY(-50%);background:#262420;padding:0 5px;" + DISPLAY + "font-size:11px;font-weight:500;color:#d97757'>Work email</span>" +
+            "<div class='tl-bad-field' style='position:relative;background:#262420;border:1px solid #939290;border-radius:8px;padding:13px 12px 11px;height:40px;box-sizing:border-box'>" +
+            "<span style='position:absolute;top:0;left:8px;transform:translateY(-50%);background:#262420;padding:0 5px;" + DISPLAY + "font-size:11px;font-weight:500;color:#939290'>Work email</span>" +
             "<span style='position:absolute;left:13px;top:50%;transform:translateY(-50%);" + BODY + "font-size:12.5px;color:#faf9f5'>hi@traceloop</span></div>" +
-            "<span class='tl-why' style='" + DISPLAY + "font-size:11px;color:#d97757;align-self:flex-start;text-decoration:underline;text-decoration-color:#d97757;text-decoration-thickness:1.5px;text-underline-offset:3px'>Missing a domain — add .com</span>" +
+            "<span class='tl-why' style='" + DISPLAY + "font-size:11px;color:#939290;align-self:flex-start;text-decoration:underline;text-decoration-color:#939290;text-decoration-thickness:1.5px;text-underline-offset:3px'>Missing a domain — add .com</span>" +
             "</div>",
       styleCss: CARD
     },
@@ -252,7 +252,7 @@
       { style: "shake", el: ".tl-bad-field",
         options: { variant: "default", durationMs: 650, restMs: 2600 } },
       { style: "orbit", el: ".tl-why",
-        options: { d: "M2,6 C20,2 40,8 60,4 C75,2 88,7 98,5", viewBox: "0 0 100 10", durationMs: 1100, restMs: 3100, strokeWidth: 2, color: "#d97757", guideOpacity: 0.25, delayMs: 700 } }
+        options: { d: "M2,6 C20,2 40,8 60,4 C75,2 88,7 98,5", viewBox: "0 0 100 10", durationMs: 1100, restMs: 3100, strokeWidth: 2, color: "#939290", guideOpacity: 0.25, delayMs: 700 } }
     ]
   }
 
@@ -269,7 +269,7 @@
             "<span style='" + DISPLAY + "font-size:10.5px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:#8f8d84'>Stars on GitHub</span>" +
             "<div style='display:flex;align-items:center;gap:10px'>" +
             "<div class='tl-mile-num' style='" + DISPLAY + "font-size:28px;font-weight:600;color:#faf9f5;font-variant-numeric:tabular-nums'>0</div>" +
-            "<div class='mile-dot' style='position:relative;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex:none'><span style='width:7px;height:7px;border-radius:50%;background:#d97757'></span></div>" +
+            "<div class='mile-dot' style='position:relative;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex:none'><span style='width:7px;height:7px;border-radius:50%;background:#939290'></span></div>" +
             "</div>" +
             "<span style='" + DISPLAY + "font-size:10.5px;color:#8f8d84'>crossed 10k this morning</span>" +
             "</div>",
@@ -279,7 +279,7 @@
       { style: "countup", el: ".tl-mile-num",
         options: { value: 10000, durationMs: 2400, easing: "easeOutBounce", separator: ",", restMs: 2600 } },
       { style: "pulse", el: ".mile-dot",
-        options: { rings: 1, dot: false, durationMs: 1800, strokeWidth: 3, maxOpacity: 0.45, color: "#d97757" } }
+        options: { rings: 1, dot: false, durationMs: 1800, strokeWidth: 3, maxOpacity: 0.45, color: "#939290" } }
     ]
   },
   {
@@ -302,13 +302,13 @@
     },
     parts: [
       { style: "progress", el: ".rc-b1",
-        options: { d: "M20,60 C17,44 23,28 20,6", viewBox: "0 0 40 64", strokeWidth: 12, headRadius: 5, color: "#6a9bcc", guideOpacity: 0.15, to: 0.45 } },
+        options: { d: "M20,60 C17,44 23,28 20,6", viewBox: "0 0 40 64", strokeWidth: 12, headRadius: 5, color: "#989795", guideOpacity: 0.15, to: 0.45 } },
       { style: "progress", el: ".rc-b2",
-        options: { d: "M20,60 C23,42 18,24 21,6", viewBox: "0 0 40 64", strokeWidth: 12, headRadius: 5, color: "#6a9bcc", guideOpacity: 0.15, to: 0.7, delayMs: 300 } },
+        options: { d: "M20,60 C23,42 18,24 21,6", viewBox: "0 0 40 64", strokeWidth: 12, headRadius: 5, color: "#989795", guideOpacity: 0.15, to: 0.7, delayMs: 300 } },
       { style: "progress", el: ".rc-b3",
-        options: { d: "M20,60 C18,46 22,26 19,6", viewBox: "0 0 40 64", strokeWidth: 12, headRadius: 5, color: "#6a9bcc", guideOpacity: 0.15, to: 0.55, delayMs: 600 } },
+        options: { d: "M20,60 C18,46 22,26 19,6", viewBox: "0 0 40 64", strokeWidth: 12, headRadius: 5, color: "#989795", guideOpacity: 0.15, to: 0.55, delayMs: 600 } },
       { style: "progress", el: ".rc-b4",
-        options: { d: "M20,60 C22,40 17,22 20,6", viewBox: "0 0 40 64", strokeWidth: 12, headRadius: 5, color: "#d97757", guideOpacity: 0.15, to: 0.9, delayMs: 900 } }
+        options: { d: "M20,60 C22,40 17,22 20,6", viewBox: "0 0 40 64", strokeWidth: 12, headRadius: 5, color: "#939290", guideOpacity: 0.15, to: 0.9, delayMs: 900 } }
     ]
   },
   {
@@ -320,7 +320,7 @@
     box: {
       width: 320, height: 112,
       html: "<div style='display:flex;align-items:center;justify-content:center;height:100%;padding:0 20px;box-sizing:border-box'>" +
-            "<button class='tl-save-btn' style='position:relative;display:flex;align-items:center;justify-content:center;gap:9px;width:200px;height:42px;background:#d97757;border:0;border-radius:8px;" + DISPLAY + "font-size:12.5px;font-weight:600;color:#0f0e0d;cursor:pointer;overflow:hidden'>" +
+            "<button class='tl-save-btn' style='position:relative;display:flex;align-items:center;justify-content:center;gap:9px;width:200px;height:42px;background:#939290;border:0;border-radius:8px;" + DISPLAY + "font-size:12.5px;font-weight:600;color:#0f0e0d;cursor:pointer;overflow:hidden'>" +
             "<span>Saving…</span></button>" +
             "</div>",
       styleCss: CARD
@@ -335,7 +335,7 @@
 
   function checkRow(label, done, mode) {
     var icon = done
-      ? "<span style='display:inline-flex;width:15px;height:15px;flex:none;color:#788c5d'>" + ic(CHECK, 15, 15, "#788c5d", 2.5) + "</span>"
+      ? "<span style='display:inline-flex;width:15px;height:15px;flex:none;color:#868583'>" + ic(CHECK, 15, 15, "#868583", 2.5) + "</span>"
       : (mode === "live"
         ? ""
         : "<span style='display:inline-flex;width:15px;height:15px;flex:none;border:1.5px solid #45423a;border-radius:3px;box-sizing:border-box'></span>");

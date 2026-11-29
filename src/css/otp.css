@@ -96,7 +96,7 @@
 /* ---- error: a red glow that shakes, cleared on edit ---- */
 .orbit-loader-otp .totp-box.is-error {
   border-color: var(--tl-accent);
-  box-shadow: 0 0 0 1px rgba(217, 119, 87, 0.55), 0 0 16px -2px rgba(217, 119, 87, 0.5);
+  box-shadow: 0 0 0 1px rgba(147, 146, 144, 0.55), 0 0 16px -2px rgba(147, 146, 144, 0.5);
   background: var(--tl-raised);
 }
 .orbit-loader-otp .totp-box.is-error .totp-input { color: var(--tl-accent); }

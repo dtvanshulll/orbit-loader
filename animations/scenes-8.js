@@ -31,7 +31,7 @@
     box: {
       width: 320, height: 64,
       html: "<div style='display:flex;align-items:center;gap:14px;height:52px;padding:0 16px;background:#1c1b19;border-bottom:1px solid #33312c;box-sizing:border-box'>" +
-            "<span style='width:9px;height:9px;border-radius:3px;background:#d97757;flex:none'></span>" +
+            "<span style='width:9px;height:9px;border-radius:3px;background:#939290;flex:none'></span>" +
             "<span style='" + DISPLAY + "font-size:12px;font-weight:600;color:#faf9f5;flex:none'>TraceLoop</span>" +
             "<span class='tl-navtabs' style='position:relative;height:30px;margin-left:auto;flex:none;width:170px;color:#b0aea5'></span>" +
             "</div>",
@@ -39,7 +39,7 @@
     },
     parts: [
       { style: "tab", el: ".tl-navtabs",
-        options: { tabs: 3, labels: ["Styles", "Docs", "Blog"], durationMs: 700, restMs: 1800, strokeWidth: 2, color: "#d97757" } }
+        options: { tabs: 3, labels: ["Styles", "Docs", "Blog"], durationMs: 700, restMs: 1800, strokeWidth: 2, color: "#939290" } }
     ]
   },
   {
@@ -70,14 +70,14 @@
     box: {
       width: 320, height: 84,
       html: "<div style='display:flex;align-items:center;justify-content:center;gap:12px;height:100%;box-sizing:border-box'>" +
-            "<button class='tl-del' style='position:relative;" + DISPLAY + "font-size:12.5px;font-weight:600;color:#d97757;background:#262420;border:1px solid #45423a;border-radius:8px;padding:9px 22px;cursor:pointer;overflow:hidden'>Delete workspace</button>" +
+            "<button class='tl-del' style='position:relative;" + DISPLAY + "font-size:12.5px;font-weight:600;color:#939290;background:#262420;border:1px solid #45423a;border-radius:8px;padding:9px 22px;cursor:pointer;overflow:hidden'>Delete workspace</button>" +
             "<span style='" + DISPLAY + "font-size:10.5px;color:#8f8d84'>border traces, then holds</span>" +
             "</div>",
       styleCss: CARD
     },
     parts: [
       { style: "button", el: ".tl-del",
-        options: { variant: "trace", durationMs: 1600, restMs: 2000, strokeWidth: 2, color: "#d97757" } }
+        options: { variant: "trace", durationMs: 1600, restMs: 2000, strokeWidth: 2, color: "#939290" } }
     ]
   },
   {
@@ -92,8 +92,8 @@
             "<div style='display:flex;align-items:center;border-bottom:1px solid #33312c;padding-bottom:7px'>" +
             "<span style='" + DISPLAY + "flex:1;font-size:9.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#8f8d84'>File</span>" +
             "<span class='tl-sort' style='position:relative;display:flex;align-items:center;gap:3px;width:88px;flex:none'>" +
-            ic(ARROW_UD, 12, 12, "#d97757") +
-            "<span style='" + DISPLAY + "font-size:9.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#d97757'>Size</span></span>" +
+            ic(ARROW_UD, 12, 12, "#939290") +
+            "<span style='" + DISPLAY + "font-size:9.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#939290'>Size</span></span>" +
             "</div>" +
             tRow("intro.pdf", "2.4 MB") +
             tRow("demo-loop.mp4", "18.1 MB") +
@@ -117,15 +117,15 @@
             "<span class='tl-donut' style='position:absolute;inset:0'></span>" +
             "<span style='" + DISPLAY + "font-size:15px;font-weight:600;color:#faf9f5'>68%</span></div>" +
             "<div style='display:flex;flex-direction:column;gap:8px'>" +
-            legend("#d97757", "Video", "52%") +
-            legend("#6a9bcc", "Docs", "31%") +
-            legend("#788c5d", "Other", "17%") +
+            legend("#939290", "Video", "52%") +
+            legend("#989795", "Docs", "31%") +
+            legend("#868583", "Other", "17%") +
             "</div></div>",
       styleCss: CARD
     },
     parts: [
       { style: "orbit", el: ".tl-donut",
-        options: { d: { shape: "circle", args: [88] }, durationMs: 2200, restMs: 1600, strokeWidth: 7, color: "#d97757", guideOpacity: 0.15, headRadius: 0 } }
+        options: { d: { shape: "circle", args: [88] }, durationMs: 2200, restMs: 1600, strokeWidth: 7, color: "#939290", guideOpacity: 0.15, headRadius: 0 } }
     ]
   },
   {
@@ -144,11 +144,11 @@
       styleCss: CARD
     },
     parts: [
-      { style: "progress", el: ".tl-bar-c1", options: { d: "M2,34 V2", strokeWidth: 12, headRadius: 0.1, color: "#d97757", guideOpacity: 0.2, to: 0.55 } },
-      { style: "progress", el: ".tl-bar-c2", options: { d: "M2,46 V2", strokeWidth: 12, headRadius: 0.1, color: "#6a9bcc", guideOpacity: 0.2, to: 0.75 } },
-      { style: "progress", el: ".tl-bar-c3", options: { d: "M2,28 V2", strokeWidth: 12, headRadius: 0.1, color: "#788c5d", guideOpacity: 0.2, to: 0.45 } },
-      { style: "progress", el: ".tl-bar-c4", options: { d: "M2,58 V2", strokeWidth: 12, headRadius: 0.1, color: "#d97757", guideOpacity: 0.2, to: 0.95 } },
-      { style: "progress", el: ".tl-bar-c5", options: { d: "M2,40 V2", strokeWidth: 12, headRadius: 0.1, color: "#6a9bcc", guideOpacity: 0.2, to: 0.65 } }
+      { style: "progress", el: ".tl-bar-c1", options: { d: "M2,34 V2", strokeWidth: 12, headRadius: 0.1, color: "#939290", guideOpacity: 0.2, to: 0.55 } },
+      { style: "progress", el: ".tl-bar-c2", options: { d: "M2,46 V2", strokeWidth: 12, headRadius: 0.1, color: "#989795", guideOpacity: 0.2, to: 0.75 } },
+      { style: "progress", el: ".tl-bar-c3", options: { d: "M2,28 V2", strokeWidth: 12, headRadius: 0.1, color: "#868583", guideOpacity: 0.2, to: 0.45 } },
+      { style: "progress", el: ".tl-bar-c4", options: { d: "M2,58 V2", strokeWidth: 12, headRadius: 0.1, color: "#939290", guideOpacity: 0.2, to: 0.95 } },
+      { style: "progress", el: ".tl-bar-c5", options: { d: "M2,40 V2", strokeWidth: 12, headRadius: 0.1, color: "#989795", guideOpacity: 0.2, to: 0.65 } }
     ]
   },
   {
@@ -173,7 +173,7 @@
   function badgeRow(label, live, count) {
     return "<div style='display:flex;align-items:center;padding:8px 12px;border-radius:8px;" + (live ? "background:#262420;" : "") + "'>" +
       "<span style='" + DISPLAY + "font-size:12px;font-weight:" + (live ? "600;color:#faf9f5" : "500;color:#b0aea5") + "'>" + label + "</span>" +
-      (count ? "<span class='" + (live ? "tl-badge-live" : "") + "' style='position:relative;margin-left:auto;" + DISPLAY + "font-size:9.5px;font-weight:600;color:#d97757;background:#262420;border:1px solid #45423a;border-radius:999px;padding:2px 7px'>" + count + "</span>" : "") +
+      (count ? "<span class='" + (live ? "tl-badge-live" : "") + "' style='position:relative;margin-left:auto;" + DISPLAY + "font-size:9.5px;font-weight:600;color:#939290;background:#262420;border:1px solid #45423a;border-radius:999px;padding:2px 7px'>" + count + "</span>" : "") +
       "</div>";
   }
   function tRow(name, size) {

@@ -29,7 +29,7 @@
 .tvt-btn:focus-visible { outline: 2px solid var(--tl-accent); outline-offset: 1px; }
 
 .tv-up[aria-pressed="true"] { color: var(--tl-text); background: rgba(250, 249, 245, 0.12); }
-.tv-down[aria-pressed="true"] { color: var(--tl-blue); background: rgba(106, 155, 204, 0.16); }
+.tv-down[aria-pressed="true"] { color: var(--tl-blue); background: rgba(152, 151, 149, 0.16); }
 
 .tv-score {
   min-width: 16px;

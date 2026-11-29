@@ -24,7 +24,7 @@
   outline: none;
 }
 .orbit-loader-stepper .tls-step:focus-visible .tls-circle {
-  box-shadow: 0 0 0 2px var(--tls-focus, rgba(217, 119, 87, 0.55));
+  box-shadow: 0 0 0 2px var(--tls-focus, rgba(147, 146, 144, 0.55));
 }
 .orbit-loader-stepper .tls-circle {
   position: relative;

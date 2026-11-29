@@ -1,0 +1,1812 @@
+{
+  "candidates": [
+    {
+      "repo": "fireship-io/threejs-scroll-animation-demo",
+      "stars": 1683,
+      "license": null,
+      "pushed": "2024-07-06",
+      "size_kb": 1250,
+      "topics": [],
+      "desc": "3D Scrolling Portfolio Website with Three.js",
+      "url": "https://github.com/fireship-io/threejs-scroll-animation-demo"
+    },
+    {
+      "repo": "adrianhajdin/threejs-portfolio",
+      "stars": 1039,
+      "license": null,
+      "pushed": "2024-10-29",
+      "size_kb": 57589,
+      "topics": [
+        "portfolio",
+        "react-three-drei",
+        "react-three-fiber",
+        "threejs"
+      ],
+      "desc": "Learn how to build 3D websites from scratch with the Three.js Crash Course. It's a fun and practical way to cr",
+      "url": "https://github.com/adrianhajdin/threejs-portfolio"
+    },
+    {
+      "repo": "ladunjexa/reactjs18-3d-portfolio",
+      "stars": 792,
+      "license": "MIT",
+      "pushed": "2024-12-08",
+      "size_kb": 32566,
+      "topics": [
+        "3d-portfolio",
+        "3d-web",
+        "emailjs-browser",
+        "framer-motion",
+        "portfolio-website",
+        "react"
+      ],
+      "desc": "incredible 3D developer portfolio website with awesome graphics - built with React & Three.js \ud83e\ude84",
+      "url": "https://github.com/ladunjexa/reactjs18-3d-portfolio"
+    },
+    {
+      "repo": "adrianhajdin/3d-portfolio",
+      "stars": 659,
+      "license": null,
+      "pushed": "2025-04-11",
+      "size_kb": 34600,
+      "topics": [
+        "3d-portfolio",
+        "react-three-fiber",
+        "reactjs",
+        "threejs"
+      ],
+      "desc": "Build a visually captivating 3D portfolio with React.js and Three.js! Learn to combine interactive 3D graphics",
+      "url": "https://github.com/adrianhajdin/3d-portfolio"
+    },
+    {
+      "repo": "0xFloyd/Portfolio_2020",
+      "stars": 618,
+      "license": null,
+      "pushed": "2022-09-24",
+      "size_kb": 39487,
+      "topics": [],
+      "desc": "3D Interactive World, built using Three.js and Ammo.js",
+      "url": "https://github.com/0xFloyd/Portfolio_2020"
+    },
+    {
+      "repo": "mohitvirli/mohitvirli.github.io",
+      "stars": 406,
+      "license": null,
+      "pushed": "2026-09-13",
+      "size_kb": 61103,
+      "topics": [
+        "drei",
+        "gsap",
+        "nextjs",
+        "portfolio",
+        "react",
+        "react-three-fiber"
+      ],
+      "desc": "Portfolio website in React-three-fiber, Drei & GSAP",
+      "url": "https://github.com/mohitvirli/mohitvirli.github.io"
+    },
+    {
+      "repo": "codebucks27/Next.js-Creative-Portfolio-Website",
+      "stars": 401,
+      "license": "MIT",
+      "pushed": "2026-11-15",
+      "size_kb": 12580,
+      "topics": [
+        "ai-images",
+        "emailjs",
+        "framer-motion",
+        "nextjs",
+        "portfolio",
+        "portfolio-website"
+      ],
+      "desc": "Interactive 3D Portfolio Website with Next.js, Three.js & Tailwind CSS | Checkout the tutorial link \u26a1",
+      "url": "https://github.com/codebucks27/Next.js-Creative-Portfolio-Website"
+    },
+    {
+      "repo": "sanidhyy/3d-portfolio",
+      "stars": 301,
+      "license": "MIT",
+      "pushed": "2026-11-18",
+      "size_kb": 25296,
+      "topics": [
+        "3d",
+        "3d-portfolio",
+        "css",
+        "html",
+        "javascript",
+        "js"
+      ],
+      "desc": "Modern 3D Portfolio using React, Three.js and Typescript",
+      "url": "https://github.com/sanidhyy/3d-portfolio"
+    },
+    {
+      "repo": "VinayMatta63/threejs-portfolio",
+      "stars": 229,
+      "license": null,
+      "pushed": "2026-05-27",
+      "size_kb": 32595,
+      "topics": [
+        "3d",
+        "blender",
+        "fps",
+        "react",
+        "react-three-fiber",
+        "reactjs"
+      ],
+      "desc": "3D Game-like Portfolio with character movements developed using Three.js, React.js, Blender Models and React-T",
+      "url": "https://github.com/VinayMatta63/threejs-portfolio"
+    },
+    {
+      "repo": "JohansenJunias20/portofolio",
+      "stars": 223,
+      "license": null,
+      "pushed": "2023-03-14",
+      "size_kb": 128120,
+      "topics": [
+        "3d",
+        "3d-website",
+        "blender",
+        "game",
+        "game-development",
+        "game-website"
+      ],
+      "desc": "my 3D multiplayer portfolio P2P website using Three.js  and WebRTC",
+      "url": "https://github.com/JohansenJunias20/portofolio"
+    },
+    {
+      "repo": "theringsofsaturn/3D-art-gallery-threejs",
+      "stars": 223,
+      "license": null,
+      "pushed": "2024-03-28",
+      "size_kb": 121466,
+      "topics": [
+        "art",
+        "gallery",
+        "javascript",
+        "javascript-library",
+        "three",
+        "three-js"
+      ],
+      "desc": "This is an interactive 3D art gallery made with Three.js, perfect for artists or designers to exhibit their po",
+      "url": "https://github.com/theringsofsaturn/3D-art-gallery-threejs"
+    },
+    {
+      "repo": "adrianhajdin/gsap_macbook_landing",
+      "stars": 218,
+      "license": null,
+      "pushed": "2025-10-07",
+      "size_kb": 31889,
+      "topics": [
+        "3d",
+        "gsap",
+        "react19",
+        "tailwindcss",
+        "threejs"
+      ],
+      "desc": "Apple-style website built with React, Three.js, GSAP, and TailwindCSS. Create immersive 3D product scenes with",
+      "url": "https://github.com/adrianhajdin/gsap_macbook_landing"
+    },
+    {
+      "repo": "kevinroast/webglshaders",
+      "stars": 213,
+      "license": "MIT",
+      "pushed": "2020-02-22",
+      "size_kb": 1286,
+      "topics": [],
+      "desc": "WebGL Shader demos - GPU rendering shader experiments with procedural 3D scene generation using ray marching a",
+      "url": "https://github.com/kevinroast/webglshaders"
+    },
+    {
+      "repo": "MdAmiruddin/mdamiruddin-3dportfolio",
+      "stars": 204,
+      "license": "MIT",
+      "pushed": "2024-06-05",
+      "size_kb": 5001,
+      "topics": [
+        "3d",
+        "3d-portfolio",
+        "learn",
+        "npm",
+        "portfolio",
+        "portfolio-project"
+      ],
+      "desc": "This is my 3d Portfolio Website build with Blender and Three.js",
+      "url": "https://github.com/MdAmiruddin/mdamiruddin-3dportfolio"
+    },
+    {
+      "repo": "red1-for-hek/portfolio-website",
+      "stars": 202,
+      "license": "MIT",
+      "pushed": "2026-11-14",
+      "size_kb": 48615,
+      "topics": [
+        "3d",
+        "3d-portfolio",
+        "animation",
+        "chatbot",
+        "claude",
+        "developer"
+      ],
+      "desc": "Interactive & Responsive 3D developer portfolio built with React, TypeScript, Three.js, GSAP, WebGL have AI ch",
+      "url": "https://github.com/red1-for-hek/portfolio-website"
+    },
+    {
+      "repo": "jettbrains/-L-",
+      "stars": 176,
+      "license": "GPL-3.0",
+      "pushed": "2021-08-18",
+      "size_kb": 31,
+      "topics": [],
+      "desc": "W3C Strategic Highlights  September 2019  This report was prepared for the September 2019 W3C Advisory Committ",
+      "url": "https://github.com/jettbrains/-L-"
+    },
+    {
+      "repo": "Giats2498/giats-portfolio",
+      "stars": 138,
+      "license": "NOASSERTION",
+      "pushed": "2025-06-01",
+      "size_kb": 13408,
+      "topics": [
+        "creative-coding",
+        "frontend",
+        "gsap",
+        "nextjs",
+        "personal-website",
+        "portfolio"
+      ],
+      "desc": "Award-winning personal portfolio website by Evangelos Giatsidis built with Next.js, React Three Fiber, and GSA",
+      "url": "https://github.com/Giats2498/giats-portfolio"
+    },
+    {
+      "repo": "codebucks27/3D-Landing-page-for-Apple-iPhone",
+      "stars": 110,
+      "license": null,
+      "pushed": "2026-10-05",
+      "size_kb": 22289,
+      "topics": [
+        "animation-css",
+        "gsap",
+        "landing-page",
+        "react",
+        "reactjs",
+        "rendering-3d-graphics"
+      ],
+      "desc": "Create awesome landing page for Apple iPhone 14 using Three JS and React JS. This website uses threeJS to rend",
+      "url": "https://github.com/codebucks27/3D-Landing-page-for-Apple-iPhone"
+    },
+    {
+      "repo": "httpstersk/three-js-fundamentals-r3f",
+      "stars": 107,
+      "license": null,
+      "pushed": "2021-04-17",
+      "size_kb": 1845,
+      "topics": [
+        "r3f",
+        "react-three-fiber",
+        "three-js",
+        "threejs"
+      ],
+      "desc": "Examples from the Three.js Fundamentals website recreated in react-three-fiber renderer.",
+      "url": "https://github.com/httpstersk/three-js-fundamentals-r3f"
+    },
+    {
+      "repo": "TomPast/camera-3D-showroom",
+      "stars": 84,
+      "license": null,
+      "pushed": "2025-03-11",
+      "size_kb": 32660,
+      "topics": [],
+      "desc": "3D Website camera showcase made with react-three-fiber",
+      "url": "https://github.com/TomPast/camera-3D-showroom"
+    },
+    {
+      "repo": "Ameobea/sketches-3d",
+      "stars": 76,
+      "license": null,
+      "pushed": "2026-11-28",
+      "size_kb": 24508,
+      "topics": [
+        "gamedev",
+        "glsl",
+        "shaders",
+        "svelte",
+        "sveltekit",
+        "threejs"
+      ],
+      "desc": "Experiments and demos of 3D game-like things.  Also the home of Geotoy/Geoscript.  Mostly using Blender + Thre",
+      "url": "https://github.com/Ameobea/sketches-3d"
+    },
+    {
+      "repo": "TheCodeTherapy/plexus-shaders",
+      "stars": 74,
+      "license": "Apache-2.0",
+      "pushed": "2018-01-03",
+      "size_kb": 4349,
+      "topics": [],
+      "desc": "A WebGL Chrome Experiment created with ThreeJS + Fragment and Vertex Shaders as a stress-test music visualizer",
+      "url": "https://github.com/TheCodeTherapy/plexus-shaders"
+    },
+    {
+      "repo": "TheNeovimmer/fizzifresh",
+      "stars": 69,
+      "license": "MIT",
+      "pushed": "2026-09-07",
+      "size_kb": 3233,
+      "topics": [
+        "gsap",
+        "nextjs",
+        "prismic",
+        "reactjs",
+        "tailwindcss",
+        "threejs"
+      ],
+      "desc": "Fizzi 3D Website Product - Landing Page with Next.js, Prismic, Three.js, Tailwind, and GSAP",
+      "url": "https://github.com/TheNeovimmer/fizzifresh"
+    },
+    {
+      "repo": "Shivam-Sharma-1/3D-Portfolio",
+      "stars": 66,
+      "license": null,
+      "pushed": "2026-10-10",
+      "size_kb": 32422,
+      "topics": [
+        "css3",
+        "html5",
+        "javascript",
+        "nextjs",
+        "react",
+        "reactthreefiber"
+      ],
+      "desc": "3D Portfolio is my personal portfolio website created using Next.js, Tailwind CSS, Three.js, React Three Fiber",
+      "url": "https://github.com/Shivam-Sharma-1/3D-Portfolio"
+    },
+    {
+      "repo": "Ali-Sanati/awwwards-adidas",
+      "stars": 61,
+      "license": null,
+      "pushed": "2025-10-11",
+      "size_kb": 37493,
+      "topics": [
+        "adidas",
+        "gsap",
+        "landing-page",
+        "nextjs",
+        "r3f",
+        "react"
+      ],
+      "desc": " Awwwards-winning 3D Adidas landing page using Nextjs, Three.js, and GSAP\u2014from start to deploy",
+      "url": "https://github.com/Ali-Sanati/awwwards-adidas"
+    },
+    {
+      "repo": "sonnylazuardi/sonnylab.com",
+      "stars": 58,
+      "license": "MIT",
+      "pushed": "2023-07-11",
+      "size_kb": 2788,
+      "topics": [
+        "next",
+        "nextjs",
+        "react",
+        "three"
+      ],
+      "desc": "new sonnylab.com website built with Next.js, React Three Fiber, and Tailwind CSS with Twin Macro",
+      "url": "https://github.com/sonnylazuardi/sonnylab.com"
+    },
+    {
+      "repo": "Madewill/R3F-AWWARDS-website",
+      "stars": 54,
+      "license": null,
+      "pushed": "2024-02-26",
+      "size_kb": 868,
+      "topics": [],
+      "desc": "Replica of Atmos Awwwards 3D Website with React Three Fiber. ",
+      "url": "https://github.com/Madewill/R3F-AWWARDS-website"
+    },
+    {
+      "repo": "codebucks27/Apple-iphone-3d-landing-page-starter-Code",
+      "stars": 53,
+      "license": null,
+      "pushed": "2023-10-20",
+      "size_kb": 24710,
+      "topics": [
+        "animation-css",
+        "creative-coding",
+        "gsap",
+        "gsap-scrolltrigger",
+        "javascript",
+        "landing-page"
+      ],
+      "desc": "Create awesome landing page for Apple iPhone 14 using Three JS and React JS. This website uses threeJS to rend",
+      "url": "https://github.com/codebucks27/Apple-iphone-3d-landing-page-starter-Code"
+    },
+    {
+      "repo": "theringsofsaturn/3D-sky-island-portfolio-threejs-react",
+      "stars": 44,
+      "license": null,
+      "pushed": "2024-01-10",
+      "size_kb": 298307,
+      "topics": [
+        "3d-portfolio",
+        "javascript",
+        "portfolio-website",
+        "react",
+        "reactjs",
+        "reactthreefiber"
+      ],
+      "desc": "Unique 3D portfolio website using React Three Fiber! This isn't just a portfolio, it's an immersive experience",
+      "url": "https://github.com/theringsofsaturn/3D-sky-island-portfolio-threejs-react"
+    },
+    {
+      "repo": "cwaku/portfolio",
+      "stars": 40,
+      "license": "MIT",
+      "pushed": "2024-12-23",
+      "size_kb": 85035,
+      "topics": [
+        "collaborate",
+        "github",
+        "gitkraken",
+        "gitlens",
+        "imgbot",
+        "javascript"
+      ],
+      "desc": "Personal portfolio website for my career as a software developer. Designed with JavaScript / ReactJS / Redux /",
+      "url": "https://github.com/cwaku/portfolio"
+    },
+    {
+      "repo": "udithavithanage/3d-web",
+      "stars": 37,
+      "license": "NOASSERTION",
+      "pushed": "2025-12-29",
+      "size_kb": 3397,
+      "topics": [
+        "3d",
+        "protfolio",
+        "react",
+        "three-js"
+      ],
+      "desc": "A modern portfolio website featuring an animated 3D character, smooth scroll effects, and immersive WebGL expe",
+      "url": "https://github.com/udithavithanage/3d-web"
+    },
+    {
+      "repo": "Andrew-Tsegaye/Stunning_3D_Portfolio_Website",
+      "stars": 36,
+      "license": null,
+      "pushed": "2024-06-27",
+      "size_kb": 19640,
+      "topics": [
+        "framer-motion",
+        "react-three-fiber",
+        "tailwindcss",
+        "threejs",
+        "vite"
+      ],
+      "desc": "This project aims to provide an immersive and visually striking portfolio website using cutting-edge technolog",
+      "url": "https://github.com/Andrew-Tsegaye/Stunning_3D_Portfolio_Website"
+    },
+    {
+      "repo": "spleennooname/webgl-clubber-demo",
+      "stars": 36,
+      "license": null,
+      "pushed": "2025-11-15",
+      "size_kb": 11607,
+      "topics": [
+        "audio-analysis",
+        "audio-visualizer",
+        "clubber",
+        "creative-development",
+        "demo",
+        "frag"
+      ],
+      "desc": "\ud83c\udf99\ufe0f  :loud_sound:\u00b8\u00b8\u266c\u00b7\u00af\u00b7\u2669\u00b8\u00b8\u266a\u00b7\u00af\u00b7\u266b\u00b8\u00b8A WebGL audio/reactive experiment, where rhythm and melody are computed in MID",
+      "url": "https://github.com/spleennooname/webgl-clubber-demo"
+    },
+    {
+      "repo": "santosharron/3D-Mars-landing-page",
+      "stars": 36,
+      "license": "MIT",
+      "pushed": "2022-09-20",
+      "size_kb": 17342,
+      "topics": [
+        "3d-graphics",
+        "3d-website",
+        "datgui",
+        "orbitcontrols",
+        "three-js",
+        "threejs"
+      ],
+      "desc": "I used Three.js to create a great landing page in this tutorial. You'll briefly learn how to use orbit control",
+      "url": "https://github.com/santosharron/3D-Mars-landing-page"
+    },
+    {
+      "repo": "Sunil56224972/The-Drawn-Dimenstion",
+      "stars": 34,
+      "license": null,
+      "pushed": "2026-09-28",
+      "size_kb": 97666,
+      "topics": [
+        "gsap",
+        "r3f",
+        "react",
+        "threejs",
+        "vite",
+        "web3forms"
+      ],
+      "desc": "The Drawn Dimension is an immersive, 3D spatial portfolio that re-imagines the concept of a personal website b",
+      "url": "https://github.com/Sunil56224972/The-Drawn-Dimenstion"
+    },
+    {
+      "repo": "adamfuhrer/shaders",
+      "stars": 30,
+      "license": null,
+      "pushed": "2026-03-01",
+      "size_kb": 116,
+      "topics": [],
+      "desc": "experimenting with webgl + glsl",
+      "url": "https://github.com/adamfuhrer/shaders"
+    },
+    {
+      "repo": "pmndrs/r3f-website",
+      "stars": 29,
+      "license": "MIT",
+      "pushed": "2021-05-09",
+      "size_kb": 3857,
+      "topics": [],
+      "desc": "Website for React Three Fiber",
+      "url": "https://github.com/pmndrs/r3f-website"
+    },
+    {
+      "repo": "ddVital/IPhone-3d-lading-page",
+      "stars": 29,
+      "license": "MIT",
+      "pushed": "2024-04-30",
+      "size_kb": 54140,
+      "topics": [
+        "3d",
+        "gsap",
+        "reactjs",
+        "tailwind",
+        "threejs",
+        "typescript"
+      ],
+      "desc": "An awesome landing page for Apple iPhone 15 using Three JS and React JS. This website uses threeJS to render 3",
+      "url": "https://github.com/ddVital/IPhone-3d-lading-page"
+    },
+    {
+      "repo": "mat-sz/flight",
+      "stars": 28,
+      "license": "BSD-3-Clause-Clear",
+      "pushed": "2020-08-18",
+      "size_kb": 564,
+      "topics": [
+        "game",
+        "javascript-game",
+        "react",
+        "redux",
+        "typescript",
+        "webgl"
+      ],
+      "desc": "\ud83d\udd79 3D video game experiments. three.js, TypeScript, React, Redux and GLSL shaders at once.",
+      "url": "https://github.com/mat-sz/flight"
+    },
+    {
+      "repo": "nowakkamil/nowakkamil.github.io",
+      "stars": 28,
+      "license": null,
+      "pushed": "2026-11-04",
+      "size_kb": 67007,
+      "topics": [
+        "3d",
+        "about-me-website",
+        "cinematic",
+        "cv",
+        "galactic",
+        "gsap"
+      ],
+      "desc": "\ud83c\udf0c Immersive 3D developer portfolio combining Three.js, GSAP, cinematic motion, and modern web engineering.",
+      "url": "https://github.com/nowakkamil/nowakkamil.github.io"
+    },
+    {
+      "repo": "unframework/threejs-crt-shader",
+      "stars": 26,
+      "license": null,
+      "pushed": "2021-01-02",
+      "size_kb": 224,
+      "topics": [
+        "canvas",
+        "crt-monitor",
+        "konva",
+        "konva-react",
+        "react",
+        "react-three-fiber"
+      ],
+      "desc": "Experiment: rendering custom canvas contents in a simulated 3D CRT monitor",
+      "url": "https://github.com/unframework/threejs-crt-shader"
+    },
+    {
+      "repo": "SamarthHChinivar/iPhone-14-Pro-Landing-Page",
+      "stars": 24,
+      "license": null,
+      "pushed": "2023-07-09",
+      "size_kb": 1402,
+      "topics": [
+        "apple",
+        "css",
+        "gsap",
+        "gsap-scrolltrigger",
+        "iphone",
+        "reactjs"
+      ],
+      "desc": "Website similar to Apple iPhone 14\u2019s landing page which is built using React.js, WebGi, Three.js, GSAP ScrollT",
+      "url": "https://github.com/SamarthHChinivar/iPhone-14-Pro-Landing-Page"
+    },
+    {
+      "repo": "liaoyio/suburbia-landing-page",
+      "stars": 24,
+      "license": null,
+      "pushed": "2025-01-28",
+      "size_kb": 53161,
+      "topics": [
+        "gsap",
+        "nextjs",
+        "threejs"
+      ],
+      "desc": "\u4f7f\u7528 Next.js 15\u3001GSAP\u3001Prismic\u3001Three.js\u3001Tailwind \u548c TypeScript \u6784\u5efa 3D \u6ed1\u677f\u5b98\u7f51\uff01",
+      "url": "https://github.com/liaoyio/suburbia-landing-page"
+    },
+    {
+      "repo": "mohnishlandge/threejs-template-gsap-scrolltrigger",
+      "stars": 22,
+      "license": null,
+      "pushed": "2021-04-30",
+      "size_kb": 105,
+      "topics": [
+        "gsap",
+        "gsap-scrolltrigger",
+        "onscroll",
+        "threejs",
+        "threejs-boilerplate"
+      ],
+      "desc": "Three.js OnScroll with GSAP ScrollTrigger | Modify Objects OnScroll OnClick",
+      "url": "https://github.com/mohnishlandge/threejs-template-gsap-scrolltrigger"
+    },
+    {
+      "repo": "Itssanthoshhere/Macbook-Landing-Page",
+      "stars": 22,
+      "license": null,
+      "pushed": "2025-10-20",
+      "size_kb": 31278,
+      "topics": [
+        "3d-website",
+        "apple",
+        "gsap",
+        "landing-page",
+        "macbook-pro",
+        "modern-ui"
+      ],
+      "desc": "\uf8ff Apple-style 3D Website \u2014 Built with React, Three.js, GSAP, and TailwindCSS. Experience immersive 3D product ",
+      "url": "https://github.com/Itssanthoshhere/Macbook-Landing-Page"
+    },
+    {
+      "repo": "Parth844/Parth-Devfolio",
+      "stars": 21,
+      "license": null,
+      "pushed": "2026-09-15",
+      "size_kb": 60970,
+      "topics": [
+        "3d",
+        "gsap-animation",
+        "parallax",
+        "portfolio",
+        "starwars",
+        "tailwind"
+      ],
+      "desc": "A modern, interactive portfolio demonstrating expertise in UI/UX design and frontend development. Built using ",
+      "url": "https://github.com/Parth844/Parth-Devfolio"
+    },
+    {
+      "repo": "Aditya-9944/3d-react-portfolio",
+      "stars": 20,
+      "license": null,
+      "pushed": "2025-07-18",
+      "size_kb": 50427,
+      "topics": [
+        "blender",
+        "css",
+        "gltf",
+        "reactjs",
+        "threejs"
+      ],
+      "desc": "Welcome to my 3D interactive developer portfolio, crafted using React, Three.js (@react-three/fiber), and Fram",
+      "url": "https://github.com/Aditya-9944/3d-react-portfolio"
+    },
+    {
+      "repo": "Meettomb/LaFerrari-3D-Animated-Website",
+      "stars": 20,
+      "license": null,
+      "pushed": "2025-07-15",
+      "size_kb": 131647,
+      "topics": [
+        "3d-website",
+        "animation",
+        "car-showcase",
+        "interactive",
+        "javascript",
+        "threejs"
+      ],
+      "desc": "A 3D animated website showcasing the LaFerrari using Three.js \u2013 interactive, responsive, and visually immersiv",
+      "url": "https://github.com/Meettomb/LaFerrari-3D-Animated-Website"
+    },
+    {
+      "repo": "jeffjiang13/3d-portfolio",
+      "stars": 19,
+      "license": "MIT",
+      "pushed": "2025-04-30",
+      "size_kb": 44943,
+      "topics": [
+        "framer-motion",
+        "portfolio",
+        "react",
+        "tailwindcss",
+        "threejs"
+      ],
+      "desc": "This 3D Portfolio Website is a creative approach to showcasing a portfolio in an interactive 3D environment. I",
+      "url": "https://github.com/jeffjiang13/3d-portfolio"
+    },
+    {
+      "repo": "thebuggeddev/futureride",
+      "stars": 15,
+      "license": null,
+      "pushed": "2026-09-01",
+      "size_kb": 63873,
+      "topics": [],
+      "desc": "An immersive 3D website for exploring and experiencing the vehicles of the future developed in Three.js using ",
+      "url": "https://github.com/thebuggeddev/futureride"
+    },
+    {
+      "repo": "TranHuuDat2004/threejs-gsap-scroller",
+      "stars": 14,
+      "license": "MIT",
+      "pushed": "2025-07-12",
+      "size_kb": 82709,
+      "topics": [
+        "3d",
+        "animation",
+        "frontend",
+        "gsap",
+        "interactive",
+        "javascript"
+      ],
+      "desc": "An interactive 3D web showcase featuring the Kirov Airship from Red Alert 3. Built with Three.js for 3D render",
+      "url": "https://github.com/TranHuuDat2004/threejs-gsap-scroller"
+    },
+    {
+      "repo": "Madewill/3D-Jewelry-webgi",
+      "stars": 14,
+      "license": "NOASSERTION",
+      "pushed": "2024-03-08",
+      "size_kb": 8146,
+      "topics": [
+        "parcel",
+        "threejs",
+        "webgi"
+      ],
+      "desc": "webgi Jewelry Landing Page A template for buildind scrollable landing pages with Gsap, ScrollTrigger and webgi",
+      "url": "https://github.com/Madewill/3D-Jewelry-webgi"
+    },
+    {
+      "repo": "shoaib-inamdar/Nothing-Phone",
+      "stars": 14,
+      "license": null,
+      "pushed": "2025-10-19",
+      "size_kb": 80496,
+      "topics": [
+        "awwwards",
+        "gravity-coding",
+        "gsap-scrolltrigger",
+        "hackathon",
+        "html5",
+        "javascript"
+      ],
+      "desc": "Welcome to the Nothing Product Showcase Website, a sleek, immersive, and ultra-modern landing page for the Not",
+      "url": "https://github.com/shoaib-inamdar/Nothing-Phone"
+    },
+    {
+      "repo": "icodeayush/SpaceDonutThreeJSAnimation",
+      "stars": 12,
+      "license": null,
+      "pushed": "2022-05-09",
+      "size_kb": 1084,
+      "topics": [
+        "3d",
+        "golden-ratio",
+        "gsap",
+        "gsap-scrolltrigger",
+        "javascript",
+        "responsive-design"
+      ],
+      "desc": "Space Donut ThreeJS Animation. Golden Ratio Font Size Visual Hierarchy, Three JS GSAP Animation, Mouse UI Anim",
+      "url": "https://github.com/icodeayush/SpaceDonutThreeJSAnimation"
+    },
+    {
+      "repo": "Top-Dev-Ops/landing-page-threejs",
+      "stars": 12,
+      "license": null,
+      "pushed": "2021-11-11",
+      "size_kb": 10669,
+      "topics": [
+        "gsap",
+        "php",
+        "threejs",
+        "webgl"
+      ],
+      "desc": "Landing page with awesome 3D animation.",
+      "url": "https://github.com/Top-Dev-Ops/landing-page-threejs"
+    },
+    {
+      "repo": "PriyanshNegi/3D-Portfolio",
+      "stars": 12,
+      "license": "MIT",
+      "pushed": "2023-07-17",
+      "size_kb": 17492,
+      "topics": [
+        "3d-graphics",
+        "animation",
+        "portfolio",
+        "reactjs",
+        "threejs"
+      ],
+      "desc": "3D Portfolio Website with Three.js and React.js - A captivating showcase of a visually stunning portfolio webs",
+      "url": "https://github.com/PriyanshNegi/3D-Portfolio"
+    },
+    {
+      "repo": "TacticalReader/Portfolio",
+      "stars": 11,
+      "license": null,
+      "pushed": "2026-05-06",
+      "size_kb": 21509,
+      "topics": [
+        "3d-website",
+        "emailjs",
+        "framer-motion",
+        "javascript",
+        "portfolio",
+        "react"
+      ],
+      "desc": "This is an immersive 3D developer portfolio website built with React, Three.js, and Tailwind CSS. The applicat",
+      "url": "https://github.com/TacticalReader/Portfolio"
+    },
+    {
+      "repo": "sandner-art/Audio-Shader-Studio",
+      "stars": 10,
+      "license": "MIT",
+      "pushed": "2025-09-14",
+      "size_kb": 148,
+      "topics": [
+        "audio",
+        "audio-analysis",
+        "audio-visualizer",
+        "realtime-audio",
+        "shader-effects",
+        "shader-programming"
+      ],
+      "desc": " Audio reactive shader app for experiments. WebGL for high-performance shader rendering and the Web Audio API ",
+      "url": "https://github.com/sandner-art/Audio-Shader-Studio"
+    },
+    {
+      "repo": "syanenko/ShaderPipe",
+      "stars": 10,
+      "license": "GPL-3.0",
+      "pushed": "2025-12-02",
+      "size_kb": 23100,
+      "topics": [
+        "camera",
+        "face-detection",
+        "glsl",
+        "glsl-shaders",
+        "hand-tracking",
+        "madiapipe-face"
+      ],
+      "desc": "Sandbox for experiments with GLSL and Google's Mediapipe, based on Three.js and React.js with Material-UI",
+      "url": "https://github.com/syanenko/ShaderPipe"
+    },
+    {
+      "repo": "qualixar/brief2motion",
+      "stars": 10,
+      "license": "MIT",
+      "pushed": "2026-11-24",
+      "size_kb": 18314,
+      "topics": [
+        "3d-website",
+        "accessibility",
+        "agent-skills",
+        "claude-code",
+        "claude-skills",
+        "codex"
+      ],
+      "desc": "Website animation skill for Claude Code and Codex. Write a plain brief, get a site or landing page with GSAP S",
+      "url": "https://github.com/qualixar/brief2motion"
+    },
+    {
+      "repo": "sujitkoji/sujitkoji",
+      "stars": 9,
+      "license": null,
+      "pushed": "2026-08-31",
+      "size_kb": 58,
+      "topics": [
+        "creative-developer",
+        "framer-motion",
+        "freelancer",
+        "frontend-developer-portfolio",
+        "glsl",
+        "gsap"
+      ],
+      "desc": "Creative Frontend & WebGL Developer building award-style interactive experiences.",
+      "url": "https://github.com/sujitkoji/sujitkoji"
+    },
+    {
+      "repo": "MiddleSugar7000/lumen-saas-landing-page-template",
+      "stars": 7,
+      "license": "MIT",
+      "pushed": "2026-11-26",
+      "size_kb": 617,
+      "topics": [
+        "ai-landing-page",
+        "dark-theme",
+        "free-template",
+        "gsap",
+        "html-template",
+        "landing-page"
+      ],
+      "desc": "Free SaaS / AI landing page template: dark, cinematic, scroll-driven Three.js scene, GSAP + Lenis motion, no b",
+      "url": "https://github.com/MiddleSugar7000/lumen-saas-landing-page-template"
+    },
+    {
+      "repo": "codeagent/water",
+      "stars": 6,
+      "license": null,
+      "pushed": "2016-10-23",
+      "size_kb": 3477,
+      "topics": [],
+      "desc": "WebGL water shader experiments",
+      "url": "https://github.com/codeagent/water"
+    },
+    {
+      "repo": "Shirisha5/cinematic-web-experience",
+      "stars": 5,
+      "license": "NOASSERTION",
+      "pushed": "2026-09-01",
+      "size_kb": 23397,
+      "topics": [
+        "gsap",
+        "react-three-fiber",
+        "reactjs",
+        "threejs",
+        "webgl"
+      ],
+      "desc": "A cinematic 4-act interactive WebGL narrative experience inspired by Guns N' Roses. Built with React 19, Three",
+      "url": "https://github.com/Shirisha5/cinematic-web-experience"
+    },
+    {
+      "repo": "ExploitEngineer/r3f-dogstudio",
+      "stars": 5,
+      "license": "MIT",
+      "pushed": "2026-01-18",
+      "size_kb": 6709,
+      "topics": [
+        "glsl",
+        "gsap",
+        "react-3-fiber",
+        "react-drei",
+        "scrolltrigger",
+        "shaders"
+      ],
+      "desc": "Immersive 3D web experience built with Next.js and React Three Fiber. Features animated 3D models, smooth tran",
+      "url": "https://github.com/ExploitEngineer/r3f-dogstudio"
+    },
+    {
+      "repo": "GamalSamadov/3D-portfolio",
+      "stars": 4,
+      "license": null,
+      "pushed": "2025-05-13",
+      "size_kb": 6496,
+      "topics": [
+        "3d",
+        "framer-motion",
+        "lenis-scroll",
+        "nextjs",
+        "react",
+        "scss"
+      ],
+      "desc": "Developer's Creative Toolkit: A Modern Web Experience. \ud83d\ude80",
+      "url": "https://github.com/GamalSamadov/3D-portfolio"
+    },
+    {
+      "repo": "stemkoski/WebGL-experiments",
+      "stars": 4,
+      "license": null,
+      "pushed": "2025-07-08",
+      "size_kb": 800,
+      "topics": [],
+      "desc": "running basic shader code in Javascript",
+      "url": "https://github.com/stemkoski/WebGL-experiments"
+    },
+    {
+      "repo": "spleennooname/shepard-glitch-me",
+      "stars": 4,
+      "license": "MIT",
+      "pushed": "2017-08-23",
+      "size_kb": 29351,
+      "topics": [
+        "aframe",
+        "audio",
+        "clubber",
+        "glsl",
+        "javascript",
+        "shader"
+      ],
+      "desc": "A WebVR/WebGL experiment. A reactive audio chewing about risk, fall & Shepard's tones.",
+      "url": "https://github.com/spleennooname/shepard-glitch-me"
+    },
+    {
+      "repo": "giuucmp/aether-boilerplate",
+      "stars": 4,
+      "license": null,
+      "pushed": "2026-07-24",
+      "size_kb": 151,
+      "topics": [],
+      "desc": "AETHER \u2014 Next.js 16 boilerplate for cinematic award-style sites: React Three Fiber, GSAP/ScrollTrigger, Lenis,",
+      "url": "https://github.com/giuucmp/aether-boilerplate"
+    },
+    {
+      "repo": "katto-1204/kattojsx",
+      "stars": 3,
+      "license": null,
+      "pushed": "2026-11-29",
+      "size_kb": 577855,
+      "topics": [
+        "framer-motion",
+        "rapier-physics",
+        "react-three-fiber",
+        "react-vite",
+        "recharts",
+        "sonner"
+      ],
+      "desc": "a creative full stack developer portfolio by Catherine Arnado. Built to showcase interactive web experiences a",
+      "url": "https://github.com/katto-1204/kattojsx"
+    },
+    {
+      "repo": "fictioon/portfoliocs",
+      "stars": 3,
+      "license": "MIT",
+      "pushed": "2023-03-14",
+      "size_kb": 11138,
+      "topics": [
+        "creative-coding",
+        "javascript",
+        "sass",
+        "threejs",
+        "ux-ui-design",
+        "web-design"
+      ],
+      "desc": "This repository was created for my personal website. I am a web designer and developer, I am trying to enter t",
+      "url": "https://github.com/fictioon/portfoliocs"
+    },
+    {
+      "repo": "ashish7802/ashish-portfolio",
+      "stars": 2,
+      "license": null,
+      "pushed": "2026-06-25",
+      "size_kb": 7855,
+      "topics": [
+        "3d",
+        "ai",
+        "animation",
+        "css",
+        "developer-portfolio",
+        "frontend"
+      ],
+      "desc": "Modern 3D developer portfolio built with React, Vite, and Three.js, showcasing full-stack projects, AI applica",
+      "url": "https://github.com/ashish7802/ashish-portfolio"
+    },
+    {
+      "repo": "Sunil56224972/Damn-Shit",
+      "stars": 2,
+      "license": "MIT",
+      "pushed": "2026-10-29",
+      "size_kb": 40629,
+      "topics": [
+        "creative-coding",
+        "developer-portfolio",
+        "iot",
+        "open-source",
+        "portfolio",
+        "threejs"
+      ],
+      "desc": "Interactive retro-macOS & alpine parallax developer portfolio for Sunil (@Sunil56224972) \u2014 showcasing creative",
+      "url": "https://github.com/Sunil56224972/Damn-Shit"
+    },
+    {
+      "repo": "zaheerkhan-dev/creative-dev-portfolio",
+      "stars": 1,
+      "license": null,
+      "pushed": "2026-08-20",
+      "size_kb": 233057,
+      "topics": [
+        "creative-developer",
+        "gsap",
+        "lenis",
+        "motion-design",
+        "nextjs",
+        "portfolio"
+      ],
+      "desc": "Creative developer portfolio. next.js 15, three.js, gsap.",
+      "url": "https://github.com/zaheerkhan-dev/creative-dev-portfolio"
+    },
+    {
+      "repo": "EthanChenHyland/ethanbchen.com",
+      "stars": 1,
+      "license": null,
+      "pushed": "2026-11-13",
+      "size_kb": 4404,
+      "topics": [
+        "awwwards",
+        "creative-coding",
+        "experimental-software",
+        "generative-art",
+        "github-pages",
+        "interactive-design"
+      ],
+      "desc": "Ethan B. Chen \u2014 Code, experiments, systems. An interactive creative-developer portfolio.",
+      "url": "https://github.com/EthanChenHyland/ethanbchen.com"
+    },
+    {
+      "repo": "muneebrahmancmd/muneeb-rehman-portfolio",
+      "stars": 1,
+      "license": "MIT",
+      "pushed": "2026-10-09",
+      "size_kb": 5051,
+      "topics": [
+        "creative-developer",
+        "gsap",
+        "javascript",
+        "lenis",
+        "matter-js",
+        "portfolio"
+      ],
+      "desc": "Portfolio of Muneeb Rehman, creative developer & designer. Interactive WebGL portfolio built with Vite, Three.",
+      "url": "https://github.com/muneebrahmancmd/muneeb-rehman-portfolio"
+    },
+    {
+      "repo": "Lal1602/lalsm",
+      "stars": 1,
+      "license": null,
+      "pushed": "2026-11-10",
+      "size_kb": 48388,
+      "topics": [
+        "ai",
+        "creative-developer",
+        "gemini-api",
+        "gsap",
+        "nextjs",
+        "portfolio"
+      ],
+      "desc": "Bilal's Creative Developer Portfolio showcasing immersive 3D experiences, advanced GSAP animations, and AI-pow",
+      "url": "https://github.com/Lal1602/lalsm"
+    }
+  ],
+  "inspected": [
+    {
+      "repo": "fireship-io/threejs-scroll-animation-demo",
+      "stars": 1683,
+      "license": null,
+      "pushed": "2024-07-06",
+      "root": [
+        ".gitignore",
+        "README.md",
+        "favicon.svg",
+        "index.html",
+        "jeff.png",
+        "main.js",
+        "moon.jpg",
+        "normal.jpg",
+        "package-lock.json",
+        "package.json",
+        "space.jpg",
+        "style.css"
+      ],
+      "deps": [
+        "three"
+      ],
+      "deps_count": 1,
+      "has": {
+        "three": true,
+        "r3f": true,
+        "gsap": false,
+        "framer": false,
+        "lenis": false,
+        "next": false,
+        "vite": false
+      }
+    },
+    {
+      "repo": "adrianhajdin/threejs-portfolio",
+      "stars": 1039,
+      "license": null,
+      "pushed": "2024-10-29",
+      "root": [
+        ".gitignore",
+        ".prettierrc",
+        "README.md",
+        "eslint.config.js",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "postcss.config.js",
+        "public",
+        "src",
+        "tailwind.config.js",
+        "threejscc_portfolio-public.zip",
+        "vite.config.js"
+      ],
+      "deps": [
+        "@emailjs/browser",
+        "@gsap/react",
+        "@react-three/drei",
+        "@react-three/fiber",
+        "@types/three",
+        "gsap",
+        "leva",
+        "maath",
+        "prettier",
+        "react",
+        "react-dom",
+        "react-globe.gl",
+        "react-responsive",
+        "three",
+        "three-stdlib"
+      ],
+      "deps_count": 15,
+      "has": {
+        "three": true,
+        "r3f": true,
+        "gsap": true,
+        "framer": false,
+        "lenis": false,
+        "next": false,
+        "vite": true
+      }
+    },
+    {
+      "repo": "ladunjexa/reactjs18-3d-portfolio",
+      "stars": 792,
+      "license": "MIT",
+      "pushed": "2024-12-08",
+      "root": [
+        ".eslintignore",
+        ".eslintrc.cjs",
+        ".github",
+        ".gitignore",
+        ".prettierignore",
+        ".prettierrc.cjs",
+        "LICENSE",
+        "README.md",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "postcss.config.cjs",
+        "public",
+        "src",
+        "tailwind.config.cjs",
+        "tsconfig.json"
+      ],
+      "deps": [
+        "@emailjs/browser",
+        "@react-three/drei",
+        "@react-three/fiber",
+        "framer-motion",
+        "maath",
+        "react",
+        "react-dom",
+        "react-parallax-tilt",
+        "react-router-dom",
+        "react-vertical-timeline-component",
+        "three"
+      ],
+      "deps_count": 11,
+      "has": {
+        "three": true,
+        "r3f": true,
+        "gsap": false,
+        "framer": true,
+        "lenis": false,
+        "next": false,
+        "vite": true
+      }
+    },
+    {
+      "repo": "adrianhajdin/3d-portfolio",
+      "stars": 659,
+      "license": null,
+      "pushed": "2025-04-11",
+      "root": [
+        ".gitignore",
+        "README.md",
+        "eslint.config.js",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "public",
+        "src",
+        "vite.config.js"
+      ],
+      "deps": [
+        "@emailjs/browser",
+        "@gsap/react",
+        "@react-three/drei",
+        "@react-three/fiber",
+        "@react-three/postprocessing",
+        "@tailwindcss/vite",
+        "@types/three",
+        "gsap",
+        "react",
+        "react-dom",
+        "react-responsive",
+        "tailwindcss",
+        "three"
+      ],
+      "deps_count": 13,
+      "has": {
+        "three": true,
+        "r3f": true,
+        "gsap": true,
+        "framer": false,
+        "lenis": false,
+        "next": false,
+        "vite": true
+      }
+    },
+    {
+      "repo": "0xFloyd/Portfolio_2020",
+      "stars": 618,
+      "license": null,
+      "pushed": "2022-09-24",
+      "root": [
+        ".gitignore",
+        ".vscode",
+        "README.md",
+        "favicon.ico",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "portfolio_2020.gif",
+        "server.js",
+        "src",
+        "style.css",
+        "webpack.config.js",
+        "website-screenshot.png"
+      ],
+      "deps": [
+        "@tweenjs/tween.js",
+        "ammo.js",
+        "dat.gui",
+        "express",
+        "raw-loader",
+        "stats.js",
+        "three"
+      ],
+      "deps_count": 7,
+      "has": {
+        "three": true,
+        "r3f": true,
+        "gsap": false,
+        "framer": false,
+        "lenis": false,
+        "next": false,
+        "vite": false
+      }
+    },
+    {
+      "repo": "mohitvirli/mohitvirli.github.io",
+      "stars": 406,
+      "license": null,
+      "pushed": "2026-09-13",
+      "root": [
+        ".editorconfig",
+        ".eslintrc.json",
+        ".github",
+        ".gitignore",
+        ".husky",
+        ".vscode",
+        "README.md",
+        "app",
+        "eslint.config.mjs",
+        "next.config.ts",
+        "package-lock.json",
+        "package.json",
+        "postcss.config.mjs",
+        "public",
+        "tsconfig.json"
+      ],
+      "deps": [
+        "@gsap/react",
+        "@next/third-parties",
+        "@react-three/drei",
+        "@react-three/fiber",
+        "@vercel/analytics",
+        "gsap",
+        "next",
+        "react",
+        "react-device-detect",
+        "react-dom",
+        "three",
+        "uuid",
+        "zustand"
+      ],
+      "deps_count": 13,
+      "has": {
+        "three": true,
+        "r3f": true,
+        "gsap": true,
+        "framer": false,
+        "lenis": false,
+        "next": true,
+        "vite": false
+      }
+    },
+    {
+      "repo": "codebucks27/Next.js-Creative-Portfolio-Website",
+      "stars": 401,
+      "license": "MIT",
+      "pushed": "2026-11-15",
+      "root": [
+        ".env.example",
+        ".github",
+        ".gitignore",
+        "Image Prompts.txt",
+        "LICENSE.md",
+        "README.md",
+        "bun.lock",
+        "eslint.config.mjs",
+        "jsconfig.json",
+        "next.config.mjs",
+        "package.json",
+        "postcss.config.js",
+        "public",
+        "src",
+        "tailwind.config.js"
+      ],
+      "deps": [
+        "@emailjs/browser",
+        "@react-three/drei",
+        "@react-three/fiber",
+        "clsx",
+        "framer-motion",
+        "lucide-react",
+        "next",
+        "react",
+        "react-dom",
+        "react-hook-form",
+        "sharp",
+        "sonner",
+        "three"
+      ],
+      "deps_count": 13,
+      "has": {
+        "three": true,
+        "r3f": true,
+        "gsap": false,
+        "framer": true,
+        "lenis": false,
+        "next": true,
+        "vite": false
+      }
+    },
+    {
+      "repo": "sanidhyy/3d-portfolio",
+      "stars": 301,
+      "license": "MIT",
+      "pushed": "2026-11-18",
+      "root": [
+        ".env.example",
+        ".github",
+        ".gitignore",
+        ".vscode",
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "LICENSE.md",
+        "README.md",
+        "SECURITY.md",
+        "index.html",
+        "netlify.toml",
+        "netlify",
+        "package.json",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "public"
+      ],
+      "deps": [
+        "@react-three/drei",
+        "@react-three/fiber",
+        "clsx",
+        "framer-motion",
+        "maath",
+        "react",
+        "react-dom",
+        "react-google-recaptcha-v3",
+        "react-router-dom",
+        "react-tilt",
+        "react-vertical-timeline-component",
+        "resend",
+        "sonner",
+        "tailwind-merge",
+        "three",
+        "three-stdlib"
+      ],
+      "deps_count": 16,
+      "has": {
+        "three": true,
+        "r3f": true,
+        "gsap": false,
+        "framer": true,
+        "lenis": false,
+        "next": false,
+        "vite": true
+      }
+    },
+    {
+      "repo": "VinayMatta63/threejs-portfolio",
+      "stars": 229,
+      "license": null,
+      "pushed": "2026-05-27",
+      "root": [
+        ".gitignore",
+        "CLAUDE.md",
+        "README.md",
+        "eslint.config.ts",
+        "index.html",
+        "package.json",
+        "pnpm-lock.yaml",
+        "public",
+        "src",
+        "tsconfig.json",
+        "tsconfig.tsbuildinfo",
+        "vite.config.ts"
+      ],
+      "deps": [
+        "@react-three/drei",
+        "@react-three/fiber",
+        "@react-three/postprocessing",
+        "@react-three/rapier",
+        "axios",
+        "gsap",
+        "leva",
+        "react",
+        "react-dom",
+        "react-router-dom",
+        "three"
+      ],
+      "deps_count": 11,
+      "has": {
+        "three": true,
+        "r3f": true,
+        "gsap": true,
+        "framer": false,
+        "lenis": false,
+        "next": false,
+        "vite": true
+      }
+    },
+    {
+      "repo": "JohansenJunias20/portofolio",
+      "stars": 223,
+      "license": null,
+      "pushed": "2023-03-14",
+      "root": [
+        ".env",
+        ".github",
+        ".gitignore",
+        ".vscode",
+        "Dockerfile",
+        "FXAA.png",
+        "SSAAx1.png",
+        "build.sh",
+        "cert.pem",
+        "config_turn.sh",
+        "copy_readme.sh",
+        "deploy.sh",
+        "dev.sh",
+        "docker-compose.dev.yml",
+        "docker-compose.prod.yml",
+        "index.py"
+      ],
+      "deps": [
+        "@types/cannon",
+        "@types/three",
+        "cannon",
+        "cannon-es",
+        "file-loader",
+        "glslify-loader",
+        "gsap",
+        "is-mobile",
+        "socket.io-client",
+        "three",
+        "webpack"
+      ],
+      "deps_count": 11,
+      "has": {
+        "three": true,
+        "r3f": true,
+        "gsap": true,
+        "framer": false,
+        "lenis": false,
+        "next": false,
+        "vite": false
+      }
+    },
+    {
+      "repo": "red1-for-hek/portfolio-website",
+      "stars": 202,
+      "license": "MIT",
+      "pushed": "2026-11-14",
+      "root": [
+        ".env.example",
+        ".github",
+        ".gitignore",
+        "LICENSE",
+        "README.md",
+        "Screenshot_2026-04-08_22-10-00.png",
+        "api",
+        "build_errors.txt",
+        "build_output.txt",
+        "eslint.config.js",
+        "functions",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "public",
+        "screen-capture (13).webm"
+      ],
+      "deps": [
+        "@react-three/cannon",
+        "@react-three/drei",
+        "@react-three/fiber",
+        "@react-three/postprocessing",
+        "@react-three/rapier",
+        "@types/three",
+        "@vercel/analytics",
+        "@vercel/speed-insights",
+        "chess.js",
+        "gsap",
+        "lenis",
+        "react",
+        "react-dom",
+        "react-fast-marquee",
+        "react-icons",
+        "react-router-dom"
+      ],
+      "deps_count": 19,
+      "has": {
+        "three": true,
+        "r3f": true,
+        "gsap": true,
+        "framer": false,
+        "lenis": true,
+        "next": false,
+        "vite": true
+      }
+    },
+    {
+      "repo": "Sancho-soft/3D-PORTFOLIO-WEBSITE",
+      "stars": 0,
+      "license": null,
+      "pushed": "2026-07-15",
+      "root": [
+        ".gitignore",
+        "README.md",
+        "index.html",
+        "package-lock.json",
+        "package.json",
+        "src",
+        "vite.config.js"
+      ],
+      "deps": [
+        "three",
+        "gsap"
+      ],
+      "deps_count": 2,
+      "has": {
+        "three": true,
+        "r3f": true,
+        "gsap": true,
+        "framer": false,
+        "lenis": false,
+        "next": false,
+        "vite": true
+      }
+    },
+    {
+      "repo": "brylcoderr/3d-interactive-portfolio-site",
+      "stars": 1,
+      "license": null,
+      "pushed": "2026-08-06",
+      "root": [
+        ".gitignore",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "README.md",
+        "eslint.config.mjs",
+        "next.config.ts",
+        "package-lock.json",
+        "package.json",
+        "postcss.config.mjs",
+        "public",
+        "src",
+        "tsconfig.json"
+      ],
+      "deps": [
+        "@react-three/drei",
+        "@react-three/fiber",
+        "@types/three",
+        "clsx",
+        "framer-motion",
+        "gsap",
+        "lenis",
+        "lucide-react",
+        "next",
+        "react",
+        "react-dom",
+        "split-type",
+        "tailwind-merge",
+        "three"
+      ],
+      "deps_count": 14,
+      "has": {
+        "three": true,
+        "r3f": true,
+        "gsap": true,
+        "framer": true,
+        "lenis": true,
+        "next": true,
+        "vite": false
+      }
+    },
+    {
+      "repo": "tahmid-ahmed/guillaume-zhu-my-portfolio-v3",
+      "stars": 0,
+      "license": null,
+      "pushed": "2026-09-23",
+      "root": [
+        ".gitignore",
+        "404.html",
+        "README.md",
+        "contact",
+        "index.html",
+        "mentions-legales",
+        "package-lock.json",
+        "package.json",
+        "playground",
+        "projects",
+        "public",
+        "src",
+        "vite.config.js"
+      ],
+      "deps": [
+        "gsap",
+        "lenis",
+        "matter-js",
+        "three",
+        "vite-plugin-glsl"
+      ],
+      "deps_count": 5,
+      "has": {
+        "three": true,
+        "r3f": true,
+        "gsap": true,
+        "framer": false,
+        "lenis": true,
+        "next": false,
+        "vite": true
+      }
+    }
+  ]
+}

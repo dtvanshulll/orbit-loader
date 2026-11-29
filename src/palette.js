@@ -27,12 +27,12 @@
     accentHover: "#e8e6dc",
     accentInk: "#141413",
     accentMark: "#e8e6dc",
-    warn: "#d97757",
-    blue: "#6a9bcc",
-    green: "#788c5d",
-    danger: "#e5484d",
-    dangerText: "#e88f8a",
-    dangerDeep: "#b8342f",
+    warn: "#939290",
+    blue: "#989795",
+    green: "#868583",
+    danger: "#82817f",
+    dangerText: "#a8a7a5",
+    dangerDeep: "#656462",
     light: "#e8e6dc",
     borderHi: "#45423a",
     sunken: "#1c1b19",
@@ -46,10 +46,10 @@
     field: "#1b1a17",
     cardHi: "#201e1b",
     raisedHi: "#3a3831",
-    gold: "#e0bd7f",
-    greenSoft: "#a9b98c",
-    dangerSoft: "#e8a08b",
-    sand: "#d4a27f"
+    gold: "#c3c2c0",
+    greenSoft: "#b4b3b1",
+    dangerSoft: "#b2b1af",
+    sand: "#adacaa"
   };
 
   /**

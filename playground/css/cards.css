@@ -108,7 +108,7 @@
   border: 1px solid var(--pg-border);
   border-radius: 999px;
   padding: 3px 10px 3px 8px;
-  background: rgba(250, 249, 245, 0.03);
+  background: rgba(250, 249, 245, 0.05);
   white-space: nowrap;
 }
 .pg-cat-chip::before {

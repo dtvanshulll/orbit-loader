@@ -45,7 +45,7 @@
   cursor: pointer;
 }
 
-.tat-remove:hover { color: var(--tl-danger); background: rgba(229, 72, 77, 0.12); }
+.tat-remove:hover { color: var(--tl-danger); background: rgba(130, 129, 127, 0.12); }
 .tat-remove:focus-visible { outline: 1px solid var(--tl-accent); }
 
 .tat-track {

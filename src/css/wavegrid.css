@@ -28,7 +28,7 @@
   height: 100%;
   background: radial-gradient(
     ellipse 60% 26% at 50% 50%,
-    var(--twg-color, rgba(217, 119, 87, 0.45)),
+    var(--twg-color, rgba(147, 146, 144, 0.45)),
     transparent 70%
   );
   animation: twg-cross var(--twg-duration, 6000ms) ease-in-out infinite;

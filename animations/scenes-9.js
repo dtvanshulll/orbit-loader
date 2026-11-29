@@ -16,7 +16,7 @@
   var APPLE = "M12 6.528V3a1 1 0 0 1 1-1 M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10a3 3 0 0 0 3.648.648a5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21";
   var DOWNLOAD = "M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M7 10l5 5 5-5";
   var STAR = "M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z";
-  var CHECK_ICON = "<svg viewBox='0 0 24 24' width='22' height='22' aria-hidden='true'><path d='M20 6L9 17l-5-5' fill='none' stroke='#788c5d' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5'/></svg>";
+  var CHECK_ICON = "<svg viewBox='0 0 24 24' width='22' height='22' aria-hidden='true'><path d='M20 6L9 17l-5-5' fill='none' stroke='#868583' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5'/></svg>";
   var SEND = "<svg viewBox='0 0 24 24' width='15' height='15' aria-hidden='true'><path d='M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z' fill='none' stroke='#0f0e0d' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>";
 
   // Sourced Lucide path renderer (better-icons).
@@ -39,16 +39,16 @@
     box: {
       width: 320, height: 196,
       html: "<div style='padding:16px 18px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
-            "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:13.5px;font-weight:600;color:#faf9f5'>Sign in</span><span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>No account? <span style='color:#d97757'>Sign up</span></span></div>" +
+            "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:13.5px;font-weight:600;color:#faf9f5'>Sign in</span><span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>No account? <span style='color:#939290'>Sign up</span></span></div>" +
             field("tl-lf-email", 40) +
             field("tl-lf-pass", 40) +
-            "<button class='tl-lf-btn' style='position:relative;margin-top:auto;" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5;background:#d97757;border:0;border-radius:8px;padding:10px 0;cursor:pointer;overflow:hidden'>Sign in</button>" +
+            "<button class='tl-lf-btn' style='position:relative;margin-top:auto;" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5;background:#939290;border:0;border-radius:8px;padding:10px 0;cursor:pointer;overflow:hidden'>Sign in</button>" +
             "</div>",
       styleCss: CARD
     },
     parts: [
-      { style: "input", el: ".tl-lf-email", options: { label: "Email", value: "••••••••", durationMs: 340, restMs: 1500, delayMs: 2400, color: "#d97757" } },
-      { style: "input", el: ".tl-lf-pass", options: { label: "Password", value: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022", durationMs: 340, restMs: 1500, delayMs: 2400, color: "#d97757" } },
+      { style: "input", el: ".tl-lf-email", options: { label: "Email", value: "••••••••", durationMs: 340, restMs: 1500, delayMs: 2400, color: "#939290" } },
+      { style: "input", el: ".tl-lf-pass", options: { label: "Password", value: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022", durationMs: 340, restMs: 1500, delayMs: 2400, color: "#939290" } },
       { style: "button", el: ".tl-lf-btn", options: { variant: "fill", durationMs: 1300, color: "#0f0e0d" } }
     ],
     form: { submit: ".tl-lf-btn" }
@@ -71,8 +71,8 @@
       styleCss: CARD
     },
     parts: [
-      { style: "input", el: ".tl-su-name", options: { label: "Full name", value: "Mara Lindqvist", durationMs: 320, restMs: 1500, color: "#6a9bcc" } },
-      { style: "input", el: ".tl-su-email", options: { label: "Work email", value: "mara@acme.co", durationMs: 320, restMs: 1500, delayMs: 2400, color: "#6a9bcc" } }
+      { style: "input", el: ".tl-su-name", options: { label: "Full name", value: "Mara Lindqvist", durationMs: 320, restMs: 1500, color: "#989795" } },
+      { style: "input", el: ".tl-su-email", options: { label: "Work email", value: "mara@acme.co", durationMs: 320, restMs: 1500, delayMs: 2400, color: "#989795" } }
     ]
   },
   {
@@ -85,7 +85,7 @@
       width: 320, height: 128,
       html: "<div style='padding:14px 18px;display:flex;flex-direction:column;gap:9px;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;align-items:center;gap:8px'>" +
-            "<span style='width:28px;height:19px;border-radius:4px;background:linear-gradient(135deg,#6a9bcc,#6a9bcc);flex:none'></span>" +
+            "<span style='width:28px;height:19px;border-radius:4px;background:linear-gradient(135deg,#989795,#989795);flex:none'></span>" +
             "<span style='" + DISPLAY + "font-size:11.5px;font-weight:500;color:#b0aea5'>Visa &middot; credit or debit</span></div>" +
             field("tl-card", 40) +
             "<div style='display:flex;gap:9px'>" +
@@ -95,7 +95,7 @@
       styleCss: CARD
     },
     parts: [
-      { style: "input", el: ".tl-card", options: { label: "Card number", value: "4242 4242 4242 4242", durationMs: 420, restMs: 1600, color: "#6a9bcc" } }
+      { style: "input", el: ".tl-card", options: { label: "Card number", value: "4242 4242 4242 4242", durationMs: 420, restMs: 1600, color: "#989795" } }
     ]
   },
   {
@@ -117,10 +117,10 @@
       styleCss: CARD
     },
     parts: [
-      { style: "input", el: ".tl-otp-1", options: { label: "", value: "4", durationMs: 260, restMs: 1500, color: "#788c5d" } },
-      { style: "input", el: ".tl-otp-2", options: { label: "", value: "8", durationMs: 260, restMs: 1500, delayMs: 650, color: "#788c5d" } },
-      { style: "input", el: ".tl-otp-3", options: { label: "", value: "1", durationMs: 260, restMs: 1500, delayMs: 1300, color: "#788c5d" } },
-      { style: "input", el: ".tl-otp-4", options: { label: "", value: "6", durationMs: 260, restMs: 1500, delayMs: 1950, color: "#788c5d" } }
+      { style: "input", el: ".tl-otp-1", options: { label: "", value: "4", durationMs: 260, restMs: 1500, color: "#868583" } },
+      { style: "input", el: ".tl-otp-2", options: { label: "", value: "8", durationMs: 260, restMs: 1500, delayMs: 650, color: "#868583" } },
+      { style: "input", el: ".tl-otp-3", options: { label: "", value: "1", durationMs: 260, restMs: 1500, delayMs: 1300, color: "#868583" } },
+      { style: "input", el: ".tl-otp-4", options: { label: "", value: "6", durationMs: 260, restMs: 1500, delayMs: 1950, color: "#868583" } }
     ]
   },
   {
@@ -133,12 +133,12 @@
       width: 320, height: 84,
       html: "<div style='display:flex;align-items:flex-end;gap:9px;height:100%;padding:14px 16px;box-sizing:border-box'>" +
             "<div class='tl-comment' style='" + FIELD + "flex:1;height:40px'></div>" +
-            "<span style='width:40px;height:40px;border-radius:8px;background:#d97757;display:flex;align-items:center;justify-content:center;flex:none'>" + SEND + "</span>" +
+            "<span style='width:40px;height:40px;border-radius:8px;background:#939290;display:flex;align-items:center;justify-content:center;flex:none'>" + SEND + "</span>" +
             "</div>",
       styleCss: CARD
     },
     parts: [
-      { style: "input", el: ".tl-comment", options: { label: "Add a comment", value: "Beautiful trace!", durationMs: 340, restMs: 1500, delayMs: 2400, color: "#d97757" } }
+      { style: "input", el: ".tl-comment", options: { label: "Add a comment", value: "Beautiful trace!", durationMs: 340, restMs: 1500, delayMs: 2400, color: "#939290" } }
     ]
   },
   {
@@ -153,18 +153,18 @@
       html: "<div style='padding:16px 18px;display:flex;flex-direction:column;gap:9px;box-sizing:border-box'>" +
             "<div class='tl-auth' style='position:relative'>" +
             "<div style='display:flex;flex-direction:column;gap:9px'>" +
-            "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:13.5px;font-weight:600;color:#faf9f5'>Welcome back</span><span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>No account? <span class='tl-go-signup' style='color:#d97757;font-weight:600;cursor:pointer'>Sign up</span></span></div>" +
+            "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:13.5px;font-weight:600;color:#faf9f5'>Welcome back</span><span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>No account? <span class='tl-go-signup' style='color:#939290;font-weight:600;cursor:pointer'>Sign up</span></span></div>" +
             mockField("Email", "hi@traceloop.dev", "#8f8d84") +
             mockField("Password", "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022", "#8f8d84") +
-            authBtn("Log in", "#d97757", "#0f0e0d") +
+            authBtn("Log in", "#939290", "#0f0e0d") +
             "<div style='" + BODY + "font-size:10px;color:#8f8d84;text-align:center'>Trusted by 40,000 builders</div>" +
             "</div>" +
             "<div style='display:flex;flex-direction:column;gap:9px'>" +
-            "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:13.5px;font-weight:600;color:#faf9f5'>Create your account</span><span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>Have one? <span class='tl-go-login' style='color:#d97757;font-weight:600;cursor:pointer'>Log in</span></span></div>" +
+            "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:13.5px;font-weight:600;color:#faf9f5'>Create your account</span><span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>Have one? <span class='tl-go-login' style='color:#939290;font-weight:600;cursor:pointer'>Log in</span></span></div>" +
             mockField("Full name", "Mara Lindqvist", "#8f8d84") +
             mockField("Work email", "mara@acme.co", "#8f8d84") +
             mockField("Company", "Acme Inc", "#8f8d84") +
-            authBtn("Create account", "#d97757", "#0f0e0d") +
+            authBtn("Create account", "#939290", "#0f0e0d") +
             "<div style='" + BODY + "font-size:10px;color:#8f8d84;text-align:center'>Free while you build</div>" +
             "</div>" +
             "</div></div>",
@@ -186,15 +186,15 @@
       width: 320, height: 152,
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;align-items:center;gap:11px'>" +
-            "<span style='width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#d97757,#a8543a);display:flex;align-items:center;justify-content:center;flex:none'>" +
+            "<span style='width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#939290,#6d6c6a);display:flex;align-items:center;justify-content:center;flex:none'>" +
             ic(DOWNLOAD, 20, 20, "#faf9f5") + "</span>" +
             "<div style='display:flex;flex-direction:column;gap:2px'>" +
             "<span style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>TraceLoop</span>" +
             "<span style='display:flex;align-items:center;gap:4px'>" +
-            ic(STAR, 11, 11, "#d97757") +
+            ic(STAR, 11, 11, "#939290") +
             "<span style='" + DISPLAY + "font-size:10.5px;color:#b0aea5'>4.9 \u00B7 2.1k ratings \u00B7 18 MB</span></span></div></div>" +
             "<div style='display:flex;gap:8px;margin-top:auto'>" +
-            "<div class='tl-dl-main' style='position:relative;flex:1.4;height:38px;display:flex;align-items:center;justify-content:center;gap:7px;background:#d97757;border-radius:8px;" + DISPLAY + "font-size:12px;font-weight:600;color:#0f0e0d;overflow:hidden'>" +
+            "<div class='tl-dl-main' style='position:relative;flex:1.4;height:38px;display:flex;align-items:center;justify-content:center;gap:7px;background:#939290;border-radius:8px;" + DISPLAY + "font-size:12px;font-weight:600;color:#0f0e0d;overflow:hidden'>" +
             ic(APPLE, 14, 14, "#0f0e0d") + "<span>App Store</span></div>" +
             "<div style='flex:1;height:38px;display:flex;align-items:center;justify-content:center;gap:7px;background:#262420;border:1px solid #45423a;border-radius:8px;" + DISPLAY + "font-size:12px;font-weight:500;color:#faf9f5'>" +
             ic("M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z", 12, 12, "#faf9f5") + "<span>Google Play</span></div>" +
@@ -217,7 +217,7 @@
       width: 320, height: 224,
       html: "<style>" +
             ".tl-wiz-dot{width:8px;height:8px;border-radius:50%;border:1.5px solid #45423a;transition:background-color .25s ease,border-color .25s ease}" +
-            ".tl-wiz-dot.is-on{background:#d97757;border-color:#d97757}" +
+            ".tl-wiz-dot.is-on{background:#939290;border-color:#939290}" +
             "</style>" +
             "<div style='padding:16px 18px;display:flex;flex-direction:column;gap:9px;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;align-items:center;gap:6px'>" +
@@ -229,17 +229,17 @@
             "<div style='display:flex;flex-direction:column;gap:9px;height:100%'>" +
             "<span style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>Your account</span>" +
             mockField("Email", "hi@traceloop.dev", "#8f8d84") +
-            authBtn("Continue", "#d97757", "#0f0e0d") +
+            authBtn("Continue", "#939290", "#0f0e0d") +
             "</div>" +
             "<div style='display:flex;flex-direction:column;gap:9px;height:100%'>" +
             "<span style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>Your workspace</span>" +
             mockField("Workspace name", "Acme Studio", "#8f8d84") +
-            authBtn("Continue", "#d97757", "#0f0e0d") +
+            authBtn("Continue", "#939290", "#0f0e0d") +
             "</div>" +
             "<div style='display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:100%'>" +
             CHECK_ICON +
             "<span style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>You\u2019re all set</span>" +
-            authBtn("Open dashboard", "#d97757", "#0f0e0d") +
+            authBtn("Open dashboard", "#939290", "#0f0e0d") +
             "</div>" +
             "</div></div>",
       styleCss: CARD
@@ -260,7 +260,7 @@
       width: 320,
       html: "<style>" +
             ".tl-set-tab{" + DISPLAY + "font-size:11px;font-weight:500;color:#8f8d84;padding-bottom:2px;border-bottom:1.5px solid transparent;transition:color .25s ease,border-color .25s ease}" +
-            ".tl-set-tab.is-on{color:#faf9f5;font-weight:600;border-bottom-color:#d97757}" +
+            ".tl-set-tab.is-on{color:#faf9f5;font-weight:600;border-bottom-color:#939290}" +
             "</style>" +
             "<div style='padding:14px 18px;display:flex;flex-direction:column;gap:8px;box-sizing:border-box'>" +
             "<div style='display:flex;align-items:center;gap:10px'>" +
@@ -274,7 +274,7 @@
             setRow("Public profile", "Off") +
             "</div>" +
             "<div style='display:flex;flex-direction:column;gap:9px;align-items:center'>" +
-            "<span style='width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#6a9bcc,#6a9bcc);display:flex;align-items:center;justify-content:center;" + DISPLAY + "font-size:15px;font-weight:600;color:#faf9f5'>ML</span>" +
+            "<span style='width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#989795,#989795);display:flex;align-items:center;justify-content:center;" + DISPLAY + "font-size:15px;font-weight:600;color:#faf9f5'>ML</span>" +
             "<span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Mara Lindqvist</span>" +
             "<span style='" + BODY + "font-size:11px;color:#8f8d84'>mara@acme.co</span>" +
             "<div style='display:flex;gap:14px;margin-top:2px'>" +
@@ -315,7 +315,7 @@
     var on = state === "On";
     return "<div style='display:flex;align-items:center;background:#262420;border:1px solid #33312c;border-radius:8px;padding:9px 12px'>" +
       "<span style='" + DISPLAY + "font-size:11.5px;font-weight:500;color:#faf9f5'>" + label + "</span>" +
-      "<span style='margin-left:auto;width:26px;height:15px;border-radius:999px;background:" + (on ? "#788c5d" : "#45423a") + ";position:relative;flex:none'>" +
+      "<span style='margin-left:auto;width:26px;height:15px;border-radius:999px;background:" + (on ? "#868583" : "#45423a") + ";position:relative;flex:none'>" +
       "<span style='position:absolute;top:2px;" + (on ? "right:2px" : "left:2px") + ";width:11px;height:11px;border-radius:50%;background:#faf9f5'></span></span></div>";
 
   }

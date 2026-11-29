@@ -52,7 +52,7 @@
             "<span style='" + DISPLAY + "font-size:9.5px;color:#8f8d84'>or with email</span>" +
             "<span style='flex:1;height:1px;background:#33312c'></span></div>" +
             mockField("Email", "hi@traceloop.dev", "#8f8d84") +
-            "<div style='height:38px;display:flex;align-items:center;justify-content:center;background:#d97757;border-radius:8px;" + DISPLAY + "font-size:12.5px;font-weight:600;color:#0f0e0d'>Log in</div>" +
+            "<div style='height:38px;display:flex;align-items:center;justify-content:center;background:#939290;border-radius:8px;" + DISPLAY + "font-size:12.5px;font-weight:600;color:#0f0e0d'>Log in</div>" +
             "</div>",
       styleCss: CARD
     },
@@ -74,17 +74,17 @@
       width: 320, height: 176,
       html: "<div style='padding:16px 18px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;align-items:center;gap:8px'>" +
-            ic(KEY, 16, 16, "#6a9bcc") +
+            ic(KEY, 16, 16, "#989795") +
             "<span style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>Reset your password</span></div>" +
             "<div class='tl-fp-field' style='position:relative;background:#262420;border:1px solid #33312c;border-radius:8px;padding:13px 12px 11px;height:40px;box-sizing:border-box'></div>" +
-            "<button class='tl-fp-btn' style='position:relative;height:38px;background:#d97757;border:0;border-radius:8px;" + DISPLAY + "font-size:12.5px;font-weight:600;color:#0f0e0d;cursor:pointer;overflow:hidden'>Send reset link</button>" +
+            "<button class='tl-fp-btn' style='position:relative;height:38px;background:#939290;border:0;border-radius:8px;" + DISPLAY + "font-size:12.5px;font-weight:600;color:#0f0e0d;cursor:pointer;overflow:hidden'>Send reset link</button>" +
             "<div style='" + BODY + "font-size:10px;color:#8f8d84;text-align:center'>Link expires in 30 minutes</div>" +
             "</div>",
       styleCss: CARD
     },
     parts: [
       { style: "input", el: ".tl-fp-field",
-        options: { label: "Email", value: "hi@traceloop.dev", durationMs: 340, restMs: 1500, color: "#6a9bcc" } },
+        options: { label: "Email", value: "hi@traceloop.dev", durationMs: 340, restMs: 1500, color: "#989795" } },
       { style: "button", el: ".tl-fp-btn",
         options: { variant: "fill", durationMs: 1600, restMs: 1800, color: "#0f0e0d", delayMs: 2000 } }
     ],

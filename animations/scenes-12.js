@@ -60,10 +60,10 @@
             "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Build queue</span>" +
             "<span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>auto-prioritized</span></div>" +
             "<div class='tl-queue' style='display:flex;flex-direction:column;gap:6px;flex:1'>" +
-            row("Fix drawer edge flash", "P0", "#d97757") +
+            row("Fix drawer edge flash", "P0", "#939290") +
             row("Docs pass on STYLES-UI", "P2", "#8f8d84") +
-            row("Ship the counter style", "P1", "#6a9bcc") +
-            row("Playground filter fade", "P3", "#788c5d") +
+            row("Ship the counter style", "P1", "#989795") +
+            row("Playground filter fade", "P3", "#868583") +
             "</div></div>",
       styleCss: CARD
     },
@@ -84,7 +84,7 @@
             "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Standings</span>" +
             "<span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>after lap 42</span></div>" +
             "<div class='tl-race' style='display:flex;flex-direction:column;gap:6px;flex:1'>" +
-            row("K. Virtanen", "+0.000", "#d97757") +
+            row("K. Virtanen", "+0.000", "#939290") +
             row("M. Okafor", "+0.412", "#faf9f5") +
             row("J. Alvarez", "+0.877", "#faf9f5") +
             row("T. Lindqvist", "+1.203", "#faf9f5") +
@@ -115,7 +115,7 @@
     },
     parts: [
       { style: "input", el: ".tl-sug-field",
-        options: { label: "Search files", value: "drawer", durationMs: 300, restMs: 1800, color: "#6a9bcc" } }
+        options: { label: "Search files", value: "drawer", durationMs: 300, restMs: 1800, color: "#989795" } }
     ]
   },
   {
@@ -153,9 +153,9 @@
     },
     parts: [
       { style: "progress", el: ".dl-b1",
-        options: { d: "M2,3 H286", viewBox: "0 0 288 6", strokeWidth: 6, headRadius: 2.5, color: "#788c5d", guideOpacity: 0.15, to: 1 } },
+        options: { d: "M2,3 H286", viewBox: "0 0 288 6", strokeWidth: 6, headRadius: 2.5, color: "#868583", guideOpacity: 0.15, to: 1 } },
       { style: "progress", el: ".dl-b2",
-        options: { d: "M2,3 H286", viewBox: "0 0 288 6", strokeWidth: 6, headRadius: 2.5, color: "#6a9bcc", guideOpacity: 0.15, to: 0.42 } },
+        options: { d: "M2,3 H286", viewBox: "0 0 288 6", strokeWidth: 6, headRadius: 2.5, color: "#989795", guideOpacity: 0.15, to: 0.42 } },
       { style: "progress", el: ".dl-b3",
         options: { d: "M2,3 H286", viewBox: "0 0 288 6", strokeWidth: 6, headRadius: 2.5, color: "#8f8d84", guideOpacity: 0.15, to: 0.02 } }
     ]
@@ -172,7 +172,7 @@
       html: "<div style='display:flex;align-items:center;gap:13px;height:100%;padding:0 18px;box-sizing:border-box'>" +
             "<div class='tl-bell-tile' style='position:relative;width:42px;height:42px;border-radius:8px;background:#262420;border:1px solid #33312c;display:flex;align-items:center;justify-content:center;flex:none;color:#faf9f5'>" +
             ic(BELL, 19, 19, "#faf9f5") +
-            "<span class='tl-bell-badge' style='position:absolute;top:-4px;right:-4px;width:15px;height:15px;display:flex;align-items:center;justify-content:center;background:#d97757;border-radius:50%;" + DISPLAY + "font-size:9px;font-weight:600;color:#0f0e0d'>3</span></div>" +
+            "<span class='tl-bell-badge' style='position:absolute;top:-4px;right:-4px;width:15px;height:15px;display:flex;align-items:center;justify-content:center;background:#939290;border-radius:50%;" + DISPLAY + "font-size:9px;font-weight:600;color:#0f0e0d'>3</span></div>" +
             "<div style='display:flex;flex-direction:column;gap:2px'>" +
             "<span style='" + DISPLAY + "font-size:12px;font-weight:600;color:#faf9f5'>New activity</span>" +
             "<span style='" + DISPLAY + "font-size:10.5px;color:#8f8d84'>3 mentions since yesterday</span></div>" +
@@ -183,7 +183,7 @@
       { style: "shake", el: ".tl-bell-tile",
         options: { variant: "little", durationMs: 700, restMs: 2400 } },
       { style: "pulse", el: ".tl-bell-badge",
-        options: { rings: 1, dot: false, durationMs: 1700, strokeWidth: 3, maxOpacity: 0.5, color: "#d97757" } }
+        options: { rings: 1, dot: false, durationMs: 1700, strokeWidth: 3, maxOpacity: 0.5, color: "#939290" } }
     ]
   },
   {
@@ -196,23 +196,23 @@
       width: 320, height: 236,
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;gap:6px;align-items:center'>" +
-            "<span style='width:7px;height:7px;border-radius:50%;background:#d97757'></span>" +
+            "<span style='width:7px;height:7px;border-radius:50%;background:#939290'></span>" +
             "<span style='width:7px;height:7px;border-radius:50%;background:#45423a'></span>" +
             "<span style='width:7px;height:7px;border-radius:50%;background:#45423a'></span>" +
             "<span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>checkout</span></div>" +
             "<div class='tl-checkout' style='position:relative;flex:1'>" +
             "<div style='position:absolute;inset:0;display:flex;flex-direction:column;gap:9px'>" +
-            row("TraceLoop license", "$49", "#6a9bcc") +
-            row("Team seats \u00d7 3", "$0", "#788c5d") +
+            row("TraceLoop license", "$49", "#989795") +
+            row("Team seats \u00d7 3", "$0", "#868583") +
             "<div style='display:flex;align-items:baseline;margin-top:auto'><span style='" + DISPLAY + "font-size:11px;color:#8f8d84'>Total</span><span style='" + DISPLAY + "margin-left:auto;font-size:15px;font-weight:600;color:#faf9f5'>$49.00</span></div>" +
             "</div>" +
             "<div style='position:absolute;inset:0;display:flex;flex-direction:column;gap:9px'>" +
             fieldMock("Card number", "4242 4242 4242 4242", "#8f8d84") +
             "<div style='display:flex;gap:8px'>" + fieldMock("Expiry", "12/28", "#8f8d84") + fieldMock("CVC", "\u2022\u2022\u2022", "#8f8d84") + "</div>" +
-            "<div style='margin-top:auto;height:36px;display:flex;align-items:center;justify-content:center;background:#d97757;border-radius:8px;" + DISPLAY + "font-size:12px;font-weight:600;color:#0f0e0d'>Pay $49.00</div>" +
+            "<div style='margin-top:auto;height:36px;display:flex;align-items:center;justify-content:center;background:#939290;border-radius:8px;" + DISPLAY + "font-size:12px;font-weight:600;color:#0f0e0d'>Pay $49.00</div>" +
             "</div>" +
             "<div style='position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px'>" +
-            "<span class='tl-co-check' style='position:relative;display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:50%;background:#262420;border:1px solid #45423a;color:#788c5d'></span>" +
+            "<span class='tl-co-check' style='position:relative;display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:50%;background:#262420;border:1px solid #45423a;color:#868583'></span>" +
             "<span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Order confirmed</span>" +
             "<span style='" + BODY + "font-size:10.5px;color:#8f8d84'>receipt sent to your inbox</span>" +
             "</div>" +
@@ -223,7 +223,7 @@
       { style: "swap", el: ".tl-checkout",
         options: { axis: "x", exitMs: 170, durationMs: 300, restMs: 2400 } },
       { style: "orbit", el: ".tl-co-check",
-        options: { d: CHECK, viewBox: "0 0 24 24", durationMs: 900, restMs: 6200, strokeWidth: 2.5, color: "#788c5d", guideOpacity: 0.3, delayMs: 5470 } }
+        options: { d: CHECK, viewBox: "0 0 24 24", durationMs: 900, restMs: 6200, strokeWidth: 2.5, color: "#868583", guideOpacity: 0.3, delayMs: 5470 } }
     ]
   },
   {
@@ -239,7 +239,7 @@
             "<div style='display:flex;flex-direction:column;gap:2px;flex:1'>" +
             "<span style='" + DISPLAY + "font-size:12px;font-weight:600;color:#faf9f5'>traceloop</span>" +
             "<span style='" + DISPLAY + "font-size:10.5px;color:#8f8d84'>animation library</span></div>" +
-            "<button class='tl-follow' style='position:relative;display:flex;align-items:center;justify-content:center;gap:7px;width:96px;height:34px;background:#d97757;border:0;border-radius:99px;" + DISPLAY + "font-size:11.5px;font-weight:600;color:#0f0e0d;cursor:pointer;overflow:hidden;flex:none'>" +
+            "<button class='tl-follow' style='position:relative;display:flex;align-items:center;justify-content:center;gap:7px;width:96px;height:34px;background:#939290;border:0;border-radius:99px;" + DISPLAY + "font-size:11.5px;font-weight:600;color:#0f0e0d;cursor:pointer;overflow:hidden;flex:none'>" +
             "<span class='tl-follow-check' style='position:relative;display:inline-flex;width:13px;height:13px;flex:none'></span>" +
             "<span>Follow</span></button>" +
             "</div>",

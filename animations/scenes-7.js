@@ -44,7 +44,7 @@
     box: {
       width: 320, height: 60,
       html: "<div style='display:flex;align-items:center;gap:14px;height:52px;padding:0 16px;background:#1c1b19;border-bottom:1px solid #33312c;box-sizing:border-box'>" +
-            "<span style='width:9px;height:9px;border-radius:3px;background:#d97757;flex:none'></span>" +
+            "<span style='width:9px;height:9px;border-radius:3px;background:#939290;flex:none'></span>" +
             "<span style='" + DISPLAY + "font-size:12px;font-weight:600;color:#faf9f5;flex:none'>TraceLoop</span>" +
             "<span style='display:flex;gap:12px;flex:none'>" + navLink("Styles") + navLink("Docs") + "</span>" +
             "<span class='tl-navsearch' style='position:relative;height:30px;margin-left:auto;flex:none'></span>" +
@@ -53,7 +53,7 @@
     },
     parts: [
       { style: "search", el: ".tl-navsearch",
-        options: { collapsedWidth: 28, expandedWidth: 112, placeholder: "Search docs", durationMs: 420, restMs: 1600, color: "#d97757" } }
+        options: { collapsedWidth: 28, expandedWidth: 112, placeholder: "Search docs", durationMs: 420, restMs: 1600, color: "#939290" } }
     ]
   },
   {
@@ -65,7 +65,7 @@
     box: {
       width: 320, height: 196,
       html: "<div style='display:flex;align-items:center;gap:14px;height:52px;padding:0 16px;background:#1c1b19;border-bottom:1px solid #33312c;box-sizing:border-box'>" +
-            "<span style='width:9px;height:9px;border-radius:3px;background:#d97757;flex:none'></span>" +
+            "<span style='width:9px;height:9px;border-radius:3px;background:#939290;flex:none'></span>" +
             "<span style='" + DISPLAY + "font-size:12px;font-weight:600;color:#faf9f5;flex:none'>TraceLoop</span>" +
             "<span style='display:flex;gap:12px;flex:none'>" + navLink("Styles") + navLink("Docs") + "</span>" +
             "<span class='tl-account' style='position:relative;margin-left:auto;flex:none;display:flex;align-items:center'></span>" +
@@ -74,7 +74,7 @@
     },
     parts: [
       { style: "dropdown", el: ".tl-account",
-        options: { items: ["Profile", "Settings", "API keys", "Sign out"], trigger: "mara.l", durationMs: 320, restMs: 1600, color: "#d97757", placement: "bottom" } }
+        options: { items: ["Profile", "Settings", "API keys", "Sign out"], trigger: "mara.l", durationMs: 320, restMs: 1600, color: "#939290", placement: "bottom" } }
     ]
   },
   {
@@ -88,7 +88,7 @@
       html: "<div style='display:flex;height:100%;box-sizing:border-box'>" +
             "<div style='width:56px;background:#1c1b19;border-right:1px solid #33312c;padding:12px 0;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px'>" +
             "<span style='width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#8f8d84'>" + ic(HOME, 17, 17, "#8f8d84") + "</span>" +
-            "<span class='tl-rail-active' style='position:relative;width:36px;height:36px;border-radius:8px;background:#262420;display:flex;align-items:center;justify-content:center;color:#d97757'>" + ic(FOLDER, 17, 17, "#d97757") + "</span>" +
+            "<span class='tl-rail-active' style='position:relative;width:36px;height:36px;border-radius:8px;background:#262420;display:flex;align-items:center;justify-content:center;color:#939290'>" + ic(FOLDER, 17, 17, "#939290") + "</span>" +
             "<span style='width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#8f8d84'>" + ic(PLUS, 17, 17, "#8f8d84") + "</span>" +
             "<span style='margin-top:auto;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#8f8d84'>" + ic(GEAR, 17, 17, "#8f8d84") + "</span>" +
             "</div>" +
@@ -115,7 +115,7 @@
             "<span style='" + DISPLAY + "font-size:11.5px;font-weight:500;color:#b0aea5'>Profile</span></div>" +
             "<div class='tl-group' style='background:#262420;border:1px solid #33312c;border-radius:8px;overflow:hidden'>" +
             "<div style='height:36px;display:flex;align-items:center;gap:8px;padding:0 12px'>" +
-            "<span style='color:#d97757;display:flex'>" + ic(GEAR, 14, 14, "#d97757") + "</span>" +
+            "<span style='color:#939290;display:flex'>" + ic(GEAR, 14, 14, "#939290") + "</span>" +
             "<span style='" + DISPLAY + "font-size:11.5px;font-weight:500;color:#faf9f5'>Workspace</span>" +
             "<span style='margin-left:auto;color:#8f8d84;display:flex'>" + ic(CHEVD, 13, 13, "#8f8d84") + "</span></div>" +
             "<div style='padding:2px 12px 10px;display:flex;flex-direction:column;gap:7px'>" +
@@ -127,7 +127,7 @@
     },
     parts: [
       { style: "accordion", el: ".tl-group",
-        options: { durationMs: 420, restMs: 1600, closedHeight: 36, color: "#d97757" } }
+        options: { durationMs: 420, restMs: 1600, closedHeight: 36, color: "#939290" } }
     ]
   },
   {
@@ -146,7 +146,7 @@
     },
     parts: [
       { style: "button", el: ".tl-save",
-        options: { variant: "fill", durationMs: 1400, color: "#d97757" } }
+        options: { variant: "fill", durationMs: 1400, color: "#939290" } }
     ]
   },
   {
@@ -160,14 +160,14 @@
       html: "<div style='display:flex;align-items:center;justify-content:center;gap:10px;height:100%;box-sizing:border-box'>" +
             iconBtn(BELL, false) +
             iconBtn(PLUS, false) +
-            "<span class='tl-live-btn tl-live-raised' style='position:relative;overflow:hidden;width:38px;height:38px;border-radius:8px;background:#2b2320;border:1px solid #d97757;display:flex;align-items:center;justify-content:center;color:#d97757'>" + ic(GEAR, 17, 17, "#d97757") + "</span>" +
+            "<span class='tl-live-btn tl-live-raised' style='position:relative;overflow:hidden;width:38px;height:38px;border-radius:8px;background:#2b2320;border:1px solid #939290;display:flex;align-items:center;justify-content:center;color:#939290'>" + ic(GEAR, 17, 17, "#939290") + "</span>" +
             iconBtn(FOLDER, false) +
             "</div>",
       styleCss: CARD
     },
     parts: [
       { style: "shimmer", el: ".tl-live-btn",
-        options: { durationMs: 1500, gapMs: 1600, width: 72, intensity: 0.45, color: "#ffd9c8" } }
+        options: { durationMs: 1500, gapMs: 1600, width: 72, intensity: 0.45, color: "#e2e1df" } }
     ]
   },
   {

@@ -26,8 +26,8 @@
 
 .orbit-loader-copybutton.is-copied {
   color: var(--tl-green-soft);
-  border-color: rgba(120, 140, 93, 0.6);
-  background: rgba(120, 140, 93, 0.1);
+  border-color: rgba(134, 133, 131, 0.6);
+  background: rgba(134, 133, 131, 0.1);
 }
 
 .tcp-glyph { display: inline-flex; }

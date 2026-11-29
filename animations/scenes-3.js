@@ -21,7 +21,7 @@
   function navItem(label, active, ind) {
     return "<div style='display:flex;align-items:center;gap:8px;padding:7px 12px;" +
       (active ? "background:#262420;" : "") + "'>" +
-      "<span style='width:7px;height:7px;border-radius:2px;background:" + (active ? "#d97757" : "#45423a") + ";flex:none'></span>" +
+      "<span style='width:7px;height:7px;border-radius:2px;background:" + (active ? "#939290" : "#45423a") + ";flex:none'></span>" +
       (ind ? "<span class='tl-nav-ind' style='position:absolute;left:2px;width:4px;height:30px'></span>" : "") +
       "<span style='" + DISPLAY + "font-size:11px;font-weight:" + (active ? "600;color:#faf9f5" : "400;color:#8f8d84") + "'>" + label + "</span></div>";
   }
@@ -42,7 +42,7 @@
             navItem("Members", false, 0) +
             navItem("Settings", false, 0) +
             "<div style='margin-top:auto;display:flex;align-items:center;gap:7px;padding:10px 14px 0;border-top:1px solid #262420'>" +
-            "<span style='width:18px;height:18px;border-radius:50%;background:#6a9bcc;flex:none'></span>" +
+            "<span style='width:18px;height:18px;border-radius:50%;background:#989795;flex:none'></span>" +
             "<span style='" + DISPLAY + "font-size:10px;font-weight:500;color:#b0aea5'>mara.l</span></div>" +
             "</div>" +
             "<div style='flex:1;padding:16px;display:flex;flex-direction:column;gap:8px'>" +
@@ -70,8 +70,8 @@
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>Overview</span><span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>Last 30 days</span></div>" +
             "<div style='display:flex;gap:8px'>" +
-            "<div style='flex:1;background:#262420;border:1px solid #33312c;border-radius:8px;padding:10px'><div style='" + DISPLAY + "font-size:9.5px;color:#8f8d84;text-transform:uppercase;letter-spacing:0.06em'>MRR</div><div style='" + DISPLAY + "font-size:16px;font-weight:600;color:#faf9f5'>$12.4k <span style=\"font-size:10px;font-weight:500;color:#788c5d\">+8%</span></div></div>" +
-            "<div style='flex:1;background:#262420;border:1px solid #33312c;border-radius:8px;padding:10px'><div style='" + DISPLAY + "font-size:9.5px;color:#8f8d84;text-transform:uppercase;letter-spacing:0.06em'>Users</div><div style='" + DISPLAY + "font-size:16px;font-weight:600;color:#faf9f5'>1,284 <span style=\"font-size:10px;font-weight:500;color:#788c5d\">+3%</span></div></div>" +
+            "<div style='flex:1;background:#262420;border:1px solid #33312c;border-radius:8px;padding:10px'><div style='" + DISPLAY + "font-size:9.5px;color:#8f8d84;text-transform:uppercase;letter-spacing:0.06em'>MRR</div><div style='" + DISPLAY + "font-size:16px;font-weight:600;color:#faf9f5'>$12.4k <span style=\"font-size:10px;font-weight:500;color:#868583\">+8%</span></div></div>" +
+            "<div style='flex:1;background:#262420;border:1px solid #33312c;border-radius:8px;padding:10px'><div style='" + DISPLAY + "font-size:9.5px;color:#8f8d84;text-transform:uppercase;letter-spacing:0.06em'>Users</div><div style='" + DISPLAY + "font-size:16px;font-weight:600;color:#faf9f5'>1,284 <span style=\"font-size:10px;font-weight:500;color:#868583\">+3%</span></div></div>" +
             "</div>" +
             "<div class='tl-chart' style='position:relative;flex:1;min-height:56px'>" +
             "<div style='position:absolute;left:0;right:0;top:25%;height:1px;background:#262420'></div>" +
@@ -82,7 +82,7 @@
     },
     parts: [
       { style: "orbit", el: ".tl-chart",
-        options: { d: "M0,44 C24,38 40,18 64,26 C88,34 104,12 128,20 C152,28 168,8 192,15 C216,22 240,6 264,11 L286,8", viewBox: "0 0 288 56", durationMs: 3400, restMs: 2200, strokeWidth: 2, color: "#d97757", guideOpacity: 0.25, headRadius: 2.5 } }
+        options: { d: "M0,44 C24,38 40,18 64,26 C88,34 104,12 128,20 C152,28 168,8 192,15 C216,22 240,6 264,11 L286,8", viewBox: "0 0 288 56", durationMs: 3400, restMs: 2200, strokeWidth: 2, color: "#939290", guideOpacity: 0.25, headRadius: 2.5 } }
     ]
   },
 
@@ -95,7 +95,7 @@
     box: {
       width: 320, height: 212,
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
-            "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:10px;color:#8f8d84;text-transform:uppercase;letter-spacing:0.06em'>Revenue</span><span style='" + DISPLAY + "margin-left:auto;display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:500;color:#788c5d'>" + lucide(TREND, 12, 12, "#788c5d") + "12.4%</span></div>" +
+            "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:10px;color:#8f8d84;text-transform:uppercase;letter-spacing:0.06em'>Revenue</span><span style='" + DISPLAY + "margin-left:auto;display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:500;color:#868583'>" + lucide(TREND, 12, 12, "#868583") + "12.4%</span></div>" +
             "<div style='" + DISPLAY + "font-size:22px;font-weight:600;color:#faf9f5'>$48,240</div>" +
             "<div class='tl-chart' style='position:relative;flex:1;min-height:80px'>" +
             "<div style='position:absolute;left:0;right:0;top:20%;height:1px;background:#262420'></div>" +
@@ -108,7 +108,7 @@
     },
     parts: [
       { style: "orbit", el: ".tl-chart",
-        options: { d: "M0,78 C20,70 34,52 56,58 C78,64 92,30 116,38 C140,46 156,18 180,26 C204,34 222,10 246,20 C262,26 276,14 288,16", viewBox: "0 0 288 88", durationMs: 3600, restMs: 2400, strokeWidth: 2, color: "#d97757", guideOpacity: 0.25, headRadius: 2.5 } }
+        options: { d: "M0,78 C20,70 34,52 56,58 C78,64 92,30 116,38 C140,46 156,18 180,26 C204,34 222,10 246,20 C262,26 276,14 288,16", viewBox: "0 0 288 88", durationMs: 3600, restMs: 2400, strokeWidth: 2, color: "#939290", guideOpacity: 0.25, headRadius: 2.5 } }
     ]
   },
 
@@ -145,7 +145,7 @@
             dow() + calCells() +
             "</div>" +
             "<div style='display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:2px'>" +
-            "<span style='display:flex;align-items:center;gap:5px'><span style='width:8px;height:8px;border-radius:2px;background:#d97757;flex:none'></span><span style='" + DISPLAY + "font-size:9.5px;color:#8f8d84'>Today</span></span>" +
+            "<span style='display:flex;align-items:center;gap:5px'><span style='width:8px;height:8px;border-radius:2px;background:#939290;flex:none'></span><span style='" + DISPLAY + "font-size:9.5px;color:#8f8d84'>Today</span></span>" +
             "<span style='display:flex;align-items:center;gap:5px'><span style='width:8px;height:8px;border-radius:2px;background:#8f8d84;flex:none'></span><span style='" + DISPLAY + "font-size:9.5px;color:#8f8d84'>Weekend</span></span>" +
             "</div></div>",
       styleCss: CARD
@@ -161,7 +161,7 @@
         "<div style='font-size:9.5px;font-weight:500;line-height:1.3;color:#faf9f5;" +
         "white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>" + tickets[i] + "</div>" +
         "<div style='display:flex;align-items:center;gap:5px;margin-top:5px'><span style='width:5px;height:5px;border-radius:50%;background:" +
-        (active ? "#6a9bcc" : "#45423a") + "'></span><span style='" + DISPLAY + "font-size:8.5px;color:#8f8d84'>" +
+        (active ? "#989795" : "#45423a") + "'></span><span style='" + DISPLAY + "font-size:8.5px;color:#8f8d84'>" +
         (active ? "Design" : "Dev") + "</span></div></div>";
     }
     return "<div style='flex:1;background:#1c1b19;border:1px solid #33312c;border-radius:8px;padding:8px;min-width:0'>" +
@@ -178,7 +178,7 @@
     var out = "";
     for (var d = 1; d <= 28; d++) {
       if (d === 17) {
-        out += "<span class='tl-today' style='position:relative;display:flex;align-items:center;justify-content:center;height:24px;border-radius:6px;background:#d97757;color:#0f0e0d;font-size:10px;font-weight:600;" + DISPLAY + "'>" + d + "</span>";
+        out += "<span class='tl-today' style='position:relative;display:flex;align-items:center;justify-content:center;height:24px;border-radius:6px;background:#939290;color:#0f0e0d;font-size:10px;font-weight:600;" + DISPLAY + "'>" + d + "</span>";
       } else {
         out += "<span style='display:flex;align-items:center;justify-content:center;height:24px;border-radius:6px;color:#b0aea5;font-size:10px;" + DISPLAY + (d % 7 === 6 || d % 7 === 0 ? ";color:#8f8d84" : "") + "'>" + d + "</span>";
       }

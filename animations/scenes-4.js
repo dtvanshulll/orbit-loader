@@ -20,7 +20,7 @@
   }
   function mark(on, color) {
     return "<span style='width:60px;display:flex;justify-content:center'>" +
-      (on ? lucide(CHECK, 13, 13, color || "#788c5d") : "<span style='color:#45423a;font-size:11px'>&mdash;</span>") + "</span>";
+      (on ? lucide(CHECK, 13, 13, color || "#868583") : "<span style='color:#45423a;font-size:11px'>&mdash;</span>") + "</span>";
   }
 
   list.push(
@@ -53,11 +53,11 @@
       width: 320, height: 180,
       html: "<div style='display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:100%;padding:12px;box-sizing:border-box'>" +
             "<div style='grid-row:span 2;background:#262420;border:1px solid #33312c;border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:8px'>" +
-            "<div style='display:flex;align-items:center;gap:7px'><span class='tl-live' style='position:relative;width:18px;height:18px;display:flex;align-items:center;justify-content:center;flex:none'><span style='width:7px;height:7px;border-radius:50%;background:#788c5d'></span></span><span style='" + DISPLAY + "font-size:10px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#788c5d'>Live</span></div>" +
+            "<div style='display:flex;align-items:center;gap:7px'><span class='tl-live' style='position:relative;width:18px;height:18px;display:flex;align-items:center;justify-content:center;flex:none'><span style='width:7px;height:7px;border-radius:50%;background:#868583'></span></span><span style='" + DISPLAY + "font-size:10px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#868583'>Live</span></div>" +
             "<div style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>Everything ships as one file</div>" +
             "<div style='" + BODY + "font-size:10.5px;line-height:1.5;color:#8f8d84'>Flat, script-tag friendly, no import graph to learn.</div></div>" +
-            "<div style='background:#262420;border:1px solid #33312c;border-radius:8px;padding:12px'><div style='" + DISPLAY + "font-size:15px;font-weight:600;color:#d97757'>19</div><div style='" + DISPLAY + "font-size:9.5px;color:#8f8d84'>styles</div></div>" +
-            "<div style='background:#262420;border:1px solid #33312c;border-radius:8px;padding:12px'><div style='" + DISPLAY + "font-size:15px;font-weight:600;color:#6a9bcc'>0</div><div style='" + DISPLAY + "font-size:9.5px;color:#8f8d84'>dependencies</div></div>" +
+            "<div style='background:#262420;border:1px solid #33312c;border-radius:8px;padding:12px'><div style='" + DISPLAY + "font-size:15px;font-weight:600;color:#939290'>19</div><div style='" + DISPLAY + "font-size:9.5px;color:#8f8d84'>styles</div></div>" +
+            "<div style='background:#262420;border:1px solid #33312c;border-radius:8px;padding:12px'><div style='" + DISPLAY + "font-size:15px;font-weight:600;color:#989795'>0</div><div style='" + DISPLAY + "font-size:9.5px;color:#8f8d84'>dependencies</div></div>" +
             "</div>",
       styleCss: CARD
     },
@@ -74,8 +74,8 @@
       width: 320, height: 200,
       html: "<div style='padding:14px 18px;display:flex;flex-direction:column;gap:9px;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>Your cart</span><span style='" + DISPLAY + "margin-left:auto;font-size:10.5px;color:#8f8d84'>2 items</span></div>" +
-            cartRow("Trace Tee", "1 &times; $32", "#d97757") +
-            cartRow("Path Mug", "2 &times; $18", "#6a9bcc") +
+            cartRow("Trace Tee", "1 &times; $32", "#939290") +
+            cartRow("Path Mug", "2 &times; $18", "#989795") +
             "<div class='tl-ship' style='position:relative;height:8px;width:100%'></div>" +
             "<div style='" + DISPLAY + "font-size:9.5px;color:#8f8d84'>Add $12.40 for free shipping</div>" +
             "<div style='display:flex;align-items:baseline;margin-top:auto'><span style='" + DISPLAY + "font-size:11px;color:#8f8d84'>Subtotal</span><span style='" + DISPLAY + "margin-left:auto;font-size:15px;font-weight:600;color:#faf9f5'>$68.00</span></div>" +
@@ -84,7 +84,7 @@
     },
     parts: [
       { style: "progress", el: ".tl-ship",
-        options: { d: { shape: "underline", args: [284, 3] }, strokeWidth: 3, headRadius: 3, color: "#788c5d", guideOpacity: 0.3, to: 0.7 } }
+        options: { d: { shape: "underline", args: [284, 3] }, strokeWidth: 3, headRadius: 3, color: "#868583", guideOpacity: 0.3, to: 0.7 } }
     ]
   },
 
@@ -103,12 +103,12 @@
             "<div style='flex:1;height:40px;background:#262420;border:1px solid #33312c;border-radius:8px;display:flex;align-items:center;padding:0 12px;box-sizing:border-box'><span style='" + DISPLAY + "font-size:11px;color:#8f8d84'>12 / 28</span></div>" +
             "<div style='width:74px;height:40px;background:#262420;border:1px solid #33312c;border-radius:8px;display:flex;align-items:center;padding:0 12px;box-sizing:border-box'><span style='" + DISPLAY + "font-size:11px;color:#8f8d84'>CVC</span></div>" +
             "</div>" +
-            "<div class='tl-pay' style='position:relative;margin-top:auto;height:42px;display:flex;align-items:center;justify-content:center;background:#788c5d;border-radius:8px;" + DISPLAY + "font-size:13px;font-weight:600;color:#0f0e0d'>Pay $68.00</div>" +
+            "<div class='tl-pay' style='position:relative;margin-top:auto;height:42px;display:flex;align-items:center;justify-content:center;background:#868583;border-radius:8px;" + DISPLAY + "font-size:13px;font-weight:600;color:#0f0e0d'>Pay $68.00</div>" +
             "</div>",
       styleCss: CARD
     },
     parts: [
-      { style: "input", el: ".tl-card", options: { label: "Card number", value: "4242 4242 4242 4242", durationMs: 300, restMs: 1500, color: "#788c5d" } },
+      { style: "input", el: ".tl-card", options: { label: "Card number", value: "4242 4242 4242 4242", durationMs: 300, restMs: 1500, color: "#868583" } },
       { style: "button", el: ".tl-pay", options: { variant: "fill", durationMs: 1100, color: "#0f0e0d" } }
     ],
     form: { submit: ".tl-pay" }
@@ -123,11 +123,11 @@
     box: {
       width: 300, height: 200,
       html: "<div style='padding:12px;display:flex;flex-direction:column;gap:9px;height:100%;box-sizing:border-box'>" +
-            "<div style='position:relative;height:86px;border-radius:8px;background:linear-gradient(135deg,#45423a 0%,#6a5a4a 60%,#d97757 140%)'>" +
-            "<span class='tl-sale' style='position:absolute;top:8px;right:8px;width:52px;height:20px;display:flex;align-items:center;justify-content:center;background:#0f0e0d;border:1px solid #d97757;border-radius:999px;font-size:9px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#d97757;" + DISPLAY + "'>Sale</span></div>" +
+            "<div style='position:relative;height:86px;border-radius:8px;background:linear-gradient(135deg,#45423a 0%,#6a5a4a 60%,#939290 140%)'>" +
+            "<span class='tl-sale' style='position:absolute;top:8px;right:8px;width:52px;height:20px;display:flex;align-items:center;justify-content:center;background:#0f0e0d;border:1px solid #939290;border-radius:999px;font-size:9px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#939290;" + DISPLAY + "'>Sale</span></div>" +
             "<div style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>Trace Tee</div>" +
             "<div style='display:flex;align-items:baseline;gap:7px'><span style='" + DISPLAY + "font-size:15px;font-weight:600;color:#faf9f5'>$32</span><span style='" + DISPLAY + "font-size:11px;color:#8f8d84;text-decoration:line-through'>$40</span>" +
-            "<span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#788c5d'>In stock</span></div>" +
+            "<span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#868583'>In stock</span></div>" +
             "<div style='" + DISPLAY + "margin-top:auto;height:34px;display:flex;align-items:center;justify-content:center;background:#262420;border:1px solid #45423a;border-radius:8px;font-size:12px;font-weight:500;color:#faf9f5'>Add to cart</div>" +
             "</div>",
       styleCss: CARD
@@ -149,14 +149,14 @@
             "<div style='" + DISPLAY + "font-size:14px;font-weight:600;color:#faf9f5'>Create your account</div>" +
             "<div class='tl-su-mail' style='position:relative;height:42px;background:#262420;border:1px solid #33312c;border-radius:8px'></div>" +
             "<div class='tl-su-pass' style='position:relative;height:42px;background:#262420;border:1px solid #33312c;border-radius:8px'></div>" +
-            "<div style='" + DISPLAY + "margin-top:auto;height:38px;display:flex;align-items:center;justify-content:center;background:#d97757;border-radius:8px;font-size:13px;font-weight:600;color:#0f0e0d'>Continue</div>" +
+            "<div style='" + DISPLAY + "margin-top:auto;height:38px;display:flex;align-items:center;justify-content:center;background:#939290;border-radius:8px;font-size:13px;font-weight:600;color:#0f0e0d'>Continue</div>" +
             "</div>",
       styleCss: CARD
     },
     parts: [
-      { style: "progress", el: ".tl-steps", options: { d: { shape: "underline", args: [260] }, strokeWidth: 3, headRadius: 3.5, steps: 3, color: "#d97757", guideOpacity: 0.3, to: 0.34 } },
-      { style: "input", el: ".tl-su-mail", options: { label: "Email", value: "dev@studio.co", durationMs: 320, restMs: 1500, color: "#d97757" } },
-      { style: "input", el: ".tl-su-pass", options: { label: "Password", value: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022", durationMs: 320, restMs: 1500, color: "#d97757" } }
+      { style: "progress", el: ".tl-steps", options: { d: { shape: "underline", args: [260] }, strokeWidth: 3, headRadius: 3.5, steps: 3, color: "#939290", guideOpacity: 0.3, to: 0.34 } },
+      { style: "input", el: ".tl-su-mail", options: { label: "Email", value: "dev@studio.co", durationMs: 320, restMs: 1500, color: "#939290" } },
+      { style: "input", el: ".tl-su-pass", options: { label: "Password", value: "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022", durationMs: 320, restMs: 1500, color: "#939290" } }
     ]
   },
 
@@ -217,7 +217,7 @@
             "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>Profile setup</span><span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>2 of 5</span></div>" +
             "<div style='display:flex;justify-content:space-between;padding:0 6px'>" +
             dot("Account", "done") + dot("Profile", "done") +
-            "<div style='display:flex;flex-direction:column;align-items:center;gap:6px;width:44px'><span class='tl-dot-now' style='position:relative;width:28px;height:28px;display:flex;align-items:center;justify-content:center'><span style='width:10px;height:10px;border-radius:50%;background:#d97757'></span></span><span style='" + DISPLAY + "font-size:9px;font-weight:500;color:#d97757'>Photo</span></div>" +
+            "<div style='display:flex;flex-direction:column;align-items:center;gap:6px;width:44px'><span class='tl-dot-now' style='position:relative;width:28px;height:28px;display:flex;align-items:center;justify-content:center'><span style='width:10px;height:10px;border-radius:50%;background:#939290'></span></span><span style='" + DISPLAY + "font-size:9px;font-weight:500;color:#939290'>Photo</span></div>" +
             dot("Prefs", "todo") + dot("Done", "todo") +
             "</div></div>",
       styleCss: CARD
@@ -242,24 +242,24 @@
     },
     parts: [
       { style: "progress", el: ".tl-sp-bar",
-        options: { d: { shape: "underline", args: [284, 3] }, strokeWidth: 4, headRadius: 3, color: "#d97757", guideOpacity: 0.3, to: 0.75 } }
+        options: { d: { shape: "underline", args: [284, 3] }, strokeWidth: 4, headRadius: 3, color: "#939290", guideOpacity: 0.3, to: 0.75 } }
     ]
   },
   );
 
   function vStep(label, state) {
     var body;
-    if (state === "done") body = "<span style='width:20px;height:20px;border-radius:50%;background:#788c5d;display:flex;align-items:center;justify-content:center;flex:none'>" + lucide(CHECK, 11, 11, "#faf9f5") + "</span>";
-    else if (state === "current") body = "<span class='tl-vs-circle' style='position:relative;width:20px;height:20px;border-radius:50%;background:#d97757;display:flex;align-items:center;justify-content:center;flex:none;" + DISPLAY + "font-size:10px;font-weight:600;color:#0f0e0d'>2</span>";
+    if (state === "done") body = "<span style='width:20px;height:20px;border-radius:50%;background:#868583;display:flex;align-items:center;justify-content:center;flex:none'>" + lucide(CHECK, 11, 11, "#faf9f5") + "</span>";
+    else if (state === "current") body = "<span class='tl-vs-circle' style='position:relative;width:20px;height:20px;border-radius:50%;background:#939290;display:flex;align-items:center;justify-content:center;flex:none;" + DISPLAY + "font-size:10px;font-weight:600;color:#0f0e0d'>2</span>";
     else body = "<span style='width:20px;height:20px;border-radius:50%;background:#262420;border:1px solid #45423a;display:flex;align-items:center;justify-content:center;flex:none;" + DISPLAY + "font-size:10px;font-weight:600;color:#8f8d84'></span>";
-    var col = state === "done" ? "#788c5d" : state === "current" ? "#d97757" : "#8f8d84";
+    var col = state === "done" ? "#868583" : state === "current" ? "#939290" : "#8f8d84";
     var w = state === "current" ? "600" : "500";
     return "<div style='display:flex;align-items:center;gap:10px'><span style='width:20px;display:flex;justify-content:center;flex:none'>" + body + "</span><span style='" + DISPLAY + "font-size:11.5px;font-weight:" + w + ";color:" + col + "'>" + label + "</span></div>";
   }
   function dot(label, state) {
-    var d = state === "done" ? "<span style='width:10px;height:10px;border-radius:50%;background:#788c5d'></span>"
+    var d = state === "done" ? "<span style='width:10px;height:10px;border-radius:50%;background:#868583'></span>"
       : "<span style='width:10px;height:10px;border-radius:50%;background:#262420;border:1px solid #45423a'></span>";
-    var col = state === "done" ? "#788c5d" : "#8f8d84";
+    var col = state === "done" ? "#868583" : "#8f8d84";
     // Every column shares one geometry — a 28px cell with the dot
     // centered — so the current step's bigger breathing dot cannot
     // push its label off the shared baseline.
@@ -268,7 +268,7 @@
       "<span style='" + DISPLAY + "font-size:9px;color:" + col + "'>" + label + "</span></div>";
   }
   function spLabel(label, done) {
-    return "<span style='" + DISPLAY + "font-size:9.5px;font-weight:" + (done ? "600;color:#788c5d" : "400;color:#8f8d84") + "'>" + label + "</span>";
+    return "<span style='" + DISPLAY + "font-size:9.5px;font-weight:" + (done ? "600;color:#868583" : "400;color:#8f8d84") + "'>" + label + "</span>";
   }
 
   function tile(grad) {

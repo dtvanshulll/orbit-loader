@@ -38,7 +38,7 @@
               background-color var(--pg-dur-fast) var(--pg-ease-out);
 }
 
-.pg-tab:hover { color: var(--pg-text); background: rgba(255, 255, 255, 0.03); }
+.pg-tab:hover { color: var(--pg-text); background: rgba(250, 249, 245, 0.06); }
 .pg-tab.is-on { color: var(--pg-text); }
 
 .pg-tab-icon { display: inline-flex; color: currentColor; opacity: 0.85; }

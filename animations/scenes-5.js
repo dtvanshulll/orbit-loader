@@ -25,7 +25,7 @@
   }
   function listRow(left, title, sub, right, unread) {
     return "<div style='display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #262420'>" +
-      "<span style='width:8px;height:8px;border-radius:50%;background:" + (unread ? "#d97757" : "#45423a") + ";flex:none'></span>" +
+      "<span style='width:8px;height:8px;border-radius:50%;background:" + (unread ? "#939290" : "#45423a") + ";flex:none'></span>" +
       left +
       "<span style='flex:1;min-width:0'><span style='" + DISPLAY + "display:block;font-size:11.5px;font-weight:" + (unread ? "600" : "400") + ";color:" + (unread ? "#faf9f5" : "#b0aea5") + "'>" + title + "</span>" +
       "<span style='" + BODY + "display:block;font-size:10px;color:#8f8d84;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>" + sub + "</span></span>" +
@@ -44,9 +44,9 @@
       html: "<div style='padding:12px 16px;display:flex;flex-direction:column;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;align-items:center;gap:7px;padding-bottom:8px'>" + "<svg viewBox='0 0 24 24' width='14' height='14' aria-hidden='true' fill='none' stroke='#8f8d84' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'>" + MAIL + "</svg>" +
             "<span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Inbox</span>" +
-            "<span class='tl-unread' style='position:relative;width:20px;height:20px;display:flex;align-items:center;justify-content:center;flex:none'><span style='" + DISPLAY + "font-size:9px;font-weight:600;color:#d97757'>3</span></span>" +
+            "<span class='tl-unread' style='position:relative;width:20px;height:20px;display:flex;align-items:center;justify-content:center;flex:none'><span style='" + DISPLAY + "font-size:9px;font-weight:600;color:#939290'>3</span></span>" +
             "<span style='" + DISPLAY + "margin-left:auto;font-size:9.5px;color:#8f8d84'>Today</span></div>" +
-            listRow("<span style='width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#d97757,#6a9bcc);flex:none'></span>", "Deploy finished", "trace-loop ran 42 checks \u2014 all green", "9:41", true) +
+            listRow("<span style='width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#939290,#989795);flex:none'></span>", "Deploy finished", "trace-loop ran 42 checks \u2014 all green", "9:41", true) +
             listRow("<span style='width:22px;height:22px;border-radius:50%;background:#45423a;flex:none'></span>", "Weekly digest", "Your repo activity at a glance", "8:02", false) +
             listRow("<span style='width:22px;height:22px;border-radius:50%;background:#45423a;flex:none'></span>", "Invoice paid", "Stripe \u2014 $29.00 settled", "Yesterday", false) +
             "</div>",
@@ -64,18 +64,18 @@
     box: {
       width: 320, height: 196,
       html: "<div style='padding:12px 16px;display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box'>" +
-            "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Sprint 14</span><span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#788c5d'>62% done</span></div>" +
+            "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Sprint 14</span><span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#868583'>62% done</span></div>" +
             "<div class='tl-sprint' style='position:relative;height:8px;width:100%'></div>" +
-            issueRow("Path clipping rounds wrong on curves", "#d97757", "bug") +
-            issueRow("Add reduced-motion collapse to drawer", "#6a9bcc", "feat") +
-            issueRow("Docs: document the to option", "#788c5d", "docs") +
-            issueRow("Ship the playground filter", "#6a9bcc", "feat") +
+            issueRow("Path clipping rounds wrong on curves", "#939290", "bug") +
+            issueRow("Add reduced-motion collapse to drawer", "#989795", "feat") +
+            issueRow("Docs: document the to option", "#868583", "docs") +
+            issueRow("Ship the playground filter", "#989795", "feat") +
             "</div>",
       styleCss: CARD
     },
     parts: [
       { style: "progress", el: ".tl-sprint",
-        options: { d: { shape: "underline", args: [288, 3] }, strokeWidth: 3, headRadius: 3, color: "#788c5d", guideOpacity: 0.3, to: 0.62 } }
+        options: { d: { shape: "underline", args: [288, 3] }, strokeWidth: 3, headRadius: 3, color: "#868583", guideOpacity: 0.3, to: 0.62 } }
     ]
   },
 
@@ -88,7 +88,7 @@
     box: {
       width: 320, height: 212,
       html: "<div style='padding:14px 18px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
-            "<div style='display:flex;align-items:center;gap:9px'><span style='width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#d97757,#6a9bcc)'></span>" +
+            "<div style='display:flex;align-items:center;gap:9px'><span style='width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#939290,#989795)'></span>" +
             "<span><span style='" + DISPLAY + "display:block;font-size:12.5px;font-weight:600;color:#faf9f5'>Profile</span><span style='" + DISPLAY + "display:block;font-size:9.5px;color:#8f8d84'>Visible to your team</span></span></div>" +
             field("tl-pf-name") +
             field("tl-pf-url") +
@@ -97,8 +97,8 @@
       styleCss: CARD
     },
     parts: [
-      { style: "input", el: ".tl-pf-name", options: { label: "Display name", value: "D. Van Schull", durationMs: 300, restMs: 1600, color: "#d97757" } },
-      { style: "input", el: ".tl-pf-url", options: { label: "Website", value: "traceloop.dev", durationMs: 300, restMs: 1600, color: "#d97757" } }
+      { style: "input", el: ".tl-pf-name", options: { label: "Display name", value: "D. Van Schull", durationMs: 300, restMs: 1600, color: "#939290" } },
+      { style: "input", el: ".tl-pf-url", options: { label: "Website", value: "traceloop.dev", durationMs: 300, restMs: 1600, color: "#939290" } }
     ]
   },
 
@@ -131,16 +131,16 @@
     box: {
       width: 320, height: 188,
       html: "<div style='padding:12px 16px;display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box'>" +
-            "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Order #1042</span><span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#d97757'>In transit</span></div>" +
+            "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Order #1042</span><span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#939290'>In transit</span></div>" +
             "<div class='tl-route' style='position:relative;height:8px;width:100%'></div>" +
             "<div style='display:flex;justify-content:space-between'><span style='" + DISPLAY + "font-size:9px;color:#8f8d84'>Warehouse</span><span style='" + DISPLAY + "font-size:9px;font-weight:500;color:#faf9f5'>Regional hub</span><span style='" + DISPLAY + "font-size:9px;color:#8f8d84'>You</span></div>" +
             "<div style='" + BODY + "font-size:10.5px;line-height:1.5;color:#b0aea5'>Arriving Thursday \u2014 2 items, signature not required.</div>" +
             "<div style='display:flex;align-items:center;gap:8px;border-top:1px solid #262420;padding-top:8px;margin-top:auto'>" +
-            "<span style='width:7px;height:7px;border-radius:50%;background:#788c5d;flex:none'></span>" +
+            "<span style='width:7px;height:7px;border-radius:50%;background:#868583;flex:none'></span>" +
             "<span style='" + DISPLAY + "flex:1;font-size:10.5px;color:#b0aea5'>Picked up</span>" +
             "<span style='" + DISPLAY + "font-size:9.5px;color:#8f8d84'>Mon 9:14</span></div>" +
             "<div style='display:flex;align-items:center;gap:8px'>" +
-            "<span style='width:7px;height:7px;border-radius:50%;background:#d97757;flex:none'></span>" +
+            "<span style='width:7px;height:7px;border-radius:50%;background:#939290;flex:none'></span>" +
             "<span style='" + DISPLAY + "flex:1;font-size:10.5px;font-weight:500;color:#faf9f5'>Out for delivery</span>" +
             "<span style='" + DISPLAY + "font-size:9.5px;color:#8f8d84'>Thu 8:02</span></div>" +
             "</div>",
@@ -148,7 +148,7 @@
     },
     parts: [
       { style: "progress", el: ".tl-route",
-        options: { d: { shape: "underline", args: [288, 3] }, strokeWidth: 3, headRadius: 3, color: "#d97757", guideOpacity: 0.3, to: 0.55 } }
+        options: { d: { shape: "underline", args: [288, 3] }, strokeWidth: 3, headRadius: 3, color: "#939290", guideOpacity: 0.3, to: 0.55 } }
     ]
   },
 
@@ -163,12 +163,12 @@
       html: "<div style='padding:12px 16px;display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box'>" +
             "<div style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Connect a tool</div>" +
             "<div style='display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:1'>" +
-            integTile("Stripe", "#6a9bcc", false) +
+            integTile("Stripe", "#989795", false) +
             integTile("GitHub", "#faf9f5", true) +
-            integTile("Slack", "#d97757", false) +
-            integTile("Figma", "#6a9bcc", false) +
+            integTile("Slack", "#939290", false) +
+            integTile("Figma", "#989795", false) +
             integTile("Vercel", "#faf9f5", false) +
-            integTile("Notion", "#788c5d", false) +
+            integTile("Notion", "#868583", false) +
             "</div></div>",
       styleCss: CARD
     },
@@ -218,7 +218,7 @@
     },
     parts: [
       { style: "progress", el: ".tl-up-bar",
-        options: { d: { shape: "underline", args: [288, 2] }, strokeWidth: 3, headRadius: 3, color: "#6a9bcc", guideOpacity: 0.3, to: 0.8 } }
+        options: { d: { shape: "underline", args: [288, 2] }, strokeWidth: 3, headRadius: 3, color: "#989795", guideOpacity: 0.3, to: 0.8 } }
     ]
   },
 
@@ -234,7 +234,7 @@
             "<div class='tl-orb' style='position:relative;width:52px;height:52px;display:flex;align-items:center;justify-content:center'>" + lucide(FOLDER, 22, 22, "#8f8d84") + "</div>" +
             "<div style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>No projects yet</div>" +
             "<div style='" + BODY + "font-size:10.5px;line-height:1.5;color:#8f8d84;max-width:210px'>Create your first project to start tracing paths.</div>" +
-            "<div style='" + DISPLAY + "margin-top:4px;height:32px;padding:0 16px;display:flex;align-items:center;background:#d97757;border-radius:8px;font-size:12px;font-weight:600;color:#0f0e0d'>New project</div>" +
+            "<div style='" + DISPLAY + "margin-top:4px;height:32px;padding:0 16px;display:flex;align-items:center;background:#939290;border-radius:8px;font-size:12px;font-weight:600;color:#0f0e0d'>New project</div>" +
             "</div>",
       styleCss: CARD
     },
@@ -259,7 +259,7 @@
       styleCss: CARD
     },
     parts: [
-      { style: "search", el: ".tl-search", options: { label: "Search docs", value: "wrap", durationMs: 320, restMs: 1500, color: "#d97757" } }
+      { style: "search", el: ".tl-search", options: { label: "Search docs", value: "wrap", durationMs: 320, restMs: 1500, color: "#939290" } }
     ]
   },
   );
@@ -273,14 +273,14 @@
   function toggleRow(label, on) {
     return "<div style='display:flex;align-items:center;padding:8px 0;border-bottom:1px solid #262420'>" +
       "<span style='" + DISPLAY + "flex:1;font-size:11.5px;color:" + (on ? "#faf9f5" : "#b0aea5") + "'>" + label + "</span>" +
-      "<span class='" + (on ? "tl-tog-on" : "") + "' style='position:relative;width:34px;height:18px;border-radius:999px;background:" + (on ? "#26331f" : "#262420") + ";border:1px solid " + (on ? "#788c5d" : "#45423a") + ";flex:none'>" +
-      "<span style='position:absolute;top:2px;" + (on ? "right:2px" : "left:2px") + ";width:12px;height:12px;border-radius:50%;background:" + (on ? "#788c5d" : "#45423a") + "'></span></span></div>";
+      "<span class='" + (on ? "tl-tog-on" : "") + "' style='position:relative;width:34px;height:18px;border-radius:999px;background:" + (on ? "#26331f" : "#262420") + ";border:1px solid " + (on ? "#868583" : "#45423a") + ";flex:none'>" +
+      "<span style='position:absolute;top:2px;" + (on ? "right:2px" : "left:2px") + ";width:12px;height:12px;border-radius:50%;background:" + (on ? "#868583" : "#45423a") + "'></span></span></div>";
   }
   function integTile(name, color, on) {
     return "<div class='" + (on ? "tl-int-on" : "") + "' style='position:relative;background:#262420;border:1px solid #33312c;border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px'>" +
       "<span style='width:22px;height:22px;border-radius:6px;background:" + color + ";opacity:0.85;display:flex;align-items:center;justify-content:center'>" + lucide(ZAP, 13, 13, "#0f0e0d") + "</span>" +
       "<span style='" + DISPLAY + "font-size:10px;font-weight:500;color:" + (on ? "#faf9f5" : "#b0aea5") + "'>" + name + "</span>" +
-      "<span style='" + DISPLAY + "font-size:8.5px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:" + (on ? "#788c5d" : "#8f8d84") + "'>" + (on ? "Connected" : "Connect") + "</span></div>";
+      "<span style='" + DISPLAY + "font-size:8.5px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:" + (on ? "#868583" : "#8f8d84") + "'>" + (on ? "Connected" : "Connect") + "</span></div>";
   }
   function eventRow(title, meta) {
     return "<div><span style='" + DISPLAY + "display:block;font-size:11px;font-weight:500;color:#faf9f5'>" + title + "</span>" +
@@ -288,7 +288,7 @@
   }
   function fileRow(name, meta, done) {
     return "<div style='display:flex;align-items:center;gap:8px'>" +
-      lucide(done ? OK : NO, 13, 13, done ? "#788c5d" : "#8f8d84") +
+      lucide(done ? OK : NO, 13, 13, done ? "#868583" : "#8f8d84") +
       "<span style='" + DISPLAY + "flex:1;font-size:11px;color:" + (done ? "#b0aea5" : "#faf9f5") + "'>" + name + "</span>" +
       "<span style='" + DISPLAY + "font-size:9.5px;color:#8f8d84'>" + (done ? "Done" : "80%") + "</span></div>";
   }

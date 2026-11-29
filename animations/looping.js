@@ -46,7 +46,7 @@
       segmentFraction: 0.4,
       direction: "reverse",
       strokeWidth: 3,
-      color: "#788c5d",
+      color: "#868583",
       guideOpacity: 0.3
     }
   },
@@ -62,7 +62,7 @@
       d: { shape: "circle", args: [72] },
       viewBox: "0 0 72 72",
       durationMs: 1600,
-      color: "#788c5d",
+      color: "#868583",
       dotRadius: 4,
       guideOpacity: 0.35
     }
@@ -130,7 +130,7 @@
       durationMs: 2600,
       dots: 3,
       dotRadius: 3,
-      color: "#6a9bcc",
+      color: "#989795",
       guideOpacity: 0.35
     }
   },
@@ -149,7 +149,7 @@
       direction: "reverse",
       dots: 4,
       dotRadius: 3.5,
-      color: "#788c5d",
+      color: "#868583",
       guideOpacity: 0.3
     }
   },
@@ -186,7 +186,7 @@
       wobble: 6,
       wobbleCycles: 3,
       dotRadius: 3,
-      color: "#6a9bcc",
+      color: "#989795",
       guideOpacity: 0.35
     }
   },
@@ -227,7 +227,7 @@
     note: "The same breath at badge scale \u2014 rings only, no dot, for status dots and idle markers",
     tags: ['pulse','badge','halo','ring','notification'],
     box: { width: 48, height: 48 },
-    options: { rings: 2, durationMs: 1800, strokeWidth: 6, dot: false, maxOpacity: 0.55, color: "#788c5d" }
+    options: { rings: 2, durationMs: 1800, strokeWidth: 6, dot: false, maxOpacity: 0.55, color: "#868583" }
   },
   {
     name: "Chase Triple",
@@ -241,7 +241,7 @@
       d: { shape: "circle", args: [84] },
       viewBox: "0 0 84 84",
       segments: 3, segmentFraction: 0.14,
-      durationMs: 1600, color: "#6a9bcc", guideOpacity: 0.3
+      durationMs: 1600, color: "#989795", guideOpacity: 0.3
     }
   },
   {

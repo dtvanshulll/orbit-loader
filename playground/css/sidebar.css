@@ -233,7 +233,7 @@
 }
 .pg-nav-facet-head:hover { color: var(--pg-text); }
 .pg-nav-facet-head:focus-visible {
-  outline: 2px solid var(--pg-blue, #6a9bcc);
+  outline: 2px solid var(--pg-blue, #989795);
   outline-offset: -2px;
   border-radius: 6px;
 }

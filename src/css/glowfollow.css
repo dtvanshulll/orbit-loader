@@ -13,7 +13,7 @@
   border-radius: inherit;
   background: radial-gradient(
     var(--tgf-size, 180px) circle at var(--tgf-x, 50%) var(--tgf-y, -20%),
-    var(--tgf-color, rgba(217, 119, 87, 0.2)),
+    var(--tgf-color, rgba(147, 146, 144, 0.2)),
     transparent 70%
   );
   opacity: 0;
