@@ -160,3 +160,24 @@ zoom artifacts; the measurement rule held.
 
 Known overlap flagged, kept per err-toward-duplicates: Top Content vs
 Leaderboard Top (page pattern vs card pattern).
+
+## Batch 4 — committed
+
+Ten blocks: Record Detail, Record Form, Contract Document, Event Calendar,
+Contact Directory (acreage pages + cadence/contacts.html); Property Listing,
+Job Posting, Tracklist Release, Menu Page, Donation Appeal (havenhomes,
+shortlist, soundstage, tavola, openhands). New categories: Detail Page, Legal,
+Contacts, Listings, Jobs, Music, Menu, Fundraising — 303 cards / 80 categories.
+
+Defects caught on rendered frames: record-detail fact rows compressed
+(gap 5→8 + line-height); dead space on detail + calendar; contacts meta
+promised 12 rows while showing 4 (now "4 of 12 people shown"); property and
+job rail labels wrapping (nowrap / 9px); donation caption splitting "214 /
+gifts" (deliberate two-line). Donation progress fill suspected under-filled —
+measured 82px of a ~120px rail = 68%, matches the config; vision misread.
+
+Skipped as duplicates of existing blocks: season-plan (kanban exists),
+applicants-by-country (Location Finder covers map+table), admissions-report
+(Report Page), reviews pages (Review Highlight), orders (Order History),
+revenue/dashboard/analytics (Chart Card), checkout (three checkout blocks),
+vehicle/room/listing details (Product Detail), services (Feature Grid).
