@@ -81,7 +81,14 @@
     var bar = document.createElement("div");
     bar.className = "tb-bar";
     bar.setAttribute("role", TONES[tone].role);
-    bar.style.background = TONES[tone].accent;
+    /* The tone is an accent, not a surface. White text on #6a9bcc measures
+       2.78:1 and on #d97757 2.66:1 — both fail. The bar keeps the raised
+       surface with a 12% tint of the tone, and the tone itself moves to the
+       leading edge and the dot, which is what "one accent per component"
+       means: the eye reads the tone, the text stays readable. */
+    var accent = TONES[tone].accent;
+    bar.style.background = "linear-gradient(0deg, " + accent + "1f, " + accent + "1f), var(--tl-raised, #262420)";
+    bar.style.borderLeft = "2px solid " + accent;
     var edge = document.createElement("div");
     edge.className = "tb-edge";
     var dot = document.createElement("span");

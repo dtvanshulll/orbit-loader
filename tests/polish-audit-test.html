@@ -78,13 +78,66 @@
         findings.push({ card: name, issue: "contrast", detail: "note " + ratio.toFixed(2) + ":1" });
       }
 
+      /* ---- 1b. all demo text, against its real background ----
+         The card's own note was the only pair checked before. Every text node
+         in the demo has to clear 4.5:1 against the first opaque ancestor
+         background, or 3:1 for large text (>=18.66px bold or >=24px). */
+      var weakText = [];
+      var textEls = stage.querySelectorAll("span, p, label, a, button, li, h1, h2, h3, h4, div");
+      for (var te = 0; te < textEls.length; te++) {
+        var tEl = textEls[te];
+        var hasOwnText = false;
+        for (var n2 = tEl.firstChild; n2; n2 = n2.nextSibling) {
+          if (n2.nodeType === 3 && n2.textContent.trim()) { hasOwnText = true; break; }
+        }
+        if (!hasOwnText) continue;
+        var tStyle = win.getComputedStyle(tEl);
+        var fg = tStyle.color;
+        /* Composite the background stack: a translucent wash over a surface is
+           not that wash's own colour, and reading it as such invented contrast
+           failures (every "4% surface" read as near-white). */
+        var layers = [], up2 = tEl;
+        while (up2 && up2 !== doc.documentElement) {
+          var us2 = parse(win.getComputedStyle(up2).backgroundColor);
+          if (us2 && us2.a > 0.001) {
+            layers.push(us2);
+            if (us2.a >= 0.999) break;
+          }
+          up2 = up2.parentNode;
+        }
+        var base = [15, 14, 13];
+        for (var lz = layers.length - 1; lz >= 0; lz--) {
+          var L = layers[lz];
+          base = [
+            L.rgb[0] * L.a + base[0] * (1 - L.a),
+            L.rgb[1] * L.a + base[1] * (1 - L.a),
+            L.rgb[2] * L.a + base[2] * (1 - L.a)
+          ];
+        }
+        var bg2 = "rgb(" + Math.round(base[0]) + "," + Math.round(base[1]) + "," + Math.round(base[2]) + ")";
+        var ratio2 = contrast(fg, bg2);
+        if (ratio2 === null) continue;
+        var size = parseFloat(tStyle.fontSize) || 0;
+        var weight = parseInt(tStyle.fontWeight, 10) || 400;
+        var large = size >= 24 || (size >= 18.66 && weight >= 700);
+        var floor = large ? 2.9 : 4.4;
+        if (ratio2 < floor) {
+          var cls5 = typeof tEl.className === "string" ? tEl.className.split(" ")[0] : tEl.tagName;
+          weakText.push(cls5 + " " + ratio2.toFixed(2) + ":1");
+          if (weakText.length > 3) break;
+        }
+      }
+      if (weakText.length) {
+        findings.push({ card: name, issue: "text-contrast", detail: weakText.slice(0, 2).join(", ") });
+      }
+
       /* ---- 2. the demo's own controls must be tappable ---- */
       var controls = stage.querySelectorAll("button, a[href], [role=button], input[type=checkbox], input[type=radio]");
       var small = [];
       for (var c = 0; c < controls.length; c++) {
         var r = controls[c].getBoundingClientRect();
         if (!r.width || !r.height) continue;             /* not laid out / hidden */
-        if (r.height < 20 || r.width < 20) {
+        if (r.height < 24 || r.width < 24) {
           var t = controls[c];
           var cls = typeof t.className === "string" ? t.className : "";
           small.push(t.tagName.toLowerCase() + (cls ? "." + cls.split(" ")[0] : "") +
@@ -308,7 +361,7 @@
       (byIssue[f.issue] = byIssue[f.issue] || []).push(f);
     });
     var lines = [];
-    var order = ["contrast", "tap", "focus", "tab-order", "control-chrome", "clipped", "cut-text", "icon-fill", "grid"];
+    var order = ["contrast", "text-contrast", "tap", "focus", "tab-order", "control-chrome", "clipped", "cut-text", "icon-fill", "grid"];
     var total = 0;
     order.forEach(function (k) {
       var list = byIssue[k] || [];
