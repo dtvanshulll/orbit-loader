@@ -9,7 +9,7 @@
 
   var SHADOW = "0 2px 8px rgba(0, 0, 0, 0.22)";
   var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:10px;box-shadow:" + SHADOW + ";";
-  var CARD_LIGHT = "background:#faf9f5;border:1px solid #dcd9d0;border-radius:10px;box-shadow:" + SHADOW + ";";
+  var CARD_LIGHT = "background:#faf9f5;border:1px solid #b0aea5;border-radius:10px;box-shadow:" + SHADOW + ";";
   var DISPLAY = "font-family:var(--pg-font-head,Poppins,Arial,sans-serif);";
   var BODY = "font-family:var(--pg-font-body,Lora,Georgia,serif);";
 
@@ -119,14 +119,14 @@
             "<span style='" + DISPLAY + "font-size:11px;color:#8f8d84'>$49.00 &middot; one-time</span></div>" +
             "<div class='tl-cart-badge' style='position:relative;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:9px;background:#262420;border:1px solid #33312c;flex:none'>" +
             ic(CART, 16, 16, "#faf9f5") +
-            "<span class='tl-cart-num' style='position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;display:flex;align-items:center;justify-content:center;background:#d97757;border-radius:99px;" + DISPLAY + "font-size:9px;font-weight:600;color:#141413;padding:0 3px;box-sizing:border-box'>0</span></div>" +
-            "<button class='tl-cart-btn' style='position:relative;width:104px;height:36px;background:#d97757;border:0;border-radius:8px;" + DISPLAY + "font-size:11.5px;font-weight:600;color:#141413;cursor:pointer;overflow:hidden;flex:none'>Add to cart</button>" +
+            "<span class='tl-cart-num' style='position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;display:flex;align-items:center;justify-content:center;background:#d97757;border-radius:99px;" + DISPLAY + "font-size:9px;font-weight:600;color:#0f0e0d;padding:0 3px;box-sizing:border-box'>0</span></div>" +
+            "<button class='tl-cart-btn' style='position:relative;width:104px;height:36px;background:#d97757;border:0;border-radius:8px;" + DISPLAY + "font-size:11.5px;font-weight:600;color:#0f0e0d;cursor:pointer;overflow:hidden;flex:none'>Add to cart</button>" +
             "</div>",
       styleCss: CARD
     },
     parts: [
       { style: "button", el: ".tl-cart-btn",
-        options: { variant: "fill", durationMs: 1500, restMs: 2500, color: "#141413" } },
+        options: { variant: "fill", durationMs: 1500, restMs: 2500, color: "#0f0e0d" } },
       { style: "countup", el: ".tl-cart-num",
         options: { value: 3, durationMs: 900, restMs: 3100, delayMs: 1600 } }
     ]
@@ -141,16 +141,16 @@
       width: 320, height: 150,
       html: "<div class='tl-theme' style='position:relative;height:100%'>" +
             "<div style='position:absolute;inset:0;display:flex;align-items:center;gap:13px;padding:0 20px;box-sizing:border-box'>" +
-            "<span style='width:42px;height:42px;border-radius:50%;background:#262420;border:1px solid #3f3d34;display:flex;align-items:center;justify-content:center;flex:none'>" + ic(SUN, 19, 19, "#d97757") + "</span>" +
+            "<span style='width:42px;height:42px;border-radius:50%;background:#262420;border:1px solid #45423a;display:flex;align-items:center;justify-content:center;flex:none'>" + ic(SUN, 19, 19, "#d97757") + "</span>" +
             "<div style='display:flex;flex-direction:column;gap:3px'>" +
             "<span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Dark mode</span>" +
             "<span style='" + DISPLAY + "font-size:10.5px;color:#8f8d84'>on since 8:04 pm</span></div>" +
-            "<span style='" + DISPLAY + "margin-left:auto;padding:5px 12px;border-radius:99px;background:#d97757;font-size:10.5px;font-weight:600;color:#141413'>On</span>" +
+            "<span style='" + DISPLAY + "margin-left:auto;padding:5px 12px;border-radius:99px;background:#d97757;font-size:10.5px;font-weight:600;color:#0f0e0d'>On</span>" +
             "</div>" +
             "<div style='position:absolute;inset:0;display:flex;align-items:center;gap:13px;padding:0 20px;box-sizing:border-box'>" +
             "<span style='width:42px;height:42px;border-radius:50%;background:#33312c;display:flex;align-items:center;justify-content:center;flex:none'>" + ic(MOON, 19, 19, "#6a9bcc") + "</span>" +
             "<div style='display:flex;flex-direction:column;gap:3px'>" +
-            "<span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#141413'>Light mode</span>" +
+            "<span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#0f0e0d'>Light mode</span>" +
             "<span style='" + DISPLAY + "font-size:10.5px;color:#8f8d84'>easier on daylight</span></div>" +
             "<span style='" + DISPLAY + "margin-left:auto;padding:5px 12px;border-radius:99px;background:#33312c;font-size:10.5px;font-weight:600;color:#faf9f5'>Off</span>" +
             "</div></div>",
@@ -201,13 +201,13 @@
             "<div style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>Trip photos</div>" +
             "<div class='tl-zoom-thumb' style='position:relative;width:118px;height:78px;border-radius:8px;overflow:hidden;cursor:zoom-in;box-shadow:0 2px 8px rgba(0,0,0,0.3)'>" +
             "<svg width='118' height='78' viewBox='0 0 118 78' aria-hidden='true'>" +
-            "<defs><linearGradient id='zsky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#2c3a4d'/><stop offset='1' stop-color='#6a9bcc'/></linearGradient></defs>" +
+            "<defs><linearGradient id='zsky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#1c1b19'/><stop offset='1' stop-color='#6a9bcc'/></linearGradient></defs>" +
             "<rect width='118' height='78' fill='url(#zsky)'/>" +
-            "<circle cx='88' cy='22' r='9' fill='#e8e6dc' opacity='0.9'/>" +
+            "<circle cx='88' cy='22' r='9' fill='#faf9f5' opacity='0.9'/>" +
             "<path d='M0,62 L34,34 L58,56 L82,30 L118,58 L118,78 L0,78 Z' fill='#1c2b3a'/>" +
             "<path d='M0,70 L40,50 L74,68 L118,52 L118,78 L0,78 Z' fill='#141f2b'/></svg></div>" +
             "<div style='display:flex;gap:8px'>" +
-            "<div style='width:54px;height:36px;border-radius:6px;background:#2c3a4d'></div>" +
+            "<div style='width:54px;height:36px;border-radius:6px;background:#1c1b19'></div>" +
             "<div style='width:54px;height:36px;border-radius:6px;background:#3a2c2c'></div>" +
             "</div></div>" +
             "<div style='flex:1.2;display:flex;flex-direction:column;gap:6px'>" +

@@ -89,17 +89,33 @@
 }
 
 .tc-dot {
-  width: 6px;
-  height: 6px;
+  /* The dot is 6px; the target is 24px. The pill is drawn by ::before so the
+     button can be thumb-sized without the dots suddenly marching apart — the
+     negative margins hand the extra box back to the layout. */
+  position: relative;
+  width: 24px;
+  height: 24px;
+  margin: -9px;
   padding: 0;
   border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tc-dot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--tl-border, #33312c);
-  cursor: pointer;
+  transform: translate(-50%, -50%);
   transition: width 160ms ease, background-color 160ms ease;
 }
 
-.tc-dot.is-on {
+.tc-dot.is-on::before {
   width: 16px;
   border-radius: 3px;
   background: var(--tl-accent, #d97757);

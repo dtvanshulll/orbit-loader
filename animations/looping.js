@@ -112,7 +112,7 @@
       durationMs: 1000,
       segmentFraction: 0.08,
       strokeWidth: 5,
-      color: "#ffffff",
+      color: "#faf9f5",
       guideOpacity: 0.3
     }
   },
@@ -167,7 +167,7 @@
       durationMs: 2400,
       steps: 12,
       strokeWidth: 3.5,
-      color: "#ffffff",
+      color: "#faf9f5",
       guideOpacity: 0.3
     }
   },

@@ -16,7 +16,7 @@
 
 .orbit-loader-bookmark:hover { color: var(--tl-text, #faf9f5); }
 .orbit-loader-bookmark:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: 2px; }
-.orbit-loader-bookmark.is-saved { color: #d9a757; border-color: rgba(217, 167, 87, 0.5); }
+.orbit-loader-bookmark.is-saved { color: #e0bd7f; border-color: rgba(217, 167, 87, 0.5); }
 
 .tbm-svg { display: block; overflow: visible; }
 

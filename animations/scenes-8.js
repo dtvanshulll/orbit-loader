@@ -70,7 +70,7 @@
     box: {
       width: 320, height: 84,
       html: "<div style='display:flex;align-items:center;justify-content:center;gap:12px;height:100%;box-sizing:border-box'>" +
-            "<button class='tl-del' style='position:relative;" + DISPLAY + "font-size:12.5px;font-weight:600;color:#d97757;background:#262420;border:1px solid #3f3d34;border-radius:8px;padding:9px 22px;cursor:pointer;overflow:hidden'>Delete workspace</button>" +
+            "<button class='tl-del' style='position:relative;" + DISPLAY + "font-size:12.5px;font-weight:600;color:#d97757;background:#262420;border:1px solid #45423a;border-radius:8px;padding:9px 22px;cursor:pointer;overflow:hidden'>Delete workspace</button>" +
             "<span style='" + DISPLAY + "font-size:10.5px;color:#8f8d84'>border traces, then holds</span>" +
             "</div>",
       styleCss: CARD
@@ -173,7 +173,7 @@
   function badgeRow(label, live, count) {
     return "<div style='display:flex;align-items:center;padding:8px 12px;border-radius:8px;" + (live ? "background:#262420;" : "") + "'>" +
       "<span style='" + DISPLAY + "font-size:12px;font-weight:" + (live ? "600;color:#faf9f5" : "500;color:#b0aea5") + "'>" + label + "</span>" +
-      (count ? "<span class='" + (live ? "tl-badge-live" : "") + "' style='position:relative;margin-left:auto;" + DISPLAY + "font-size:9.5px;font-weight:600;color:#d97757;background:#262420;border:1px solid #3f3d34;border-radius:999px;padding:2px 7px'>" + count + "</span>" : "") +
+      (count ? "<span class='" + (live ? "tl-badge-live" : "") + "' style='position:relative;margin-left:auto;" + DISPLAY + "font-size:9.5px;font-weight:600;color:#d97757;background:#262420;border:1px solid #45423a;border-radius:999px;padding:2px 7px'>" + count + "</span>" : "") +
       "</div>";
   }
   function tRow(name, size) {

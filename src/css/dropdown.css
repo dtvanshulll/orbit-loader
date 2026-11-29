@@ -44,7 +44,7 @@
 }
 .orbit-loader-dropdown-trigger:hover {
   background: var(--tl-border, #33312c);
-  border-color: #3f3d34;
+  border-color: #45423a;
 }
 .orbit-loader-dropdown-trigger:focus-visible { outline: 2px solid #d97757; outline-offset: 2px; }
 .orbit-loader-dropdown-row {

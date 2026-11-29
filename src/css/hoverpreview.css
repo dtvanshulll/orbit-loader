@@ -30,7 +30,7 @@
   transition: color 120ms ease, background-color 120ms ease;
 }
 
-.thp-row:hover, .thp-row.is-active { color: var(--tl-text, #faf9f5); background: #2c2a25; }
+.thp-row:hover, .thp-row.is-active { color: var(--tl-text, #faf9f5); background: #262420; }
 .thp-row:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: -2px; }
 
 .thp-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -41,7 +41,7 @@
   align-self: stretch;
   border-radius: 8px;
   overflow: hidden;
-  background: #2c2a25;
+  background: #262420;
   border: 1px solid var(--tl-border, #33312c);
   opacity: 0;
   transition: opacity 160ms ease;

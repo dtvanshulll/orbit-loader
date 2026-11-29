@@ -14,7 +14,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  align-self: stretch;
   width: 26px;
+  min-height: 24px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -23,7 +25,7 @@
   transition: color 120ms ease, background-color 120ms ease;
 }
 
-.tsi-btn:hover:not(:disabled) { color: var(--tl-text, #faf9f5); background: #2c2a25; }
+.tsi-btn:hover:not(:disabled) { color: var(--tl-text, #faf9f5); background: #262420; }
 .tsi-btn:disabled { opacity: 0.35; cursor: default; }
 .tsi-btn:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: -2px; }
 

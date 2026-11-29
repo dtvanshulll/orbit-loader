@@ -96,7 +96,7 @@
             "<div style='" + DISPLAY + "font-size:11px;font-weight:600;color:#faf9f5'>Projects</div>" +
             "<div style='" + DISPLAY + "font-size:10px;line-height:1.85;color:#b0aea5'>traceloop<br>playground<br>docs<br>examples</div>" +
             "</div></div>",
-      styleCss: "position:relative;background:#141413;border:1px solid #33312c;border-radius:10px;box-shadow:" + SHADOW + ";overflow:hidden;"
+      styleCss: "position:relative;background:#0f0e0d;border:1px solid #33312c;border-radius:10px;box-shadow:" + SHADOW + ";overflow:hidden;"
     },
     parts: []
   },
@@ -139,7 +139,7 @@
     box: {
       width: 320, height: 88,
       html: "<div style='display:flex;align-items:center;justify-content:center;gap:12px;height:100%;box-sizing:border-box'>" +
-            "<button class='tl-save' style='position:relative;" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5;background:#262420;border:1px solid #3f3d34;border-radius:8px;padding:9px 22px;cursor:pointer;overflow:hidden'>Save changes</button>" +
+            "<button class='tl-save' style='position:relative;" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5;background:#262420;border:1px solid #45423a;border-radius:8px;padding:9px 22px;cursor:pointer;overflow:hidden'>Save changes</button>" +
             "<span style='" + DISPLAY + "font-size:10.5px;color:#8f8d84'>fills, then confirms</span>" +
             "</div>",
       styleCss: CARD
@@ -182,9 +182,9 @@
       html: "<div style='display:flex;align-items:center;gap:8px;height:100%;padding:0 18px;box-sizing:border-box'>" +
             "<span style='color:#8f8d84;display:flex'>" + ic(HOME, 13, 13, "#8f8d84") + "</span>" +
             "<span style='" + DISPLAY + "font-size:11.5px;color:#8f8d84'>Home</span>" +
-            "<span style='color:#4a483f;display:flex'>" + ic(CHEVR, 11, 11, "#4a483f") + "</span>" +
+            "<span style='color:#45423a;display:flex'>" + ic(CHEVR, 11, 11, "#45423a") + "</span>" +
             "<span style='" + DISPLAY + "font-size:11.5px;color:#8f8d84'>Library</span>" +
-            "<span style='color:#4a483f;display:flex'>" + ic(CHEVR, 11, 11, "#4a483f") + "</span>" +
+            "<span style='color:#45423a;display:flex'>" + ic(CHEVR, 11, 11, "#45423a") + "</span>" +
             "<span class='tl-crumb' style='position:relative;" + DISPLAY + "font-size:11.5px;font-weight:600;color:#faf9f5;padding-bottom:3px'>Orbit loader</span>" +
             "</div>",
       styleCss: CARD
@@ -201,11 +201,11 @@
     box: {
       width: 320, height: 64,
       html: "<div style='display:flex;align-items:center;justify-content:center;gap:6px;height:100%;box-sizing:border-box'>" +
-            "<span style='color:#4a483f;display:flex;padding:0 4px'>" + ic(CHEVR, 13, 13, "#4a483f") + "</span>" +
+            "<span style='color:#45423a;display:flex;padding:0 4px'>" + ic(CHEVR, 13, 13, "#45423a") + "</span>" +
             page("1", false) +
             "<span class='tl-page' style='position:relative;width:28px;height:28px;border-radius:50%;background:#262420;display:flex;align-items:center;justify-content:center;" + DISPLAY + "font-size:11px;font-weight:600;color:#faf9f5'>2</span>" +
             page("3", false) +
-            "<span style='" + DISPLAY + "font-size:11px;color:#4a483f;padding:0 2px'>&hellip;</span>" +
+            "<span style='" + DISPLAY + "font-size:11px;color:#45423a;padding:0 2px'>&hellip;</span>" +
             page("8", false) +
             "<span style='color:#b0aea5;display:flex;padding:0 4px'>" + ic(CHEVR, 13, 13, "#b0aea5") + "</span>" +
             "</div>",

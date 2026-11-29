@@ -5,6 +5,10 @@
   position: relative;
   text-decoration: none;
   color: inherit;
+  /* Vertical padding on an inline element grows the hit box without moving
+     the line — the underline still sits on the same baseline. */
+  padding-top: 4px;
+  padding-bottom: 4px;
 }
 
 .orbit-loader-linkunderline::after {

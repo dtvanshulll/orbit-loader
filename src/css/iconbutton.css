@@ -16,7 +16,7 @@
   transition: color 120ms ease, background-color 120ms ease, transform 120ms ease;
 }
 
-.orbit-loader-iconbutton:hover { color: var(--tl-text, #faf9f5); background: #2c2a25; }
+.orbit-loader-iconbutton:hover { color: var(--tl-text, #faf9f5); background: #262420; }
 .orbit-loader-iconbutton.is-pressed { transform: scale(0.96); }
 .orbit-loader-iconbutton:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: 2px; }
 

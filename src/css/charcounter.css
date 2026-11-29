@@ -8,7 +8,7 @@
   color: var(--tl-muted, #8f8d84);
 }
 
-.orbit-loader-charcounter.is-warm { color: #d9a757; }
+.orbit-loader-charcounter.is-warm { color: #e0bd7f; }
 .orbit-loader-charcounter.is-over { color: #e5484d; }
 
 .tcc-limit { opacity: 0.7; }

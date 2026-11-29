@@ -23,7 +23,7 @@
   cursor: pointer;
 }
 
-.tmb-btn:hover, .tmb-btn[aria-expanded="true"] { background: #2c2a25; color: var(--tl-text, #faf9f5); }
+.tmb-btn:hover, .tmb-btn[aria-expanded="true"] { background: #262420; color: var(--tl-text, #faf9f5); }
 .tmb-btn:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: -2px; }
 
 .tmb-pop {
@@ -57,5 +57,5 @@
   cursor: pointer;
 }
 
-.tmb-item:hover, .tmb-item:focus-visible { background: #2c2a25; outline: none; }
-.tmb-item kbd { font: 400 9.5px/1 ui-monospace, monospace; color: #6f6d65; }
+.tmb-item:hover, .tmb-item:focus-visible { background: #262420; outline: none; }
+.tmb-item kbd { font: 400 9.5px/1 ui-monospace, monospace; color: #8f8d84; }

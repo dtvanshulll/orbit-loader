@@ -48,7 +48,7 @@
   fill: none;
 }
 .orbit-loader-compare .tcmp-knob {
-  fill: var(--tcmp-knob, #141413);
+  fill: var(--tcmp-knob, #0f0e0d);
   stroke: var(--tcmp-line, rgba(250, 249, 245, 0.9));
   stroke-width: 2;
   filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));

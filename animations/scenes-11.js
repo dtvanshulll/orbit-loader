@@ -24,7 +24,7 @@
   function chatBubble(text, mine) {
     var align = mine ? "flex-end" : "flex-start";
     var bg = mine ? "#d97757" : "#262420";
-    var color = mine ? "#141413" : "#faf9f5";
+    var color = mine ? "#0f0e0d" : "#faf9f5";
     return "<div style='display:flex;justify-content:" + align + "'><span style='max-width:78%;background:" + bg + ";border-radius:10px;padding:7px 10px;" + BODY + "font-size:11px;line-height:1.45;color:" + color + "'>" + text + "</span></div>";
   }
 
@@ -45,7 +45,7 @@
             "<span style='" + DISPLAY + "font-size:10px;color:#8f8d84'>18.1 MB &middot; uploading</span></div>" +
             "<span style='" + DISPLAY + "font-size:11px;font-weight:600;color:#d97757'>70%</span></div>" +
             "<div class='tl-up-bar' style='position:relative;width:100%;height:8px'></div>" +
-            "<div style='border:1.5px dashed #3f3d34;border-radius:8px;padding:8px;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:auto'>" +
+            "<div style='border:1.5px dashed #45423a;border-radius:8px;padding:8px;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:auto'>" +
             ic(UPLOAD, 13, 13, "#8f8d84") +
             "<span style='" + DISPLAY + "font-size:10px;color:#8f8d84'>Drop more files here</span></div>" +
             "</div>",
@@ -201,9 +201,9 @@
       width: 320, height: 110,
       html: "<div style='display:flex;align-items:center;gap:12px;height:100%;padding:0 20px;box-sizing:border-box'>" +
             "<span style='" + DISPLAY + "font-size:17px;font-weight:600;color:#8f8d84;" +
-            "text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:#6a655c'>$99</span>" +
+            "text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:#8f8d84'>$99</span>" +
             "<span style='" + DISPLAY + "font-size:26px;font-weight:600;color:#d97757'>$49</span>" +
-            "<span style='" + DISPLAY + "padding:4px 9px;background:#262420;border:1px solid #3f3d34;border-radius:99px;font-size:10px;font-weight:500;color:#b0aea5'>launch week</span>" +
+            "<span style='" + DISPLAY + "padding:4px 9px;background:#262420;border:1px solid #45423a;border-radius:99px;font-size:10px;font-weight:500;color:#b0aea5'>launch week</span>" +
             "</div>",
       styleCss: CARD
     },
@@ -320,14 +320,14 @@
     box: {
       width: 320, height: 110,
       html: "<div style='display:flex;align-items:center;justify-content:center;height:100%;padding:0 20px;box-sizing:border-box'>" +
-            "<button class='tl-save-btn' style='position:relative;display:flex;align-items:center;justify-content:center;gap:9px;width:200px;height:42px;background:#d97757;border:0;border-radius:8px;" + DISPLAY + "font-size:12.5px;font-weight:600;color:#141413;cursor:pointer;overflow:hidden'>" +
+            "<button class='tl-save-btn' style='position:relative;display:flex;align-items:center;justify-content:center;gap:9px;width:200px;height:42px;background:#d97757;border:0;border-radius:8px;" + DISPLAY + "font-size:12.5px;font-weight:600;color:#0f0e0d;cursor:pointer;overflow:hidden'>" +
             "<span>Saving…</span></button>" +
             "</div>",
       styleCss: CARD
     },
     parts: [
       { style: "button", el: ".tl-save-btn",
-        options: { variant: "trace", durationMs: 2400, restMs: 1600, strokeWidth: 2, color: "#141413" } }
+        options: { variant: "trace", durationMs: 2400, restMs: 1600, strokeWidth: 2, color: "#0f0e0d" } }
     ]
   }
 
@@ -338,7 +338,7 @@
       ? "<span style='display:inline-flex;width:15px;height:15px;flex:none;color:#788c5d'>" + ic(CHECK, 15, 15, "#788c5d", 2.5) + "</span>"
       : (mode === "live"
         ? ""
-        : "<span style='display:inline-flex;width:15px;height:15px;flex:none;border:1.5px solid #3f3d34;border-radius:3px;box-sizing:border-box'></span>");
+        : "<span style='display:inline-flex;width:15px;height:15px;flex:none;border:1.5px solid #45423a;border-radius:3px;box-sizing:border-box'></span>");
     return "<div style='display:flex;align-items:center;gap:9px'>" +
       "<span style='display:inline-flex;width:15px;flex:none;justify-content:center'>" + icon + "</span>" +
       "<span style='" + DISPLAY + "font-size:11.5px;font-weight:500;color:" + (done ? "#b0aea5" : "#faf9f5") + "'>" + label + "</span></div>";

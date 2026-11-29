@@ -16,7 +16,7 @@
 
   var SHADOW = "0 2px 8px rgba(0, 0, 0, 0.22)";
   var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:10px;box-shadow:" + SHADOW + ";";
-  var SEND = "<svg viewBox='0 0 24 24' width='14' height='14' aria-hidden='true'><path d='M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11zm7.318-19.539l-10.94 10.939' fill='none' stroke='#141413' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>";
+  var SEND = "<svg viewBox='0 0 24 24' width='14' height='14' aria-hidden='true'><path d='M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11zm7.318-19.539l-10.94 10.939' fill='none' stroke='#0f0e0d' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>";
   var COOKIE = "<svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><path d='M11 17h.01m.486-15c.324-.016.558.292.529.615a4 4 0 0 0 4.235 4.368a.713.713 0 0 1 .758.757a4 4 0 0 0 4.366 4.237c.323-.03.63.204.614.527a10 10 0 0 1-2.915 6.566A1 1 0 1 1 4.93 4.918A10 10 0 0 1 11.496 2M12 12h.01M16 16h.01M16 3h.01M21 4h.01M21 8h.01M7 14h.01M9 8h.01' fill='none' stroke='#d97757' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>";
   var TREND = "<svg viewBox='0 0 24 24' width='12' height='12' aria-hidden='true'><path d='M16 7h6v6' fill='none' stroke='#788c5d' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/><path d='m22 7l-8.5 8.5l-5-5L2 17' fill='none' stroke='#788c5d' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>";
   var DISPLAY = "font-family:var(--pg-font-head,Poppins,Arial,sans-serif);";
@@ -76,7 +76,7 @@
     box: {
       width: 340, height: 172,
       html: "<div style='padding:20px 22px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
-            "<span style='" + DISPLAY + "align-self:flex-start;font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#d97757;border:1px solid #3f3d34;border-radius:999px;padding:3px 10px'>New &middot; v2.0</span>" +
+            "<span style='" + DISPLAY + "align-self:flex-start;font-size:10px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#d97757;border:1px solid #45423a;border-radius:999px;padding:3px 10px'>New &middot; v2.0</span>" +
             "<div style='" + DISPLAY + "font-size:21px;font-weight:600;line-height:1.25;color:#faf9f5'>Ship interfaces<br>that <em style='font-style:normal;color:#d97757'>move</em></div>" +
             "<div class='tl-flourish' style='position:relative;height:12px;width:196px;margin:-4px 0 0 2px'></div>" +
             "<div style='" + BODY + "font-size:12px;color:#b0aea5'>Nineteen path-driven styles. Zero dependencies.</div>" +
@@ -102,7 +102,7 @@
             "<div style='" + DISPLAY + "font-size:15px;font-weight:600;color:#faf9f5'>Welcome back</div>" +
             "<div class='tl-field' style='position:relative;height:52px;background:#262420;border:1px solid #33312c;border-radius:8px'></div>" +
             "<div style='position:relative;height:44px;background:#262420;border:1px solid #33312c;border-radius:8px;padding:12px;font-size:12px;color:#8f8d84;" + DISPLAY + "'>&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</div>" +
-            "<div style='" + DISPLAY + "margin-top:auto;height:38px;display:flex;align-items:center;justify-content:center;background:#d97757;border-radius:8px;font-size:13px;font-weight:500;color:#141413'>Sign in</div>" +
+            "<div style='" + DISPLAY + "margin-top:auto;height:38px;display:flex;align-items:center;justify-content:center;background:#d97757;border-radius:8px;font-size:13px;font-weight:500;color:#0f0e0d'>Sign in</div>" +
             "</div>",
       styleCss: CARD
     },
@@ -181,13 +181,13 @@
             "<span class='tl-online' style='position:relative;width:9px;height:9px;border-radius:50%;background:#788c5d;flex:none'></span>" +
             "<span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>now</span></div>" +
             "<div style='flex:1;padding:12px 16px;display:flex;flex-direction:column;gap:8px'>" +
-            "<div style='align-self:flex-end;max-width:85%;background:#d97757;border-radius:12px 12px 4px 12px;padding:8px 12px;font-size:11.5px;line-height:1.45;color:#141413;" + BODY + "'>Hey &mdash; does the trail option work on letters too?</div>" +
+            "<div style='align-self:flex-end;max-width:85%;background:#d97757;border-radius:12px 12px 4px 12px;padding:8px 12px;font-size:11.5px;line-height:1.45;color:#0f0e0d;" + BODY + "'>Hey &mdash; does the trail option work on letters too?</div>" +
             "<div style='display:flex;align-items:flex-end;gap:7px'>" +
-            "<span style='width:20px;height:20px;border-radius:50%;background:#3f3d34;flex:none'></span>" +
+            "<span style='width:20px;height:20px;border-radius:50%;background:#45423a;flex:none'></span>" +
             "<div class='tl-typing' style='position:relative;align-self:flex-start;width:60px;height:15px;box-sizing:content-box;background:#262420;border:1px solid #33312c;border-radius:12px 12px 12px 4px;padding:10px 14px'></div>" +
             "</div></div>" +
             "<div style='display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid #33312c'>" +
-            "<span style='flex:1;height:32px;display:flex;align-items:center;background:#262420;border:1px solid #33312c;border-radius:999px;padding:0 12px;box-sizing:border-box;font-size:11px;color:#6a655c;" + BODY + "'>Write a message&hellip;</span>" +
+            "<span style='flex:1;height:32px;display:flex;align-items:center;background:#262420;border:1px solid #33312c;border-radius:999px;padding:0 12px;box-sizing:border-box;font-size:11px;color:#8f8d84;" + BODY + "'>Write a message&hellip;</span>" +
             "<span style='width:30px;height:30px;border-radius:50%;background:#d97757;display:flex;align-items:center;justify-content:center;flex:none'>" + SEND + "</span>" +
             "</div></div>",
       styleCss: CARD
@@ -216,8 +216,8 @@
             "<span style='" + DISPLAY + "font-size:10px;color:#8f8d84'>Learn more</span></div>" +
             "<div style='" + BODY + "font-size:10.5px;line-height:1.45;color:#8f8d84'>Cookies help us serve the demo. No tracking, no ads \u2014 just preferences.</div>" +
             "<div style='display:flex;gap:6px;justify-content:flex-end;margin-top:auto'>" +
-            "<span style='display:flex;height:26px;padding:0 10px;align-items:center;border:1px solid #3f3d34;border-radius:6px;font-size:10.5px;font-weight:500;color:#b0aea5;" + DISPLAY + "'>Manage</span>" +
-            "<span style='display:flex;height:26px;padding:0 12px;align-items:center;background:#d97757;border-radius:6px;font-size:10.5px;font-weight:600;color:#141413;" + DISPLAY + "'>Accept</span></div>" +
+            "<span style='display:flex;height:26px;padding:0 10px;align-items:center;border:1px solid #45423a;border-radius:6px;font-size:10.5px;font-weight:500;color:#b0aea5;" + DISPLAY + "'>Manage</span>" +
+            "<span style='display:flex;height:26px;padding:0 12px;align-items:center;background:#d97757;border-radius:6px;font-size:10.5px;font-weight:600;color:#0f0e0d;" + DISPLAY + "'>Accept</span></div>" +
             "</div>",
       styleCss: CARD
     },
@@ -261,10 +261,10 @@
       html: "<div style='padding:18px 20px;display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;align-items:center;gap:8px'>" +
             "<span style='" + DISPLAY + "font-size:15px;font-weight:600;color:#faf9f5'>Pro</span>" +
-            "<span class='tl-badge' style='position:relative;margin-left:auto;width:74px;height:22px;display:flex;align-items:center;justify-content:center;border:1px solid #3f3d34;border-radius:999px;font-size:10px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:#d97757;" + DISPLAY + "'>Popular</span></div>" +
+            "<span class='tl-badge' style='position:relative;margin-left:auto;width:74px;height:22px;display:flex;align-items:center;justify-content:center;border:1px solid #45423a;border-radius:999px;font-size:10px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:#d97757;" + DISPLAY + "'>Popular</span></div>" +
             "<div style='" + DISPLAY + "font-size:24px;font-weight:600;color:#faf9f5'>$12<span style='font-size:12px;font-weight:400;color:#b0aea5'>/mo</span></div>" +
             "<div style='" + BODY + "font-size:11.5px;line-height:1.6;color:#b0aea5'>Everything in Starter, plus:<br>React adapter &middot; Commercial license<br>Priority fixes &middot; New styles first</div>" +
-            "<div style='" + DISPLAY + "margin-top:auto;height:38px;display:flex;align-items:center;justify-content:center;background:#262420;border:1px solid #3f3d34;border-radius:8px;font-size:13px;font-weight:500;color:#faf9f5'>Choose Pro</div>" +
+            "<div style='" + DISPLAY + "margin-top:auto;height:38px;display:flex;align-items:center;justify-content:center;background:#262420;border:1px solid #45423a;border-radius:8px;font-size:13px;font-weight:500;color:#faf9f5'>Choose Pro</div>" +
             "</div>",
       styleCss: CARD
     },
@@ -287,7 +287,7 @@
             "<div style='" + BODY + "font-size:12px;line-height:1.5;color:#b0aea5'>One email a month on motion, paths and perf. No noise.</div>" +
             "<div style='display:flex;gap:8px;align-items:flex-end'>" +
             "<div class='tl-field' style='position:relative;flex:1;height:46px;background:#262420;border:1px solid #33312c;border-radius:8px'></div>" +
-            "<div style='" + DISPLAY + "height:46px;display:flex;align-items:center;padding:0 16px;background:#d97757;border-radius:8px;font-size:13px;font-weight:500;color:#141413;flex:none'>Subscribe</div>" +
+            "<div style='" + DISPLAY + "height:46px;display:flex;align-items:center;padding:0 16px;background:#d97757;border-radius:8px;font-size:13px;font-weight:500;color:#0f0e0d;flex:none'>Subscribe</div>" +
             "</div></div>",
       styleCss: CARD
     },
@@ -330,7 +330,7 @@
     note: "An admin shell: the sidebar slides in from the left while its leading edge draws down the nav",
     box: {
       width: 320, height: 190,
-      styleCss: "position:relative;background:#141413;border:1px solid #33312c;border-radius:10px;box-shadow:" + SHADOW + ";overflow:hidden;",
+      styleCss: "position:relative;background:#0f0e0d;border:1px solid #33312c;border-radius:10px;box-shadow:" + SHADOW + ";overflow:hidden;",
       html: "<div style='position:absolute;top:0;left:0;right:0;height:34px;background:#1c1b19;border-bottom:1px solid #33312c;display:flex;align-items:center;padding:0 12px;gap:8px'>" +
             "<span style='width:8px;height:8px;border-radius:2px;background:#d97757'></span>" +
             "<span style='" + DISPLAY + "font-size:11px;font-weight:500;color:#b0aea5'>Admin</span></div>" +

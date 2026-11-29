@@ -8,7 +8,7 @@
   align-items: center;
   gap: 8px;
   padding: 11px 12px;
-  background: #201f1c;
+  background: #201e1b;
   border-bottom: 1px solid transparent;
   transition: padding 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }

@@ -23,10 +23,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #3a3833;
+  background: #33312c;
   font-size: 8px;
   font-weight: 600;
-  color: #d6d4cb;
+  color: #b0aea5;
 }
 
 .tchip-label {
@@ -43,9 +43,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 14px;
-  height: 14px;
-  margin-right: -2px;
+  /* A 24px hit area around a 12px glyph: the mark keeps its size, the target
+     is a thumb. The negative margins give the extra box back to the layout. */
+  width: 24px;
+  height: 24px;
+  margin: -5px -5px -5px 0;
   padding: 0;
   border: 0;
   border-radius: 50%;

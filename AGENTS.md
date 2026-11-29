@@ -156,6 +156,21 @@ the real list — never answered as an empty result, which would blame the query
 for a bad filter. `mcp/npm test` runs the smoke, integration and category
 checks against the built server.
 
+## Polish gates (binding)
+
+Two checks keep craft from drifting back:
+
+- `tests/polish-audit-test.html` — renders every card and measures contrast,
+  target sizes, clipped content, icon geometry and the 4px grid. Run it after
+  touching any demo markup or CSS; a finding is a defect, not a style opinion.
+- `node scripts/check-tokens.js` (in `npm test`) — surfaces use the palette in
+  `playground/css/base.css`, never an ad-hoc hex. Scene artwork is listed in the
+  script's `ART` set; adding a colour to that list means "this is a picture",
+  and adding it anywhere else means "this is a surface" and needs a token.
+
+Polish proceeds in batches of five: measure, fix five, re-measure. Never claim a
+visual pass on a measurement you did not take.
+
 ## Files
 
 - `src/styles/orbit-loader.js` — the core style: `create(pathEl, options)` and

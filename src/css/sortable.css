@@ -23,7 +23,7 @@
 }
 
 .tso-row:last-child { border-bottom: 0; }
-.tso-row:hover { background: #2c2a25; }
+.tso-row:hover { background: #262420; }
 .tso-row:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: -2px; }
 
 .tso-row.is-dragging {
@@ -34,5 +34,5 @@
   border-radius: 6px;
 }
 
-.tso-grip { display: inline-flex; color: #6f6d65; flex: none; }
+.tso-grip { display: inline-flex; color: #8f8d84; flex: none; }
 .tso-label { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

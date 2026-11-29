@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>POLISH: 264 cards / 119 rendered / 15 findings</title>
+<style>
+  body { font: 400 11px/1.5 ui-monospace, monospace; background: #111; color: #eee; margin: 0; padding: 10px; }
+  #frame { width: 1280px; height: 900px; border: 1px solid #444; display: block; }
+  #log { white-space: pre-wrap; margin-top: 8px; }
+  .ok { color: #8ab87a; } .bad { color: #e0826a; }
+</style>
+</head>
+<body>
+<!-- Craft audit over every live card: contrast, tap targets, overflow, icon
+     geometry, 4px grid. It reports findings per card so polish can proceed in
+     batches of five instead of by impression. -->
+<iframe id="frame" src="/playground/index.html"></iframe>
+<div id="log"><span class="ok">POLISH: 264 cards / 119 rendered / 15 findings</span>
+cards: 264 · demos rendered: 119 · findings: 15
+-- tap (5 cards)
+   Modal Arrival :: 16x16
+   Order Tracker :: 188x19, 188x19, 188x19
+   Link Underline :: 131x20
+   Quantity Stepper :: 26x12, 26x12
+   Breadcrumb Path :: 33x16, 38x16
+-- overflow (10 cards)
+   Accordion Reveal :: svg
+   Marker Sweep :: svg
+   Drawer Panel :: tl-drawer-panel orbit-loader-drawer-host | svg
+   Dropdown Menu :: orbit-loader-dropdown-row | orbit-loader-dropdown-row
+   Slide Shelf :: tc-slide | 
+   Chat Thread ::  | 
+   Compacting Header :: 
+   Light Lines :: tll-line | tll-line
+   Wave Grid :: twg-wave
+   Grid Plane :: tgp-plane</div>
+<script>
+(function () {
+  var frame = document.getElementById("frame");
+  var tries = 0;
+  var findings = [];          /* {card, issue, detail} */
+
+  function relLum(rgb) {
+    function ch(c) { c = c / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+    return 0.2126 * ch(rgb[0]) + 0.7152 * ch(rgb[1]) + 0.0722 * ch(rgb[2]);
+  }
+  function parse(c) {
+    var m = String(c).match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    var p = m[1].split(",").map(function (x) { return parseFloat(x); });
+    return { rgb: [p[0], p[1], p[2]], a: p.length > 3 ? p[3] : 1 };
+  }
+  function contrast(fg, bg) {
+    var a = parse(fg), b = parse(bg);
+    if (!a || !b || a.a < 0.5) return null;
+    var l1 = relLum(a.rgb), l2 = relLum(b.rgb);
+    var hi = Math.max(l1, l2), lo = Math.min(l1, l2);
+    return (hi + 0.05) / (lo + 0.05);
+  }
+
+  function run() {
+    var win = frame.contentWindow, doc = frame.contentDocument;
+    var PG = win.PG;
+    if (!PG || !win.__playgroundDebug) {
+      if (++tries > 120) { done("playground never initialised"); return; }
+      return setTimeout(run, 200);
+    }
+    var cards = win.__playgroundDebug.cards;
+    var seen = 0, rendered = 0;
+
+    /* Demos render lazily near the viewport; a harness that only looks at what
+       happens to be visible audits a handful of cards. Enter the catalog and
+       render every card on purpose, so the numbers mean something. */
+    if (PG.setDest) PG.setDest("components");
+    for (var pre = 0; pre < cards.length; pre++) {
+      var c0 = cards[pre];
+      if (!c0.el.querySelector(".pg-stage").children.length && PG.render) {
+        try { c0.el.style.display = ""; PG.render(c0); } catch (e) { /* keep going */ }
+      }
+    }
+
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i], el = card.el;
+      var name = card.cfg.name;
+      var note = el.querySelector(".pg-note");
+      var stage = el.querySelector(".pg-stage");
+      var side = el.querySelector(".pg-side");
+      if (!note || !stage) continue;
+
+      /* ---- 1. copy contrast: the note must stay readable ---- */
+      var cardBg = win.getComputedStyle(el).backgroundColor;
+      if (/rgba\(0, 0, 0, 0\)/.test(cardBg)) cardBg = win.getComputedStyle(doc.body).backgroundColor;
+      var ratio = contrast(win.getComputedStyle(note).color, cardBg);
+      if (ratio !== null && ratio < 4.4) {
+        findings.push({ card: name, issue: "contrast", detail: "note " + ratio.toFixed(2) + ":1" });
+      }
+
+      /* ---- 2. the demo's own controls must be tappable ---- */
+      var controls = stage.querySelectorAll("button, a[href], [role=button], input[type=checkbox], input[type=radio]");
+      var small = [];
+      for (var c = 0; c < controls.length; c++) {
+        var r = controls[c].getBoundingClientRect();
+        if (!r.width || !r.height) continue;             /* not laid out / hidden */
+        if (r.height < 20 || r.width < 20) small.push(Math.round(r.width) + "x" + Math.round(r.height));
+      }
+      if (small.length) {
+        findings.push({ card: name, issue: "tap", detail: small.slice(0, 3).join(", ") });
+      }
+
+      /* ---- 3. nothing inside the stage may escape its box ---- */
+      var sr = stage.getBoundingClientRect();
+      if (sr.width) {
+        var outside = [];
+        var kids = stage.querySelectorAll("*");
+        for (var k = 0; k < kids.length; k++) {
+          var kr = kids[k].getBoundingClientRect();
+          if (!kr.width || !kr.height) continue;
+          var cs = win.getComputedStyle(kids[k]);
+          if (cs.position === "fixed") continue;
+          /* invisible things cannot overflow anything */
+          if (cs.opacity === "0" || cs.visibility === "hidden" || cs.display === "none") continue;
+          if (kr.right <= sr.right + 2 && kr.left >= sr.left - 2 &&
+              kr.bottom <= sr.bottom + 2 && kr.top >= sr.top - 2) continue;
+          /* and neither can anything an ancestor clips back inside the stage:
+             decoration behind an overflow:hidden host is contained on purpose */
+          var clipped = false, node = kids[k].parentNode;
+          while (node && node !== stage && !clipped) {
+            var ncs = win.getComputedStyle(node);
+            if (/hidden|clip|auto|scroll/.test(ncs.overflowX + " " + ncs.overflowY)) {
+              var nr = node.getBoundingClientRect();
+              if (kr.left >= nr.left - 1 && kr.right <= nr.right + 1 &&
+                  kr.top >= nr.top - 1 && kr.bottom <= nr.bottom + 1) clipped = true;
+            }
+            node = node.parentNode;
+          }
+          if (clipped) continue;
+          var cls = typeof kids[k].className === "string" ? kids[k].className : kids[k].tagName;
+          outside.push(cls);
+        }
+        if (outside.length) {
+          findings.push({ card: name, issue: "overflow", detail: outside.slice(0, 2).join(" | ").slice(0, 60) });
+        }
+      }
+
+      /* ---- 4. icons are stroke geometry, not emoji or filled blobs ---- */
+      var svgs = el.querySelectorAll("svg");
+      for (var s = 0; s < svgs.length; s++) {
+        var st = win.getComputedStyle(svgs[s]);
+        var sw = parseFloat(st.strokeWidth) || 0;
+        if (svgs[s].querySelector("path, rect, circle, polyline, line") && sw === 0 &&
+            st.fill !== "none" && st.fill.indexOf("rgb") === 0) {
+          findings.push({ card: name, issue: "icon-fill", detail: "filled svg with no stroke" });
+          break;
+        }
+      }
+
+      /* ---- 5. the 4px grid: card paddings and the gap between columns ---- */
+      ["paddingTop", "paddingBottom", "paddingLeft", "paddingRight"].forEach(function (prop) {
+        var v = parseFloat(win.getComputedStyle(el)[prop]) || 0;
+        if (v % 4 !== 0) findings.push({ card: name, issue: "grid", detail: prop + " " + v + "px" });
+      });
+
+      if (stage.children.length) rendered++;
+      seen++;
+    }
+
+    /* ---- report ---- */
+    var byIssue = {};
+    findings.forEach(function (f) {
+      (byIssue[f.issue] = byIssue[f.issue] || []).push(f);
+    });
+    var lines = [];
+    var order = ["contrast", "tap", "overflow", "icon-fill", "grid"];
+    var total = 0;
+    order.forEach(function (k) {
+      var list = byIssue[k] || [];
+      total += list.length;
+      if (!list.length) return;
+      var names = {};
+      list.forEach(function (f) { names[f.card] = (names[f.card] ? names[f.card] + "; " : "") + f.detail; });
+      lines.push("-- " + k + " (" + Object.keys(names).length + " cards)");
+      Object.keys(names).slice(0, 12).forEach(function (n) {
+        lines.push("   " + n + " :: " + names[n]);
+      });
+    });
+    lines.unshift("cards: " + seen + " · demos rendered: " + rendered + " · findings: " + total);
+    done(null, seen + " cards / " + rendered + " rendered / " + total + " findings", lines);
+  }
+
+  function done(err, summary, lines) {
+    var t = err ? "POLISH: ERROR " + err : "POLISH: " + summary;
+    document.title = t;
+    document.getElementById("log").innerHTML =
+      "<span class='" + (err ? "bad" : "ok") + "'>" + t + "</span>\n" + (lines || []).join("\n");
+  }
+
+  frame.addEventListener("load", function () { setTimeout(run, 600); });
+})();
+</script>
+
+
+</body></html>

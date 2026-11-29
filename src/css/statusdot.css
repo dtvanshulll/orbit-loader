@@ -22,7 +22,7 @@
 
 .orbit-loader-statusdot[data-state="online"] .tsd-dot { background: #788c5d; }
 .orbit-loader-statusdot[data-state="busy"] .tsd-dot { background: #e5484d; }
-.orbit-loader-statusdot[data-state="away"] .tsd-dot { background: #d9a757; }
+.orbit-loader-statusdot[data-state="away"] .tsd-dot { background: #e0bd7f; }
 
 /* The halo is static: it marks the dot as live without moving. */
 .orbit-loader-statusdot.is-ring::after {
@@ -36,5 +36,5 @@
 
 .orbit-loader-statusdot[data-state="online"] { color: #788c5d; }
 .orbit-loader-statusdot[data-state="busy"] { color: #e5484d; }
-.orbit-loader-statusdot[data-state="away"] { color: #d9a757; }
+.orbit-loader-statusdot[data-state="away"] { color: #e0bd7f; }
 .orbit-loader-statusdot[data-state="offline"] { color: #8f8d84; }

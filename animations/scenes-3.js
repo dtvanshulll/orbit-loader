@@ -21,7 +21,7 @@
   function navItem(label, active, ind) {
     return "<div style='display:flex;align-items:center;gap:8px;padding:7px 12px;" +
       (active ? "background:#262420;" : "") + "'>" +
-      "<span style='width:7px;height:7px;border-radius:2px;background:" + (active ? "#d97757" : "#4a483f") + ";flex:none'></span>" +
+      "<span style='width:7px;height:7px;border-radius:2px;background:" + (active ? "#d97757" : "#45423a") + ";flex:none'></span>" +
       (ind ? "<span class='tl-nav-ind' style='position:absolute;left:2px;width:4px;height:30px'></span>" : "") +
       "<span style='" + DISPLAY + "font-size:11px;font-weight:" + (active ? "600;color:#faf9f5" : "400;color:#8f8d84") + "'>" + label + "</span></div>";
   }
@@ -54,7 +54,7 @@
             "<span style='background:#262420;border:1px solid #33312c;border-radius:6px;padding:4px 8px;font-size:9.5px;color:#8f8d84;" + DISPLAY + "'>4 synced</span>" +
             "<span style='background:#262420;border:1px solid #33312c;border-radius:6px;padding:4px 8px;font-size:9.5px;color:#8f8d84;" + DISPLAY + "'>2 building</span></div>" +
             "</div></div>",
-      styleCss: "position:relative;background:#141413;border:1px solid #33312c;border-radius:10px;box-shadow:" + SHADOW + ";overflow:hidden;"
+      styleCss: "position:relative;background:#0f0e0d;border:1px solid #33312c;border-radius:10px;box-shadow:" + SHADOW + ";overflow:hidden;"
     },
     parts: []
   },
@@ -146,7 +146,7 @@
             "</div>" +
             "<div style='display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:2px'>" +
             "<span style='display:flex;align-items:center;gap:5px'><span style='width:8px;height:8px;border-radius:2px;background:#d97757;flex:none'></span><span style='" + DISPLAY + "font-size:9.5px;color:#8f8d84'>Today</span></span>" +
-            "<span style='display:flex;align-items:center;gap:5px'><span style='width:8px;height:8px;border-radius:2px;background:#6a655c;flex:none'></span><span style='" + DISPLAY + "font-size:9.5px;color:#8f8d84'>Weekend</span></span>" +
+            "<span style='display:flex;align-items:center;gap:5px'><span style='width:8px;height:8px;border-radius:2px;background:#8f8d84;flex:none'></span><span style='" + DISPLAY + "font-size:9.5px;color:#8f8d84'>Weekend</span></span>" +
             "</div></div>",
       styleCss: CARD
     },
@@ -161,7 +161,7 @@
         "<div style='font-size:9.5px;font-weight:500;line-height:1.3;color:#faf9f5;" +
         "white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>" + tickets[i] + "</div>" +
         "<div style='display:flex;align-items:center;gap:5px;margin-top:5px'><span style='width:5px;height:5px;border-radius:50%;background:" +
-        (active ? "#6a9bcc" : "#4a483f") + "'></span><span style='" + DISPLAY + "font-size:8.5px;color:#8f8d84'>" +
+        (active ? "#6a9bcc" : "#45423a") + "'></span><span style='" + DISPLAY + "font-size:8.5px;color:#8f8d84'>" +
         (active ? "Design" : "Dev") + "</span></div></div>";
     }
     return "<div style='flex:1;background:#1c1b19;border:1px solid #33312c;border-radius:8px;padding:8px;min-width:0'>" +
@@ -178,9 +178,9 @@
     var out = "";
     for (var d = 1; d <= 28; d++) {
       if (d === 17) {
-        out += "<span class='tl-today' style='position:relative;display:flex;align-items:center;justify-content:center;height:24px;border-radius:6px;background:#d97757;color:#141413;font-size:10px;font-weight:600;" + DISPLAY + "'>" + d + "</span>";
+        out += "<span class='tl-today' style='position:relative;display:flex;align-items:center;justify-content:center;height:24px;border-radius:6px;background:#d97757;color:#0f0e0d;font-size:10px;font-weight:600;" + DISPLAY + "'>" + d + "</span>";
       } else {
-        out += "<span style='display:flex;align-items:center;justify-content:center;height:24px;border-radius:6px;color:#b0aea5;font-size:10px;" + DISPLAY + (d % 7 === 6 || d % 7 === 0 ? ";color:#6a655c" : "") + "'>" + d + "</span>";
+        out += "<span style='display:flex;align-items:center;justify-content:center;height:24px;border-radius:6px;color:#b0aea5;font-size:10px;" + DISPLAY + (d % 7 === 6 || d % 7 === 0 ? ";color:#8f8d84" : "") + "'>" + d + "</span>";
       }
     }
     return out;

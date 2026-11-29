@@ -21,7 +21,7 @@
     note: "The original: a glowing segment chasing the edge of an app-icon tile",
     tags: ['logo','brand','icon','tile'],
     // A stroke icon, not an emoji: the same Lucide geometry every style animates.
-    box: { width: 84, height: 84, background: "#201f1c", borderRadius: 24, html: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#e8e6dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464l3.02 3.956M20.2 6L3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3zM3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm3.18-5.724l3.1 3.899"/></svg>' },
+    box: { width: 84, height: 84, background: "#201e1b", borderRadius: 24, html: '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#faf9f5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.296 3.464l3.02 3.956M20.2 6L3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3zM3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm3.18-5.724l3.1 3.899"/></svg>' },
     options: {
       d: { shape: "roundedSquare", args: [84, 24] },
       viewBox: "0 0 84 84",
@@ -70,7 +70,7 @@
       d: { shape: "text", args: ["ABCDEFGHIJKLMNOPQRSTUVWXYZ", 20, 6] },
       durationMs: 9000,
       segmentFraction: 0.12,
-      color: "#e8e6dc",
+      color: "#faf9f5",
       guideOpacity: 0.3
     }
   },
@@ -153,7 +153,7 @@
       d: { shape: "text", args: ["ORBIT", 30, 4] },
       durationMs: 4000,
       segmentFraction: 0.35,
-      color: "#e8e6dc",
+      color: "#faf9f5",
       guideOpacity: 0.35
     }
   },
@@ -208,7 +208,7 @@
       durationMs: 2600,
       crossing: true,
       dotRadius: 3,
-      color: "#e8e6dc",
+      color: "#faf9f5",
       guideOpacity: 0.35
     }
   },

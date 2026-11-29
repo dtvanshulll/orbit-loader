@@ -15,9 +15,9 @@
   height: var(--tst-size, 24px);
   margin-left: -6px;
   border-radius: 50%;
-  border: 1.5px solid #201f1c;
-  background: #3a3833;
-  color: #d6d4cb;
+  border: 1.5px solid #201e1b;
+  background: #33312c;
+  color: #b0aea5;
   font: 600 8.5px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
   cursor: pointer;
   transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);

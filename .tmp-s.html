@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>STEPPER TESTS: 38/43 FAIL</title>
+<link rel="stylesheet" href="../dist/traceloop.css">
+<style>
+  body { font: 13px/1.5 monospace; background: #141413; color: #faf9f5; padding: 20px; }
+  .pass { color: #788c5d; } .fail { color: #d97757; }
+  .step-host { width: 300px; height: 70px; background: #262420; border: 1px solid #33312c;
+    margin: 10px 0; position: relative; color: #6a9bcc; padding: 10px 8px 4px; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<div id="results"><div class="pass">PASS — guard: missing container throws clearly</div><div class="pass">PASS — build: list exists</div><div class="pass">PASS — build: 4 nodes</div><div class="pass">PASS — build: 3 connector segments</div><div class="pass">PASS — build: svg aria-hidden</div><div class="pass">PASS — demo: isRunning while looping</div><div class="pass">PASS — demo: loop advanced the step</div><div class="fail">FAIL — demo: stop ends the loop</div><div class="pass">PASS — move: isRunning during transition</div><div class="fail">FAIL — move: settled after segments draw</div><div class="pass">PASS — move: step getter == 2</div><div class="pass">PASS — move: segments 0,1 drawn (dashoffset 0)</div><div class="fail">FAIL — move: segment 2 not drawn</div><div class="pass">PASS — move: 2 steps marked done</div><div class="pass">PASS — move: exactly one aria-current, on step 3</div><div class="pass">PASS — move: checks visible on done steps</div><div class="fail">FAIL — back: all connectors retracted</div><div class="pass">PASS — back: no done steps remain</div><div class="pass">PASS — back: step 0 is active</div><div class="pass">PASS — clamp: setStep(99) lands on last</div><div class="pass">PASS — clamp: setStep(-5) lands on 0</div><div class="pass">PASS — next: advances by one</div><div class="pass">PASS — previous: steps back by one</div><div class="pass">PASS — error: current step marked</div><div class="pass">PASS — error: ring reads the error color</div><div class="pass">PASS — error: explicit index marks that step</div><div class="pass">PASS — error: clearError(0) clears only step 0</div><div class="pass">PASS — error: clearError() clears all</div><div class="pass">PASS — destroy: removes list + svg</div><div class="pass">PASS — destroy: clears the style class</div><div class="pass">PASS — destroy: resize after destroy is safe</div><div class="pass">PASS — fixup: static host forced relative</div><div class="pass">PASS — color: option applied</div><div class="pass">PASS — fixup: static host restored on destroy</div><div class="pass">PASS — color: restored on destroy</div><div class="pass">PASS — initial: step option starts at 1 with no motion</div><div class="pass">PASS — color: caller's own inline color preserved</div><div class="pass">PASS — retarget: settles on the new target</div><div class="fail">FAIL — retarget: only segment 0 drawn</div><div class="pass">PASS — retarget: exactly one done step</div><div class="pass">PASS — reduced: snaps to the target instantly</div><div class="pass">PASS — reduced: error marks without the shake</div><div class="pass">PASS — reduced: demo loop never starts</div></div>
+<div class="step-host" id="st1"></div>
+<div class="step-host" id="st2" style=""></div>
+<div class="step-host" id="st3" style="color: rgb(120, 140, 93);"></div>
+<div class="step-host orbit-loader-stepper" id="st4"><div role="list" class="tls-list"><div role="listitem" class="tls-step is-done"><div class="tls-circle" style="width: 28px; height: 28px;"><span class="tls-num">1</span><svg class="tls-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7" style="stroke-dasharray: 20.9004, 20.9004; stroke-dashoffset: 20.9004;"></path></svg></div><span class="tls-label">A</span></div><div role="listitem" class="tls-step is-active" aria-current="step"><div class="tls-circle" style="width: 28px; height: 28px;"><span class="tls-num">2</span><svg class="tls-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7" style=""></path></svg></div><span class="tls-label">B</span></div><div role="listitem" class="tls-step"><div class="tls-circle" style="width: 28px; height: 28px;"><span class="tls-num">3</span><svg class="tls-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7" style=""></path></svg></div><span class="tls-label">C</span></div><div role="listitem" class="tls-step"><div class="tls-circle" style="width: 28px; height: 28px;"><span class="tls-num">4</span><svg class="tls-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7" style=""></path></svg></div><span class="tls-label">D</span></div><div role="listitem" class="tls-step"><div class="tls-circle" style="width: 28px; height: 28px;"><span class="tls-num">5</span><svg class="tls-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"></path></svg></div><span class="tls-label">E</span></div></div><svg class="tls-connectors" aria-hidden="true" viewBox="0 0 300 70" width="300" height="70"><path class="tls-track" style="stroke-width: 2; opacity: 0.25;" d="M55.1875,25 L75.59375,25"></path><path class="tls-segment" style="stroke-width: 2; stroke-dasharray: 20.4062, 20.4062; stroke-dashoffset: 0;" d="M55.1875,25 L75.59375,25"></path><path class="tls-track" style="stroke-width: 2; opacity: 0.25;" d="M111.59375,25 L131.984375,25"></path><path class="tls-segment" style="stroke-width: 2; stroke-dasharray: 20.3906, 20.3906; stroke-dashoffset: 0;" d="M111.59375,25 L131.984375,25"></path><path class="tls-track" style="stroke-width: 2; opacity: 0.25;" d="M167.984375,25 L188.390625,25"></path><path class="tls-segment" style="stroke-width: 2; stroke-dasharray: 20.4062, 20.4062; stroke-dashoffset: 0;" d="M167.984375,25 L188.390625,25"></path><path class="tls-track" style="stroke-width: 2; opacity: 0.25;" d="M224.390625,25 L244.796875,25"></path><path class="tls-segment" style="stroke-width: 2; stroke-dasharray: 20.4062, 20.4062; stroke-dashoffset: 0;" d="M224.390625,25 L244.796875,25"></path></svg></div>
+
+<script src="../src/styles/stepper-loader.js"></script>
+<script>
+"use strict";
+var results = [];
+function check(n, ok, d) { results.push({ n: n, ok: !!ok, d: d || "" }); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function dash(target) {
+  var segs = target.querySelectorAll(".tls-segment");
+  return Array.prototype.map.call(segs, function (p) {
+    return p.style.strokeDashoffset;
+  });
+}
+
+async function run() {
+  var realMM = window.matchMedia;
+
+  /* — guards — */
+  var threw = false;
+  try { StepperLoader.create("#nope", { autoStart: false }); }
+  catch (e) { threw = /container not found/.test(e.message); }
+  check("guard: missing container throws clearly", threw);
+
+  /* — build + demo loop — */
+  var s1 = StepperLoader.create("#st1", { autoStart: true,
+    items: ["Cart", "Delivery", "Payment", "Done"], durationMs: 120, restMs: 100 });
+  check("build: list exists", !!document.querySelector("#st1 .tls-list"));
+  check("build: 4 nodes", document.querySelectorAll("#st1 .tls-step").length === 4);
+  check("build: 3 connector segments", document.querySelectorAll("#st1 .tls-segment").length === 3);
+  check("build: svg aria-hidden", document.querySelector("#st1 .tls-connectors").getAttribute("aria-hidden") === "true");
+  check("demo: isRunning while looping", s1.isRunning());
+  await wait(600);
+  var stepAfterLoop = s1.step;
+  check("demo: loop advanced the step", stepAfterLoop > 0);
+  s1.stop();
+  await wait(600);   // an in-flight transition finishes naturally; isRunning is truthful while it does
+  check("demo: stop ends the loop", !s1.isRunning());
+  s1.setStep(0);   // deterministic baseline before the forward test
+  await wait(900);
+
+  /* — forward setStep — */
+  s1.setStep(2);
+  check("move: isRunning during transition", s1.isRunning());
+  await wait(700);
+  check("move: settled after segments draw", !s1.isRunning());
+  check("move: step getter == 2", s1.step === 2);
+  var offs = dash(s1.el);
+  check("move: segments 0,1 drawn (dashoffset 0)", offs[0] === "0" && offs[1] === "0");
+  check("move: segment 2 not drawn", offs[2] !== "0" && offs[2] !== "");
+  var dones = s1.el.querySelectorAll(".is-done");
+  check("move: 2 steps marked done", dones.length === 2);
+  var active = s1.el.querySelectorAll('[aria-current="step"]');
+  check("move: exactly one aria-current, on step 3",
+    active.length === 1 && active[0] === s1.nodes[2].item);
+  check("move: checks visible on done steps",
+    s1.nodes[0].item.classList.contains("is-done") &&
+    getComputedStyle(s1.nodes[0].check).opacity === "1");
+
+  /* — backward setStep — */
+  s1.setStep(0);
+  await wait(700);
+  var offsBack = dash(s1.el);
+  check("back: all connectors retracted", offsBack.every(function (o) { return o !== "0"; }));
+  check("back: no done steps remain", s1.el.querySelectorAll(".is-done").length === 0);
+  check("back: step 0 is active", s1.nodes[0].item.getAttribute("aria-current") === "step");
+
+  /* — clamps + next/previous — */
+  s1.setStep(99);
+  await wait(900);
+  check("clamp: setStep(99) lands on last", s1.step === 3);
+  s1.setStep(-5);
+  await wait(900);
+  check("clamp: setStep(-5) lands on 0", s1.step === 0);
+  s1.next();
+  await wait(400);
+  check("next: advances by one", s1.step === 1);
+  s1.previous();
+  await wait(400);
+  check("previous: steps back by one", s1.step === 0);
+  s1.setStep(1);
+  await wait(400);
+
+  /* — error state — */
+  s1.setError();
+  check("error: current step marked", s1.nodes[1].item.classList.contains("is-error"));
+  check("error: ring reads the error color",
+    getComputedStyle(s1.nodes[1].circle).borderColor !== "");
+  s1.setError(0);
+  check("error: explicit index marks that step", s1.nodes[0].item.classList.contains("is-error"));
+  s1.clearError(0);
+  check("error: clearError(0) clears only step 0",
+    !s1.nodes[0].item.classList.contains("is-error") &&
+    s1.nodes[1].item.classList.contains("is-error"));
+  s1.clearError();
+  check("error: clearError() clears all", !s1.el.querySelector(".is-error"));
+  s1.destroy();
+  check("destroy: removes list + svg",
+    !document.querySelector("#st1 .tls-list") && !document.querySelector("#st1 svg"));
+  check("destroy: clears the style class", !s1.el.classList.contains("orbit-loader-stepper"));
+  window.dispatchEvent(new Event("resize"));
+  check("destroy: resize after destroy is safe", true);
+
+  /* — static host + color restore — */
+  var se2 = document.getElementById("st2");
+  var s2 = StepperLoader.create(se2, { autoStart: false, color: "#d97757" });
+  check("fixup: static host forced relative", getComputedStyle(se2).position === "relative");
+  check("color: option applied", se2.style.color === "#d97757" || getComputedStyle(se2).color === "rgb(217, 119, 87)");
+  s2.destroy();
+  check("fixup: static host restored on destroy", se2.style.position === "");
+  check("color: restored on destroy", se2.style.color === "");
+
+  /* — initial step option — */
+  var se3 = document.getElementById("st2");
+  var s3 = StepperLoader.create(se3, { autoStart: false, items: ["One", "Two", "Three"], step: 1 });
+  check("initial: step option starts at 1 with no motion", s3.step === 1 &&
+    s3.nodes[0].item.classList.contains("is-done") &&
+    !s3.isRunning());
+  s3.destroy();
+
+  var se3 = document.getElementById("st3");
+  se3.style.color = "rgb(120, 140, 93)";
+  var s3 = StepperLoader.create(se3, { autoStart: false, color: "#6a9bcc" });
+  s3.destroy();
+  check("color: caller's own inline color preserved", se3.style.color === "rgb(120, 140, 93)");
+
+  /* — mid-flight re-target — */
+  var s4 = StepperLoader.create("#st4", { autoStart: false,
+    items: ["A", "B", "C", "D", "E"], durationMs: 150, restMs: 100 });
+  s4.setStep(4);
+  await wait(80);
+  s4.setStep(1);   // re-target mid-flight: old anims must cancel cleanly
+  await wait(900);
+  check("retarget: settles on the new target", s4.step === 1);
+  var offsMid = dash(s4.el);
+  check("retarget: only segment 0 drawn", offsMid[0] === "0" && offsMid[1] !== "0");
+  check("retarget: exactly one done step", s4.el.querySelectorAll(".is-done").length === 1);
+
+  /* — reduced motion — */
+  window.matchMedia = function (q) {
+    return { matches: /prefers-reduced-motion/.test(q), addEventListener: function () {}, removeEventListener: function () {} };
+  };
+  var host5 = document.createElement("div");
+  host5.className = "step-host";
+  host5.style.width = "300px";
+  document.body.appendChild(host5);
+  var s5 = StepperLoader.create(host5, { autoStart: false, items: ["A", "B", "C"], durationMs: 120 });
+  s5.setStep(2);
+  check("reduced: snaps to the target instantly", s5.step === 2 &&
+    host5.querySelectorAll(".is-done").length === 2);
+  s5.setError(1);
+  check("reduced: error marks without the shake", s5.nodes[1].item.classList.contains("is-error"));
+  s5.clearError();
+  s5.start();
+  check("reduced: demo loop never starts", !s5.isRunning());
+  s5.destroy();
+  window.matchMedia = realMM;
+
+  /* — render — */
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  var out = document.getElementById("results");
+  out.innerHTML = results.map(function (r) {
+    return '<div class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS" : "FAIL") +
+      " — " + r.n + (r.d ? " <span class='fail'>" + r.d + "</span>" : "") + "</div>";
+  }).join("");
+  var verdict = pass + "/" + results.length;
+  document.title = pass === results.length ? "STEPPER TESTS: " + verdict + " PASS" : "STEPPER TESTS: " + verdict + " FAIL";
+}
+run();
+</script>
+
+
+<div class="step-host" style="width: 300px;"></div></body></html>

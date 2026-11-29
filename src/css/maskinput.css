@@ -15,4 +15,4 @@
 }
 
 .tmi-field:focus { outline: none; border-color: var(--tl-accent, #d97757); }
-.tmi-field::placeholder { color: #6f6d65; letter-spacing: 0.02em; }
+.tmi-field::placeholder { color: #8f8d84; letter-spacing: 0.02em; }

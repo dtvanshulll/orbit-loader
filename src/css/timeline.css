@@ -13,6 +13,9 @@
   align-items: flex-start;
   gap: 12px;
   min-width: 0;
+  /* Rows become interactive (role=button, focusable) once the demo is wired
+     for clicks, so the row itself must be a target: 24px minimum height. */
+  min-height: 24px;
 }
 .orbit-loader-timeline .tlt-dotwrap {
   flex: 0 0 auto;

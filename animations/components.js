@@ -56,7 +56,7 @@
         "<div style='margin-top:6px;font:400 12px/1.55 Lora,Georgia,serif;color:#b0aea5'>Every board and file inside it goes too. This cannot be undone.</div>" +
         "<div style='display:flex;gap:8px;margin-top:14px'>" +
         "<span class='tl-modal-cancel' style='padding:6px 12px;border:1px solid #45423a;border-radius:7px;font:500 11.5px/1 Poppins,Arial,sans-serif;color:#b0aea5'>Cancel</span>" +
-        "<span class='tl-modal-confirm' style='padding:6px 12px;border-radius:7px;background:#d97757;font:500 11.5px/1 Poppins,Arial,sans-serif;color:#141413'>Delete</span>" +
+        "<span class='tl-modal-confirm' style='padding:6px 12px;border-radius:7px;background:#d97757;font:500 11.5px/1 Poppins,Arial,sans-serif;color:#0f0e0d'>Delete</span>" +
         "</div>"
     },
     options: {
@@ -253,7 +253,7 @@
         "<div style='background:#1c1b19;display:flex;align-items:center;justify-content:center'>" +
         "<span style='font:600 13px/1 Poppins,Arial,sans-serif;color:#8f8d84'>Original</span></div>" +
         "<div style='background:#788c5d;display:flex;align-items:center;justify-content:center'>" +
-        "<span style='font:600 13px/1 Poppins,Arial,sans-serif;color:#141413'>Duotone</span></div>",
+        "<span style='font:600 13px/1 Poppins,Arial,sans-serif;color:#0f0e0d'>Duotone</span></div>",
       styleCss: "position:relative"
     },
     options: {
@@ -295,10 +295,10 @@
             "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:9px'>" +
             "<span style='" + DISPLAY + "font-size:12px;font-weight:600;color:#faf9f5'>Invoice #2041</span>" +
             "<div style='display:flex;flex-direction:column;gap:7px;margin-top:2px'>" +
-            "<div style='height:7px;width:82%;border-radius:4px;background:#2a2824'></div>" +
-            "<div style='height:7px;width:64%;border-radius:4px;background:#2a2824'></div>" +
-            "<div style='height:7px;width:73%;border-radius:4px;background:#2a2824'></div>" +
-            "<div style='height:7px;width:52%;border-radius:4px;background:#2a2824'></div></div>" +
+            "<div style='height:7px;width:82%;border-radius:4px;background:#262420'></div>" +
+            "<div style='height:7px;width:64%;border-radius:4px;background:#262420'></div>" +
+            "<div style='height:7px;width:73%;border-radius:4px;background:#262420'></div>" +
+            "<div style='height:7px;width:52%;border-radius:4px;background:#262420'></div></div>" +
             "<span style='" + DISPLAY + "margin-top:8px;font-size:10px;color:#8f8d84'>Draft saved \u00b7 just now</span></div>" +
             "<div class='tl-drawer-panel' style='position:absolute;top:0;bottom:0;left:0;width:110px;background:#262420;border-radius:0 8px 8px 0'></div></div>",
       styleCss: CARD
@@ -491,7 +491,7 @@
       width: 260, height: 132, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center",
       html: "<span class='tm-btn' style='display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:9px;" +
-            "background:#d97757;" + DISPLAY + "font-size:12px;font-weight:600;color:#141413'>Get started</span>"
+            "background:#d97757;" + DISPLAY + "font-size:12px;font-weight:600;color:#0f0e0d'>Get started</span>"
     },
     mount: ".tm-btn",
     options: { strength: 0.4, max: 12, scale: 1.04, spring: 260 }
@@ -586,7 +586,7 @@
       width: 300, height: 168, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px",
       html: "<span class='tcm-target' style='display:flex;flex-direction:column;align-items:center;justify-content:center;width:150px;height:92px;" +
-            "border:1px dashed #3f3d34;border-radius:9px;" + DISPLAY + "font-size:11px;color:#8f8d84'>right-click here</span>"
+            "border:1px dashed #45423a;border-radius:9px;" + DISPLAY + "font-size:11px;color:#8f8d84'>right-click here</span>"
     },
     mount: ".tcm-target",
     options: { items: ["Copy", "Paste", { label: "Delete", danger: true }], label: "Actions", durationMs: 140 }
@@ -1355,7 +1355,7 @@
     box: {
       width: 220, height: 100, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center",
-      html: "<span class='tl-rb' role='button' tabindex='0' style='padding:8px 16px;border-radius:8px;background:#d97757;color:#141413;" +
+      html: "<span class='tl-rb' role='button' tabindex='0' style='padding:8px 16px;border-radius:8px;background:#d97757;color:#0f0e0d;" +
             "font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:11px;font-weight:600;cursor:pointer'>Publish</span>"
     },
     options: { color: "rgba(20,20,19,.28)", durationMs: 520 },
@@ -1396,7 +1396,7 @@
     options: {
       value: 0, size: 22,
       colors: [{ value: "#d97757", name: "Terracotta" }, { value: "#6a9bcc", name: "Sky" },
-               { value: "#788c5d", name: "Moss" }, { value: "#d9a757", name: "Amber" }]
+               { value: "#788c5d", name: "Moss" }, { value: "#e0bd7f", name: "Amber" }]
     }
   },
 
@@ -1442,7 +1442,7 @@
       width: 260, height: 130, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "padding:0;overflow:hidden",
       html: "<div class='tl-sh-box' style='height:100%;overflow:auto'>" +
-            "<div class='tl-shd' style='padding:11px 12px;background:#201f1c;border-bottom:1px solid #33312c;" +
+            "<div class='tl-shd' style='padding:11px 12px;background:#201e1b;border-bottom:1px solid #33312c;" +
             "font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:13px;font-weight:600'>Inbox</div>" +
             "<div style='padding:10px 12px;font-family:var(--pg-font-body,Lora,Georgia,serif);font-size:11px;line-height:1.9;color:#b0aea5'>" +
             "Message one<br>Message two<br>Message three<br>Message four<br>Message five<br>Message six<br>Message seven</div></div>"
@@ -1472,7 +1472,7 @@
       width: 240, height: 104, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "display:flex;align-items:center;justify-content:center",
       html: "<span class='tl-lh' style='display:inline-flex;align-items:center;justify-content:center;padding:9px 18px;border-radius:9px;" +
-            "background:#d97757;color:#141413;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:11.5px;" +
+            "background:#d97757;color:#0f0e0d;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:11.5px;" +
             "font-weight:600;cursor:pointer'>Get started</span>"
     },
     options: { strength: 0.34, size: 1.5, spring: 320, follow: 120 },
@@ -1554,9 +1554,9 @@
     box: {
       width: 250, height: 140, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "padding:10px;display:flex;flex-direction:column;gap:5px",
-      html: "<span class='tl-fm-row' style='padding:6px 9px;border-radius:6px;background:#2c2a25;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:10.5px'>Draft the outline</span>" +
-            "<span class='tl-fm-row' style='padding:6px 9px;border-radius:6px;background:#2c2a25;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:10.5px'>Collect feedback</span>" +
-            "<span class='tl-fm-row' style='padding:6px 9px;border-radius:6px;background:#2c2a25;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:10.5px'>Ship it</span>"
+      html: "<span class='tl-fm-row' style='padding:6px 9px;border-radius:6px;background:#262420;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:10.5px'>Draft the outline</span>" +
+            "<span class='tl-fm-row' style='padding:6px 9px;border-radius:6px;background:#262420;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:10.5px'>Collect feedback</span>" +
+            "<span class='tl-fm-row' style='padding:6px 9px;border-radius:6px;background:#262420;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:10.5px'>Ship it</span>"
     },
     options: { durationMs: 280, enterMs: 200, staggerMs: 0 }
   },
@@ -1701,7 +1701,7 @@
     tags: ['background', 'aurora', 'gradient', 'scene', 'drift', 'hero'],
     box: { width: 260, height: 128, borderRadius: 8, background: "#1c1b19", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "position:relative;display:flex;align-items:center;justify-content:center",
-      html: "<span style='position:relative;z-index:2;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:11.5px;color:#d6d4cb'>Aurora behind a hero</span>" },
+      html: "<span style='position:relative;z-index:2;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:11.5px;color:#b0aea5'>Aurora behind a hero</span>" },
     options: { colors: ["#d97757", "#6a9bcc"], durationMs: 18000, blur: 40, opacity: 0.55 }
   },
 
@@ -1714,7 +1714,7 @@
     tags: ['background', 'rays', 'light', 'scene', 'conic', 'rotate'],
     box: { width: 260, height: 128, borderRadius: 8, background: "#1c1b19", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "position:relative;display:flex;align-items:center;justify-content:center",
-      html: "<span style='position:relative;z-index:2;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:11.5px;color:#d6d4cb'>Rays from the top</span>" },
+      html: "<span style='position:relative;z-index:2;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:11.5px;color:#b0aea5'>Rays from the top</span>" },
     options: { count: 14, durationMs: 24000, hue: 18, origin: "top", opacity: 0.4 }
   },
 
@@ -1727,7 +1727,7 @@
     tags: ['background', 'lines', 'light', 'scene', 'fall', 'hairline'],
     box: { width: 260, height: 128, borderRadius: 8, background: "#1c1b19", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "position:relative;display:flex;align-items:center;justify-content:center",
-      html: "<span style='position:relative;z-index:2;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:11.5px;color:#d6d4cb'>Lines in the dark</span>" },
+      html: "<span style='position:relative;z-index:2;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:11.5px;color:#b0aea5'>Lines in the dark</span>" },
     options: { count: 7, durationMs: 7000, opacity: 0.45 }
   },
 
@@ -1740,7 +1740,7 @@
     tags: ['background', 'grid', 'wave', 'scene', 'travel', 'mesh'],
     box: { width: 260, height: 128, borderRadius: 8, background: "#1c1b19", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "position:relative;display:flex;align-items:center;justify-content:center",
-      html: "<span style='position:relative;z-index:2;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:11.5px;color:#d6d4cb'>A wave crosses the grid</span>" },
+      html: "<span style='position:relative;z-index:2;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:11.5px;color:#b0aea5'>A wave crosses the grid</span>" },
     options: { size: 26, durationMs: 6000 }
   },
 
@@ -1753,7 +1753,7 @@
     tags: ['background', 'grid', 'plane', 'perspective', 'floor', 'scene', 'horizon'],
     box: { width: 260, height: 128, borderRadius: 8, background: "#1c1b19", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "position:relative;display:flex;align-items:center;justify-content:center",
-      html: "<span style='position:relative;z-index:2;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:11.5px;color:#d6d4cb'>A floor that recedes</span>" },
+      html: "<span style='position:relative;z-index:2;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:11.5px;color:#b0aea5'>A floor that recedes</span>" },
     options: { size: 34, durationMs: 3600, tilt: 62, fade: 55 }
   },
 
@@ -1788,11 +1788,11 @@
     tags: ['scatter', 'gallery', 'settle', 'entrance', 'grid', 'photos'],
     box: { width: 260, height: 136, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "padding:8px",
-      html: "<span class='tl-sct' style='display:block;height:34px;border-radius:6px;background:#3a3833'></span>" +
+      html: "<span class='tl-sct' style='display:block;height:34px;border-radius:6px;background:#33312c'></span>" +
             "<span class='tl-sct' style='display:block;height:34px;border-radius:6px;background:#45423a'></span>" +
-            "<span class='tl-sct' style='display:block;height:34px;border-radius:6px;background:#3a3833'></span>" +
+            "<span class='tl-sct' style='display:block;height:34px;border-radius:6px;background:#33312c'></span>" +
             "<span class='tl-sct' style='display:block;height:34px;border-radius:6px;background:#45423a'></span>" +
-            "<span class='tl-sct' style='display:block;height:34px;border-radius:6px;background:#3a3833'></span>" +
+            "<span class='tl-sct' style='display:block;height:34px;border-radius:6px;background:#33312c'></span>" +
             "<span class='tl-sct' style='display:block;height:34px;border-radius:6px;background:#45423a'></span>" },
     options: { rot: 8, offset: 24, durationMs: 620, staggerMs: 70, threshold: 0.2 }
   },
@@ -1807,9 +1807,9 @@
     box: { width: 260, height: 136, borderRadius: 8, background: "#262420", border: "1px solid #33312c",
       color: "#faf9f5", styleCss: "padding:8px;overflow:auto",
       html: "<div class='tl-sc-box' style='height:100%;overflow:auto'>" +
-            "<div class='tl-sc-card' style='height:44px;border-radius:7px;background:#2c2a25;margin-bottom:8px;display:flex;align-items:center;padding:0 10px;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:10.5px'>One</div>" +
+            "<div class='tl-sc-card' style='height:44px;border-radius:7px;background:#262420;margin-bottom:8px;display:flex;align-items:center;padding:0 10px;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:10.5px'>One</div>" +
             "<div class='tl-sc-card' style='height:44px;border-radius:7px;background:#33312c;margin-bottom:8px;display:flex;align-items:center;padding:0 10px;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:10.5px'>Two</div>" +
-            "<div class='tl-sc-card' style='height:44px;border-radius:7px;background:#3a3833;margin-bottom:8px;display:flex;align-items:center;padding:0 10px;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:10.5px'>Three</div>" +
+            "<div class='tl-sc-card' style='height:44px;border-radius:7px;background:#33312c;margin-bottom:8px;display:flex;align-items:center;padding:0 10px;font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:10.5px'>Three</div>" +
             "<div style='height:120px'></div></div>" },
     options: { sticky: 0, scaleStep: 0.05, fadeStep: 0.15 }
   },

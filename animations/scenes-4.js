@@ -20,7 +20,7 @@
   }
   function mark(on, color) {
     return "<span style='width:60px;display:flex;justify-content:center'>" +
-      (on ? lucide(CHECK, 13, 13, color || "#788c5d") : "<span style='color:#4a483f;font-size:11px'>&mdash;</span>") + "</span>";
+      (on ? lucide(CHECK, 13, 13, color || "#788c5d") : "<span style='color:#45423a;font-size:11px'>&mdash;</span>") + "</span>";
   }
 
   list.push(
@@ -35,7 +35,7 @@
       html: "<div style='padding:12px;display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:12px;font-weight:600;color:#faf9f5'>Studio shots</span><span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>24 items</span></div>" +
             "<div style='display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1'>" +
-            tile("#3a3a35,#57544a") + focusTile() + tile("#4a3f35,#6a5a4a") +
+            tile("#3a3a35,#57544a") + focusTile() + tile("#45423a,#6a5a4a") +
             tile("#35443a,#4a5f4a") + tile("#3a3543,#4f485f") + tile("#43353a,#5f484f") +
             "</div></div>",
       styleCss: CARD
@@ -103,13 +103,13 @@
             "<div style='flex:1;height:40px;background:#262420;border:1px solid #33312c;border-radius:8px;display:flex;align-items:center;padding:0 12px;box-sizing:border-box'><span style='" + DISPLAY + "font-size:11px;color:#8f8d84'>12 / 28</span></div>" +
             "<div style='width:74px;height:40px;background:#262420;border:1px solid #33312c;border-radius:8px;display:flex;align-items:center;padding:0 12px;box-sizing:border-box'><span style='" + DISPLAY + "font-size:11px;color:#8f8d84'>CVC</span></div>" +
             "</div>" +
-            "<div class='tl-pay' style='position:relative;margin-top:auto;height:42px;display:flex;align-items:center;justify-content:center;background:#788c5d;border-radius:8px;" + DISPLAY + "font-size:13px;font-weight:600;color:#141413'>Pay $68.00</div>" +
+            "<div class='tl-pay' style='position:relative;margin-top:auto;height:42px;display:flex;align-items:center;justify-content:center;background:#788c5d;border-radius:8px;" + DISPLAY + "font-size:13px;font-weight:600;color:#0f0e0d'>Pay $68.00</div>" +
             "</div>",
       styleCss: CARD
     },
     parts: [
       { style: "input", el: ".tl-card", options: { label: "Card number", value: "4242 4242 4242 4242", durationMs: 300, restMs: 1500, color: "#788c5d" } },
-      { style: "button", el: ".tl-pay", options: { variant: "fill", durationMs: 1100, color: "#141413" } }
+      { style: "button", el: ".tl-pay", options: { variant: "fill", durationMs: 1100, color: "#0f0e0d" } }
     ],
     form: { submit: ".tl-pay" }
   },
@@ -123,12 +123,12 @@
     box: {
       width: 300, height: 200,
       html: "<div style='padding:12px;display:flex;flex-direction:column;gap:9px;height:100%;box-sizing:border-box'>" +
-            "<div style='position:relative;height:86px;border-radius:8px;background:linear-gradient(135deg,#4a3f35 0%,#6a5a4a 60%,#d97757 140%)'>" +
-            "<span class='tl-sale' style='position:absolute;top:8px;right:8px;width:52px;height:20px;display:flex;align-items:center;justify-content:center;background:#141413;border:1px solid #d97757;border-radius:999px;font-size:9px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#d97757;" + DISPLAY + "'>Sale</span></div>" +
+            "<div style='position:relative;height:86px;border-radius:8px;background:linear-gradient(135deg,#45423a 0%,#6a5a4a 60%,#d97757 140%)'>" +
+            "<span class='tl-sale' style='position:absolute;top:8px;right:8px;width:52px;height:20px;display:flex;align-items:center;justify-content:center;background:#0f0e0d;border:1px solid #d97757;border-radius:999px;font-size:9px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#d97757;" + DISPLAY + "'>Sale</span></div>" +
             "<div style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>Trace Tee</div>" +
-            "<div style='display:flex;align-items:baseline;gap:7px'><span style='" + DISPLAY + "font-size:15px;font-weight:600;color:#faf9f5'>$32</span><span style='" + DISPLAY + "font-size:11px;color:#6a655c;text-decoration:line-through'>$40</span>" +
+            "<div style='display:flex;align-items:baseline;gap:7px'><span style='" + DISPLAY + "font-size:15px;font-weight:600;color:#faf9f5'>$32</span><span style='" + DISPLAY + "font-size:11px;color:#8f8d84;text-decoration:line-through'>$40</span>" +
             "<span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#788c5d'>In stock</span></div>" +
-            "<div style='" + DISPLAY + "margin-top:auto;height:34px;display:flex;align-items:center;justify-content:center;background:#262420;border:1px solid #3f3d34;border-radius:8px;font-size:12px;font-weight:500;color:#faf9f5'>Add to cart</div>" +
+            "<div style='" + DISPLAY + "margin-top:auto;height:34px;display:flex;align-items:center;justify-content:center;background:#262420;border:1px solid #45423a;border-radius:8px;font-size:12px;font-weight:500;color:#faf9f5'>Add to cart</div>" +
             "</div>",
       styleCss: CARD
     },
@@ -149,7 +149,7 @@
             "<div style='" + DISPLAY + "font-size:14px;font-weight:600;color:#faf9f5'>Create your account</div>" +
             "<div class='tl-su-mail' style='position:relative;height:42px;background:#262420;border:1px solid #33312c;border-radius:8px'></div>" +
             "<div class='tl-su-pass' style='position:relative;height:42px;background:#262420;border:1px solid #33312c;border-radius:8px'></div>" +
-            "<div style='" + DISPLAY + "margin-top:auto;height:38px;display:flex;align-items:center;justify-content:center;background:#d97757;border-radius:8px;font-size:13px;font-weight:600;color:#141413'>Continue</div>" +
+            "<div style='" + DISPLAY + "margin-top:auto;height:38px;display:flex;align-items:center;justify-content:center;background:#d97757;border-radius:8px;font-size:13px;font-weight:600;color:#0f0e0d'>Continue</div>" +
             "</div>",
       styleCss: CARD
     },
@@ -196,9 +196,9 @@
             vStep("Build", "done") +
             "<div style='display:flex;gap:10px;flex:1'><span style='width:20px;display:flex;justify-content:center'><span class='tl-vline' style='position:relative;width:2px;height:100%'></span></span><span style='flex:1'></span></div>" +
             vStep("Test", "current") +
-            "<div style='display:flex;gap:10px;flex:1'><span style='width:20px;display:flex;justify-content:center'><span style='width:2px;height:100%;background:#3f3d34'></span></span><span style='flex:1'></span></div>" +
+            "<div style='display:flex;gap:10px;flex:1'><span style='width:20px;display:flex;justify-content:center'><span style='width:2px;height:100%;background:#45423a'></span></span><span style='flex:1'></span></div>" +
             vStep("Deploy", "todo") +
-            "<div style='display:flex;gap:10px;flex:1'><span style='width:20px;display:flex;justify-content:center'><span style='width:2px;height:100%;background:#3f3d34'></span></span><span style='flex:1'></span></div>" +
+            "<div style='display:flex;gap:10px;flex:1'><span style='width:20px;display:flex;justify-content:center'><span style='width:2px;height:100%;background:#45423a'></span></span><span style='flex:1'></span></div>" +
             vStep("Announce", "todo") +
             "</div></div>",
       styleCss: CARD
@@ -250,15 +250,15 @@
   function vStep(label, state) {
     var body;
     if (state === "done") body = "<span style='width:20px;height:20px;border-radius:50%;background:#788c5d;display:flex;align-items:center;justify-content:center;flex:none'>" + lucide(CHECK, 11, 11, "#faf9f5") + "</span>";
-    else if (state === "current") body = "<span class='tl-vs-circle' style='position:relative;width:20px;height:20px;border-radius:50%;background:#d97757;display:flex;align-items:center;justify-content:center;flex:none;" + DISPLAY + "font-size:10px;font-weight:600;color:#141413'>2</span>";
-    else body = "<span style='width:20px;height:20px;border-radius:50%;background:#262420;border:1px solid #3f3d34;display:flex;align-items:center;justify-content:center;flex:none;" + DISPLAY + "font-size:10px;font-weight:600;color:#8f8d84'></span>";
+    else if (state === "current") body = "<span class='tl-vs-circle' style='position:relative;width:20px;height:20px;border-radius:50%;background:#d97757;display:flex;align-items:center;justify-content:center;flex:none;" + DISPLAY + "font-size:10px;font-weight:600;color:#0f0e0d'>2</span>";
+    else body = "<span style='width:20px;height:20px;border-radius:50%;background:#262420;border:1px solid #45423a;display:flex;align-items:center;justify-content:center;flex:none;" + DISPLAY + "font-size:10px;font-weight:600;color:#8f8d84'></span>";
     var col = state === "done" ? "#788c5d" : state === "current" ? "#d97757" : "#8f8d84";
     var w = state === "current" ? "600" : "500";
     return "<div style='display:flex;align-items:center;gap:10px'><span style='width:20px;display:flex;justify-content:center;flex:none'>" + body + "</span><span style='" + DISPLAY + "font-size:11.5px;font-weight:" + w + ";color:" + col + "'>" + label + "</span></div>";
   }
   function dot(label, state) {
     var d = state === "done" ? "<span style='width:10px;height:10px;border-radius:50%;background:#788c5d'></span>"
-      : "<span style='width:10px;height:10px;border-radius:50%;background:#262420;border:1px solid #3f3d34'></span>";
+      : "<span style='width:10px;height:10px;border-radius:50%;background:#262420;border:1px solid #45423a'></span>";
     var col = state === "done" ? "#788c5d" : "#8f8d84";
     // Every column shares one geometry — a 28px cell with the dot
     // centered — so the current step's bigger breathing dot cannot
@@ -279,7 +279,7 @@
   }
   function cartRow(name, price, color) {
     return "<div style='display:flex;align-items:center;gap:9px'>" +
-      "<span style='width:34px;height:34px;border-radius:6px;background:linear-gradient(135deg," + color + ",#3f3d34);flex:none'></span>" +
+      "<span style='width:34px;height:34px;border-radius:6px;background:linear-gradient(135deg," + color + ",#45423a);flex:none'></span>" +
       "<span style='" + DISPLAY + "flex:1;font-size:12px;font-weight:500;color:#faf9f5'>" + name + "</span>" +
       "<span style='" + DISPLAY + "font-size:11px;color:#8f8d84'>" + price + "</span></div>";
   }

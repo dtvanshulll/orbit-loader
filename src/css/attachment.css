@@ -33,11 +33,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
+  /* 24px target around a 12px glyph; the negative margin keeps the row. */
+  width: 24px;
+  height: 24px;
+  margin: -4px -4px -4px 0;
   padding: 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: 6px;
   background: transparent;
   color: var(--tl-muted, #8f8d84);
   cursor: pointer;
@@ -53,7 +55,7 @@
   bottom: 4px;
   height: 2px;
   border-radius: 2px;
-  background: #3a3833;
+  background: #33312c;
   overflow: hidden;
 }
 

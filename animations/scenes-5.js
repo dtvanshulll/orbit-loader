@@ -25,7 +25,7 @@
   }
   function listRow(left, title, sub, right, unread) {
     return "<div style='display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #262420'>" +
-      "<span style='width:8px;height:8px;border-radius:50%;background:" + (unread ? "#d97757" : "#3f3d34") + ";flex:none'></span>" +
+      "<span style='width:8px;height:8px;border-radius:50%;background:" + (unread ? "#d97757" : "#45423a") + ";flex:none'></span>" +
       left +
       "<span style='flex:1;min-width:0'><span style='" + DISPLAY + "display:block;font-size:11.5px;font-weight:" + (unread ? "600" : "400") + ";color:" + (unread ? "#faf9f5" : "#b0aea5") + "'>" + title + "</span>" +
       "<span style='" + BODY + "display:block;font-size:10px;color:#8f8d84;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>" + sub + "</span></span>" +
@@ -47,8 +47,8 @@
             "<span class='tl-unread' style='position:relative;width:20px;height:20px;display:flex;align-items:center;justify-content:center;flex:none'><span style='" + DISPLAY + "font-size:9px;font-weight:600;color:#d97757'>3</span></span>" +
             "<span style='" + DISPLAY + "margin-left:auto;font-size:9.5px;color:#8f8d84'>Today</span></div>" +
             listRow("<span style='width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#d97757,#6a9bcc);flex:none'></span>", "Deploy finished", "trace-loop ran 42 checks \u2014 all green", "9:41", true) +
-            listRow("<span style='width:22px;height:22px;border-radius:50%;background:#3f3d34;flex:none'></span>", "Weekly digest", "Your repo activity at a glance", "8:02", false) +
-            listRow("<span style='width:22px;height:22px;border-radius:50%;background:#3f3d34;flex:none'></span>", "Invoice paid", "Stripe \u2014 $29.00 settled", "Yesterday", false) +
+            listRow("<span style='width:22px;height:22px;border-radius:50%;background:#45423a;flex:none'></span>", "Weekly digest", "Your repo activity at a glance", "8:02", false) +
+            listRow("<span style='width:22px;height:22px;border-radius:50%;background:#45423a;flex:none'></span>", "Invoice paid", "Stripe \u2014 $29.00 settled", "Yesterday", false) +
             "</div>",
       styleCss: CARD
     },
@@ -92,7 +92,7 @@
             "<span><span style='" + DISPLAY + "display:block;font-size:12.5px;font-weight:600;color:#faf9f5'>Profile</span><span style='" + DISPLAY + "display:block;font-size:9.5px;color:#8f8d84'>Visible to your team</span></span></div>" +
             field("tl-pf-name") +
             field("tl-pf-url") +
-            "<div style='" + DISPLAY + "margin-top:auto;height:36px;display:flex;align-items:center;justify-content:center;background:#262420;border:1px solid #3f3d34;border-radius:8px;font-size:12px;font-weight:500;color:#faf9f5'>Save changes</div>" +
+            "<div style='" + DISPLAY + "margin-top:auto;height:36px;display:flex;align-items:center;justify-content:center;background:#262420;border:1px solid #45423a;border-radius:8px;font-size:12px;font-weight:500;color:#faf9f5'>Save changes</div>" +
             "</div>",
       styleCss: CARD
     },
@@ -231,10 +231,10 @@
     box: {
       width: 320, height: 190,
       html: "<div style='padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;height:100%;box-sizing:border-box;text-align:center'>" +
-            "<div class='tl-orb' style='position:relative;width:52px;height:52px;display:flex;align-items:center;justify-content:center'>" + lucide(FOLDER, 22, 22, "#6a655c") + "</div>" +
+            "<div class='tl-orb' style='position:relative;width:52px;height:52px;display:flex;align-items:center;justify-content:center'>" + lucide(FOLDER, 22, 22, "#8f8d84") + "</div>" +
             "<div style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>No projects yet</div>" +
             "<div style='" + BODY + "font-size:10.5px;line-height:1.5;color:#8f8d84;max-width:210px'>Create your first project to start tracing paths.</div>" +
-            "<div style='" + DISPLAY + "margin-top:4px;height:32px;padding:0 16px;display:flex;align-items:center;background:#d97757;border-radius:8px;font-size:12px;font-weight:600;color:#141413'>New project</div>" +
+            "<div style='" + DISPLAY + "margin-top:4px;height:32px;padding:0 16px;display:flex;align-items:center;background:#d97757;border-radius:8px;font-size:12px;font-weight:600;color:#0f0e0d'>New project</div>" +
             "</div>",
       styleCss: CARD
     },
@@ -273,14 +273,14 @@
   function toggleRow(label, on) {
     return "<div style='display:flex;align-items:center;padding:8px 0;border-bottom:1px solid #262420'>" +
       "<span style='" + DISPLAY + "flex:1;font-size:11.5px;color:" + (on ? "#faf9f5" : "#b0aea5") + "'>" + label + "</span>" +
-      "<span class='" + (on ? "tl-tog-on" : "") + "' style='position:relative;width:34px;height:18px;border-radius:999px;background:" + (on ? "#26331f" : "#262420") + ";border:1px solid " + (on ? "#788c5d" : "#3f3d34") + ";flex:none'>" +
-      "<span style='position:absolute;top:2px;" + (on ? "right:2px" : "left:2px") + ";width:12px;height:12px;border-radius:50%;background:" + (on ? "#788c5d" : "#4a483f") + "'></span></span></div>";
+      "<span class='" + (on ? "tl-tog-on" : "") + "' style='position:relative;width:34px;height:18px;border-radius:999px;background:" + (on ? "#26331f" : "#262420") + ";border:1px solid " + (on ? "#788c5d" : "#45423a") + ";flex:none'>" +
+      "<span style='position:absolute;top:2px;" + (on ? "right:2px" : "left:2px") + ";width:12px;height:12px;border-radius:50%;background:" + (on ? "#788c5d" : "#45423a") + "'></span></span></div>";
   }
   function integTile(name, color, on) {
     return "<div class='" + (on ? "tl-int-on" : "") + "' style='position:relative;background:#262420;border:1px solid #33312c;border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px'>" +
-      "<span style='width:22px;height:22px;border-radius:6px;background:" + color + ";opacity:0.85;display:flex;align-items:center;justify-content:center'>" + lucide(ZAP, 13, 13, "#141413") + "</span>" +
+      "<span style='width:22px;height:22px;border-radius:6px;background:" + color + ";opacity:0.85;display:flex;align-items:center;justify-content:center'>" + lucide(ZAP, 13, 13, "#0f0e0d") + "</span>" +
       "<span style='" + DISPLAY + "font-size:10px;font-weight:500;color:" + (on ? "#faf9f5" : "#b0aea5") + "'>" + name + "</span>" +
-      "<span style='" + DISPLAY + "font-size:8.5px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:" + (on ? "#788c5d" : "#6a655c") + "'>" + (on ? "Connected" : "Connect") + "</span></div>";
+      "<span style='" + DISPLAY + "font-size:8.5px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:" + (on ? "#788c5d" : "#8f8d84") + "'>" + (on ? "Connected" : "Connect") + "</span></div>";
   }
   function eventRow(title, meta) {
     return "<div><span style='" + DISPLAY + "display:block;font-size:11px;font-weight:500;color:#faf9f5'>" + title + "</span>" +
@@ -288,13 +288,13 @@
   }
   function fileRow(name, meta, done) {
     return "<div style='display:flex;align-items:center;gap:8px'>" +
-      lucide(done ? OK : NO, 13, 13, done ? "#788c5d" : "#6a655c") +
+      lucide(done ? OK : NO, 13, 13, done ? "#788c5d" : "#8f8d84") +
       "<span style='" + DISPLAY + "flex:1;font-size:11px;color:" + (done ? "#b0aea5" : "#faf9f5") + "'>" + name + "</span>" +
       "<span style='" + DISPLAY + "font-size:9.5px;color:#8f8d84'>" + (done ? "Done" : "80%") + "</span></div>";
   }
   function resultRow(sig, file) {
     return "<div style='display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #262420'>" +
       "<span style='" + BODY + "flex:1;font-size:10.5px;color:#b0aea5'>" + sig + "</span>" +
-      "<span style='" + DISPLAY + "font-size:9px;color:#6a655c'>" + file + "</span></div>";
+      "<span style='" + DISPLAY + "font-size:9px;color:#8f8d84'>" + file + "</span></div>";
   }
 })(typeof window !== "undefined" ? window : this);

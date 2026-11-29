@@ -107,17 +107,25 @@
     // The close button: Lucide `x` as two stroke paths in one 24×24
     // svg. It draws itself after the border trace, and clicking it
     // closes the dialog — the icon is wired, not decorative.
-    var closeBtn = document.createElementNS(SVG_NS, "svg");
+    /* A real <button>: an SVG with role="button" cannot honour the promise
+       (no Enter/Space activation, no button semantics), and a 16px box is not
+       a target. The X is drawn inside the button at 14px within a 24px box. */
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
     closeBtn.setAttribute("class", "orbit-loader-modal-close");
-    closeBtn.setAttribute("viewBox", "0 0 24 24");
-    closeBtn.setAttribute("role", "button");
     closeBtn.setAttribute("aria-label", "Close");
+    var closeIcon = document.createElementNS(SVG_NS, "svg");
+    closeIcon.setAttribute("viewBox", "0 0 24 24");
+    closeIcon.setAttribute("width", "14");
+    closeIcon.setAttribute("height", "14");
+    closeIcon.setAttribute("aria-hidden", "true");
     var x1 = document.createElementNS(SVG_NS, "path");
     x1.setAttribute("d", "M18 6 L6 18");
     var x2 = document.createElementNS(SVG_NS, "path");
     x2.setAttribute("d", "M6 6 L18 18");
-    closeBtn.appendChild(x1);
-    closeBtn.appendChild(x2);
+    closeIcon.appendChild(x1);
+    closeIcon.appendChild(x2);
+    closeBtn.appendChild(closeIcon);
     el.appendChild(closeBtn);
     closeBtn.addEventListener("click", function () { close(); });
 

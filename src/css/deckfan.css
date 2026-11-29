@@ -22,7 +22,7 @@
   justify-content: center;
   border-radius: 6px;
   border: 1px solid var(--tl-border, #33312c);
-  background: #2c2a25;
+  background: #262420;
   color: #b0aea5;
   font: 500 8.5px/1.2 var(--tl-font-head, "Poppins", Arial, sans-serif);
   overflow: hidden;
@@ -51,7 +51,7 @@
   cursor: pointer;
 }
 
-.tdf-trigger:hover { background: #2c2a25; }
+.tdf-trigger:hover { background: #262420; }
 .tdf-trigger:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {

@@ -41,7 +41,7 @@
 }
 
 .tchat-avatar[data-presence="online"]::after { background: #788c5d; }
-.tchat-avatar[data-presence="away"]::after { background: #d9a757; }
+.tchat-avatar[data-presence="away"]::after { background: #e0bd7f; }
 .tchat-avatar[data-presence="busy"]::after { background: #e5484d; }
 
 .tchat-body {

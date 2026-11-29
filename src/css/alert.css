@@ -27,7 +27,7 @@
 
 .talert-info { --talert-accent: #6a9bcc; }
 .talert-success { --talert-accent: #788c5d; }
-.talert-warning { --talert-accent: #d9a757; }
+.talert-warning { --talert-accent: #e0bd7f; }
 .talert-error { --talert-accent: #e5484d; }
 
 .talert-edge path { stroke: var(--talert-accent, #6a9bcc); }

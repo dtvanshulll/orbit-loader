@@ -28,7 +28,7 @@
   function row(label, chip, chipColor) {
     return "<div style='display:flex;align-items:center;gap:8px;background:#262420;border:1px solid #33312c;border-radius:8px;padding:8px 11px;box-sizing:border-box'>" +
       "<span style='" + DISPLAY + "font-size:11.5px;font-weight:500;color:#faf9f5;flex:1'>" + label + "</span>" +
-      "<span style='" + DISPLAY + "font-size:9.5px;font-weight:600;padding:3px 8px;border-radius:99px;color:" + chipColor + ";background:rgba(255,255,255,0.04);border:1px solid #3f3d34'>" + chip + "</span></div>";
+      "<span style='" + DISPLAY + "font-size:9.5px;font-weight:600;padding:3px 8px;border-radius:99px;color:" + chipColor + ";background:rgba(255,255,255,0.04);border:1px solid #45423a'>" + chip + "</span></div>";
   }
   function fieldMock(label, value, accent) {
     return "<div style='position:relative;background:#262420;border:1px solid #33312c;border-radius:8px;height:40px;box-sizing:border-box'>" +
@@ -172,7 +172,7 @@
       html: "<div style='display:flex;align-items:center;gap:13px;height:100%;padding:0 18px;box-sizing:border-box'>" +
             "<div class='tl-bell-tile' style='position:relative;width:42px;height:42px;border-radius:10px;background:#262420;border:1px solid #33312c;display:flex;align-items:center;justify-content:center;flex:none;color:#faf9f5'>" +
             ic(BELL, 19, 19, "#faf9f5") +
-            "<span class='tl-bell-badge' style='position:absolute;top:-4px;right:-4px;width:15px;height:15px;display:flex;align-items:center;justify-content:center;background:#d97757;border-radius:50%;" + DISPLAY + "font-size:9px;font-weight:600;color:#141413'>3</span></div>" +
+            "<span class='tl-bell-badge' style='position:absolute;top:-4px;right:-4px;width:15px;height:15px;display:flex;align-items:center;justify-content:center;background:#d97757;border-radius:50%;" + DISPLAY + "font-size:9px;font-weight:600;color:#0f0e0d'>3</span></div>" +
             "<div style='display:flex;flex-direction:column;gap:2px'>" +
             "<span style='" + DISPLAY + "font-size:12px;font-weight:600;color:#faf9f5'>New activity</span>" +
             "<span style='" + DISPLAY + "font-size:10.5px;color:#8f8d84'>3 mentions since yesterday</span></div>" +
@@ -197,8 +197,8 @@
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +
             "<div style='display:flex;gap:6px;align-items:center'>" +
             "<span style='width:7px;height:7px;border-radius:50%;background:#d97757'></span>" +
-            "<span style='width:7px;height:7px;border-radius:50%;background:#3f3d34'></span>" +
-            "<span style='width:7px;height:7px;border-radius:50%;background:#3f3d34'></span>" +
+            "<span style='width:7px;height:7px;border-radius:50%;background:#45423a'></span>" +
+            "<span style='width:7px;height:7px;border-radius:50%;background:#45423a'></span>" +
             "<span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>checkout</span></div>" +
             "<div class='tl-checkout' style='position:relative;flex:1'>" +
             "<div style='position:absolute;inset:0;display:flex;flex-direction:column;gap:9px'>" +
@@ -209,10 +209,10 @@
             "<div style='position:absolute;inset:0;display:flex;flex-direction:column;gap:9px'>" +
             fieldMock("Card number", "4242 4242 4242 4242", "#8f8d84") +
             "<div style='display:flex;gap:8px'>" + fieldMock("Expiry", "12/28", "#8f8d84") + fieldMock("CVC", "\u2022\u2022\u2022", "#8f8d84") + "</div>" +
-            "<div style='margin-top:auto;height:36px;display:flex;align-items:center;justify-content:center;background:#d97757;border-radius:8px;" + DISPLAY + "font-size:12px;font-weight:600;color:#141413'>Pay $49.00</div>" +
+            "<div style='margin-top:auto;height:36px;display:flex;align-items:center;justify-content:center;background:#d97757;border-radius:8px;" + DISPLAY + "font-size:12px;font-weight:600;color:#0f0e0d'>Pay $49.00</div>" +
             "</div>" +
             "<div style='position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px'>" +
-            "<span class='tl-co-check' style='position:relative;display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:50%;background:#262420;border:1px solid #3f3d34;color:#788c5d'></span>" +
+            "<span class='tl-co-check' style='position:relative;display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:50%;background:#262420;border:1px solid #45423a;color:#788c5d'></span>" +
             "<span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Order confirmed</span>" +
             "<span style='" + BODY + "font-size:10.5px;color:#8f8d84'>receipt sent to your inbox</span>" +
             "</div>" +
@@ -239,7 +239,7 @@
             "<div style='display:flex;flex-direction:column;gap:2px;flex:1'>" +
             "<span style='" + DISPLAY + "font-size:12px;font-weight:600;color:#faf9f5'>traceloop</span>" +
             "<span style='" + DISPLAY + "font-size:10.5px;color:#8f8d84'>animation library</span></div>" +
-            "<button class='tl-follow' style='position:relative;display:flex;align-items:center;justify-content:center;gap:7px;width:96px;height:34px;background:#d97757;border:0;border-radius:99px;" + DISPLAY + "font-size:11.5px;font-weight:600;color:#141413;cursor:pointer;overflow:hidden;flex:none'>" +
+            "<button class='tl-follow' style='position:relative;display:flex;align-items:center;justify-content:center;gap:7px;width:96px;height:34px;background:#d97757;border:0;border-radius:99px;" + DISPLAY + "font-size:11.5px;font-weight:600;color:#0f0e0d;cursor:pointer;overflow:hidden;flex:none'>" +
             "<span class='tl-follow-check' style='position:relative;display:inline-flex;width:13px;height:13px;flex:none'></span>" +
             "<span>Follow</span></button>" +
             "</div>",
@@ -247,9 +247,9 @@
     },
     parts: [
       { style: "button", el: ".tl-follow",
-        options: { variant: "fill", durationMs: 1400, restMs: 2600, color: "#141413" } },
+        options: { variant: "fill", durationMs: 1400, restMs: 2600, color: "#0f0e0d" } },
       { style: "orbit", el: ".tl-follow-check",
-        options: { d: CHECK, viewBox: "0 0 24 24", durationMs: 700, restMs: 3300, strokeWidth: 3, color: "#141413", delayMs: 1500 } }
+        options: { d: CHECK, viewBox: "0 0 24 24", durationMs: 700, restMs: 3300, strokeWidth: 3, color: "#0f0e0d", delayMs: 1500 } }
     ]
   }
   );

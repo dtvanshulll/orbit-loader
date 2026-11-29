@@ -22,7 +22,7 @@
   will-change: transform;
 }
 
-.orbit-loader-meter[data-tone="warn"] .tmeter-fill { background: #d9a757; }
+.orbit-loader-meter[data-tone="warn"] .tmeter-fill { background: #e0bd7f; }
 .orbit-loader-meter[data-tone="bad"] .tmeter-fill { background: #e5484d; }
 
 @media (prefers-reduced-motion: reduce) {

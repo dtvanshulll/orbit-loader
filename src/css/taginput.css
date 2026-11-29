@@ -30,11 +30,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 12px;
-  height: 12px;
+  /* 24px target, 10px glyph, no layout shift (see chip.css). */
+  width: 24px;
+  height: 24px;
+  margin: -6px -6px -6px 0;
   padding: 0;
   border: 0;
-  border-radius: 3px;
+  border-radius: 4px;
   background: transparent;
   color: inherit;
   opacity: 0.65;
@@ -56,6 +58,6 @@
 }
 
 .tti-field:focus { outline: none; }
-.tti-field::placeholder { color: #6f6d65; }
+.tti-field::placeholder { color: #8f8d84; }
 
 .orbit-loader-taginput.is-full .tti-field { opacity: 0.4; }

@@ -10,6 +10,10 @@
   border-radius: 50%;
   color: var(--tl-muted, #8f8d84);
   cursor: pointer;
+  /* The trigger is the element itself, so its own box is the target: 24px
+     minimum in both directions keeps it hittable without changing its look. */
+  min-width: 24px;
+  min-height: 24px;
 }
 
 .orbit-loader-toggletip:hover { color: var(--tl-text, #faf9f5); }

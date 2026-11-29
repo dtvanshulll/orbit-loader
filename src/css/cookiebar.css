@@ -37,9 +37,9 @@
   cursor: pointer;
 }
 
-.tcb-btn:hover { background: #2c2a25; }
+.tcb-btn:hover { background: #262420; }
 .tcb-btn:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: 2px; }
-.tcb-btn.is-primary { background: var(--tl-accent, #d97757); border-color: transparent; color: #141413; }
+.tcb-btn.is-primary { background: var(--tl-accent, #d97757); border-color: transparent; color: #0f0e0d; }
 
 @media (prefers-reduced-motion: reduce) {
   .orbit-loader-cookiebar { transition: opacity 220ms ease; transform: none; }

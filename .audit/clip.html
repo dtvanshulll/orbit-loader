@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body>
+<iframe id="f" src="/playground/index.html" style="width:1280px;height:900px"></iframe><pre id="log"></pre>
+<script>
+var f=document.getElementById("f");
+f.addEventListener("load",function(){setTimeout(function(){
+ var w=f.contentWindow,PG=w.PG,L=[]; PG.setDest("components");
+ var cards=w.__playgroundDebug.cards;
+ ["Marker Sweep","Dropdown Menu"].forEach(function(nm){
+   for(var i=0;i<cards.length;i++){var c=cards[i]; if(c.cfg.name!==nm) continue;
+     try{PG.render(c);}catch(e){}
+     var st=c.el.querySelector(".pg-stage");
+     L.push(nm+": stage "+st.clientWidth+"x"+st.clientHeight+" scroll "+st.scrollWidth+"x"+st.scrollHeight);
+     var kids=st.querySelectorAll("*");
+     for(var k=0;k<kids.length;k++){var r=kids[k].getBoundingClientRect(), sr=st.getBoundingClientRect();
+       if(r.width && (r.right>sr.right+1||r.bottom>sr.bottom+1)){
+         L.push("   "+(typeof kids[k].className==="string"?kids[k].className:kids[k].tagName)+" right+"+Math.round(r.right-sr.right)+" bottom+"+Math.round(r.bottom-sr.bottom));
+       }}
+   }
+ });
+ document.title="done";document.getElementById("log").textContent=L.slice(0,20).join("\n");
+},900);});
+</script></body></html>

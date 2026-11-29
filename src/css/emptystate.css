@@ -10,7 +10,7 @@
   text-align: center;
 }
 
-.tes-icon { color: #6f6d65; margin-bottom: 2px; overflow: visible; }
+.tes-icon { color: #8f8d84; margin-bottom: 2px; overflow: visible; }
 .tes-icon path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
 .tes-title {
@@ -39,5 +39,5 @@
   cursor: pointer;
 }
 
-.tes-action:hover { background: #2c2a25; }
+.tes-action:hover { background: #262420; }
 .tes-action:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: 2px; }

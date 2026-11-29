@@ -26,27 +26,33 @@
 }
 .orbit-loader-modal-close {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  overflow: visible;
+  top: 6px;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* A 24px target around a 14px glyph (the X is drawn inside the button). */
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
   cursor: pointer;
   pointer-events: auto;
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
 }
+.orbit-loader-modal-close svg { overflow: visible; }
 .orbit-loader-modal-close path {
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
   stroke-linecap: round;
 }
-.orbit-loader-modal-close:hover { opacity: 0.75; }
+.orbit-loader-modal-close:hover { opacity: 0.9; background: rgba(255, 255, 255, 0.07); }
+.orbit-loader-modal-close:focus-visible { outline: 2px solid var(--tl-accent, #d97757); outline-offset: 1px; }
 .tl-open .orbit-loader-modal-close { opacity: 1; }
 .orbit-loader-modal-host {
   opacity: 0;

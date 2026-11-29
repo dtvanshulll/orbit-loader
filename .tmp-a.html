@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>AVATAR TESTS: 33/34 FAIL</title>
+<link rel="stylesheet" href="../dist/traceloop.css">
+<style>
+  body { font: 13px/1.5 monospace; background: #141413; color: #faf9f5; padding: 20px; }
+  .pass { color: #788c5d; } .fail { color: #d97757; }
+  .host { display: inline-flex; margin: 12px; color: #788c5d; }
+</style>
+</head>
+<body>
+<div id="results"><div class="pass">PASS — guard: missing container throws clearly</div><div class="pass">PASS — guard: missing initials throws clearly</div><div class="pass">PASS — build: host marked</div><div class="pass">PASS — build: one disc</div><div class="pass">PASS — build: disc shows the monogram</div><div class="pass">PASS — build: disc sized from options</div><div class="pass">PASS — build: disc hidden from AT (the host is labelled)</div><div class="pass">PASS — build: label applied</div><div class="pass">PASS — build: presence ring built</div><div class="pass">PASS — build: ring carries the status</div><div class="pass">PASS — build: status dot built</div><div class="pass">PASS — build: ring is aria-hidden decoration</div><div class="pass">PASS — play: ring draws (an animation was created)</div><div class="fail">FAIL — play: settles (still running)</div><div class="pass">PASS — setPresence: ring recolours</div><div class="pass">PASS — setPresence: dot recolours</div><div class="pass">PASS — setPresence: presence() agrees</div><div class="pass">PASS — setPresence: unknown statuses are ignored</div><div class="pass">PASS — group: marked as a group</div><div class="pass">PASS — group: one disc per initial plus the spill</div><div class="pass">PASS — group: the spill disc reads +3</div><div class="pass">PASS — group: announced as a list</div><div class="pass">PASS — group: each disc is a list item</div><div class="pass">PASS — group: no ring when presence is omitted</div><div class="pass">PASS — group: discs overlap by the fraction asked for (-12px)</div><div class="pass">PASS — group: stacking order puts the first on top</div><div class="pass">PASS — group: fans out on hover</div><div class="pass">PASS — group: settles back on leave</div><div class="pass">PASS — destroy: discs removed</div><div class="pass">PASS — destroy: host cleaned</div><div class="pass">PASS — destroy: host collapses</div><div class="pass">PASS — reduced: no-anim class</div><div class="pass">PASS — reduced: ring still visible</div><div class="pass">PASS — reduced: never reports running</div></div>
+<div class="host" id="av1"></div>
+<div class="host" id="av2"></div>
+
+<script src="../src/styles/avatar-loader.js"></script>
+<script>
+"use strict";
+var results = [];
+function check(n, ok, d) { results.push({ n: n, ok: !!ok, d: d || "" }); }
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function host(id) { return document.getElementById(id); }
+function rectsSize(el) { var b = el.getBoundingClientRect(); return Math.round(b.width) + "x" + Math.round(b.height); }
+
+async function run() {
+  var realMM = window.matchMedia;
+
+  /* — guards — */
+  var threw = false;
+  try { AvatarLoader.create("#nope", { initials: "AS" }); }
+  catch (e) { threw = /container not found/.test(e.message); }
+  check("guard: missing container throws clearly", threw);
+  threw = false;
+  try { AvatarLoader.create("#av1", {}); }
+  catch (e) { threw = /initials is required/.test(e.message); }
+  check("guard: missing initials throws clearly", threw);
+
+  /* — single avatar — */
+  var one = AvatarLoader.create("#av1", { initials: "AS", presence: "online", size: 48, label: "Anshul S" });
+  var el = host("av1");
+  check("build: host marked", el.classList.contains("orbit-loader-avatar"));
+  check("build: one disc", el.querySelectorAll(".tav-disc").length === 1);
+  check("build: disc shows the monogram", el.querySelector(".tav-disc").textContent === "AS");
+  check("build: disc sized from options", el.querySelector(".tav-disc").style.width === "48px");
+  check("build: disc hidden from AT (the host is labelled)",
+    el.querySelector(".tav-disc").getAttribute("aria-hidden") === "true");
+  check("build: label applied", el.getAttribute("aria-label") === "Anshul S");
+  check("build: presence ring built", !!el.querySelector(".tav-ring-path"));
+  check("build: ring carries the status", el.querySelector(".tav-ring-path").getAttribute("data-presence") === "online");
+  check("build: status dot built", !!el.querySelector(".tav-dot"));
+  check("build: ring is aria-hidden decoration",
+    el.querySelector(".tav-ring").getAttribute("aria-hidden") === "true");
+  check("play: ring draws (an animation was created)", one.isRunning() ||
+    el.querySelector(".tav-ring-path").style.strokeDashoffset === "");
+  await wait(700);
+  check("play: settles", !one.isRunning(), "still running");
+
+  /* — presence change — */
+  one.setPresence("busy");
+  check("setPresence: ring recolours", el.querySelector(".tav-ring-path").getAttribute("data-presence") === "busy");
+  check("setPresence: dot recolours", el.querySelector(".tav-dot").getAttribute("data-presence") === "busy");
+  check("setPresence: presence() agrees", one.presence() === "busy");
+  one.setPresence("nonsense");
+  check("setPresence: unknown statuses are ignored", one.presence() === "busy");
+  await wait(500);
+
+  /* — group — */
+  var group = AvatarLoader.create("#av2", { initials: ["AS", "MK", "JD"], spill: 3, size: 40, overlap: 0.3 });
+  var g = host("av2");
+  check("group: marked as a group", g.classList.contains("tav-group"));
+  check("group: one disc per initial plus the spill", g.querySelectorAll(".tav-disc").length === 4);
+  check("group: the spill disc reads +3", g.querySelector(".tav-spill").textContent === "+3");
+  check("group: announced as a list", g.getAttribute("role") === "list");
+  check("group: each disc is a list item",
+    g.querySelectorAll(".tav-disc[role='listitem']").length === 4);
+  check("group: no ring when presence is omitted", !g.querySelector(".tav-ring"));
+
+  var discs = g.querySelectorAll(".tav-disc");
+  check("group: discs overlap by the fraction asked for",
+    discs[1].style.marginLeft === "-12px", discs[1].style.marginLeft);
+  check("group: stacking order puts the first on top",
+    Number(discs[0].style.zIndex) > Number(discs[1].style.zIndex));
+
+  g.dispatchEvent(new PointerEvent("pointerenter"));
+  check("group: fans out on hover", g.classList.contains("tav-spread"));
+  g.dispatchEvent(new PointerEvent("pointerleave"));
+  check("group: settles back on leave", !g.classList.contains("tav-spread"));
+  await wait(300);
+
+  /* — destroy — */
+  var size = rectsSize(g);
+  group.destroy();
+  check("destroy: discs removed", g.querySelectorAll(".tav-disc").length === 0);
+  check("destroy: host cleaned", !g.classList.contains("orbit-loader-avatar") && !g.getAttribute("role"));
+  check("destroy: host collapses", rectsSize(g) !== size || g.innerHTML === "");
+
+  /* — reduced motion — */
+  window.matchMedia = function (q) {
+    return { matches: /prefers-reduced-motion/.test(q), addEventListener: function () {}, removeEventListener: function () {} };
+  };
+  var rmHost = document.createElement("div");
+  rmHost.className = "host";
+  rmHost.id = "av9";
+  document.body.appendChild(rmHost);
+  var rm = AvatarLoader.create(rmHost, { initials: "RM", presence: "away" });
+  check("reduced: no-anim class", rmHost.classList.contains("tav-no-anim"));
+  check("reduced: ring still visible",
+    rmHost.querySelector(".tav-ring-path").style.strokeDasharray === "");
+  check("reduced: never reports running", !rm.isRunning());
+  rm.destroy();
+  window.matchMedia = realMM;
+
+  one.destroy();
+
+  var pass = results.filter(function (r) { return r.ok; }).length;
+  document.getElementById("results").innerHTML = results.map(function (r) {
+    return '<div class="' + (r.ok ? "pass" : "fail") + '">' + (r.ok ? "PASS" : "FAIL") +
+      " — " + r.n + (r.d ? " (" + r.d + ")" : "") + "</div>";
+  }).join("");
+  var verdict = pass + "/" + results.length;
+  document.title = pass === results.length ? "AVATAR TESTS: " + verdict + " PASS" : "AVATAR TESTS: " + verdict + " FAIL";
+}
+run().catch(function (e) {
+  document.getElementById("results").innerHTML = '<div class="fail">HARNESS ERROR — ' + e.message + "</div>";
+  document.title = "AVATAR TESTS: ERROR";
+});
+</script>
+
+
+<div class="host" id="av9"></div></body></html>

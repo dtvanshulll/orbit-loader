@@ -35,7 +35,7 @@
 
 .orbit-loader-gooeymorph.is-open .tgm-input { opacity: 1; }
 .tgm-input:focus { outline: none; }
-.tgm-input::placeholder { color: #6f6d65; }
+.tgm-input::placeholder { color: #8f8d84; }
 .tgm-input::-webkit-search-cancel-button { display: none; }
 
 .tgm-button {

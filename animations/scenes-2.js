@@ -16,7 +16,7 @@
     var mark = function (on) {
       return on
         ? "<svg viewBox='0 0 24 24' width='13' height='13' aria-hidden='true'><path d='M20 6L9 17l-5-5' fill='none' stroke='#788c5d' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>"
-        : "<span style='color:#4a483f;font-size:11px'>&mdash;</span>";
+        : "<span style='color:#45423a;font-size:11px'>&mdash;</span>";
     };
     return "<div style='display:flex;align-items:center;gap:8px;border-top:1px solid #262420;padding:7px 0'>" +
       "<span style='" + BODY + "flex:1;font-size:11.5px;color:#b0aea5'>" + label + "</span>" +
@@ -35,7 +35,7 @@
   var LAYERS = "<svg viewBox='0 0 24 24' width='16' height='16' aria-hidden='true'><path d='M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z' fill='none' stroke='#6a9bcc' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/><path d='M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12' fill='none' stroke='#6a9bcc' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/><path d='M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9a1 1 0 0 0 0-1.83z' fill='none' stroke='#6a9bcc' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>";
   var SHIELD = "<svg viewBox='0 0 24 24' width='16' height='16' aria-hidden='true'><path d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z' fill='none' stroke='#788c5d' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>";
   var CHECK = "<svg viewBox='0 0 24 24' width='12' height='12' aria-hidden='true'><path d='M20 6L9 17l-5-5' fill='none' stroke='#788c5d' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5'/></svg>";
-  var XICON = "<svg viewBox='0 0 24 24' width='14' height='14' aria-hidden='true'><path d='M18 6L6 18M6 6l12 12' fill='none' stroke='#141413' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>";
+  var XICON = "<svg viewBox='0 0 24 24' width='14' height='14' aria-hidden='true'><path d='M18 6L6 18M6 6l12 12' fill='none' stroke='#0f0e0d' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>";
   function feat(icon, title, sub, color, n) {
     return "<div style='display:flex;align-items:center;gap:10px'>" +
       "<span" + (n ? " class='tl-ic-" + n + "'" : "") + " style='position:relative;width:30px;height:30px;border-radius:8px;background:#262420;border:1px solid #33312c;display:flex;align-items:center;justify-content:center;flex:none'>" + icon + "</span>" +
@@ -83,7 +83,7 @@
       width: 320, height: 70,
       html: "<div style='display:flex;align-items:center;gap:12px;height:100%;padding:12px 16px;box-sizing:border-box;padding-right:48px'>" +
             "<span style='" + DISPLAY + "flex:1;font-size:13px;font-weight:600;color:#faf9f5'>Black Friday <span style='color:#d97757'>&middot; 40% off everything</span></span>" +
-            "<span style='" + DISPLAY + "font-size:12px;font-weight:500;color:#141413;background:#d97757;border-radius:6px;padding:6px 12px;flex:none'>View deals</span>" +
+            "<span style='" + DISPLAY + "font-size:12px;font-weight:500;color:#0f0e0d;background:#d97757;border-radius:6px;padding:6px 12px;flex:none'>View deals</span>" +
             "</div>",
       styleCss: CARD
     },
@@ -123,8 +123,8 @@
       width: 320, height: 158,
       html: "<div style='display:flex;flex-direction:column;height:100%;box-sizing:border-box'>" +
             "<div class='tl-banner' style='position:relative;display:flex;align-items:center;gap:9px;height:44px;padding:0 14px;background:#d97757;flex:none'>" +
-            "<span style='" + DISPLAY + "font-size:9.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#d97757;background:#141413;border-radius:999px;padding:3px 8px;flex:none'>New</span>" +
-            "<span style='" + DISPLAY + "font-size:12px;font-weight:500;color:#141413;white-space:nowrap'>v2.0 \u2014 drawers &amp; dropdowns</span>" +
+            "<span style='" + DISPLAY + "font-size:9.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#d97757;background:#0f0e0d;border-radius:999px;padding:3px 8px;flex:none'>New</span>" +
+            "<span style='" + DISPLAY + "font-size:12px;font-weight:500;color:#0f0e0d;white-space:nowrap'>v2.0 \u2014 drawers &amp; dropdowns</span>" +
             "<span style='margin-left:auto;display:flex;align-items:center;flex:none'>" + XICON + "</span>" +
             "</div>" +
             "<div style='flex:1;padding:12px 16px 10px;display:flex;flex-direction:column;gap:8px'>" +
@@ -138,7 +138,7 @@
     },
     parts: [
       { style: "toast", el: ".tl-banner",
-        options: { enter: "drop", thickness: 3, durationMs: 3600, restMs: 1400, color: "#141413" } }
+        options: { enter: "drop", thickness: 3, durationMs: 3600, restMs: 1400, color: "#0f0e0d" } }
     ]
   },
 
@@ -209,7 +209,7 @@
             "<div style='width:60px;text-align:center;padding-bottom:2px'>" +
             "<div style='" + DISPLAY + "font-size:11px;font-weight:500;color:#b0aea5'>Free</div>" +
             "<div style='" + DISPLAY + "font-size:16px;font-weight:600;color:#faf9f5'>$0</div></div>" +
-            "<div style='width:60px;text-align:center;background:#262420;border:1px solid #3f3d34;border-bottom:none;border-radius:8px 8px 0 0;padding:6px 0 4px'>" +
+            "<div style='width:60px;text-align:center;background:#262420;border:1px solid #45423a;border-bottom:none;border-radius:8px 8px 0 0;padding:6px 0 4px'>" +
             "<div style='" + DISPLAY + "font-size:11px;font-weight:600;color:#d97757'>Pro</div>" +
             "<div style='" + DISPLAY + "font-size:16px;font-weight:600;color:#faf9f5'>$12</div>" +
             "<div class='tl-pro' style='position:relative;height:6px;width:52px;margin:2px auto 0'></div></div>" +
@@ -275,7 +275,7 @@
             "<span style='" + DISPLAY + "font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#d97757'>Now in beta</span>" +
             "<div style='" + DISPLAY + "font-size:19px;font-weight:600;line-height:1.25;color:#faf9f5'>Motion that follows<br>your product's lines</div>" +
             "<div style='" + BODY + "font-size:11.5px;line-height:1.55;color:#b0aea5'>Drop a path, get an animation. No keyframes, no library lock-in.</div>" +
-            "<div style='display:flex;gap:8px;margin-top:auto'><div class='tl-cta' style='position:relative;width:150px;height:40px;display:flex;align-items:center;justify-content:center;background:#d97757;border-radius:8px;" + DISPLAY + "font-size:13px;font-weight:600;color:#141413'>Start tracing</div><div style='width:88px;height:40px;display:flex;align-items:center;justify-content:center;background:#262420;border:1px solid #3f3d34;border-radius:8px;" + DISPLAY + "font-size:13px;font-weight:500;color:#b0aea5'>Docs</div></div>" +
+            "<div style='display:flex;gap:8px;margin-top:auto'><div class='tl-cta' style='position:relative;width:150px;height:40px;display:flex;align-items:center;justify-content:center;background:#d97757;border-radius:8px;" + DISPLAY + "font-size:13px;font-weight:600;color:#0f0e0d'>Start tracing</div><div style='width:88px;height:40px;display:flex;align-items:center;justify-content:center;background:#262420;border:1px solid #45423a;border-radius:8px;" + DISPLAY + "font-size:13px;font-weight:500;color:#b0aea5'>Docs</div></div>" +
             "</div>",
       styleCss: CARD
     },
