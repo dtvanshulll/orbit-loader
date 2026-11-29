@@ -49,10 +49,10 @@ with a written reason.
 
 | Section | Class | Items |
 |---|---|---|
-| Animations | functional | 5 |
-| Animations | micro | 1 |
-| Animations | showcase | 30 |
-| Animations | state | 4 |
+| Animations | functional | 14 |
+| Animations | micro | 23 |
+| Animations | showcase | 43 |
+| Animations | state | 49 |
 | Blocks | functional | 21 |
 | Blocks | micro | 28 |
 | Blocks | showcase | 11 |
