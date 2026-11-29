@@ -229,3 +229,33 @@ runs of 80px, exactly as configured.
 
 Overlaps flagged, kept: Company Stats vs Stats Row (landing band vs chart-card
 framing); FAQ Section vs FAQ Reveal (section layout vs component).
+
+## Batch 7 — committed (final batch of the run)
+
+Two blocks from juice-shop: Delivery Choice (the checkout step between address
+and payment — address restated in full, speeds as priced radio rows, an
+unavailable option shown honestly) and Data Export Request (the GDPR page with
+its real formats, its still-disabled ones shown disabled, and the challenge
+where the law requires it). New category: Privacy — 319 cards / 90 categories.
+
+Defects caught: the request button clipped by the box (332→356, then measured:
+button ends 15px above the card border) and the box off the 4px grid (330 —
+the grid gate caught it before any browser run).
+
+## Run summary — all sources processed
+
+- 63 seeds licence-audited from their own LICENSE files at HEAD: 36 MIT
+  (all cloned and inventoried — 807 HTML pages), 7 other licences, 22 with no
+  licence file (rejected, including six popular repos).
+- Seven batches implemented: 4 + 8 + 11 + 10 + 7 + 7 + 2 = 49 new blocks and
+  25 new categories. Catalogue now 319 cards, 90 block categories, 142 styles.
+- Ideas pass over seven component libraries produced docs/OPTIMISATIONS.md
+  (runtime, primitives, API, build, DX) and docs/BACKLOG.md (15 component
+  candidates, 8 block candidates, infrastructure order of play).
+- Every batch verified on rendered frames with a vision read; suspicious
+  claims measured in pixels before being believed; three vision misreads were
+  dismissed by measurement (cohort bottom row, top-content last row, stepper
+  segments, donation bar fill).
+- Gates green at every commit; the registry gate written mid-run caught two
+  real drift bugs (scenes-15 never loaded; scenes-16/17 never loaded) and the
+  token gate caught one off-palette hex.
