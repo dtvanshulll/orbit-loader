@@ -214,6 +214,31 @@ enforces what can be enforced mechanically:
   uppercase tracked labels as a slop sign; here they are the deliberate
   signature detail of the design language and are explicitly kept.
 
+## Resilience rules (adapted from the awwwards-quality skill)
+
+Four rules adopted from `build-awwwards-quality-sites`, stripped of what
+only applies to marketing sites (GSAP/Lenis/smooth-scroll, imagery and
+asset provenance do not apply to a component library):
+
+- **Static first frame.** Every animated surface is complete without
+  JavaScript, motion, or WebGL: reduced-motion renders the final or
+  resting state, the GL backdrop renders nothing rather than a broken
+  canvas, and demo pages read fully before any animation completes.
+- **Pointer motion is additive.** Touch, coarse pointers, window blur
+  and tab switches must never leave a surface half-animated or stuck in
+  a hover state. (Hidden tabs are covered free — rAF stops with them.)
+- **A GL canvas has one responsibility and stays subordinate to
+  content**: DPR capped (`maxDpr`), no per-frame allocation, full
+  disposal on `destroy()`, and never competing with semantic content
+  for attention.
+- **No ornamental shader.** A canvas earns its place only when spatial
+  depth or pointer response supports what the page is for — the same
+  test as the motion rules, applied to rendering tech.
+
+Known gap, parked in ROADMAP: GL styles do not yet handle
+`webglcontextlost`/`webglcontextrestored`; until then a lost context
+means a frozen frame, not a broken page.
+
 ## Files
 
 - `src/styles/orbit-loader.js` — the core style: `create(pathEl, options)` and

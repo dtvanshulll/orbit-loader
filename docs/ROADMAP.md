@@ -110,3 +110,13 @@ to take on.
 - **Direction auto-detection** so `direction: "reverse"` isn't needed for
   paths drawn counter-clockwise — low priority, since it's one option the
   caller can just set correctly once.
+
+## GL context loss
+
+The WebGL styles (Solid3D, CubeField, WireGlobe) do not yet listen for
+`webglcontextlost` / `webglcontextrestored`. Today a lost context means a
+frozen frame — acceptable for a backdrop, wrong for an interactive style.
+Wanted: on loss, stop the draw loop and swap in a static fallback (a
+resting frame rendered to a 2D canvas or a plain CSS surface); on restore,
+rebuild buffers and resume. Discovered while adopting the resilience rules
+from the awwwards-quality skill.
