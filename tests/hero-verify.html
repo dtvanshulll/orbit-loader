@@ -27,7 +27,7 @@
   var w = f.contentWindow, doc = w.document;
   var scene = w.PG && w.PG.__heroScene;
   if (!scene) out.push("DIAG PG=" + !!w.PG + " heroGeo=" + !!(w.PG && w.PG.heroGeo) +
-    " heroOrbits=" + !!(w.PG && w.PG.heroOrbits) + " bootErr=" + (w.__heroBootError || "none") +
+    " heroPaths=" + !!(w.PG && w.PG.heroPaths) + " bootErr=" + (w.__heroBootError || "none") +
     " heroSceneFn=" + !!(w.PG && w.PG.heroScene));
   var canvas = doc.querySelector(".pg-hero-canvas");
 
@@ -119,10 +119,10 @@
   await sleep(120);
   ok(scene.isRunning() === true, "resume() arms the loop again");
 
-  // density / depth change what is drawn. Density is measured over the cloud's
-  // own annulus, outside the solid's projected extent: the shaded faces added
-  // a large constant lit area that diluted a whole-canvas count until the
-  // control's real effect (hundreds of cloud pixels) was under the threshold.
+  // density / depth change what is drawn. Density is measured over the star
+  // band outside the solid's projected extent: the shaded faces added a large
+  // constant lit area that diluted a whole-canvas count until the control's
+  // real effect (hundreds of star pixels) was under the threshold.
   function annulusLit() {
     var c = canvas.getContext("2d");
     var d = c.getImageData(0, 0, canvas.width, canvas.height).data;
@@ -149,6 +149,56 @@
   ok(depthNear !== depthFar, "depth changes the projection", depthNear + " vs " + depthFar);
   scene.reset(); await sleep(60);
   sure("reset() restores the defaults", pixels().lit > 500);
+
+  // The swept paths: the hero's reason for being. The solid's silhouette
+  // reaches about 0.42 of the min dimension; the paths' visible arcs run
+  // roughly 0.45–0.65, so a band from 0.46 to 0.68 of the min dimension is
+  // path-and-star country the solid cannot reach. Crawlers are brighter than
+  // the lines they ride, so the band must light up well above the stars.
+  function bandLit(innerFrac, outerFrac) {
+    var c = canvas.getContext("2d");
+    var d = c.getImageData(0, 0, canvas.width, canvas.height).data;
+    var cw = canvas.width, ch = canvas.height;
+    var cx = cw / 2, cy = ch / 2;
+    var inner = Math.min(cw, ch) * innerFrac, outer = Math.min(cw, ch) * outerFrac;
+    var lit = 0;
+    for (var y = 0; y < ch; y += 2) {
+      for (var x = 0; x < cw; x += 2) {
+        var dx = x - cx, dy = y - cy, rr2 = Math.sqrt(dx * dx + dy * dy);
+        if (rr2 < inner || rr2 > outer) continue;
+        var i = (y * cw + x) * 4;
+        if (d[i + 3] > 8) lit++;
+      }
+    }
+    return lit;
+  }
+  scene.pause();
+  var pathBand = bandLit(0.46, 0.68);
+  ok(pathBand > 300, "the swept paths paint beyond the solid", pathBand + " lit in the path band");
+  // crawlers move along their paths: two frames a half-second apart must
+  // differ inside the band even with the camera held still (pointer at rest,
+  // solid spinning — the band excludes the solid, so the diff is crawlers
+  // travelling and paths precessing)
+  var bandA = snapshot();
+  scene.step(500);
+  var bandMoved = 0;
+  (function () {
+    var c = canvas.getContext("2d");
+    var d = c.getImageData(0, 0, canvas.width, canvas.height).data;
+    var cw = canvas.width, ch = canvas.height;
+    var cx = cw / 2, cy = ch / 2;
+    var inner = Math.min(cw, ch) * 0.46, outer = Math.min(cw, ch) * 0.68;
+    for (var y = 0; y < ch; y += 2) {
+      for (var x = 0; x < cw; x += 2) {
+        var dx = x - cx, dy = y - cy, rr2 = Math.sqrt(dx * dx + dy * dy);
+        if (rr2 < inner || rr2 > outer) continue;
+        var i = (y * cw + x) * 4;
+        if (Math.abs(d[i] - bandA[i]) > 2) bandMoved++;
+      }
+    }
+  })();
+  ok(bandMoved > 60, "crawlers travel their paths", bandMoved + " band pixels moved by step(500)");
+  scene.resume();
 
   function sure(label, cond) { out.push((cond ? "PASS " : "FAIL ") + label); }
 

@@ -70,27 +70,39 @@
     return out; // 20 triangles
   })();
 
-  // Two inclined orbits around the solid, sampled through the same camera as
-  // everything else (a ctx.ellipse is a flat sticker; a projected polyline is
-  // a ring in space). One satellite each, occluded when behind the solid.
-  var ORBITS = [
-    { r: 1.62, tilt: 0.42, speed: 1.0, phase: 0.0 },
-    { r: 2.05, tilt: -0.31, speed: 0.62, phase: 2.4 }
+  // Four sweeping paths around the solid — the hero now demos what the
+  // library sells: a path, traced. Each is a closed 3D curve (radius
+  // modulated by a wobble, lifted by a vertical bob, tilted, then precessed
+  // about Y at render time), sampled into a polyline the renderer strokes and
+  // crawls. Two carry a satellite riding just ahead of the crawler.
+  var PATHS = [
+    { r: 1.35, tilt: 0.50, wobble: 0.16, wobPhase: 0.0, bob: 0.22, bobPhase: 0.0,
+      speed: 0.90, phase: 0.00, prec: 0.11, sat: true, yaw0: 0.0 },
+    { r: 1.60, tilt: -0.34, wobble: 0.12, wobPhase: 1.7, bob: 0.30, bobPhase: 2.1,
+      speed: 0.62, phase: 0.40, prec: -0.07, sat: false, yaw0: 0.9 },
+    { r: 1.90, tilt: 0.18, wobble: 0.20, wobPhase: 3.1, bob: 0.16, bobPhase: 4.0,
+      speed: 0.45, phase: 0.80, prec: 0.05, sat: true, yaw0: 1.8 },
+    { r: 2.20, tilt: -0.62, wobble: 0.10, wobPhase: 5.0, bob: 0.34, bobPhase: 1.2,
+      speed: 1.25, phase: 0.60, prec: -0.09, sat: false, yaw0: 2.7 }
   ];
+  var PATH_SAMPLES = 72;
 
-  var CLOUD = (function () {
-    // Deterministic sample cloud: a seeded PRNG, so the scene is the same on
-    // every load (a randomised hero makes review and screenshot comparison
-    // meaningless). Pure data, so it lives here with the rest of the geometry.
-    var seed = 20261129;
+  // A fine star field replaces the coarse cloud annulus: many small points
+  // through a deep shell read as parallax space, where fewer large ones read
+  // as a pattern. Same seeded PRNG — the scene must be identical every load
+  // for review and screenshot comparison.
+  var STARS = (function () {
+    var seed = 20261202;
     function rnd() {
       seed = (seed * 1664525 + 1013904223) % 4294967296;
       return seed / 4294967296;
     }
     var out = [];
-    for (var c = 0; c < 220; c++) {
-      var u = rnd() * 2 - 1, th = rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u);
-      out.push([r * Math.cos(th), u, r * Math.sin(th)]);
+    for (var c = 0; c < 280; c++) {
+      var u = rnd() * 2 - 1, th = rnd() * Math.PI * 2;
+      var r = 1.4 + Math.pow(rnd(), 0.8) * 1.8; // kept out of the solid's air
+      var sr = Math.sqrt(1 - u * u);
+      out.push([sr * Math.cos(th) * r, u * r, sr * Math.sin(th) * r]);
     }
     return out;
   })();
@@ -98,7 +110,8 @@
   // The far ghost: a second, larger icosahedron behind the solid — edges only,
   // much fainter, turning slower. It is the cheapest remaining depth cue: a
   // layer that answers the pointer late and dimly reads as *further away*.
-  var GHOST = { scale: 1.35, spinRate: 0.0006, ease: 0.028, amp: 0.55, alpha: 0.10 };
+  var GHOST = { scale: 1.9, spinRate: 0.0006, ease: 0.028, amp: 0.55, alpha: 0.10 };
 
-  PG.heroGeo = { BASE: BASE, EDGES: EDGES, FACES: FACES, ORBITS: ORBITS, CLOUD: CLOUD, GHOST: GHOST };
+  PG.heroGeo = { BASE: BASE, EDGES: EDGES, FACES: FACES, PATHS: PATHS,
+    PATH_SAMPLES: PATH_SAMPLES, STARS: STARS, GHOST: GHOST };
 })(typeof window !== "undefined" ? window : this);

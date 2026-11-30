@@ -22,8 +22,9 @@
   var doc = global.document;
   var GEO = global.PG && global.PG.heroGeo;
   var BASE = GEO && GEO.BASE, EDGES = GEO && GEO.EDGES,
-      FACES = GEO && GEO.FACES, ORBITS = GEO && GEO.ORBITS,
-      CLOUD = GEO && GEO.CLOUD, GHOST = GEO && GEO.GHOST;
+      FACES = GEO && GEO.FACES, PATHS = GEO && GEO.PATHS,
+      SAMPLES = GEO && GEO.PATH_SAMPLES, STARS = GEO && GEO.STARS,
+      GHOST = GEO && GEO.GHOST;
 
   function vec(x, y, z) { return [x, y, z]; }
 
@@ -72,11 +73,11 @@
     // Perspective: one focal length, a real camera distance, no magic numbers
     // hidden in the draw call.
     function project(p) {
-      var fov = 2.9;
-      var dist = 2.35 / settings.depth;
+      var fov = 5.0;
+      var dist = 4.2 / settings.depth;
       var z = p[2] + dist;
       if (z < 0.2) return null;
-      var s = (Math.min(W, H) * 0.42 * fov) / z;
+      var s = (Math.min(W, H) * 0.34 * fov) / z;
       return [W / 2 + p[0] * s, H / 2 + p[1] * s, z, s];
     }
 
@@ -98,7 +99,7 @@
       var y1 = p[1] * cp - z1 * sp;
       var z2 = p[1] * sp + z1 * cp;
       var s = GHOST.scale;
-      return project([x1 * s, y1 * s, z2 * s + 1.1]);
+      return project([x1 * s, y1 * s, z2 * s + 1.6]);
     }
 
     function draw() {
@@ -115,8 +116,8 @@
 
       // contact shadow: grounds the object — without it the solid floats on
       // the panel instead of standing in the space
-      var shadowY = H / 2 + Math.min(W, H) * 0.34;
-      var shadowR = Math.min(W, H) * 0.24 * (1 + pitch * 0.35);
+      var shadowY = H / 2 + Math.min(W, H) * 0.27;
+      var shadowR = Math.min(W, H) * 0.18 * (1 + pitch * 0.35);
       ctx.fillStyle = "rgba(0,0,0,0.16)";
       ctx.beginPath();
       ctx.ellipse(W / 2, shadowY, shadowR, shadowR * 0.22, 0, 0, Math.PI * 2);
@@ -128,16 +129,12 @@
         pts.push(project(rotate(BASE[i])));
       }
 
-      // orbit rings + satellites, sampled and stroke-split by the shared
-      // module so the near arc passes in front and the far arc behind
-      var orbits = global.PG.heroOrbits.sample(ORBITS, spin, rotate, project);
-      global.PG.heroOrbits.drawHalf(ctx, orbits.paths, true);
-      for (i = 0; i < orbits.satFar.length; i++) {
-        ctx.fillStyle = "rgba(250,250,250,0.30)";
-        ctx.beginPath();
-        ctx.arc(orbits.satFar[i][0], orbits.satFar[i][1], 1.6, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      // the swept paths: sampled once per frame, then painted in two passes —
+      // far segments and crawlers before the solid (it occludes them), near
+      // ones after. The travelling dash is the library's own signature move.
+      var sampled = global.PG.heroPaths.sample(PATHS, SAMPLES, spin, rotate, project);
+      global.PG.heroPaths.drawLines(ctx, sampled, true);
+      global.PG.heroPaths.drawCrawlers(ctx, sampled, spin, SAMPLES, true);
 
       // the far ghost: drawn before the solid so every near face occludes it,
       // edges only, its own slower spin and shallower pointer ease
@@ -150,7 +147,7 @@
           var ga = ghostProject(BASE[EDGES[i][0]], gcy, gsy, gcp, gsp);
           var gb = ghostProject(BASE[EDGES[i][1]], gcy, gsy, gcp, gsp);
           if (!ga || !gb) continue;
-          var gNear = 1 - Math.min(1, Math.max(0, (ga[2] + gb[2]) / 2 - 2.2) / 3.2);
+          var gNear = 1 - Math.min(1, Math.max(0, (ga[2] + gb[2]) / 2 - 4.6) / 2.8);
           ctx.strokeStyle = "rgba(250,250,250," +
             (GHOST.alpha * (0.4 + gNear * 0.6)).toFixed(3) + ")";
           ctx.beginPath();
@@ -184,8 +181,8 @@
         var lit = (nx * LX + ny * LY + nz * LZ) / nl; // -1..1
         var facing = -lit; // normal may point either way; take the lit side
         if (facing < 0) facing = -facing * 0.25; // back faces: faint subsurface
-        var fog = 1 - Math.min(1, Math.max(0, fc.z - 1.4) / 2.6);
-        var alpha = (0.05 + facing * 0.16) * (0.35 + fog * 0.65);
+        var fog = 1 - Math.min(1, Math.max(0, fc.z - 3.0) / 3.6);
+        var alpha = (0.08 + facing * 0.22) * (0.35 + fog * 0.65);
         ctx.fillStyle = "rgba(250,250,250," + alpha.toFixed(3) + ")";
         ctx.beginPath();
         ctx.moveTo(fc.p[0][0], fc.p[0][1]);
@@ -206,47 +203,49 @@
       for (i = 0; i < order.length; i++) {
         var a = pts[order[i][0]], b = pts[order[i][1]];
         if (!a || !b) continue;
-        // depth shading: near edges read white, far edges fall to charcoal
-        var near = 1 - Math.min(1, Math.max(0, (a[2] + b[2]) / 2 - 1.6) / 2.4);
-        ctx.strokeStyle = "rgba(250,250,250," + (0.10 + near * 0.50).toFixed(3) + ")";
+        // depth shading: near edges read white, far edges fall to charcoal —
+        // plus a camera-facing factor: an edge whose endpoints sit on the
+        // front hemisphere of the form reads brighter than one at the same
+        // depth on the rim, which is what turns the wireframe into glass
+        var va = BASE[order[i][0]], vb = BASE[order[i][1]];
+        var ra = rotate(va), rb = rotate(vb);
+        var la = Math.sqrt(ra[0] * ra[0] + ra[1] * ra[1] + ra[2] * ra[2]) || 1;
+        var lb = Math.sqrt(rb[0] * rb[0] + rb[1] * rb[1] + rb[2] * rb[2]) || 1;
+        var facing = ((ra[2] / la) + (rb[2] / lb)) / 2; // -1..1, + = toward camera
+        var near = 1 - Math.min(1, Math.max(0, (a[2] + b[2]) / 2 - 3.0) / 3.4);
+        var glow = 0.5 + 0.5 * Math.max(0, facing);
+        ctx.strokeStyle = "rgba(250,250,250," + (0.14 + near * glow * 0.62).toFixed(3) + ")";
         ctx.beginPath();
         ctx.moveTo(a[0], a[1]);
         ctx.lineTo(b[0], b[1]);
         ctx.stroke();
       }
 
-      // the cloud: same shading rule, so depth reads as brightness
-      var count = Math.round(CLOUD.length * Math.min(1.6, Math.max(0.15, settings.density)));
-      var cloudPts = [];
-      var parX = (targetYaw - 0.6) * -9; // the cloud lags the solid: parallax
-      for (i = 0; i < CLOUD.length; i++) {
-        var p = rotate(CLOUD[i]);
-        p = [p[0] * 1.26, p[1] * 1.26, p[2] * 1.26];
-        cloudPts.push(project(p));
-        if (cloudPts[cloudPts.length - 1]) cloudPts[cloudPts.length - 1][0] += parX;
-      }
-      for (i = 0; i < count && i < cloudPts.length; i++) {
-        var cp2 = cloudPts[i];
-        if (!cp2) continue;
-        var near2 = 1 - Math.min(1, Math.max(0, cp2[2] - 1.5) / 2.6);
-        // density scales the dots as well as the count: a density control that
-        // only added points barely moved the lit-pixel count once the shaded
-        // faces arrived, and a control you cannot see work is a dead control
-        var rr = (0.7 + near2 * 1.5) * (0.75 + Math.min(1.6, Math.max(0.15, settings.density)) * 0.4);
-        ctx.fillStyle = "rgba(250,250,250," + (0.14 + near2 * 0.70).toFixed(3) + ")";
+      // the star field: many small points through a deep shell, same shading
+      // rule as everything else so depth reads as brightness. The field lags
+      // the solid's pointer response — parallax that reads as distance.
+      var count = Math.round(STARS.length * Math.min(1.6, Math.max(0.15, settings.density)));
+      var parX = (targetYaw - 0.6) * -9; // the stars lag the solid: parallax
+      var starScale = 0.75 + Math.min(1.6, Math.max(0.15, settings.density)) * 0.35;
+      for (i = 0; i < STARS.length; i++) {
+        var p = rotate(STARS[i]);
+        var sp3 = project([p[0], p[1], p[2]]);
+        if (!sp3) continue;
+        sp3[0] += parX;
+        if (i >= count) continue;
+        var near2 = 1 - Math.min(1, Math.max(0, sp3[2] - 3.4) / 3.8);
+        // density scales the dots as well as the count: a control you cannot
+        // see work is a dead control
+        var rr = (0.5 + near2 * 1.0) * starScale;
+        ctx.fillStyle = "rgba(250,250,250," + (0.08 + near2 * 0.45).toFixed(3) + ")";
         ctx.beginPath();
-        ctx.arc(cp2[0], cp2[1], rr, 0, Math.PI * 2);
+        ctx.arc(sp3[0], sp3[1], rr, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // near orbit arcs pass in front of everything but the cloud's nearest
-      global.PG.heroOrbits.drawHalf(ctx, orbits.paths, false);
-      for (i = 0; i < orbits.satNear.length; i++) {
-        ctx.fillStyle = "rgba(250,250,250,0.85)";
-        ctx.beginPath();
-        ctx.arc(orbits.satNear[i][0], orbits.satNear[i][1], 2.2, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      // near path segments and crawlers pass in front of the solid
+      global.PG.heroPaths.drawLines(ctx, sampled, false);
+      global.PG.heroPaths.drawCrawlers(ctx, sampled, spin, SAMPLES, false);
 
       // the anchor dot: the object's centre, one clean point of focus
       ctx.fillStyle = "rgba(250,250,250,0.9)";
