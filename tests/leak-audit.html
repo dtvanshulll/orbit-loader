@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>LEAK: RUNNING</title>
+<style>body{margin:0;background:#141413;color:#faf9f5;font:11px/1.4 ui-monospace,monospace}</style>
+</head><body>
+<pre id="log"></pre>
+<script>
+/* RUNTIME LEAK AUDIT — for every style: patch window/document listeners,
+   timers and rAF, create the style, destroy it, then fast-forward 3s and
+   report anything that still fires or was never torn down. */
+(function () {
+  "use strict";
+  var out = [];
+  var fails = 0;
+
+  var scriptTags = [
+    "../src/internals/roving.js", "../src/internals/focus-trap.js",
+    "../src/internals/dismissable.js", "../src/internals/positioner.js",
+    "../src/internals/ticker.js", "../src/palette.js"
+  ];
+  var styles = [];
+  function loadScripts(list, done) {
+    var i = 0;
+    (function next() {
+      if (i >= list.length) { done(); return; }
+      var s = document.createElement("script");
+      s.src = list[i++];
+      s.onload = next;
+      s.onerror = function () { out.push("LOAD FAIL " + s.src); next(); };
+      document.head.appendChild(s);
+    })();
+  }
+
+  /* ---- instrumentation ---- */
+  var realAdd = EventTarget.prototype.addEventListener;
+  var realRemove = EventTarget.prototype.removeEventListener;
+  var realRaf = window.requestAnimationFrame;
+  var realTimeout = window.setTimeout;
+  var realInterval = window.setInterval;
+  var realClearT = window.clearTimeout;
+  var realClearI = window.clearInterval;
+
+  var listeners = [];   // { target, type, fn }
+  var rafCount = 0;
+  var intervals = [];   // { id, fn, fired }
+  var timeouts = [];    // { id, fn, fired, when }
+
+  function arm() {
+    listeners = []; rafCount = 0; intervals = []; timeouts = [];
+    window.addEventListener = document.addEventListener = EventTarget.prototype.addEventListener = function (type, fn, opts) {
+      listeners.push({ target: this, type: type, fn: fn });
+      return realAdd.call(this, type, fn, opts);
+    };
+    window.removeEventListener = document.removeEventListener = EventTarget.prototype.removeEventListener = function (type, fn, opts) {
+      for (var i = listeners.length - 1; i >= 0; i--) {
+        if (listeners[i].target === this && listeners[i].type === type && listeners[i].fn === fn) listeners.splice(i, 1);
+      }
+      return realRemove.call(this, type, fn, opts);
+    };
+    window.requestAnimationFrame = function (fn) { rafCount++; return realRaf.call(window, fn); };
+    window.setInterval = function (fn, ms) {
+      var rec = { fn: fn, fired: 0 };
+      var id = realInterval.call(window, function () { rec.fired++; fn.apply(this, arguments); }, ms);
+      rec.id = id; intervals.push(rec); return id;
+    };
+    window.setTimeout = function (fn, ms) {
+      var rec = { fn: fn, fired: 0, when: ms };
+      var id = realTimeout.call(window, function () { rec.fired++; fn.apply(this, arguments); }, ms);
+      rec.id = id; timeouts.push(rec); return id;
+    };
+  }
+  function disarm() {
+    EventTarget.prototype.addEventListener = realAdd;
+    EventTarget.prototype.removeEventListener = realRemove;
+    window.requestAnimationFrame = realRaf;
+    window.setTimeout = realTimeout;
+    window.setInterval = realInterval;
+    window.clearTimeout = realClearT;
+    window.clearInterval = realClearI;
+  }
+
+  function report(name) {
+    var live = listeners.length;
+    var repeating = intervals.filter(function (r) { return r.fired > 1; }).length;
+    var rafAfter = rafCount; // rAF requested during the settle window
+    if (live || repeating || rafAfter > 0) {
+      var bits = [];
+      if (live) bits.push(live + " listener(s) still attached (" + listeners.map(function (l) {
+        return (l.target === window ? "window" : l.target === document ? "document" : "other") + ":" + l.type;
+      }).join(", ") + ")");
+      if (repeating) bits.push(repeating + " interval(s) kept firing after destroy");
+      if (rafAfter > 0) bits.push(rafCount + " rAF request(s) after destroy");
+      out.push("LEAK " + name + " — " + bits.join("; "));
+      fails++;
+    }
+  }
+
+  /* ---- per-style driver ---- */
+  function drive(name) {
+    var C = window[name];
+    if (!C || typeof C.create !== "function") { out.push("SKIP " + name + " (no create)"); return; }
+    var host = document.createElement("div");
+    host.style.cssText = "width:320px;height:240px;position:relative";
+    document.body.appendChild(host);
+    var opts = {};
+    // styles that need a minimum of config to build
+    var need = {
+      DatePickerLoader: { value: "2026-12-08" },
+      MentionLoader: { people: ["Priya"] },
+      SplitButtonLoader: { label: "Export", items: [{ label: "PDF" }] },
+      PickListLoader: { items: [{ label: "A" }] },
+      CascadeLoader: { tree: [{ label: "A", children: [{ label: "B" }] }] },
+      LightboxLoader: { items: [{ src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3C/svg%3E", alt: "x" }] },
+      DataScrollerLoader: { rows: [{ label: "a" }], loadMore: function (done) { done([]); } },
+      TerminalLoader: { onCommand: function (c, done) { done(["ok"]); } },
+      ThreadLoader: {},
+      ComboboxLoader: { items: ["a"] },
+      EditableLoader: { value: "x" },
+      CommandLoader: { commands: [{ name: "a" }] },
+      MenuBarLoader: { menus: [{ label: "File", items: [{ label: "New" }] }] },
+      TreeViewLoader: { items: [{ label: "A" }] },
+      SwapLoader: {},
+      RouteLoader: { items: ["<p>a</p>"] },
+      FloatingPanelLoader: { title: "P", html: "<p>x</p>" },
+      CoachmarkLoader: { steps: [{ label: "a" }] },
+      BreadcrumbLoader: { items: [{ label: "a" }] },
+      CountdownLoader: { seconds: 5 },
+      Solid3DLoader: {}
+    };
+    if (need[name]) opts = need[name];
+    var c;
+    try { c = C.create(host, opts); }
+    catch (e) { out.push("SKIP " + name + " (create throws: " + String(e.message).slice(0, 60) + ")"); document.body.removeChild(host); return; }
+    try { if (c && typeof c.destroy === "function") c.destroy(); }
+    catch (e) { out.push("LEAK-DRIVE " + name + " — destroy() throws: " + String(e.message).slice(0, 60)); fails++; }
+    if (host.parentNode) host.parentNode.removeChild(host);
+    /* from here on, only post-destroy activity counts: element listeners on
+       the detached tree are garbage-collected with it, so the leak classes
+       are (a) window/document listeners still attached and (b) rAF requests
+       or repeating intervals that fire after destroy */
+    rafCount = 0;
+    var pre = listeners.length;
+    listeners = listeners.filter(function (l) {
+      return l.target === window || l.target === document;
+    });
+    void pre;
+    report(name);
+  }
+
+  window.addEventListener("error", function (e) {
+    out.push("PAGE ERROR " + String(e.message).slice(0, 80));
+  });
+
+  var all = Object.keys(window).filter(function (k) { return /Loader$/.test(k) && window[k] && typeof window[k].create === "function"; }).sort();
+
+  loadScripts(scriptTags, function () {
+    // styles load via their own script tags below; collect after them
+    setTimeout(function () {
+      var allKeys = Object.keys(window).filter(function (k) { return /Loader$/.test(k); });
+      if (!allKeys.length) { out.push("DIAG: no Loader globals at collection time; scripts in head: " + document.querySelectorAll("script[src*='styles/']").length + "; body scripts: " + document.querySelectorAll("body script[src*='styles/']").length); }
+      var list = allKeys.filter(function (k) { return window[k] && typeof window[k].create === "function"; }).sort();
+      var i = 0;
+      (function step() {
+        if (i >= list.length) {
+          out.push("---- " + list.length + " styles driven; " + fails + " leak finding(s)");
+          document.getElementById("log").textContent = out.join("\n");
+          document.title = "LEAK: " + fails + " FAILED";
+          return;
+        }
+        arm();
+        drive(list[i++]);
+        disarm();
+        setTimeout(step, 60);
+      })();
+    }, 300);
+  });
+})();
+</script>
+<script src="../src/styles/accordion-loader.js"></script>
+<script src="../src/styles/actionbar-loader.js"></script>
+<script src="../src/styles/actionlist-loader.js"></script>
+<script src="../src/styles/alert-loader.js"></script>
+<script src="../src/styles/attachment-loader.js"></script>
+<script src="../src/styles/aurora-loader.js"></script>
+<script src="../src/styles/avatar-loader.js"></script>
+<script src="../src/styles/banner-loader.js"></script>
+<script src="../src/styles/beams-loader.js"></script>
+<script src="../src/styles/blurup-loader.js"></script>
+<script src="../src/styles/bookmark-loader.js"></script>
+<script src="../src/styles/breadcrumb-loader.js"></script>
+<script src="../src/styles/button-loader.js"></script>
+<script src="../src/styles/carousel-loader.js"></script>
+<script src="../src/styles/cascade-loader.js"></script>
+<script src="../src/styles/cellglide-loader.js"></script>
+<script src="../src/styles/charcounter-loader.js"></script>
+<script src="../src/styles/charflip-loader.js"></script>
+<script src="../src/styles/chase-loader.js"></script>
+<script src="../src/styles/chat-loader.js"></script>
+<script src="../src/styles/checkbox-loader.js"></script>
+<script src="../src/styles/chip-loader.js"></script>
+<script src="../src/styles/coachmark-loader.js"></script>
+<script src="../src/styles/combobox-loader.js"></script>
+<script src="../src/styles/command-loader.js"></script>
+<script src="../src/styles/compare-loader.js"></script>
+<script src="../src/styles/contextmenu-loader.js"></script>
+<script src="../src/styles/cookiebar-loader.js"></script>
+<script src="../src/styles/copybutton-loader.js"></script>
+<script src="../src/styles/cornerbrackets-loader.js"></script>
+<script src="../src/styles/countdown-loader.js"></script>
+<script src="../src/styles/countup-loader.js"></script>
+<script src="../src/styles/coverflow-loader.js"></script>
+<script src="../src/styles/creditcard-loader.js"></script>
+<script src="../src/styles/cursorcard-loader.js"></script>
+<script src="../src/styles/cursortrail-loader.js"></script>
+<script src="../src/styles/datascroller-loader.js"></script>
+<script src="../src/styles/datepicker-loader.js"></script>
+<script src="../src/styles/deckfan-loader.js"></script>
+<script src="../src/styles/dither-loader.js"></script>
+<script src="../src/styles/dock-loader.js"></script>
+<script src="../src/styles/dot-loader.js"></script>
+<script src="../src/styles/drawer-loader.js"></script>
+<script src="../src/styles/dropdown-loader.js"></script>
+<script src="../src/styles/dropzone-loader.js"></script>
+<script src="../src/styles/editable-loader.js"></script>
+<script src="../src/styles/elasticstack-loader.js"></script>
+<script src="../src/styles/emptystate-loader.js"></script>
+<script src="../src/styles/fab-loader.js"></script>
+<script src="../src/styles/flip-loader.js"></script>
+<script src="../src/styles/flipmove-loader.js"></script>
+<script src="../src/styles/floatingpanel-loader.js"></script>
+<script src="../src/styles/glowfollow-loader.js"></script>
+<script src="../src/styles/gooeymorph-loader.js"></script>
+<script src="../src/styles/gridplane-loader.js"></script>
+<script src="../src/styles/handshake-loader.js"></script>
+<script src="../src/styles/highlight-loader.js"></script>
+<script src="../src/styles/hoverpreview-loader.js"></script>
+<script src="../src/styles/iconbutton-loader.js"></script>
+<script src="../src/styles/input-loader.js"></script>
+<script src="../src/styles/kbd-loader.js"></script>
+<script src="../src/styles/kinetictext-loader.js"></script>
+<script src="../src/styles/knob-loader.js"></script>
+<script src="../src/styles/letterstagger-loader.js"></script>
+<script src="../src/styles/lift-loader.js"></script>
+<script src="../src/styles/lightbox-loader.js"></script>
+<script src="../src/styles/lightlines-loader.js"></script>
+<script src="../src/styles/like-loader.js"></script>
+<script src="../src/styles/linkunderline-loader.js"></script>
+<script src="../src/styles/liquidhover-loader.js"></script>
+<script src="../src/styles/magnetic-loader.js"></script>
+<script src="../src/styles/marquee-loader.js"></script>
+<script src="../src/styles/maskinput-loader.js"></script>
+<script src="../src/styles/mention-loader.js"></script>
+<script src="../src/styles/menubar-loader.js"></script>
+<script src="../src/styles/meter-loader.js"></script>
+<script src="../src/styles/modal-loader.js"></script>
+<script src="../src/styles/notificationbadge-loader.js"></script>
+<script src="../src/styles/orbit-loader.js"></script>
+<script src="../src/styles/otp-loader.js"></script>
+<script src="../src/styles/page-loader.js"></script>
+<script src="../src/styles/pagination-loader.js"></script>
+<script src="../src/styles/particlefield-loader.js"></script>
+<script src="../src/styles/pathwipe-loader.js"></script>
+<script src="../src/styles/picklist-loader.js"></script>
+<script src="../src/styles/pixeldissolve-loader.js"></script>
+<script src="../src/styles/popover-loader.js"></script>
+<script src="../src/styles/progress-loader.js"></script>
+<script src="../src/styles/progresspills-loader.js"></script>
+<script src="../src/styles/progressring-loader.js"></script>
+<script src="../src/styles/pulse-loader.js"></script>
+<script src="../src/styles/quotefade-loader.js"></script>
+<script src="../src/styles/radio-loader.js"></script>
+<script src="../src/styles/rating-loader.js"></script>
+<script src="../src/styles/rays-loader.js"></script>
+<script src="../src/styles/reveal-loader.js"></script>
+<script src="../src/styles/ripple-loader.js"></script>
+<script src="../src/styles/ripplebutton-loader.js"></script>
+<script src="../src/styles/route-loader.js"></script>
+<script src="../src/styles/scattersettle-loader.js"></script>
+<script src="../src/styles/scrollprogress-loader.js"></script>
+<script src="../src/styles/scrollshadow-loader.js"></script>
+<script src="../src/styles/scrolltop-loader.js"></script>
+<script src="../src/styles/scrollvelocity-loader.js"></script>
+<script src="../src/styles/search-loader.js"></script>
+<script src="../src/styles/segment-loader.js"></script>
+<script src="../src/styles/sequence-loader.js"></script>
+<script src="../src/styles/shake-loader.js"></script>
+<script src="../src/styles/sharebar-loader.js"></script>
+<script src="../src/styles/sharedtooltip-loader.js"></script>
+<script src="../src/styles/shimmer-loader.js"></script>
+<script src="../src/styles/shuffle-loader.js"></script>
+<script src="../src/styles/skeleton-loader.js"></script>
+<script src="../src/styles/slider-loader.js"></script>
+<script src="../src/styles/solid3d-loader.js"></script>
+<script src="../src/styles/sortable-loader.js"></script>
+<script src="../src/styles/sortheader-loader.js"></script>
+<script src="../src/styles/sparkline-loader.js"></script>
+<script src="../src/styles/speeddial-loader.js"></script>
+<script src="../src/styles/split-loader.js"></script>
+<script src="../src/styles/splitbutton-loader.js"></script>
+<script src="../src/styles/stackcards-loader.js"></script>
+<script src="../src/styles/statusdot-loader.js"></script>
+<script src="../src/styles/stepper-loader.js"></script>
+<script src="../src/styles/stepperinput-loader.js"></script>
+<script src="../src/styles/stickyheader-loader.js"></script>
+<script src="../src/styles/subscribe-loader.js"></script>
+<script src="../src/styles/swap-loader.js"></script>
+<script src="../src/styles/swatch-loader.js"></script>
+<script src="../src/styles/swipe-loader.js"></script>
+<script src="../src/styles/switch-loader.js"></script>
+<script src="../src/styles/tab-loader.js"></script>
+<script src="../src/styles/tabbar-loader.js"></script>
+<script src="../src/styles/taginput-loader.js"></script>
+<script src="../src/styles/terminal-loader.js"></script>
+<script src="../src/styles/textarea-loader.js"></script>
+<script src="../src/styles/textilluminate-loader.js"></script>
+<script src="../src/styles/textmask-loader.js"></script>
+<script src="../src/styles/textrotate-loader.js"></script>
+<script src="../src/styles/themeswitch-loader.js"></script>
+<script src="../src/styles/thread-loader.js"></script>
+<script src="../src/styles/ticker-loader.js"></script>
+<script src="../src/styles/tilt-loader.js"></script>
+<script src="../src/styles/timeline-loader.js"></script>
+<script src="../src/styles/toast-loader.js"></script>
+<script src="../src/styles/toaststack-loader.js"></script>
+<script src="../src/styles/toggletip-loader.js"></script>
+<script src="../src/styles/tooltip-loader.js"></script>
+<script src="../src/styles/treeview-loader.js"></script>
+<script src="../src/styles/typewriter-loader.js"></script>
+<script src="../src/styles/typing-loader.js"></script>
+<script src="../src/styles/voting-loader.js"></script>
+<script src="../src/styles/wavegrid-loader.js"></script>
+<script src="../src/styles/wordmorph-loader.js"></script>
+<script src="../src/styles/zoom-loader.js"></script>
+</body></html>

@@ -19,13 +19,6 @@
   border-color: var(--tl-border);
 }
 
-.orbit-loader-stickyheader.is-compact .tsh-title { font-size: 11px; }
-
-.tsh-title {
-  font: 600 13px/1.3 var(--tl-font-head, "Poppins", Arial, sans-serif);
-  transition: font-size 180ms ease;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .orbit-loader-stickyheader, .tsh-title { transition: none; }
+  .orbit-loader-stickyheader { transition: none; }
 }

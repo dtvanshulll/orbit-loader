@@ -320,3 +320,45 @@ Defects the verification caught on the way:
 Verification: forms-verify 24/24 (month nav, selection, keyboard, min/max,
 popover open/Escape, autosize, counter, invalid, label wiring, destroy);
 functionality 112 pass; polish audit 331 cards / 0 findings; 10/10 gates.
+
+## Cross-cutting audit wave — done
+
+Four audits the gate set did not cover, all machine-run:
+
+- **Leak audit** (tests/leak-audit.html, runtime): patches listeners,
+  timers and rAF, drives all 155 styles through create+destroy, then
+  fast-forwards and measures what still fires. One real leak found and
+  fixed — Popover left its document-level pointerdown attached after
+  destroy (now removed). Element listeners on the detached tree are
+  garbage-collected with it and are not leaks; the harness counts only
+  window/document targets and post-destroy rAF/intervals. Final: 155
+  driven, 0 leaks. Fifteen styles SKIP for want of consumer options
+  (path elements, required arrays) — they are covered by the dedicated
+  test pages instead.
+- **Injection audit**: every innerHTML sink classified. Seven styles
+  interpolated consumer DATA (labels, alt text, image URLs, icon paths,
+  card fields) into markup unescaped — coverflow, deckfan, elasticstack,
+  toaststack, tabbar, creditcard, sharebar — all now escape through a
+  local helper. The trusted-markup options (route/thread/carousel HTML
+  strings, tooltip/toggletip content, floatingpanel/popover html,
+  datascroller rowHtml) stay by design and are documented as
+  developer-provided. Runtime proof: tests/xss-verify.html drives all
+  seven with a live payload — zero handler attributes injected, zero
+  handlers fired, text renders escaped.
+- **Dead-code audit**: 13 CSS selectors and 5 documented options nothing
+  read. Real finds removed: the legacy .orbit-loader-band line, the
+  picklist target hover rule, stickyheader's tsh-title block,
+  textilluminate's tti-no-anim class (the JS collapses by early return),
+  and five aspirational options that were documented but never
+  implemented (actionbar durationMs, lift shadow+touch, otp solutions,
+  toaststack tones) — the doc headers feed the MCP get_docs option list,
+  so dead options were a false API surface. The remaining 9 selector
+  hits are dynamic builds ("tts-" + tone) verified in source.
+- **ARIA state audit** (tests/aria-verify.html): drives twelve
+  stateful styles and checks the aria attribute agrees with the DOM
+  state. Found Modal missing isOpen — every other overlay exposes it;
+  added. Rating's single-checked-radio semantics verified as authored.
+  Final: 12 pass / 0 fail.
+
+Regression sweep after the fixes: 10/10 gates, functionality 112 pass,
+polish audit 331 cards / 0 findings, forms 24/24, hero 19/19.

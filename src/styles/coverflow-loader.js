@@ -25,6 +25,14 @@
     if (typeof el === "string") el = global.document.querySelector(el);
     if (!el) throw new Error("CoverflowLoader.create: container not found");
 
+    /* consumer data (image URLs, alt text, labels) never reaches markup
+       unescaped — the injection audit's rule for every string the caller owns */
+    function esc(v) {
+      return String(v == null ? "" : v).replace(/[&<>"']/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+      });
+    }
+
     var doc = global.document;
     var shape = ["perspective", "cylinder", "diagonal"].indexOf(options.shape) >= 0
       ? options.shape : "perspective";
@@ -48,8 +56,8 @@
         var slide = doc.createElement("div");
         slide.className = "tcv-item";
         slide.innerHTML = it.image
-          ? "<img src='" + it.image + "' alt='" + String(it.alt || "") + "'>"
-          : "<span>" + String(it.label || "") + "</span>";
+          ? "<img src='" + esc(it.image) + "' alt='" + esc(it.alt) + "'>"
+          : "<span>" + esc(it.label) + "</span>";
         el.appendChild(slide);
         return slide;
       });

@@ -6,8 +6,3 @@
   will-change: opacity;
 }
 
-/* reduced motion: the loader writes full opacity, and no transition is added,
-   so a still frame is the finished sentence */
-.orbit-loader-illuminate.tti-no-anim .tti-word {
-  will-change: auto;
-}

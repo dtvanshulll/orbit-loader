@@ -264,6 +264,7 @@
       closeBtn: closeBtn,
       open: open,
       close: close,
+      isOpen: function () { return isOpen; },
       start: start,
       stop: stop,
       destroy: destroy,

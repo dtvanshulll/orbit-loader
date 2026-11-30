@@ -23,6 +23,14 @@
     if (typeof el === "string") el = global.document.querySelector(el);
     if (!el) throw new Error("CreditCardLoader.create: container not found");
 
+    /* brand, number, name and expiry are consumer data — never reach
+       markup unescaped */
+    function esc(v) {
+      return String(v == null ? "" : v).replace(/[&<>"']/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+      });
+    }
+
     var doc = global.document;
     var durationMs = Math.max(1, options.durationMs != null ? options.durationMs : 520);
     var reducedMotion = !!(global.matchMedia &&
@@ -40,10 +48,10 @@
     var front = doc.createElement("div");
     front.className = "tcc-face tcc-front";
     front.innerHTML =
-      "<div class='tcc-row'><span class='tcc-chip'></span><span class='tcc-brand'>" + String(options.brand || "VISA") + "</span></div>" +
-      "<div class='tcc-number'>" + String(options.number || "\u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022") + "</div>" +
-      "<div class='tcc-row tcc-bottom'><span>" + String(options.name || "CARDHOLDER") + "</span><span>" +
-      String(options.expiry || "MM/YY") + "</span></div>";
+      "<div class='tcc-row'><span class='tcc-chip'></span><span class='tcc-brand'>" + esc(options.brand || "VISA") + "</span></div>" +
+      "<div class='tcc-number'>" + esc(options.number || "\u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022 \u2022\u2022\u2022\u2022") + "</div>" +
+      "<div class='tcc-row tcc-bottom'><span>" + esc(options.name || "CARDHOLDER") + "</span><span>" +
+      esc(options.expiry || "MM/YY") + "</span></div>";
 
     var back = doc.createElement("div");
     back.className = "tcc-face tcc-back";

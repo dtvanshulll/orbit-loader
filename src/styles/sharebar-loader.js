@@ -20,6 +20,14 @@
     if (typeof el === "string") el = global.document.querySelector(el);
     if (!el) throw new Error("ShareBarLoader.create: container not found");
 
+    /* icon path data and the text fallback are consumer data — never reach
+       markup unescaped */
+    function esc(v) {
+      return String(v == null ? "" : v).replace(/[&<>"']/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+      });
+    }
+
     var doc = global.document;
     var targets = options.targets || [];
     var expanded = !!options.open;
@@ -42,8 +50,8 @@
       a.setAttribute("tabindex", "-1");
       a.innerHTML = t.icon
         ? "<svg viewBox='0 0 24 24' width='13' height='13' fill='none' stroke='currentColor' stroke-width='1.9'" +
-          " stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='" + t.icon + "'/></svg>"
-        : String(t.label || "•");
+          " stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='" + esc(t.icon) + "'/></svg>"
+        : esc(t.label || "•");
       list.appendChild(a);
       return a;
     });

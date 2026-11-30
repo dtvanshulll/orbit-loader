@@ -35,7 +35,6 @@
    *   button     (default 'Verify') the submit button's label
    *   color      (default null)     accent
    *   durationMs (default 900)      the checking ring's travel per box
-   *   solutions  (default true)     draw ticks / red state on verify
    *   autoStart  (default true)     settle the row on arrival
    */
   function create(el, options) {

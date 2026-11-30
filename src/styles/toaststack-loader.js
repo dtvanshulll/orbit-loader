@@ -15,12 +15,19 @@
    * options:
    *   max        (default 3)     how many are visible at once
    *   durationMs (default 1000)  the timer bar's length per toast
-   *   tones      (default {})    accepted: success, error, info
+   *                              tones are success | error | info (fixed set)
    */
   function create(el, options) {
     options = options || {};
     if (typeof el === "string") el = global.document.querySelector(el);
     if (!el) throw new Error("ToastStackLoader.create: container not found");
+
+    /* toast text is data, not markup — never reaches innerHTML unescaped */
+    function esc(v) {
+      return String(v == null ? "" : v).replace(/[&<>"']/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+      });
+    }
 
     var doc = global.document;
     var max = Math.max(1, options.max != null ? options.max : 3);
@@ -58,7 +65,7 @@
       var node = doc.createElement("div");
       node.className = "tts-toast tts-" + tone;
       node.setAttribute("data-id", id);
-      node.innerHTML = "<span class='tts-text'>" + String((toast && toast.text) || "") + "</span>" +
+      node.innerHTML = "<span class='tts-text'>" + esc(toast && toast.text) + "</span>" +
         "<button type='button' class='tts-close' aria-label='Dismiss'>&times;</button>" +
         "<span class='tts-timer' aria-hidden='true'></span>";
       el.appendChild(node);

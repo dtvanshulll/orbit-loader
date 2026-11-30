@@ -22,6 +22,13 @@
     if (typeof el === "string") el = global.document.querySelector(el);
     if (!el) throw new Error("DeckFanLoader.create: container not found");
 
+    /* consumer data (image URLs, labels) never reaches markup unescaped */
+    function esc(v) {
+      return String(v == null ? "" : v).replace(/[&<>"']/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+      });
+    }
+
     var doc = global.document;
     var cards = options.cards || [{ label: "One" }, { label: "Two" }, { label: "Three" }];
     var spread = options.spread != null ? Number(options.spread) : 12;
@@ -44,8 +51,8 @@
       node.style.setProperty("--tdf-i", String(i));
       node.style.setProperty("--tdf-rot", ((i - (cards.length - 1) / 2) * spread).toFixed(2) + "deg");
       node.innerHTML = card.image
-        ? "<img src='" + card.image + "' alt=''>"
-        : "<span>" + String(card.label || "") + "</span>";
+        ? "<img src='" + esc(card.image) + "' alt=''>"
+        : "<span>" + esc(card.label) + "</span>";
       deck.appendChild(node);
       return node;
     });

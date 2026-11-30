@@ -86,9 +86,10 @@
       }
     });
 
-    doc.addEventListener("pointerdown", function (ev) {
+    var onDocPointer = function (ev) {
       if (open && !el.contains(ev.target)) hide();
-    }, true);
+    };
+    doc.addEventListener("pointerdown", onDocPointer, true);
 
     return {
       el: el,
@@ -100,6 +101,7 @@
       isRunning: function () { return false; },
       destroy: function () {
         hide();
+        doc.removeEventListener("pointerdown", onDocPointer, true);
         if (panel.parentNode) panel.parentNode.removeChild(panel);
         el.classList.remove("orbit-loader-popover", "tpv-top", "tpv-bottom");
         el.removeAttribute("role");

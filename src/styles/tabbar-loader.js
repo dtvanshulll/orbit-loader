@@ -22,6 +22,14 @@
     if (typeof el === "string") el = global.document.querySelector(el);
     if (!el) throw new Error("TabBarLoader.create: container not found");
 
+    /* the icon path data and the label are consumer data — never reach
+       markup unescaped (an icon path is an attribute, a label is text) */
+    function esc(v) {
+      return String(v == null ? "" : v).replace(/[&<>"']/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+      });
+    }
+
     var doc = global.document;
     var items = (options.items || []).map(function (it) {
       return typeof it === "string" ? { label: it, icon: "" } : { label: String(it.label || ""), icon: it.icon || "" };
@@ -48,9 +56,9 @@
       b.setAttribute("role", "tab");
       var icon = it.icon
         ? "<svg viewBox='0 0 24 24' width='17' height='17' fill='none' stroke='currentColor' stroke-width='1.9'" +
-          " stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='" + it.icon + "'/></svg>"
+          " stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='" + esc(it.icon) + "'/></svg>"
         : "";
-      b.innerHTML = icon + "<span class='ttb-label'>" + it.label + "</span>";
+      b.innerHTML = icon + "<span class='ttb-label'>" + esc(it.label) + "</span>";
       b.addEventListener("click", function () { select(i); });
       b.addEventListener("keydown", onKey);
       el.appendChild(b);

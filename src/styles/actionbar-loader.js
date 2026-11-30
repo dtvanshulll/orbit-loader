@@ -14,7 +14,6 @@
    * options:
    *   items      (default [])    [{ label, tone, onSelect }]
    *   countLabel (default "{n} selected")
-   *   durationMs (default 240)
    */
   function create(el, options) {
     options = options || {};

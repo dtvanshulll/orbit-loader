@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>XSS: RUNNING</title></head>
+<body style="background:#141413">
+<pre id="log" style="color:#faf9f5;font:12px monospace"></pre>
+<div id="hosts"></div>
+<script src="../src/styles/coverflow-loader.js"></script>
+<script src="../src/styles/deckfan-loader.js"></script>
+<script src="../src/styles/elasticstack-loader.js"></script>
+<script src="../src/styles/toaststack-loader.js"></script>
+<script src="../src/styles/tabbar-loader.js"></script>
+<script src="../src/styles/creditcard-loader.js"></script>
+<script src="../src/styles/sharebar-loader.js"></script>
+<script>
+window.__xssFired = 0;
+window.__xss = function () { window.__xssFired++; };
+(function () {
+  "use strict";
+  var out = [];
+  var fails = 0;
+  var PAYLOAD = "<img src=x onerror='window.__xss()'>";
+  var hosts = document.getElementById("hosts");
+
+  function mk() { var d = document.createElement("div"); d.style.cssText = "width:320px;height:200px;position:relative"; hosts.appendChild(d); return d; }
+
+  // coverflow: alt + label carry the payload
+  CoverflowLoader.create(mk(), { items: [{ label: PAYLOAD, alt: PAYLOAD, image: "x' onerror='window.__xss()" }] });
+  // deckfan: image + label
+  DeckFanLoader.create(mk(), { cards: [{ label: PAYLOAD, image: "x' onerror='window.__xss()" }] });
+  // elasticstack: title + text
+  ElasticStackLoader.create(mk(), { items: [{ title: PAYLOAD, text: PAYLOAD }] });
+  // toaststack: text
+  var ts = ToastStackLoader.create(mk(), {});
+  ts.push({ text: PAYLOAD });
+  // tabbar: label + icon path
+  TabBarLoader.create(mk(), { items: [{ label: PAYLOAD, icon: "M5 5' onclick='window.__xss()" }] });
+  // creditcard: brand + number + name
+  CreditCardLoader.create(mk(), { brand: PAYLOAD, number: PAYLOAD, name: PAYLOAD, expiry: PAYLOAD });
+  // sharebar: icon path + label
+  ShareBarLoader.create(mk(), { items: [{ label: PAYLOAD, icon: "M5 5' onclick='window.__xss()" }] });
+
+  setTimeout(function () {
+    /* the only real signal: did the payload become a live attribute/handler?
+       (getAttribute returns entity-DECODED text, so quotes in the value are
+       expected and harmless — an injected handler would be an attribute) */
+    var injected = 0;
+    hosts.querySelectorAll("*").forEach(function (el2) {
+      if (el2.hasAttribute("onerror") || el2.hasAttribute("onclick")) injected++;
+    });
+    out.push("elements with injected handler attributes: " + injected);
+    out.push("xss handler fired: " + window.__xssFired);
+    var okResult = window.__xssFired === 0;
+    out.push(okResult ? "PASS no payload executed" : "FAIL payload executed");
+    if (!okResult) fails++;
+    // and the escaped text must still be VISIBLE (escaped, not dropped)
+    var tts = hosts.querySelectorAll(".tts-text");
+    var shown = tts.length && tts[0].textContent.indexOf("<img") >= 0;
+    out.push((shown ? "PASS " : "FAIL ") + "toast text renders escaped, not dropped");
+    if (!shown) fails++;
+    document.getElementById("log").textContent = out.join("\n");
+    document.title = "XSS: " + fails + " FAILED";
+  }, 400);
+})();
+</script>
+</body></html>

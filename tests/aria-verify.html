@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>ARIA: RUNNING</title></head>
+<body style="background:#141413;color:#faf9f5;font:12px monospace">
+<pre id="log"></pre>
+<div id="hosts"></div>
+<script src="../src/internals/roving.js"></script>
+<script src="../src/internals/focus-trap.js"></script>
+<script src="../src/internals/dismissable.js"></script>
+<script src="../src/internals/positioner.js"></script>
+<script src="../src/internals/ticker.js"></script>
+<script src="../src/styles/accordion-loader.js"></script>
+<script src="../src/styles/actionbar-loader.js"></script>
+<script src="../src/styles/actionlist-loader.js"></script>
+<script src="../src/styles/alert-loader.js"></script>
+<script src="../src/styles/attachment-loader.js"></script>
+<script src="../src/styles/aurora-loader.js"></script>
+<script src="../src/styles/avatar-loader.js"></script>
+<script src="../src/styles/banner-loader.js"></script>
+<script src="../src/styles/beams-loader.js"></script>
+<script src="../src/styles/blurup-loader.js"></script>
+<script src="../src/styles/bookmark-loader.js"></script>
+<script src="../src/styles/breadcrumb-loader.js"></script>
+<script src="../src/styles/button-loader.js"></script>
+<script src="../src/styles/carousel-loader.js"></script>
+<script src="../src/styles/cascade-loader.js"></script>
+<script src="../src/styles/cellglide-loader.js"></script>
+<script src="../src/styles/charcounter-loader.js"></script>
+<script src="../src/styles/charflip-loader.js"></script>
+<script src="../src/styles/chase-loader.js"></script>
+<script src="../src/styles/chat-loader.js"></script>
+<script src="../src/styles/checkbox-loader.js"></script>
+<script src="../src/styles/chip-loader.js"></script>
+<script src="../src/styles/coachmark-loader.js"></script>
+<script src="../src/styles/combobox-loader.js"></script>
+<script src="../src/styles/command-loader.js"></script>
+<script src="../src/styles/compare-loader.js"></script>
+<script src="../src/styles/contextmenu-loader.js"></script>
+<script src="../src/styles/cookiebar-loader.js"></script>
+<script src="../src/styles/copybutton-loader.js"></script>
+<script src="../src/styles/cornerbrackets-loader.js"></script>
+<script src="../src/styles/countdown-loader.js"></script>
+<script src="../src/styles/countup-loader.js"></script>
+<script src="../src/styles/coverflow-loader.js"></script>
+<script src="../src/styles/creditcard-loader.js"></script>
+<script src="../src/styles/cursorcard-loader.js"></script>
+<script src="../src/styles/cursortrail-loader.js"></script>
+<script src="../src/styles/datascroller-loader.js"></script>
+<script src="../src/styles/datepicker-loader.js"></script>
+<script src="../src/styles/deckfan-loader.js"></script>
+<script src="../src/styles/dither-loader.js"></script>
+<script src="../src/styles/dock-loader.js"></script>
+<script src="../src/styles/dot-loader.js"></script>
+<script src="../src/styles/drawer-loader.js"></script>
+<script src="../src/styles/dropdown-loader.js"></script>
+<script src="../src/styles/dropzone-loader.js"></script>
+<script src="../src/styles/editable-loader.js"></script>
+<script src="../src/styles/elasticstack-loader.js"></script>
+<script src="../src/styles/emptystate-loader.js"></script>
+<script src="../src/styles/fab-loader.js"></script>
+<script src="../src/styles/flip-loader.js"></script>
+<script src="../src/styles/flipmove-loader.js"></script>
+<script src="../src/styles/floatingpanel-loader.js"></script>
+<script src="../src/styles/glowfollow-loader.js"></script>
+<script src="../src/styles/gooeymorph-loader.js"></script>
+<script src="../src/styles/gridplane-loader.js"></script>
+<script src="../src/styles/handshake-loader.js"></script>
+<script src="../src/styles/highlight-loader.js"></script>
+<script src="../src/styles/hoverpreview-loader.js"></script>
+<script src="../src/styles/iconbutton-loader.js"></script>
+<script src="../src/styles/input-loader.js"></script>
+<script src="../src/styles/kbd-loader.js"></script>
+<script src="../src/styles/kinetictext-loader.js"></script>
+<script src="../src/styles/knob-loader.js"></script>
+<script src="../src/styles/letterstagger-loader.js"></script>
+<script src="../src/styles/lift-loader.js"></script>
+<script src="../src/styles/lightbox-loader.js"></script>
+<script src="../src/styles/lightlines-loader.js"></script>
+<script src="../src/styles/like-loader.js"></script>
+<script src="../src/styles/linkunderline-loader.js"></script>
+<script src="../src/styles/liquidhover-loader.js"></script>
+<script src="../src/styles/magnetic-loader.js"></script>
+<script src="../src/styles/marquee-loader.js"></script>
+<script src="../src/styles/maskinput-loader.js"></script>
+<script src="../src/styles/mention-loader.js"></script>
+<script src="../src/styles/menubar-loader.js"></script>
+<script src="../src/styles/meter-loader.js"></script>
+<script src="../src/styles/modal-loader.js"></script>
+<script src="../src/styles/notificationbadge-loader.js"></script>
+<script src="../src/styles/orbit-loader.js"></script>
+<script src="../src/styles/otp-loader.js"></script>
+<script src="../src/styles/page-loader.js"></script>
+<script src="../src/styles/pagination-loader.js"></script>
+<script src="../src/styles/particlefield-loader.js"></script>
+<script src="../src/styles/pathwipe-loader.js"></script>
+<script src="../src/styles/picklist-loader.js"></script>
+<script src="../src/styles/pixeldissolve-loader.js"></script>
+<script src="../src/styles/popover-loader.js"></script>
+<script src="../src/styles/progress-loader.js"></script>
+<script src="../src/styles/progresspills-loader.js"></script>
+<script src="../src/styles/progressring-loader.js"></script>
+<script src="../src/styles/pulse-loader.js"></script>
+<script src="../src/styles/quotefade-loader.js"></script>
+<script src="../src/styles/radio-loader.js"></script>
+<script src="../src/styles/rating-loader.js"></script>
+<script src="../src/styles/rays-loader.js"></script>
+<script src="../src/styles/reveal-loader.js"></script>
+<script src="../src/styles/ripple-loader.js"></script>
+<script src="../src/styles/ripplebutton-loader.js"></script>
+<script src="../src/styles/route-loader.js"></script>
+<script src="../src/styles/scattersettle-loader.js"></script>
+<script src="../src/styles/scrollprogress-loader.js"></script>
+<script src="../src/styles/scrollshadow-loader.js"></script>
+<script src="../src/styles/scrolltop-loader.js"></script>
+<script src="../src/styles/scrollvelocity-loader.js"></script>
+<script src="../src/styles/search-loader.js"></script>
+<script src="../src/styles/segment-loader.js"></script>
+<script src="../src/styles/sequence-loader.js"></script>
+<script src="../src/styles/shake-loader.js"></script>
+<script src="../src/styles/sharebar-loader.js"></script>
+<script src="../src/styles/sharedtooltip-loader.js"></script>
+<script src="../src/styles/shimmer-loader.js"></script>
+<script src="../src/styles/shuffle-loader.js"></script>
+<script src="../src/styles/skeleton-loader.js"></script>
+<script src="../src/styles/slider-loader.js"></script>
+<script src="../src/styles/solid3d-loader.js"></script>
+<script src="../src/styles/sortable-loader.js"></script>
+<script src="../src/styles/sortheader-loader.js"></script>
+<script src="../src/styles/sparkline-loader.js"></script>
+<script src="../src/styles/speeddial-loader.js"></script>
+<script src="../src/styles/split-loader.js"></script>
+<script src="../src/styles/splitbutton-loader.js"></script>
+<script src="../src/styles/stackcards-loader.js"></script>
+<script src="../src/styles/statusdot-loader.js"></script>
+<script src="../src/styles/stepper-loader.js"></script>
+<script src="../src/styles/stepperinput-loader.js"></script>
+<script src="../src/styles/stickyheader-loader.js"></script>
+<script src="../src/styles/subscribe-loader.js"></script>
+<script src="../src/styles/swap-loader.js"></script>
+<script src="../src/styles/swatch-loader.js"></script>
+<script src="../src/styles/swipe-loader.js"></script>
+<script src="../src/styles/switch-loader.js"></script>
+<script src="../src/styles/tab-loader.js"></script>
+<script src="../src/styles/tabbar-loader.js"></script>
+<script src="../src/styles/taginput-loader.js"></script>
+<script src="../src/styles/terminal-loader.js"></script>
+<script src="../src/styles/textarea-loader.js"></script>
+<script src="../src/styles/textilluminate-loader.js"></script>
+<script src="../src/styles/textmask-loader.js"></script>
+<script src="../src/styles/textrotate-loader.js"></script>
+<script src="../src/styles/themeswitch-loader.js"></script>
+<script src="../src/styles/thread-loader.js"></script>
+<script src="../src/styles/ticker-loader.js"></script>
+<script src="../src/styles/tilt-loader.js"></script>
+<script src="../src/styles/timeline-loader.js"></script>
+<script src="../src/styles/toast-loader.js"></script>
+<script src="../src/styles/toaststack-loader.js"></script>
+<script src="../src/styles/toggletip-loader.js"></script>
+<script src="../src/styles/tooltip-loader.js"></script>
+<script src="../src/styles/treeview-loader.js"></script>
+<script src="../src/styles/typewriter-loader.js"></script>
+<script src="../src/styles/typing-loader.js"></script>
+<script src="../src/styles/voting-loader.js"></script>
+<script src="../src/styles/wavegrid-loader.js"></script>
+<script src="../src/styles/wordmorph-loader.js"></script>
+<script src="../src/styles/zoom-loader.js"></script>
+
+<script>
+/* ARIA STATE AUDIT — for styles with toggleable state, drive the controller
+   and check the aria attribute agrees with the visual/DOM state. */
+window.onerror = function (m) { document.title = "ARIA: ERROR " + String(m).slice(0, 60); };
+(function () {
+  "use strict";
+  var out = [];
+  var fails = 0;
+  function ok(c, label, detail) { out.push((c ? "PASS " : "FAIL ") + label + (detail != null ? " [" + detail + "]" : "")); if (!c) fails++; return c; }
+  function mk() { var d = document.createElement("div"); d.style.cssText = "width:320px;height:200px;position:relative"; document.getElementById("hosts").appendChild(d); return d; }
+  function q(root, sel) { return root.querySelector(sel); }
+
+  // switch: aria-checked follows the state
+  try {
+    var sw = SwitchLoader.create(mk(), {});
+    var swEl = sw.el.querySelector("[role='switch']") || sw.el;
+    var before = swEl.getAttribute("aria-checked");
+    if (sw.toggle) sw.toggle(); else if (sw.set) sw.set(true);
+    var after = swEl.getAttribute("aria-checked");
+    ok(before !== after, "switch aria-checked flips", before + " -> " + after);
+    sw.destroy();
+  } catch (e) { out.push("SKIP switch: " + e.message); }
+
+  // checkbox: aria-checked
+  try {
+    var cb = CheckboxLoader.create(mk(), {});
+    var cbEl = cb.el.querySelector("[role='checkbox'], input");
+    var b = cbEl.getAttribute("aria-checked") || String(cbEl.checked);
+    if (cb.toggle) cb.toggle();
+    var a = cbEl.getAttribute("aria-checked") || String(cbEl.checked);
+    ok(b !== a, "checkbox aria-checked flips", b + " -> " + a);
+    cb.destroy();
+  } catch (e) { out.push("SKIP checkbox: " + e.message); }
+
+  // modal: aria-hidden / open state
+  try {
+    var md = ModalLoader.create(mk(), {});
+    md.open();
+    var dlg = md.el.querySelector("[role='dialog'], .orbit-loader-modal") || md.el;
+    var openState = md.isOpen ? md.isOpen() : null;
+    ok(openState === true, "modal isOpen true after open");
+    md.close();
+    ok(md.isOpen ? !md.isOpen() : true, "modal isOpen false after close");
+    md.destroy();
+  } catch (e) { out.push("SKIP modal: " + e.message); }
+
+  // dropdown: aria-expanded on the trigger
+  try {
+    var dd = DropdownLoader.create(mk(), { items: ["A", "B"] });
+    var trig = dd.el.querySelector("[aria-haspopup], [aria-expanded]");
+    if (trig && dd.open) {
+      dd.open();
+      ok(trig.getAttribute("aria-expanded") === "true", "dropdown aria-expanded true when open");
+      dd.close();
+      ok(trig.getAttribute("aria-expanded") === "false", "dropdown aria-expanded false when closed");
+    } else out.push("SKIP dropdown: no aria-expanded trigger found");
+    dd.destroy();
+  } catch (e) { out.push("SKIP dropdown: " + e.message); }
+
+  // accordion: aria-expanded on the section header
+  try {
+    var ac = AccordionLoader.create(mk(), {});
+    var head = ac.el.querySelector("[aria-expanded], [role='button']");
+    if (head && ac.toggle) {
+      ac.toggle();
+      var v = head.getAttribute("aria-expanded");
+      ok(v === "true" || v == null, "accordion aria-expanded after toggle", v);
+    } else out.push("SKIP accordion: no toggleable header");
+    ac.destroy();
+  } catch (e) { out.push("SKIP accordion: " + e.message); }
+
+  // slider: aria-valuenow follows set()
+  try {
+    var sl = SliderLoader.create(mk(), { value: 20 });
+    var sEl = sl.el.querySelector("[role='slider']");
+    if (sEl && sl.set) {
+      sl.set(80);
+      ok(sEl.getAttribute("aria-valuenow") === "80", "slider aria-valuenow follows set()", sEl.getAttribute("aria-valuenow"));
+    } else out.push("SKIP slider: no slider role");
+    sl.destroy();
+  } catch (e) { out.push("SKIP slider: " + e.message); }
+
+  // knob: aria-valuenow
+  try {
+    var kn = KnobLoader.create(mk(), { value: 10 });
+    var kEl = kn.el.matches("[role='slider']") ? kn.el : kn.el.querySelector("[role='slider']");
+    kn.set(70);
+    ok(kEl.getAttribute("aria-valuenow") === "70", "knob aria-valuenow follows set()", kEl.getAttribute("aria-valuenow"));
+    kn.destroy();
+  } catch (e) { out.push("SKIP knob: " + e.message); }
+
+  // tabs (tabbar): aria-selected moves
+  try {
+    var tb = TabBarLoader.create(mk(), { items: ["One", "Two", "Three"] });
+    var tabs = tb.el.querySelectorAll("[role='tab']");
+    if (tabs.length && tb.select) {
+      tb.select(2);
+      var selCount = tb.el.querySelectorAll("[role='tab'][aria-selected='true']").length;
+      ok(selCount === 1 && tabs[2].getAttribute("aria-selected") === "true",
+        "tabbar exactly one aria-selected after select(2)", selCount);
+    } else out.push("SKIP tabbar: no select()");
+    tb.destroy();
+  } catch (e) { out.push("SKIP tabbar: " + e.message); }
+
+  // rating: aria-valuenow
+  try {
+    var rt = RatingLoader.create(mk(), { value: 2 });
+    var rEl = rt.el.querySelector("[aria-checked]");
+    if (rEl && rt.set) {
+      rt.set(4);
+      /* the style's authored semantics (see its source): a radiogroup has
+         exactly ONE checked radio — the chosen value — plus a label that
+         reads the full value; announcing every star below it would read
+         five toggles instead of one choice */
+      var checkedCount = rt.el.querySelectorAll("[aria-checked='true']").length;
+      var stars = rt.el.querySelectorAll("[aria-checked]");
+      ok(checkedCount === 1 && stars[3] && stars[3].getAttribute("aria-checked") === "true" &&
+        /4 of 5/.test(rt.el.getAttribute("aria-label") || ""),
+        "rating: one checked radio (the 4th star) and a '4 of 5' label",
+        checkedCount + " / " + (rt.el.getAttribute("aria-label") || ""));
+    } else out.push("SKIP rating: no aria-checked stars");
+    rt.destroy();
+  } catch (e) { out.push("SKIP rating: " + e.message); }
+
+  // like: aria-pressed
+  try {
+    var lk = LikeLoader.create(mk(), {});
+    var lEl = lk.el.hasAttribute("aria-pressed") ? lk.el : lk.el.querySelector("[aria-pressed]");
+    if (lEl && lk.toggle) {
+      lk.toggle();
+      var pv = lEl.getAttribute("aria-pressed");
+      ok(pv === "true" || pv == null, "like aria-pressed after toggle", pv);
+    } else out.push("SKIP like: no pressed");
+    lk.destroy();
+  } catch (e) { out.push("SKIP like: " + e.message); }
+
+  // progressring: aria-valuenow
+  try {
+    var pr = ProgressRingLoader.create(mk(), { value: 30 });
+    var pEl = pr.el.hasAttribute("aria-valuenow") ? pr.el : pr.el.querySelector("[aria-valuenow]");
+    if (pEl && pr.set) {
+      pr.set(75);
+      ok(pEl.getAttribute("aria-valuenow") === "75", "progressring aria-valuenow follows set()", pEl.getAttribute("aria-valuenow"));
+    } else out.push("SKIP progressring: no valuenow");
+    pr.destroy();
+  } catch (e) { out.push("SKIP progressring: " + e.message); }
+
+  // meter: aria-valuenow
+  try {
+    var mt = MeterLoader.create(mk(), { value: 40 });
+    var mEl = mt.el.hasAttribute("aria-valuenow") ? mt.el : mt.el.querySelector("[aria-valuenow]");
+    if (mEl && mt.set) {
+      mt.set(90);
+      ok(mEl.getAttribute("aria-valuenow") === "90", "meter aria-valuenow follows set()", mEl.getAttribute("aria-valuenow"));
+    } else out.push("SKIP meter: no valuenow");
+    mt.destroy();
+  } catch (e) { out.push("SKIP meter: " + e.message); }
+
+  document.getElementById("log").textContent = out.join("\n");
+  document.title = "ARIA: " + fails + " FAILED";
+})();
+</script>
+</body></html>

@@ -4,7 +4,7 @@
  * the one every product page uses.
  * Sibling style module, container-based. Needs only lift.css.
  *
- *   var l = LiftLoader.create(card, { rise: 4, shadow: 0.35 });
+ *   var l = LiftLoader.create(card, { rise: 4 });
  */
 (function (global) {
   "use strict";
@@ -13,9 +13,7 @@
    * options:
    *   rise      (default 4)     how far it rises, px
    *   scale     (default 1)     optional growth (1.01 is plenty)
-   *   shadow    (default 0.35)  shadow strength while lifted
    *   spring    (default 220)   ms to settle back
-   *   touch     (default false) treat a tap as a lift (mobile lists)
    */
   function create(el, options) {
     options = options || {};

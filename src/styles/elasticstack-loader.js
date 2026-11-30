@@ -22,6 +22,13 @@
     if (typeof el === "string") el = global.document.querySelector(el);
     if (!el) throw new Error("ElasticStackLoader.create: container not found");
 
+    /* consumer data (titles, body text) never reaches markup unescaped */
+    function esc(v) {
+      return String(v == null ? "" : v).replace(/[&<>"']/g, function (ch) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+      });
+    }
+
     var doc = global.document;
     var grow = Math.max(1.1, options.grow != null ? options.grow : 2.4);
     var durationMs = Math.max(0, options.durationMs != null ? options.durationMs : 420);
@@ -40,8 +47,8 @@
         p.setAttribute("tabindex", "0");
         p.setAttribute("role", "button");
         p.setAttribute("aria-label", String(item.title || "Panel " + (i + 1)));
-        p.innerHTML = "<span class='tse-title'>" + String(item.title || "") + "</span>" +
-          "<span class='tse-text'>" + String(item.text || "") + "</span>";
+        p.innerHTML = "<span class='tse-title'>" + esc(item.title) + "</span>" +
+          "<span class='tse-text'>" + esc(item.text) + "</span>";
         el.appendChild(p);
         panels.push(p);
       });
