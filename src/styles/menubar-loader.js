@@ -114,19 +114,41 @@
       if (rows[r]) rows[r].focus();
     }
 
+    /* The family entrance: scale from the trigger edge (each menu hangs
+       below its button, so it grows from its top), exits shorter than
+       enters, and an in-flight close is cancelled cleanly when a menu
+       reopens. */
+    var EASE_OUT = "cubic-bezier(0.2, 0, 0.2, 1)";
+    var closeAnim = null;
+
     function open(i) {
       close();
       openIndex = i;
       var entry = popups[i];
+      if (closeAnim) { closeAnim.cancel(); closeAnim = null; }
       entry.pop.hidden = false;
+      entry.pop.style.transformOrigin = "top left";
+      entry.pop.animate(
+        [{ opacity: 0, transform: "scale(0.98)" }, { opacity: 1, transform: "none" }],
+        { duration: 180, easing: EASE_OUT });
       buttons[i].setAttribute("aria-expanded", "true");
       el.classList.add("has-open");
     }
 
     function close() {
       if (openIndex < 0) return;
-      popups[openIndex].pop.hidden = true;
-      buttons[openIndex].setAttribute("aria-expanded", "false");
+      var pop = popups[openIndex].pop;
+      var btn = buttons[openIndex];
+      popups[openIndex].pop.setAttribute("aria-hidden", "true");
+      closeAnim = pop.animate(
+        [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.98)" }],
+        { duration: 130, easing: EASE_OUT });
+      closeAnim.onfinish = function () {
+        pop.hidden = true;
+        pop.removeAttribute("aria-hidden");
+        closeAnim = null;
+      };
+      btn.setAttribute("aria-expanded", "false");
       openIndex = -1;
       el.classList.remove("has-open");
     }

@@ -41,9 +41,17 @@
 
     var open = false;
 
+    var openAnim = null, closeAnim = null;
+    /* The family entrance (tooltip, dropdown and contextmenu all share it):
+       the panel scales from the edge it was triggered from, so the popup
+       reads as coming FROM its trigger rather than appearing from nowhere.
+       Exits run shorter than enters. */
+    var EASE_OUT = "cubic-bezier(0.2, 0, 0.2, 1)";
+
     function show() {
       if (open) return;
       open = true;
+      if (closeAnim) { closeAnim.cancel(); closeAnim = null; }
       panel.hidden = false;
       // Viewport-aware flip (OPTIMISATIONS.md #9): when the preferred side
       // has no room, open to the other side instead of off-screen. Measured
@@ -57,6 +65,10 @@
       if (wanted === "top" && !roomAbove && roomBelow) wanted = "bottom";
       el.classList.toggle("tpv-top", wanted === "top");
       el.classList.toggle("tpv-bottom", wanted === "bottom");
+      panel.style.transformOrigin = wanted === "top" ? "bottom center" : "top center";
+      openAnim = panel.animate(
+        [{ opacity: 0, transform: "scale(0.98)" }, { opacity: 1, transform: "none" }],
+        { duration: 180, easing: EASE_OUT });
       el.setAttribute("aria-expanded", "true");
       var focusable = panel.querySelector("input, button, a, select, textarea, [tabindex]");
       if (focusable) focusable.focus();
@@ -66,7 +78,14 @@
     function hide() {
       if (!open) return;
       open = false;
-      panel.hidden = true;
+      if (openAnim) { openAnim.cancel(); openAnim = null; }
+      closeAnim = panel.animate(
+        [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.98)" }],
+        { duration: 130, easing: EASE_OUT });
+      closeAnim.onfinish = function () {
+        panel.hidden = true;
+        closeAnim = null;
+      };
       el.setAttribute("aria-expanded", "false");
     }
 
