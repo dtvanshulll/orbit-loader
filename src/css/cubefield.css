@@ -1,0 +1,19 @@
+/* CubeFieldLoader — the field's chrome. Tokens only; see base.css. */
+
+.orbit-loader-cubefield {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Background mode: the canvas leaves the host's flow and paints behind the
+   page. The consumer keeps the host element where stacking is decided; the
+   style only fixes the canvas to the viewport and makes it untouchable. */
+.orbit-loader-cubefield-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border: 0;
+}

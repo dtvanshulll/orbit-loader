@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>DEPTH: RUNNING</title>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/cubefield.css">
+<link rel="stylesheet" href="../src/css/wireglobe.css">
+<link rel="stylesheet" href="../src/css/depthstack.css">
+<style>
+  html, body { margin: 0; background: #141413; color: #faf9f5; font: 12px system-ui, sans-serif; }
+  body { padding: 16px; }
+  .host { width: 320px; height: 260px; background: #141413; border-radius: 8px; position: relative; }
+  pre { font: 11px ui-monospace, monospace; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="host" id="h-cf"></div>
+<div class="host" id="h-wg"></div>
+<div class="host" id="h-ds"></div>
+<pre id="log"></pre>
+
+<script src="../src/palette.js"></script>
+<script src="../src/webgl/gl-core.js"></script>
+<script src="../src/webgl/gl-geometry.js"></script>
+<script src="../src/webgl/gl-shell.js"></script>
+<script src="../src/styles/cubefield-loader.js"></script>
+<script src="../src/styles/wireglobe-loader.js"></script>
+<script src="../src/styles/depthstack-loader.js"></script>
+<script>
+/* The 3D family, verified through what each style actually paints: WebGL
+   frames are read back through their own GL context (this environment
+   composites only the first WebGL canvas, so each scene is created and read
+   in turn), and the CSS-3D stack is measured through the DOM. */
+window.onerror = function (m) { document.getElementById("log").textContent = "ERROR " + m; document.title = "DEPTH: ERROR"; };
+(function () {
+  var out = [];
+  var fails = 0;
+  function ok(cond, label, detail) {
+    out.push((cond ? "PASS " : "FAIL ") + label + (detail ? "  [" + detail + "]" : ""));
+    if (!cond) fails++;
+    return cond;
+  }
+  function readGL(scene) {
+    var c = scene.el ? scene.el.querySelector("canvas") : scene.canvas;
+    var gl = c.getContext("webgl2") || c.getContext("webgl");
+    var px = new Uint8Array(c.width * c.height * 4);
+    gl.readPixels(0, 0, c.width, c.height, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    var lit = 0, coloured = 0, sum = 0;
+    for (var i = 0; i < px.length; i += 4) {
+      if (px[i + 3] <= 8) continue;
+      lit++;
+      if (Math.abs(px[i] - px[i + 1]) > 6 || Math.abs(px[i + 1] - px[i + 2]) > 6) coloured++;
+      sum += px[i];
+    }
+    return { lit: lit, coloured: coloured, mean: lit ? sum / lit : 0, total: c.width * c.height };
+  }
+
+  /* WebGL probe: does this environment give us a context at all? */
+  var probe = document.createElement("canvas");
+  var glOk = !!(probe.getContext("webgl2") || probe.getContext("webgl"));
+
+  if (!glOk) {
+    out.push("SKIP all WebGL checks (no GL context in this environment)");
+  } else {
+    /* 1. CubeField: paints a monochrome field, the wave advances, pointer pans */
+    var cf = CubeFieldLoader.create(document.getElementById("h-cf"), { cols: 8, rows: 5, speed: 1.4 });
+    ok(!cf.unsupported, "cubefield: a GL context was granted");
+    cf.step(400);
+    var f1 = readGL(cf);
+    ok(f1.lit > 800, "cubefield: the field paints pixels", f1.lit + " of " + f1.total);
+    ok(f1.coloured === 0, "cubefield: every pixel is grey", f1.coloured + " coloured");
+    var cfBefore = new Uint8Array(f1.px || []);
+    cf.step(900);
+    var f2 = readGL(cf);
+    ok(f2.lit !== f1.lit || f2.mean !== f1.mean,
+      "cubefield: the wave advances the frame", f1.lit + " -> " + f2.lit);
+    // pointer pan: move the pointer to a corner, settle, compare
+    var cfHost = document.getElementById("h-cf");
+    cfHost.dispatchEvent(new PointerEvent("pointermove", { clientX: cfHost.getBoundingClientRect().right - 4, clientY: cfHost.getBoundingClientRect().top + 4, bubbles: true }));
+    for (var s1 = 0; s1 < 24; s1++) cf.step(33);
+    var f3 = readGL(cf);
+    ok(f3.mean !== f2.mean, "cubefield: the pointer pans the camera",
+      f2.mean.toFixed(2) + " -> " + f3.mean.toFixed(2));
+    cf.pause();
+    ok(cf.isRunning() === false, "cubefield: pause stops the loop");
+    cf.destroy();
+
+    /* 2. WireGlobe: paints lines + nodes, spin advances, drag steers */
+    var wg = WireGlobeLoader.create(document.getElementById("h-wg"), { rings: 8, meridians: 10, speed: 0.4 });
+    ok(!wg.unsupported, "wireglobe: a GL context was granted");
+    wg.step(300);
+    var g1 = readGL(wg);
+    ok(g1.lit > 400, "wireglobe: the globe paints pixels", g1.lit + " of " + g1.total);
+    ok(g1.coloured === 0, "wireglobe: every pixel is grey", g1.coloured + " coloured");
+    wg.step(900);
+    var g2 = readGL(wg);
+    ok(g2.mean !== g1.mean, "wireglobe: the spin advances the frame",
+      g1.mean.toFixed(2) + " -> " + g2.mean.toFixed(2));
+    wg.pause();
+    ok(wg.isRunning() === false, "wireglobe: pause stops the loop");
+    wg.destroy();
+  }
+
+  /* 3. DepthStack: DOM-measured — panels exist, transforms part them, the
+     pointer retargets the rotation, reduced motion would freeze the drift */
+  var ds = DepthStackLoader.create(document.getElementById("h-ds"), { layers: 5, spread: 46, drift: 1.2 });
+  var panels = document.querySelectorAll("#h-ds .tlds3-panel");
+  ok(panels.length === 5, "depthstack: five panels mounted", panels.length);
+  var zeds = [];
+  panels.forEach(function (p) {
+    var m = /translateZ\((-?[\d.]+)px\)/.exec(p.style.transform);
+    zeds.push(m ? parseFloat(m[1]) : null);
+  });
+  ok(zeds[0] < 0 && zeds[4] > 0 && Math.abs(zeds[2]) < 46 * 0.2,
+    "depthstack: panels part on z around the middle (drift wobble allowed)",
+    zeds.join(", "));
+  ds.step(1200);
+  var z2 = /translateZ\((-?[\d.]+)px\)/.exec(panels[0].style.transform);
+  ok(z2 && Math.abs(parseFloat(z2[1]) - zeds[0]) > 0.5,
+    "depthstack: the drift moves the panels", zeds[0] + " -> " + (z2 ? z2[1] : "none"));
+  var dsHost = document.getElementById("h-ds");
+  dsHost.dispatchEvent(new PointerEvent("pointermove", { clientX: dsHost.getBoundingClientRect().right - 4, clientY: dsHost.getBoundingClientRect().bottom - 4, bubbles: true }));
+  for (var st3 = 0; st3 < 20; st3++) ds.step(33);
+  var rot = /rotateY\((-?[\d.]+)deg\)/.exec(document.querySelector("#h-ds .tlds3-scene").style.transform);
+  ok(rot && Math.abs(parseFloat(rot[1])) > 1,
+    "depthstack: the pointer rotates the scene", rot && rot[1]);
+  ds.pause();
+  ok(ds.isRunning() === false, "depthstack: pause stops the loop");
+  ds.destroy();
+  ok(!document.querySelector("#h-ds .tlds3-scene"), "depthstack: destroy removes the scene");
+
+  document.getElementById("log").textContent = out.join("\n");
+  document.title = fails ? "DEPTH: " + fails + " FAILED" : "DEPTH: " + out.length + " checks, 0 FAILED";
+})();
+</script>
+</body></html>

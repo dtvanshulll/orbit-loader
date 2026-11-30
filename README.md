@@ -262,6 +262,9 @@ are the per-project one.
 | `src/styles/table-loader.js` | `TableLoader` | a real sortable table with FLIP row reordering |
 | `src/styles/timepicker-loader.js` | `TimePickerLoader` | hour/minute steppers with a live value line |
 | `src/styles/richtext-loader.js` | `RichTextLoader` | a contenteditable rich text editor with a real toolbar and word count |
+| `src/styles/cubefield-loader.js` | `CubeFieldLoader` | a WebGL field of cubes waving in depth; `fill: "background"` paints it behind the page |
+| `src/styles/wireglobe-loader.js` | `WireGlobeLoader` | a WebGL wireframe globe — rings, meridians and nodes with depth-faded lines |
+| `src/styles/depthstack-loader.js` | `DepthStackLoader` | floating panels in real CSS perspective, parted by the pointer |
 | `src/styles/textilluminate-loader.js` | `TextIlluminateLoader` | a sentence that lights up word by word as it crosses the viewport |
 | `src/styles/gooeymorph-loader.js` | `GooeyMorphLoader` | a round search button that unwinds into a field |
 | `src/styles/cornerbrackets-loader.js` | `CornerBracketsLoader` | corner brackets growing from their dots on hover |

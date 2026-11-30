@@ -1,0 +1,31 @@
+/* DepthStackLoader — the stack's chrome. Tokens only; see base.css. */
+
+.orbit-loader-depthstack {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  overflow: hidden;
+  perspective: 900px;
+}
+
+.orbit-loader-depthstack .tlds3-scene {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.orbit-loader-depthstack .tlds3-panel {
+  position: absolute;
+  inset: 12%;
+  border: 1px solid var(--tl-border);
+  border-radius: 8px;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader-depthstack .tlds3-panel {
+    will-change: auto;
+    transition: none;
+  }
+}

@@ -3042,3 +3042,73 @@ consumer box's display.
 
 Controller: `getHTML()`, `getText()`, `wordCount()`, `setHTML(html)`,
 `focus()`, `destroy()`.
+
+## CubeFieldLoader — `src/styles/cubefield-loader.js`
+
+A field of cubes waving in depth: real WebGL geometry, one merged
+buffer, one draw call. The wave lives in the vertex shader — every cube
+carries its centre and phase as attributes, so the CPU draws one static
+buffer and the GPU does the motion. The pointer pans the camera; far
+rows sink into the page through a depth fade.
+
+`fill: "background"` mounts the canvas fixed behind the page's content:
+place the host element where stacking is decided and give the content a
+higher stacking context. The style only paints — pointer-events none,
+inset 0.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `cols` / `rows` | `10` / `6` | field dimensions |
+| `size` | `0.34` | cube edge length |
+| `gap` | `0.72` | spacing factor between cube centres |
+| `wave` | `1` | wave amplitude factor, 0–2 |
+| `speed` | `1` | wave speed factor, 0–3 |
+| `depth` | `1` | camera distance factor, 0.7–1.6 |
+| `pointer` | `true` | the pointer pans the view |
+| `fill` | `'panel'` | `'panel'` or `'background'` |
+| `tone` | `null` | override the base tone (0–1 grey) |
+
+Controller: `setWave(v)`, `setSpeed(v)`, `setDepth(v)`, `pause()`,
+`resume()`, `step(ms)`, `destroy()`. Reduced motion shows the field
+frozen mid-wave; pointer panning still works.
+
+## WireGlobeLoader — `src/styles/wireglobe-loader.js`
+
+A wireframe globe: latitude rings and longitude meridians as real GL
+lines, node points at the crossings. One rule for everything —
+brightness is depth: the vertex shader derives each vertex's shade from
+its view-space distance, so the far side sinks into the page and the
+near side reads. Drag to steer.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `rings` | `9` | latitude rings, 3–18 |
+| `meridians` | `12` | longitude meridians, 3–24 |
+| `nodes` | `true` | points at the crossings |
+| `speed` | `0.16` | idle spin, radians per second |
+| `zoom` | `1` | camera distance factor, 0.7–1.8 |
+| `pointer` | `true` | drag to steer |
+| `tone` | `null` | override the line tone (0–1 grey) |
+
+Controller: `setSpeed(v)` (takes effect on the next create — the orbit
+helper's idle rate is fixed at construction), `pause()`, `resume()`,
+`step(ms)`, `destroy()`.
+
+## DepthStackLoader — `src/styles/depthstack-loader.js`
+
+Floating panels in real perspective: stacked sheets translated apart on
+the z axis, drifting slowly, parting further when the pointer moves.
+Pure CSS 3D transforms — the effect IS the transform, so no canvas and
+no GL context. Doubles as a background layer behind content.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `layers` | `5` | panel count, 2–8 |
+| `spread` | `46` | z distance between panels, px |
+| `drift` | `1` | idle drift speed, 0–3 |
+| `pointer` | `1` | pointer parallax strength, 0–2 |
+| `tone` | `null` | panel presence, 0–1 grey |
+
+Controller: `setSpread(v)`, `setPointer(v)`, `pause()`, `resume()`,
+`step(ms)`, `destroy()`. Reduced motion shows the stack parted at rest;
+pointer parallax still works.

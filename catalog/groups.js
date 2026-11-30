@@ -167,7 +167,7 @@
       label: "Backgrounds & Effects",
       icon: "sparkles",
       note: "decorative scenes, CSS only",
-      styles: ["aurora", "rays", "lightlines", "wavegrid", "gridplane", "dither", "particlefield", "solid3d"]
+      styles: ["aurora", "rays", "lightlines", "wavegrid", "gridplane", "dither", "particlefield", "solid3d", "cubefield", "wireglobe", "depthstack"]
     }
   ];
 

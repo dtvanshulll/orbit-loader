@@ -163,20 +163,29 @@
   /** Upload an interleaved vertex buffer and a (possibly null) index buffer.
    *  `layout` is [{name, size}, …] in stride order — attributes are located by
    *  name, so a shader can drop one without the buffer being renumbered. */
-  function geometry(gl, prog, data, layout, indices) {
+  function geometry(gl, prog, data, layout, indices, strideOverride) {
     var buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-    var stride = 0, i;
+    /* Layout entries may carry an explicit byte-sourced `offset` (in floats)
+       for a packed multi-attribute vertex — CubeField packs position, normal,
+       centre and phase into one 10-float vertex. Without offsets the layout
+       stays tightly packed, exactly as before. */
+    var hasOffset = false, i;
+    for (i = 0; i < layout.length; i++) {
+      if (layout[i].offset != null) { hasOffset = true; break; }
+    }
+    var stride = 0;
     for (i = 0; i < layout.length; i++) stride += layout[i].size;
     var offsetBytes = 0;
     for (i = 0; i < layout.length; i++) {
       var loc = gl.getAttribLocation(prog, layout[i].name);
       if (loc >= 0) {
         gl.enableVertexAttribArray(loc);
-        gl.vertexAttribPointer(loc, layout[i].size, gl.FLOAT, false, stride * 4, offsetBytes);
+        gl.vertexAttribPointer(loc, layout[i].size, gl.FLOAT, false, stride * 4,
+          hasOffset ? layout[i].offset * 4 : offsetBytes);
       }
-      offsetBytes += layout[i].size * 4;
+      if (!hasOffset) offsetBytes += layout[i].size * 4;
     }
     var ibo = null, count = data.length / stride;
     if (indices) {

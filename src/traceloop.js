@@ -61,6 +61,9 @@ import './styles/terminal-loader.js';
 import './styles/datepicker-loader.js';
 import './styles/textarea-loader.js';
 import './styles/richtext-loader.js';
+import './styles/cubefield-loader.js';
+import './styles/wireglobe-loader.js';
+import './styles/depthstack-loader.js';
 import './styles/table-loader.js';
 import './styles/timepicker-loader.js';
 import './styles/countup-loader.js';
@@ -351,6 +354,9 @@ export const TerminalLoader = typeof window !== "undefined" ? window.TerminalLoa
 export const DatePickerLoader = typeof window !== "undefined" ? window.DatePickerLoader : undefined;
 export const TextareaLoader = typeof window !== "undefined" ? window.TextareaLoader : undefined;
 export const RichTextLoader = typeof window !== "undefined" ? window.RichTextLoader : undefined;
+export const CubeFieldLoader = typeof window !== "undefined" ? window.CubeFieldLoader : undefined;
+export const WireGlobeLoader = typeof window !== "undefined" ? window.WireGlobeLoader : undefined;
+export const DepthStackLoader = typeof window !== "undefined" ? window.DepthStackLoader : undefined;
 export const TableLoader = typeof window !== "undefined" ? window.TableLoader : undefined;
 export const TimePickerLoader = typeof window !== "undefined" ? window.TimePickerLoader : undefined;
 export const shapes = typeof window !== "undefined" ? window.OrbitLoaderShapes : undefined;
@@ -512,6 +518,9 @@ export const styles = {
   datepicker: DatePickerLoader,
   textarea: TextareaLoader,
   richtext: RichTextLoader,
+  cubefield: CubeFieldLoader,
+  wireglobe: WireGlobeLoader,
+  depthstack: DepthStackLoader,
   table: TableLoader,
   timepicker: TimePickerLoader,
   sequence: SequenceLoader

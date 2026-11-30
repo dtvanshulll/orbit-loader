@@ -273,3 +273,6 @@ export const Solid3D = makeComponent(Solid3DLoader, 'Solid3D', true);
 export const Table = makeComponent(TableLoader, 'Table', true);
 export const TimePicker = makeComponent(TimePickerLoader, 'TimePicker', true);
 export const RichText = makeComponent(RichTextLoader, 'RichText', true);
+export const CubeField = makeComponent(CubeFieldLoader, 'CubeField', true);
+export const WireGlobe = makeComponent(WireGlobeLoader, 'WireGlobe', true);
+export const DepthStack = makeComponent(DepthStackLoader, 'DepthStack', true);

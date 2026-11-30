@@ -1,0 +1,8 @@
+/* WireGlobeLoader — the globe's chrome. Tokens only; see base.css. */
+
+.orbit-loader-wireglobe {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  overflow: hidden;
+}

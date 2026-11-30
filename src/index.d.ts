@@ -628,6 +628,42 @@ export const RichTextLoader: {
     destroy(): void;
   };
 };
+export const CubeFieldLoader: {
+  create(el: HTMLElement | string, options?: {
+    cols?: number; rows?: number; size?: number; gap?: number;
+    wave?: number; speed?: number; depth?: number; pointer?: boolean;
+    fill?: 'panel' | 'background'; tone?: number;
+  }): {
+    el: HTMLElement; reduced: boolean; isRunning(): boolean;
+    setWave(v: number): void; setSpeed(v: number): void; setDepth(v: number): void;
+    pause(): void; resume(): void; start(): void; stop(): void; step(ms: number): void;
+    destroy(): void;
+  };
+  wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
+};
+export const WireGlobeLoader: {
+  create(el: HTMLElement | string, options?: {
+    rings?: number; meridians?: number; nodes?: boolean; speed?: number;
+    zoom?: number; pointer?: boolean; tone?: number;
+  }): {
+    el: HTMLElement; reduced: boolean; isRunning(): boolean;
+    setSpeed(v: number): void;
+    pause(): void; resume(): void; start(): void; stop(): void; step(ms: number): void;
+    destroy(): void;
+  };
+  wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
+};
+export const DepthStackLoader: {
+  create(el: HTMLElement | string, options?: {
+    layers?: number; spread?: number; drift?: number; pointer?: number; tone?: number;
+  }): {
+    el: HTMLElement; reduced: boolean; isRunning(): boolean;
+    setSpread(v: number): void; setPointer(v: number): void;
+    pause(): void; resume(): void; step(ms: number): void;
+    destroy(): void;
+  };
+  wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
+};
 export const Solid3DLoader: {
   create(el: HTMLElement | string, options?: {
     shape?: 'icosahedron' | 'sphere' | 'torus' | 'box';
