@@ -209,6 +209,47 @@
         "</div>"
     },
     parts: []
+  },
+
+  /* ---------------- Form (password strength) ---------------- */
+  {
+    name: "Password Strength",
+    style: "static",
+    category: "Form",
+    motion: "static",
+    note: "The meter that argues with you: four segments, the requirement list with each rule honestly ticked or not, and the verdict in words — never a colour alone",
+    tags: ['password','strength','meter','signup','form','security','validation'],
+    box: {
+      width: 380, height: 300, borderRadius: 8,
+      html:
+        "<div style='padding:20px 22px'>" +
+          "<div style='" + MONO + ";font-size:9.5px;letter-spacing:0.08em;text-transform:uppercase;" + MUTED + ";margin-bottom:6px'>Create password</div>" +
+          "<div style='display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:6px;background:#262420;border:1px solid #45423a;margin-bottom:8px'>" +
+            "<span style='" + MONO + ";font-size:12.5px;" + INK + "'>harbour-light_9</span>" +
+            "<span style='flex:1'></span>" +
+            "<span style='" + BODY + ";font-size:10px;color:#6d6c6a'>show</span></div>" +
+          "<div style='display:flex;gap:4px;margin-bottom:6px'>" +
+            "<span style='flex:1;height:4px;border-radius:2px;background:#faf9f5'></span>" +
+            "<span style='flex:1;height:4px;border-radius:2px;background:#faf9f5'></span>" +
+            "<span style='flex:1;height:4px;border-radius:2px;background:#faf9f5'></span>" +
+            "<span style='flex:1;height:4px;border-radius:2px;background:#45423a'></span></div>" +
+          "<div style='display:flex;justify-content:space-between;margin-bottom:12px'>" +
+            "<span style='" + HEAD + ";font-size:11.5px;font-weight:600;" + INK + "'>Strong</span>" +
+            "<span style='" + BODY + ";font-size:10.5px;" + QUIET + "'>3 of 4 rules met</span></div>" +
+          "<div style='display:grid;gap:5px;padding:12px 14px;" + CARD + "'>" +
+            "<div style='display:flex;align-items:center;gap:8px'>" + icon(CHECK, 13, "#e8e6dc") +
+              "<span style='" + BODY + ";font-size:11px;" + SOFT + "'>At least 12 characters</span></div>" +
+            "<div style='display:flex;align-items:center;gap:8px'>" + icon(CHECK, 13, "#e8e6dc") +
+              "<span style='" + BODY + ";font-size:11px;" + SOFT + "'>Upper and lower case</span></div>" +
+            "<div style='display:flex;align-items:center;gap:8px'>" + icon(CHECK, 13, "#e8e6dc") +
+              "<span style='" + BODY + ";font-size:11px;" + SOFT + "'>A number or symbol</span></div>" +
+            "<div style='display:flex;align-items:center;gap:8px'>" +
+              "<span style='display:inline-flex;width:13px;height:13px;border-radius:50%;border:1px solid #45423a;box-sizing:border-box'></span>" +
+              "<span style='" + BODY + ";font-size:11px;" + QUIET + "'>Not used on another site</span></div>" +
+          "</div>" +
+        "</div>"
+    },
+    parts: []
   }
 
   );
