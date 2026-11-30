@@ -272,3 +272,4 @@ export const Textarea = makeComponent(TextareaLoader, 'Textarea', true);
 export const Solid3D = makeComponent(Solid3DLoader, 'Solid3D', true);
 export const Table = makeComponent(TableLoader, 'Table', true);
 export const TimePicker = makeComponent(TimePickerLoader, 'TimePicker', true);
+export const RichText = makeComponent(RichTextLoader, 'RichText', true);

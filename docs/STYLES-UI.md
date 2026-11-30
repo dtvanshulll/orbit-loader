@@ -3016,3 +3016,29 @@ region reading HH:MM.
 | `onChange` | `null` | called with `'HH:MM'` |
 
 Controller: `get()`, `set(v)`, `bumpHour(n)`, `bumpMinute(n)`, `destroy()`.
+
+## RichTextLoader — `src/styles/richtext-loader.js`
+
+A contenteditable rich text field with a real toolbar: bold, italic,
+underline, bullet and numbered lists, link, clear formatting. Built on
+`document.execCommand` — deprecated in the specs, but the only
+zero-dependency way to edit rich text across browsers, and the header
+says so. The counter counts words, not characters, and says so; the
+toolbar is a real `role="toolbar"` whose buttons carry `aria-pressed`
+from `queryCommandState`, and the placeholder lives in the DOM (an
+attribute read by `::before`) because `:empty` lies once a stray `<br>`
+arrives. The style owns an inner `.tlrt-shell` — never trust the
+consumer box's display.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `label` | `null` | visible label above the editor |
+| `html` | `''` | initial content (developer-provided markup) |
+| `placeholder` | `''` | shown while the field is empty |
+| `minRows` | `4` | height floor, in rows |
+| `maxRows` | `12` | height ceiling; beyond it the field scrolls |
+| `maxWords` | `0` | 0 = no counter; otherwise a live word count |
+| `onInput` | `null` | called with the html as it changes |
+
+Controller: `getHTML()`, `getText()`, `wordCount()`, `setHTML(html)`,
+`focus()`, `destroy()`.

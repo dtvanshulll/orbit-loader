@@ -590,6 +590,44 @@ export const TextareaLoader: {
   create(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
   wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
 };
+export const RichTextLoader: {
+  create(el: HTMLElement | string, options?: {
+    label?: string | null;
+    html?: string;
+    placeholder?: string;
+    minRows?: number;
+    maxRows?: number;
+    maxWords?: number;
+    onInput?: (html: string) => void;
+  }): {
+    el: HTMLElement;
+    field: HTMLElement;
+    getHTML(): string;
+    getText(): string;
+    wordCount(): number;
+    setHTML(html: string): boolean;
+    focus(): void;
+    destroy(): void;
+  };
+  wrap(el: HTMLElement | string, options?: {
+    label?: string | null;
+    html?: string;
+    placeholder?: string;
+    minRows?: number;
+    maxRows?: number;
+    maxWords?: number;
+    onInput?: (html: string) => void;
+  }): {
+    el: HTMLElement;
+    field: HTMLElement;
+    getHTML(): string;
+    getText(): string;
+    wordCount(): number;
+    setHTML(html: string): boolean;
+    focus(): void;
+    destroy(): void;
+  };
+};
 export const Solid3DLoader: {
   create(el: HTMLElement | string, options?: {
     shape?: 'icosahedron' | 'sphere' | 'torus' | 'box';

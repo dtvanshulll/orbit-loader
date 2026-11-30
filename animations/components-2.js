@@ -275,6 +275,24 @@
       styleCss: "padding:16px;box-sizing:border-box;display:flex;align-items:center;justify-content:center"
     },
     options: { value: "09:45", minuteStep: 5, label: "Start time" }
+  },
+
+  {
+    name: "Rich Text Editor",
+    style: "richtext",
+    group: "forms",
+    motion: "state",
+    note: "A contenteditable field with a real toolbar: bold, italic, underline, lists, link, clear — a live word count, and shortcuts that behave",
+    tags: ['editor','richtext','wysiwyg','toolbar','contenteditable','writing'],
+    box: {
+      width: 380, height: 240, borderRadius: 8, background: "#1c1b19",
+      border: "1px solid #33312c",
+      styleCss: "padding:14px;box-sizing:border-box;display:flex;align-items:center;justify-content:center"
+    },
+    options: {
+      label: "Brief", maxWords: 120, minRows: 4, maxRows: 8,
+      html: "<p>Ship the <b>cache-key fix</b> first, then the <i>locale</i> work.</p><ul><li>Key by locale</li><li>Bust on deploy</li></ul>"
+    }
   }
   );
 })(typeof window !== "undefined" ? window : this);

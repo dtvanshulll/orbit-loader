@@ -1,0 +1,113 @@
+/* RichTextLoader — the editor's chrome. Tokens only; see base.css. */
+.orbit-loader-richtext {
+  display: block;
+  box-sizing: border-box;
+}
+
+.orbit-loader-richtext .tlrt-shell {
+  display: block;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: var(--tl-field-bg);
+  border: 1px solid var(--tl-border);
+}
+
+.orbit-loader-richtext .tlrt-label {
+  display: block;
+  padding: 10px 12px 6px;
+  font-family: var(--tl-font-head, sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--tl-text);
+}
+
+.orbit-loader-richtext .tlrt-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--tl-border);
+}
+
+.orbit-loader-richtext .tlrt-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--tl-muted);
+  cursor: pointer;
+}
+
+.orbit-loader-richtext .tlrt-tool:hover {
+  background: var(--tl-raised);
+  color: var(--tl-text);
+}
+
+.orbit-loader-richtext .tlrt-tool:focus-visible {
+  outline: 1px solid var(--tl-text);
+  outline-offset: 1px;
+}
+
+.orbit-loader-richtext .tlrt-tool[aria-pressed="true"] {
+  background: var(--tl-raised-hi);
+  color: var(--tl-text);
+}
+
+.orbit-loader-richtext .tlrt-field {
+  min-height: 88px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 10px 12px;
+  font-family: var(--tl-font-body, serif);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--tl-text);
+  outline: none;
+  border-radius: 0 0 7px 7px;
+}
+
+.orbit-loader-richtext .tlrt-field:focus {
+  box-shadow: inset 0 0 0 1px var(--tl-border-hi);
+}
+
+.orbit-loader-richtext .tlrt-field[data-tlrt-empty]::before {
+  content: attr(data-tlrt-placeholder);
+  color: var(--tl-muted);
+  pointer-events: none;
+}
+
+.orbit-loader-richtext .tlrt-field ul,
+.orbit-loader-richtext .tlrt-field ol {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+
+.orbit-loader-richtext .tlrt-field a {
+  color: var(--tl-text);
+  text-decoration: underline;
+}
+
+.orbit-loader-richtext .tlrt-counter {
+  padding: 6px 12px;
+  border-top: 1px solid var(--tl-border);
+  font-family: var(--tl-font-display, monospace);
+  font-size: 9.5px;
+  color: var(--tl-muted);
+}
+
+.orbit-loader-richtext .tlrt-counter[data-tlrt-over="1"] {
+  color: var(--tl-text);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader-richtext .tlrt-tool,
+  .orbit-loader-richtext .tlrt-field {
+    transition: none;
+  }
+}

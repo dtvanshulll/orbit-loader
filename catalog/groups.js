@@ -57,7 +57,7 @@
       ,
         "editable", "mention", "cascade"
       ,
-        "datepicker", "textarea"
+        "datepicker", "textarea", "richtext"
       ,
         "timepicker"
       ]

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>EDITOR: RUNNING</title>
+<style>body{margin:0;background:#141413;color:#faf9f5;font:12px/1.5 ui-monospace,monospace}
+.host{width:380px;border:1px solid #33312c;padding:12px;box-sizing:border-box;margin:8px}</style>
+</head><body>
+<div class="host" id="e1"></div>
+<div class="host" id="e2"></div>
+<pre id="log"></pre>
+<script src="../src/styles/richtext-loader.js"></script>
+<link rel="stylesheet" href="../src/css/richtext.css">
+<script>
+window.onerror = function (m) { document.getElementById("log").textContent = "ERROR " + m; document.title = "EDITOR: ERROR"; };
+(function () {
+  "use strict";
+  var out = [];
+  var fails = 0;
+  function ok(c, label, detail) { out.push((c ? "PASS " : "FAIL ") + label + (detail != null ? " [" + detail + "]" : "")); if (!c) fails++; return c; }
+
+  var inputs = 0;
+  var ed = RichTextLoader.create(document.getElementById("e1"), {
+    label: "Brief", maxWords: 5, placeholder: "Say something",
+    onInput: function () { inputs++; }
+  });
+
+  ok(!!document.querySelector("#e1 .tlrt-shell"), "the style owns an inner shell");
+  ok(!!document.querySelector("#e1 .tlrt-toolbar[role='toolbar']"), "a real toolbar is mounted");
+  ok(document.querySelectorAll("#e1 .tlrt-tool").length === 7, "seven tools mounted",
+    document.querySelectorAll("#e1 .tlrt-tool").length);
+  ok(document.querySelector("#e1 .tlrt-field").getAttribute("contenteditable") === "true",
+    "the field is contenteditable");
+  ok(document.querySelector("#e1 .tlrt-field").getAttribute("data-tlrt-empty") === "1",
+    "an empty field reports empty");
+
+  // typing drives the counter and the input callback
+  var field = document.querySelector("#e1 .tlrt-field");
+  field.focus();
+  document.execCommand("insertText", false, "one two three four five six");
+  ok(ed.wordCount() === 6, "wordCount counts the typed words", ed.wordCount());
+  ok(document.querySelector("#e1 .tlrt-counter").getAttribute("data-tlrt-over") === "1",
+    "going over the limit is flagged");
+  ok(document.querySelector("#e1 .tlrt-counter").textContent.indexOf("6 of 5") >= 0,
+    "the counter reads words against the limit",
+    document.querySelector("#e1 .tlrt-counter").textContent);
+  ok(inputs > 0, "onInput fired while typing", inputs);
+
+  // bold via execCommand + toolbar state
+  field.focus();
+  document.execCommand("selectAll", false, null);
+  document.execCommand("bold", false, null);
+  ok(field.innerHTML.indexOf("<b>") >= 0 || field.innerHTML.indexOf("strong") >= 0,
+    "bold wraps the selection", field.innerHTML.slice(0, 40));
+  var boldBtn = document.querySelector("#e1 .tlrt-tool");
+  ok(boldBtn.getAttribute("aria-pressed") === "true", "the bold button reports pressed");
+
+  // lists
+  document.execCommand("insertUnorderedList", false, null);
+  ok(!!field.querySelector("ul"), "bullet list inserts a real <ul>");
+
+  // setHTML round trip
+  ok(ed.setHTML("<p>alpha beta</p>") === true, "setHTML returns true");
+  ok(ed.getText() === "alpha beta", "getText reads the new content", ed.getText());
+  ok(ed.wordCount() === 2, "wordCount follows setHTML", ed.wordCount());
+  ok(!field.hasAttribute("data-tlrt-empty"), "a filled field clears the empty flag");
+
+  // placeholder shows when emptied
+  ed.setHTML("");
+  ok(field.getAttribute("data-tlrt-empty") === "1", "emptying restores the empty flag");
+  ok(field.getAttribute("data-tlrt-placeholder") === "Say something", "the placeholder attribute is set");
+
+  // second instance + idempotent create
+  var ed2 = RichTextLoader.create(document.getElementById("e2"), { label: "Notes" });
+  var again = RichTextLoader.create(document.getElementById("e2"), { label: "Notes" });
+  ok(document.querySelectorAll("#e2 .tlrt-shell").length === 1,
+    "create is idempotent — no second editor stacked",
+    document.querySelectorAll("#e2 .tlrt-shell").length);
+
+  // destroy cleans up — the live controller, not the stale one the
+  // idempotent re-create left behind
+  again.destroy();
+  ok(document.querySelectorAll("#e2 .tlrt-shell").length === 0, "destroy removes the editor");
+  ok(!document.getElementById("e2").dataset.tlrtBuilt, "destroy clears the built flag");
+
+  document.getElementById("log").textContent = out.join("\n");
+  document.title = fails ? "EDITOR: " + fails + " FAILED" : "EDITOR: 0 FAILED (" + out.length + ")";
+})();
+</script>
+</body></html>
