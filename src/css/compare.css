@@ -30,7 +30,7 @@
   z-index: 2;
   opacity: 0;
   transform: scale(0.92);
-  transition: opacity 200ms ease, transform 260ms cubic-bezier(0.2, 0, 0.2, 1);
+  transition: opacity 200ms ease, transform 260ms var(--tl-ease-out);
 }
 .orbit-loader-compare .tcmp-handle.is-in {
   opacity: 1;

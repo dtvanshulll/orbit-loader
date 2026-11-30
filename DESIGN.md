@@ -118,9 +118,27 @@ so the site feels like the product.
 | `--tl-ease-out` | `cubic-bezier(0.2, 0, 0.2, 1)` | entrances, completions |
 | `--tl-ease-inout` | `cubic-bezier(0.65, 0, 0.35, 1)` | crawls, position moves |
 | `--tl-ease-sweep` | `cubic-bezier(0.45, 0, 0.55, 1)` | edge sweeps, pulses |
+| `--tl-ease-enter` | `cubic-bezier(0.22, 1, 0.36, 1)` | component entrances (drawers, toasts, popovers) |
+| `--tl-ease-spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | the one overshoot curve — playful arrivals |
+| `--tl-ease-in` | `cubic-bezier(0.4, 0, 1, 1)` | exits, things leaving |
+
+Six curves, defined once in `src/css/base.css` and used nowhere as a raw
+literal outside it (CSS reads `var()`; JS repeats the canonical string,
+and the motion gate checks that only these six appear). The sweep token
+was documented here for months without existing in base.css — the
+motion gate now catches a documented-but-undefined token too.
+
+| tier | range | use |
+|---|---|---|
 | fast | 150–250ms | hovers, color/state changes |
-| medium | 400–700ms | one-shot transitions (tab, drawer-class actions) |
+| micro | 260–380ms | component one-shots: fields, steppers, toasts, panels |
+| medium | 400–700ms | larger one-shot transitions (tab, drawer-class actions) |
 | slow | 2000–6000ms | loader loop periods |
+
+Documented exceptions, deliberate: drag-response snaps (~80ms, a drag
+must feel attached to the pointer), ambient scene loops (aurora-class
+backgrounds, 8s+), and demo-restart beats (a preview that replays
+itself waits a beat between runs).
 
 Rules:
 

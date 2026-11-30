@@ -116,7 +116,7 @@
       frames.push({ transform: transformFor(0, 0), opacity: 1 });
       anim = el.animate(frames, {
         duration: durationMs,
-        easing: "cubic-bezier(0.22, 0.61, 0.36, 1)",
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
         fill: "both"
       });
       anim.addEventListener("finish", function () {

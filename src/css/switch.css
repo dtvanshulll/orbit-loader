@@ -34,7 +34,7 @@
   border-radius: 50%;
   background: var(--tsw-thumb-bg, #fff);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-  transition: transform 240ms cubic-bezier(0.65, 0, 0.35, 1);
+  transition: transform 240ms var(--tl-ease-inout);
 }
 .orbit-loader-switch .tsw-track.is-on .tsw-thumb {
   transform: translateX(18px);

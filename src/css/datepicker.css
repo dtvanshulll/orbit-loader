@@ -111,8 +111,8 @@
 }
 
 /* month change: one column-width slide in the direction of travel */
-.tldp-grid.tldp-slide-next { animation: tldp-next 160ms cubic-bezier(0.22, 1, 0.36, 1); }
-.tldp-grid.tldp-slide-prev { animation: tldp-prev 160ms cubic-bezier(0.22, 1, 0.36, 1); }
+.tldp-grid.tldp-slide-next { animation: tldp-next 160ms var(--tl-ease-enter); }
+.tldp-grid.tldp-slide-prev { animation: tldp-prev 160ms var(--tl-ease-enter); }
 
 @keyframes tldp-next {
   from { opacity: 0.4; transform: translateX(10px); }

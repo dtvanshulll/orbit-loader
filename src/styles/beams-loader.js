@@ -139,7 +139,7 @@
     function animateLight(beam, delay) {
       var a = beam.light.animate(
         [{ strokeDashoffset: beam.len }, { strokeDashoffset: -beam.len }],
-        { duration: durationMs, delay: delay, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "none" }
+        { duration: durationMs, delay: delay, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "none" }
       );
       return a;
     }

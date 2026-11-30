@@ -64,7 +64,7 @@
           [{ transform: axis + "(-90deg)", opacity: 0.2 },
            { transform: axis + "(0deg)", opacity: 1 }],
           { duration: durationMs, delay: i * staggerMs,
-            easing: "cubic-bezier(0.34, 1.4, 0.64, 1)", fill: "both" });
+            easing: "cubic-bezier(0.34, 1.56, 0.64, 1)", fill: "both" });
         anims.push(a);
       }
       if (intervalMs > 0) {

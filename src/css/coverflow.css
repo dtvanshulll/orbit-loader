@@ -35,7 +35,7 @@
 }
 
 .orbit-loader-coverflow.is-animated .tcv-item {
-  transition: transform var(--tcv-duration, 380ms) cubic-bezier(0.22, 1, 0.36, 1),
+  transition: transform var(--tcv-duration, 380ms) var(--tl-ease-enter),
               opacity var(--tcv-duration, 380ms) ease;
 }
 

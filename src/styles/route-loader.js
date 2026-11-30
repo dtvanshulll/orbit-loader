@@ -80,9 +80,9 @@
     up:    [ 0, -1, 0,  1],
     down:  [ 0,  1, 0, -1]
   };
-  var EXIT_EASING = "cubic-bezier(0.3, 0, 1, 1)";
-  var ENTER_EASING = "cubic-bezier(0.23, 1, 0.32, 1)";
-  var WIPE_EASING = "cubic-bezier(0.4, 0, 0.6, 1)";
+  var EXIT_EASING = "cubic-bezier(0.4, 0, 1, 1)";
+  var ENTER_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
+  var WIPE_EASING = "cubic-bezier(0.65, 0, 0.35, 1)";
 
   /**
    * Own the content of `el` (an element or a selector string).

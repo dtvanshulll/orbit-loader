@@ -2,7 +2,7 @@
    in. The closed transform is set inline by the JS (it depends on the
    side); the host class only carries the transition. */
 .orbit-loader-drawer-host {
-  transition: transform 0.42s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: transform 0.42s var(--tl-ease-inout);
   will-change: transform;
 }
 .orbit-loader-drawer-backdrop {

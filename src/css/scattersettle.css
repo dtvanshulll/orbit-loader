@@ -9,7 +9,7 @@
 .orbit-loader-scattersettle > * {
   transform: translate(var(--tss2-x, 0), var(--tss2-y, 0)) rotate(var(--tss2-rot, 0deg));
   opacity: 0.55;
-  transition: transform var(--tss2-dur, 620ms) cubic-bezier(0.22, 1, 0.36, 1),
+  transition: transform var(--tss2-dur, 620ms) var(--tl-ease-enter),
               opacity var(--tss2-dur, 620ms) ease;
   transition-delay: var(--tss2-delay, 0ms);
   will-change: transform;

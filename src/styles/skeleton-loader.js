@@ -106,7 +106,7 @@
               { transform: "translateX(330%)" }
             ],
             { duration: durationMs, delay: idx * staggerMs,
-              easing: "cubic-bezier(0.4, 0, 0.6, 1)", iterations: Infinity });
+              easing: "cubic-bezier(0.65, 0, 0.35, 1)", iterations: Infinity });
         })(bars[i], i);
       }
     }

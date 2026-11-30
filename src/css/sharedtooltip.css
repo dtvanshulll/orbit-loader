@@ -20,7 +20,7 @@
   color: var(--tl-secondary);
   font: 600 8.5px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
   cursor: pointer;
-  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 140ms var(--tl-ease-enter);
 }
 
 .tst-avatar:first-child { margin-left: 0; }
@@ -42,7 +42,7 @@
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease;
+  transition: transform 180ms var(--tl-ease-enter), opacity 140ms ease;
   translate: -50% 0;
 }
 

@@ -30,7 +30,7 @@
   padding: 7px 9px;
   cursor: pointer;
   white-space: nowrap;
-  animation: tlca-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: tlca-in 180ms var(--tl-ease-enter) both;
 }
 .tlca-item:hover { background: var(--tl-sunken); }
 .tlca-item.is-active {

@@ -179,7 +179,7 @@
             { transform: "translate(" + (Math.cos(angle) * far).toFixed(2) + "px, " +
                 (Math.sin(angle) * far).toFixed(2) + "px) scale(0.2)", opacity: 0 }
           ],
-          { duration: Math.round(durationMs * 0.85), delay: Math.round(i * 8), easing: "cubic-bezier(0.2, 0, 0.4, 1)", fill: "forwards" }
+          { duration: Math.round(durationMs * 0.85), delay: Math.round(i * 8), easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "forwards" }
         ));
         end = Math.max(end, durationMs * 0.85 + i * 8);
       }

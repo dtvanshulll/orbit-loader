@@ -44,7 +44,7 @@
    *   moveFrom    (default "last") which child is promoted to the
    *                              top each cycle: "last", "first"
    *                              (demotes instead), or an index
-   *   easing      (default "cubic-bezier(0.23, 1, 0.32, 1)") the
+   *   easing      (default "cubic-bezier(0.22, 1, 0.36, 1)") the
    *                              glide's easing — a fast-out curve,
    *                              so items leave promptly and arrive
    *                              gently
@@ -57,7 +57,7 @@
     var intervalMs = Math.max(400, options.intervalMs != null ? options.intervalMs : 2600);
     var durationMs = Math.max(1, options.durationMs != null ? options.durationMs : 480);
     var moveFrom = options.moveFrom != null ? options.moveFrom : "last";
-    var easing = options.easing || "cubic-bezier(0.23, 1, 0.32, 1)";
+    var easing = options.easing || "cubic-bezier(0.22, 1, 0.36, 1)";
     var autoStart = options.autoStart !== false;
 
     var reducedMotion = !!(global.matchMedia &&

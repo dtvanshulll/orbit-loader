@@ -182,7 +182,7 @@
           {
             duration: durationMs,
             iterations: Infinity,
-            easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+            easing: "cubic-bezier(0.65, 0, 0.35, 1)",
             delay: i * durationMs / (circles.length * 2)
           }
         ));
@@ -199,7 +199,7 @@
           {
             duration: durationMs,
             iterations: Infinity,
-            easing: "cubic-bezier(0.4, 0, 0.2, 1)"
+            easing: "cubic-bezier(0.65, 0, 0.35, 1)"
           }
         ));
       }

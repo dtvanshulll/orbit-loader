@@ -103,7 +103,7 @@
           { transform: "translateX(-140%) skewX(" + angle + "deg)" },
           { transform: "translateX(340%) skewX(" + angle + "deg)" }
         ],
-        { duration: durationMs, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "none" }
+        { duration: durationMs, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "none" }
       );
       anim.onfinish = function () {
         anim = null;

@@ -12,7 +12,7 @@
   width: 100%;
   aspect-ratio: 1.62;
   transform-style: preserve-3d;
-  transition: transform var(--tcc-duration, 520ms) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--tcc-duration, 520ms) var(--tl-ease-enter);
 }
 
 .orbit-loader-creditcard.is-flipped .tcc-inner { transform: rotateY(180deg); }

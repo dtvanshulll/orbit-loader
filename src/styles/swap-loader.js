@@ -128,7 +128,7 @@
       el.style.height = current + "px";
       heightAnim = el.animate(
         [{ height: current + "px" }, { height: target + "px" }],
-        { duration: durationMs, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "forwards" });
+        { duration: durationMs, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
       heightAnim.onfinish = function () { el.style.height = target + "px"; };
     }
 
@@ -167,12 +167,12 @@
         from.animate(
           [{ opacity: 1, transform: move + "(0)" },
            { opacity: 0, transform: move + "(-" + distance + "%)" }],
-          { duration: exitMs, easing: "cubic-bezier(0.3, 0, 1, 1)", fill: "forwards" }
+          { duration: exitMs, easing: "cubic-bezier(0.4, 0, 1, 1)", fill: "forwards" }
         ),
         to.animate(
           [{ opacity: 0, transform: move + "(" + distance + "%)" },
            { opacity: 1, transform: move + "(0)" }],
-          { duration: durationMs, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "forwards" }
+          { duration: durationMs, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
         )
       ];
       swapAnims[1].onfinish = function () {

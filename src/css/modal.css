@@ -57,7 +57,7 @@
 .orbit-loader-modal-host {
   opacity: 0;
   transform: translateY(14px) scale(0.98);
-  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.2, 0, 0.2, 1);
+  transition: opacity 0.3s ease, transform 0.35s var(--tl-ease-out);
   /* durationMs overrides both via inline transition-duration */
 }
 .orbit-loader-modal-host.tl-open {

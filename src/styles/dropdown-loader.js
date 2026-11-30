@@ -134,6 +134,7 @@
     var isOpen = false;
     var selected = -1;
     var anims = [];
+    var pendingClose = null;
     var timer = null;
     var running = false;
     var phase = 0;
@@ -300,7 +301,13 @@
         { duration: 220, easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "forwards" }
       );
       anims.push(a);
-      global.setTimeout(close, 380);
+      // close on the animation's own finish, not a magic wait: a wait fires
+      // regardless of what happened to the animation, and a second selection
+      // during the wait would stack a second close timer. A re-select
+      // cancels the in-flight check first, so exactly one finish closes.
+      if (pendingClose) { pendingClose.cancel(); pendingClose = null; }
+      a.onfinish = function () { close(); };
+      pendingClose = a;
     }
 
     /** Toggle — the common case for a trigger button. */
