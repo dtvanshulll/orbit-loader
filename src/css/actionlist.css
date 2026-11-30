@@ -45,3 +45,7 @@
   color: var(--tl-secondary);
   font: 400 10px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .tal-row { transition: none; }
+}

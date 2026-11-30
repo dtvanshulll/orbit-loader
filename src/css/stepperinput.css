@@ -44,3 +44,8 @@
 
 .tsi-field:focus { outline: none; background: var(--tl-card); }
 .orbit-loader-stepperinput:focus-within { border-color: var(--tl-border-hi); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tsi-btn { transition: none; }
+  .tsi-field { transition: none; }
+}

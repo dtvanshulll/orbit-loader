@@ -79,7 +79,7 @@ for (const group of GROUPS) {
       group: group.id,
       groupLabel: group.label,
       file: has ? file : null,
-      lines: has ? src.split("\n").length : 0,
+      lines: has ? src.split(/\r\n|\r|\n/).length - (src.endsWith("\n") ? 1 : 0) : 0,
       global: globalMatch ? globalMatch[1] : null,
       docHeader: /^\/\*!/m.test(src) || /^\/\*\*/m.test(src),
       create: /\bcreate\s*[:=(]/.test(src),
@@ -91,7 +91,14 @@ for (const group of GROUPS) {
       cssReducedMotion: cssReduced.length > 0,
       destroy: /\bdestroy\s*[:=(]/.test(src),
       isRunning: /\bisRunning\b/.test(src),
-      css: cssAll.indexOf(".orbit-loader-" + name) >= 0 || cssAll.indexOf("." + name + "-") >= 0,
+      css: cssAll.indexOf(".orbit-loader-" + name) >= 0 || cssAll.indexOf("." + name + "-") >= 0 ||
+        // contracted per-style prefixes (tlsb-, tlfp-, tlds-, tcc2-…) don't
+        // derive from the style name; take the first class the loader itself
+        // assigns and look for that (audit L2)
+        (function () {
+          var m = src.match(/className\s*=\s*["']([a-z][a-z0-9-]+)["']/);
+          return !!(m && cssAll.indexOf("." + m[1]) >= 0);
+        })(),
       cards: cardCount,
       motions,
       docs: {

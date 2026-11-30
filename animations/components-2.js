@@ -159,11 +159,30 @@
       width: 320, height: 232, borderRadius: 8, background: "#141413",
       styleCss: "padding:10px;box-sizing:border-box;overflow-y:auto"
     },
-    options: { pageSize: 3, rows: [
-      { label: "Night buses, counted properly", meta: "12 Nov" },
-      { label: "The last ticket office", meta: "14 Oct" },
-      { label: "Who pays for the park", meta: "02 Oct" }
-    ] }
+    options: {
+      pageSize: 3,
+      rows: [
+        { label: "Night buses, counted properly", meta: "12 Nov" },
+        { label: "The last ticket office", meta: "14 Oct" },
+        { label: "Who pays for the park", meta: "02 Oct" }
+      ],
+      loadMore: function (done) {
+        var pages = [
+          [
+            { label: "Lampposts of the round trip", meta: "28 Sep" },
+            { label: "Ferry timetables, annotated", meta: "19 Sep" },
+            { label: "A field guide to kerbs", meta: "04 Sep" }
+          ],
+          [
+            { label: "Bridges, ranked by echo", meta: "21 Aug" },
+            { label: "The underpass choir", meta: "09 Aug" },
+            { label: "Pavement geology", meta: "30 Jul" }
+          ]
+        ];
+        var page = pages.shift();
+        setTimeout(function () { done(page || []); }, 420);
+      }
+    }
   },
 
   {

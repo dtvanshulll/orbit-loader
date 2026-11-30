@@ -38,3 +38,7 @@
 .orbit-loader-statusdot[data-state="busy"] { color: var(--tl-danger); }
 .orbit-loader-statusdot[data-state="away"] { color: var(--tl-gold); }
 .orbit-loader-statusdot[data-state="offline"] { color: var(--tl-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tsd-dot { transition: none; }
+}

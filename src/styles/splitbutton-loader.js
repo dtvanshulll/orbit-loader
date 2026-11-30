@@ -14,7 +14,9 @@
    * options:
    *   label    (default "Action")
    *   items    (default [])   [{ label, value, danger }]
-   *   onAction (default null) called with (value|null) — null is the main action
+   *   onAction (default null) called with (value|null) — null is the main
+   *            action; when no onAction is configured the main button opens
+   *            the actions menu instead of swallowing the press
    */
   function create(el, options) {
     options = options || {};
@@ -98,7 +100,11 @@
       else if (e.key === "ArrowUp") { e.preventDefault(); (buttons[i - 1] || buttons[buttons.length - 1]).focus(); }
     });
     main.addEventListener("click", function () {
-      if (typeof options.onAction === "function") options.onAction(null);
+      if (typeof options.onAction === "function") { options.onAction(null); return; }
+      // No main action configured: the main button still owes the user a
+      // response — fall back to opening the actions menu rather than
+      // swallowing the press (audit H2).
+      openMenu();
     });
 
     return {

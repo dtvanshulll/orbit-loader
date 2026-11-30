@@ -21,3 +21,8 @@
 
 .orbit-loader-scrollshadow.has-top .tss-top { opacity: 1; }
 .orbit-loader-scrollshadow.has-bottom .tss-bottom { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tss-top { transition: none; }
+  .tss-bottom { transition: none; }
+}

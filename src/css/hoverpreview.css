@@ -50,3 +50,10 @@
 .thp-panel.is-shown { opacity: 1; }
 
 .thp-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+@media (prefers-reduced-motion: reduce) {
+  .thp-panel { transition: none; }
+  .thp-list { transition: none; }
+  .thp-img { transition: none; }
+  .thp-label { transition: none; }
+}

@@ -12,6 +12,10 @@
   overflow: hidden;
   cursor: zoom-in;
   background: var(--tl-sunken);
+  /* the button has no intrinsic size — without this it collapses to
+     16x29 and fails the tap-target gate (audit M2) */
+  width: 96px;
+  height: 64px;
 }
 .tllb-thumb:focus-visible {
   outline: 2px solid var(--tl-accent);

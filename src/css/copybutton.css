@@ -31,3 +31,7 @@
 }
 
 .tcp-glyph { display: inline-flex; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tcp-glyph { transition: none; }
+}

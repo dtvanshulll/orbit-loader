@@ -27,3 +27,7 @@
 }
 
 .tcc2-card.is-shown { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tcc2-card { transition: none; }
+}

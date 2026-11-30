@@ -228,6 +228,27 @@ if (pageList) {
   });
 }
 
+/* The page must also link every stylesheet the build concatenates. The
+   wire-up used to add script tags but not link tags, so eighteen styles
+   (pulse, route, pathwipe, the WebGL set and all ten backlog components)
+   rendered unstyled on the playground — DOM-constructing components
+   collapsed to tap-target-failing sizes while WAAPI styles hid the gap
+   behind inline styles. Same rule as the script tags: derive the list
+   from the build order, never from a second hand-kept list. */
+var buildCss = fs.readFileSync(path.join(root, "scripts", "build-css.js"), "utf8");
+var cssOrder = [];
+for (const m of buildCss.matchAll(/"([a-z0-9-]+)"/g)) {
+  if (cssOrder.indexOf(m[1]) < 0) cssOrder.push(m[1]);
+}
+var linkedCss = new Set();
+for (const m of pageHtml.matchAll(/css\/([a-z0-9-]+)\.css/g)) linkedCss.add(m[1]);
+for (const part of cssOrder) {
+  if (part === "fs" || part === "utf8" || part === "dist" || part === "page-variants") continue;
+  check(linkedCss.has(part),
+    "playground/index.html never links src/css/" + part + ".css, so \"" + part +
+    "\" renders unstyled on the playground");
+}
+
 if (failures.length) {
   console.error("REGISTRY FAIL — " + failures.length + " violation(s):");
   failures.forEach(function (f) { console.error("  - " + f); });

@@ -25,3 +25,7 @@
 
 /* Content above the light, whatever the DOM order. */
 .orbit-loader-glowfollow > * { position: relative; z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  [class^="tgf-"] { transition: none; }
+}

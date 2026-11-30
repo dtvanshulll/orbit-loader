@@ -71,3 +71,10 @@
 }
 
 .orbit-loader-attachment.is-done .tat-fill { background: var(--tl-green); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tat-body { transition: none; }
+  .tat-fill { transition: none; }
+  .tat-icon { transition: none; }
+  .tat-remove { transition: none; }
+}
