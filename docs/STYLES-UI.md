@@ -3119,6 +3119,87 @@ Controller: `setSpeed(v)`, `pause()`, `resume()`, `step(ms)`, `destroy()`.
 Reduced motion holds the rings at staggered resting angles — the frame is
 complete on the first paint and never tumbles.
 
+## PressLoader — `src/styles/press-loader.js`
+
+The canonical touch feedback: the element dips to 0.96 under the pointer
+over 150ms ease-out and settles back over 220ms on the spring. A pressed
+control that does not answer the hand feels broken; scale IS the
+acknowledgement. Binds pointerdown/pointerup itself; `bind: false` hands
+control to the caller. A disabled control never scales.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `scale` | `0.96` | the pressed scale, 0.9–0.99 |
+| `pressMs` | `150` | the dip down |
+| `settleMs` | `220` | the release back |
+| `bind` | `true` | answer pointerdown/pointerup on the element |
+
+Controller: `press()`, `release()`, `stop()`, `destroy()`. Reduced motion:
+no dip; the control answers through its own active styles.
+
+## IconSwapLoader — `src/styles/iconswap-loader.js`
+
+A two-icon cross-fade: the outgoing icon scales to 0.25 through a 4px
+blur while the incoming grows from exactly that state. Both faces stay
+mounted in one grid cell, so the swap never reflows the control. The
+play/pause flip, copy/copied, the eye that opens and closes.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `alt` | — (required) | the alternate icon: HTML string or element |
+| `durationMs` | `300` | one cross-fade |
+| `blurPx` | `4` | the blur the icons travel through |
+
+Controller: `toggle()`, `set(showAlt)`, `isAlt()`, `destroy()`. Reduced
+motion: the icons still swap, instantly — the state change is
+information, only the journey is decoration.
+
+## PopLoader — `src/styles/pop-loader.js`
+
+The confirmation pop: the element surges past rest to the overshoot peak
+and the spring's own damping brings it home. The saved, added, sent
+moment — feedback that says yes with its whole body.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `scale` | `1.12` | the overshoot peak, 1.02–1.3 |
+| `durationMs` | `450` | the whole pop |
+| `restMs` | `0` | 0 plays once; > 0 repeats after this pause |
+
+Controller: `play()`, `stop()`, `destroy()`. Reduced motion: no pop.
+
+## WiggleLoader — `src/styles/wiggle-loader.js`
+
+The attention wobble: the element rocks side to side on its base —
+rotation only, pivoted at the bottom centre — and the angle decays the
+way a struck bell settles. Where the shake says no, the wiggle says
+over here: a notification bell, an unwatched tab, a feature hint.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `variant` | `"default"` | `"little"` ~2°, `"default"` ~4°, `"hard"` ~7° |
+| `durationMs` | `520` | the whole decayed wobble |
+| `decay` | `1` | how much the angle dies away, 0–1 |
+| `cycles` | `2.5` | full left-right cycles, 1–6 |
+| `restMs` | `0` | 0 wobbles once; > 0 repeats after this pause |
+
+Controller: `start()`, `stop()`, `destroy()`. Reduced motion: no wobble.
+
+## FlashLoader — `src/styles/flash-loader.js`
+
+A single pulse of brightness across the element and gone — a filter
+brightness curve over the element's own pixels, so it works on anything
+without knowing what is inside. Fast rise, slower decay: the afterimage
+is the confirmation. The just-saved, row-copied moment.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `intensity` | `1.35` | the brightness peak, 1.05–1.8 |
+| `durationMs` | `450` | the whole pulse |
+| `restMs` | `0` | 0 flashes once; > 0 repeats after this pause |
+
+Controller: `play()`, `stop()`, `destroy()`. Reduced motion: no flash.
+
 ## DepthStackLoader — `src/styles/depthstack-loader.js`
 
 Floating panels in real perspective: stacked sheets translated apart on

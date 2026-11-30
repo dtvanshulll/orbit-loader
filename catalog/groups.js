@@ -42,8 +42,7 @@
         "button", "like", "bookmark", "copybutton", "iconbutton",
         "ripplebutton", "voting", "magnetic", "fab", "sharebar", "liquidhover"
       ,
-        "splitbutton"
-      ]
+        "splitbutton", "press", "iconswap"]
     },
     {
       id: "forms",
@@ -92,8 +91,7 @@
       styles: [
         "toast", "toaststack", "progress", "progressring", "progresspills",
         "meter", "notificationbadge", "statusdot", "countdown", "alert",
-        "banner", "ticker", "sparkline", "shake"
-      ]
+        "banner", "ticker", "sparkline", "shake", "pop", "wiggle", "flash"]
     },
     {
       id: "overlays",

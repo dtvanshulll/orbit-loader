@@ -653,6 +653,56 @@ export const WireGlobeLoader: {
   };
   wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
 };
+export const PressLoader: {
+  create(el: HTMLElement | string, options?: {
+    scale?: number; pressMs?: number; settleMs?: number; bind?: boolean;
+  }): {
+    el: HTMLElement;
+    press(): void; release(): void; stop(): void;
+    destroy(): void; isRunning(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
+};
+export const IconSwapLoader: {
+  create(el: HTMLElement | string, options?: {
+    alt: string | HTMLElement; durationMs?: number; blurPx?: number;
+  }): {
+    el: HTMLElement;
+    toggle(): void; set(showAlt: boolean): void; isAlt(): boolean;
+    destroy(): void; isRunning(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
+};
+export const PopLoader: {
+  create(el: HTMLElement | string, options?: {
+    scale?: number; durationMs?: number; restMs?: number;
+  }): {
+    el: HTMLElement;
+    play(): void; stop(): void;
+    destroy(): void; isRunning(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
+};
+export const WiggleLoader: {
+  create(el: HTMLElement | string, options?: {
+    variant?: string; durationMs?: number; decay?: number; cycles?: number; restMs?: number; autoStart?: boolean;
+  }): {
+    el: HTMLElement;
+    start(): void; stop(): void;
+    destroy(): void; isRunning(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
+};
+export const FlashLoader: {
+  create(el: HTMLElement | string, options?: {
+    intensity?: number; durationMs?: number; restMs?: number;
+  }): {
+    el: HTMLElement;
+    play(): void; stop(): void;
+    destroy(): void; isRunning(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
+};
 export const GyroLoader: {
   create(el: HTMLElement | string, options?: {
     rings?: number; speed?: number; dots?: boolean; zoom?: number; tone?: number;

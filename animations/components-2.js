@@ -293,6 +293,82 @@
       label: "Brief", maxWords: 120, minRows: 4, maxRows: 8,
       html: "<p>Ship the <b>cache-key fix</b> first, then the <i>locale</i> work.</p><ul><li>Key by locale</li><li>Bust on deploy</li></ul>"
     }
+  },
+
+  {
+    name: "Press",
+    style: "press",
+    group: "buttons",
+    motion: "state",
+    note: "The control dips to 0.96 under the pointer and settles back on the spring — a pressed control that does not answer the hand feels broken",
+    tags: ['press','feedback','touch','button','scale','micro'],
+    box: {
+      width: 132, height: 72, borderRadius: 8,
+      styleCss: "display:flex;align-items:center;justify-content:center",
+      html: "<button class='tpr-demo' style='font:600 13px/1 Poppins,Arial,sans-serif;letter-spacing:0.02em;color:#faf9f5;background:#33312c;border:1px solid #45423a;border-radius:6px;padding:10px 18px;cursor:pointer'>Save</button>"
+    },
+    options: { scale: 0.96, pressMs: 150, settleMs: 220, bind: true }
+  },
+
+  {
+    name: "Icon Swap",
+    style: "iconswap",
+    group: "buttons",
+    motion: "state",
+    note: "One icon shrinks and blurs away while the next grows from the same small blur — the play/pause flip, copy/copied, the eye that opens and closes",
+    tags: ['icon','swap','crossfade','toggle','play','pause','micro'],
+    box: {
+      width: 132, height: 72, borderRadius: 8,
+      styleCss: "display:flex;align-items:center;justify-content:center",
+      html: "<button class='tis-demo' style='width:40px;height:40px;border-radius:99px;background:#33312c;border:1px solid #45423a;color:#faf9f5;cursor:pointer;display:flex;align-items:center;justify-content:center'><svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polygon points='6 3 20 12 6 21 6 3'/></svg></button>"
+    },
+    options: { durationMs: 300, blurPx: 4,
+      alt: "<svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'><line x1='7' y1='5' x2='7' y2='19'/><line x1='17' y1='5' x2='17' y2='19'/></svg>" }
+  },
+
+  {
+    name: "Pop",
+    style: "pop",
+    group: "feedback",
+    motion: "state",
+    note: "The element surges past rest and settles with a single overshoot — the saved, added, sent moment, a nod in visual form",
+    tags: ['pop','success','confirm','overshoot','spring','badge','micro'],
+    box: {
+      width: 132, height: 72, borderRadius: 8,
+      styleCss: "display:flex;align-items:center;justify-content:center",
+      html: "<span class='tpo-demo' style='font:600 12px/1 Poppins,Arial,sans-serif;letter-spacing:0.04em;color:#faf9f5;background:#33312c;border:1px solid #45423a;border-radius:99px;padding:8px 14px'>Saved</span>"
+    },
+    options: { scale: 1.12, durationMs: 450, restMs: 1400 }
+  },
+
+  {
+    name: "Wiggle",
+    style: "wiggle",
+    group: "feedback",
+    motion: "state",
+    note: "The element rocks side to side on its base and settles, rotation only — where the shake says no, the wiggle says over here",
+    tags: ['wiggle','wobble','attention','notification','rock','micro'],
+    box: {
+      width: 132, height: 72, borderRadius: 8,
+      styleCss: "display:flex;align-items:center;justify-content:center",
+      html: "<span class='twi-demo' style='display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:99px;background:#33312c;border:1px solid #45423a;color:#faf9f5'><svg width='17' height='17' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9'/><path d='M13.73 21a2 2 0 0 1-3.46 0'/></svg></span>"
+    },
+    options: { variant: "default", durationMs: 520, restMs: 1400 }
+  },
+
+  {
+    name: "Flash",
+    style: "flash",
+    group: "feedback",
+    motion: "state",
+    note: "A single pulse of brightness across the element and gone — the just-saved, row-copied moment where a pop is too much and a fade too little",
+    tags: ['flash','pulse','brightness','saved','confirmation','micro'],
+    box: {
+      width: 132, height: 72, borderRadius: 8,
+      styleCss: "display:flex;align-items:center;justify-content:center",
+      html: "<span class='tfl-demo' style='font:600 12px/1 Poppins,Arial,sans-serif;letter-spacing:0.04em;color:#faf9f5;background:#33312c;border:1px solid #45423a;border-radius:6px;padding:9px 14px'>Row copied</span>"
+    },
+    options: { intensity: 1.35, durationMs: 450, restMs: 1400 }
   }
   );
 })(typeof window !== "undefined" ? window : this);

@@ -64,6 +64,11 @@ import './styles/richtext-loader.js';
 import './styles/cubefield-loader.js';
 import './styles/wireglobe-loader.js';
 import './styles/gyro-loader.js';
+import './styles/press-loader.js';
+import './styles/iconswap-loader.js';
+import './styles/pop-loader.js';
+import './styles/wiggle-loader.js';
+import './styles/flash-loader.js';
 import './styles/depthstack-loader.js';
 import './styles/table-loader.js';
 import './styles/timepicker-loader.js';
@@ -359,6 +364,11 @@ export const CubeFieldLoader = typeof window !== "undefined" ? window.CubeFieldL
 export const WireGlobeLoader = typeof window !== "undefined" ? window.WireGlobeLoader : undefined;
 export const DepthStackLoader = typeof window !== "undefined" ? window.DepthStackLoader : undefined;
 export const GyroLoader = typeof window !== "undefined" ? window.GyroLoader : undefined;
+export const PressLoader = typeof window !== "undefined" ? window.PressLoader : undefined;
+export const IconSwapLoader = typeof window !== "undefined" ? window.IconSwapLoader : undefined;
+export const PopLoader = typeof window !== "undefined" ? window.PopLoader : undefined;
+export const WiggleLoader = typeof window !== "undefined" ? window.WiggleLoader : undefined;
+export const FlashLoader = typeof window !== "undefined" ? window.FlashLoader : undefined;
 export const TableLoader = typeof window !== "undefined" ? window.TableLoader : undefined;
 export const TimePickerLoader = typeof window !== "undefined" ? window.TimePickerLoader : undefined;
 export const shapes = typeof window !== "undefined" ? window.OrbitLoaderShapes : undefined;
@@ -524,6 +534,11 @@ export const styles = {
   wireglobe: WireGlobeLoader,
   depthstack: DepthStackLoader,
   gyro: GyroLoader,
+  press: PressLoader,
+  iconswap: IconSwapLoader,
+  pop: PopLoader,
+  wiggle: WiggleLoader,
+  flash: FlashLoader,
   table: TableLoader,
   timepicker: TimePickerLoader,
   sequence: SequenceLoader

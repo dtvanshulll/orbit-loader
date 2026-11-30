@@ -1,0 +1,16 @@
+/* IconSwapLoader — the cross-fade's chrome. Both faces stacked in one
+   grid cell so the swap never reflows the control. Tokens only. */
+
+.orbit-loader-iconswap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+}
+
+.orbit-loader-iconswap .tis-face {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

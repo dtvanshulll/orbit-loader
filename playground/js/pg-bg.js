@@ -35,9 +35,9 @@
     try {
       global.PG = global.PG || {};
       global.PG.__bg = global.CubeFieldLoader.create(host, {
-        cols: 16, rows: 9,
-        size: 0.3, gap: 0.78,
-        wave: 0.5, speed: 0.5,
+        cols: 12, rows: 8,
+        size: 0.34, gap: 0.9,
+        wave: 0.42, speed: 0.34,
         depth: 1.2,
         tone: 0.16,
         pointer: true,
@@ -45,6 +45,18 @@
         accent: { corner: "se", tone: 0.92, strength: 0.85 },
         fill: "background"
       });
+      /* The quiet zone — the rule the shader-backgrounds research keeps
+         repeating: the backdrop is the sheet, never the subject, and it
+         stays quiet wherever type sits. The field shows at the screen's
+         edges and corners; the content column sits on calm ground. The
+         accent corner (bottom-right) sits far enough out to survive. */
+      var veil = doc.createElement("div");
+      veil.setAttribute("aria-hidden", "true");
+      veil.style.cssText =
+        "position:absolute;inset:0;pointer-events:none;" +
+        "background:radial-gradient(78% 72% at 50% 48%, #141413 26%," +
+        " rgba(20,20,19,0.78) 48%, rgba(20,20,19,0) 76%);";
+      host.appendChild(veil);
     } catch (e) {
       if (host.parentNode) host.parentNode.removeChild(host);
       global.PG.__bgError = String(e && e.message || e);
