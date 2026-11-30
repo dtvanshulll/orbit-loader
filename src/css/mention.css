@@ -33,7 +33,7 @@
   background: var(--tl-raised);
   border: 1px solid var(--tl-border);
   border-radius: 8px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--tl-shadow-pop);
 }
 .tlmn-item {
   display: flex;

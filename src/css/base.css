@@ -68,6 +68,14 @@
   --tl-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --tl-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --tl-ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Elevation. Three tiers, nothing ad hoc: soft for small controls,
+     pop for floating overlays, modal for a full-screen surface over
+     everything. The keycap's hard bottom edge (kbd.css) is structure,
+     not elevation, and stays literal. */
+  --tl-shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --tl-shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.24);
+  --tl-shadow-modal: 0 18px 60px rgba(0, 0, 0, 0.5);
 }
 
 /* Brand typography for the text the components themselves render

@@ -100,9 +100,13 @@ for (var f of fs.readdirSync(stylesDir)) {
   }
 }
 
+var SHADOW_ALLOW = { "kbd.css": 1 }; // the keycap's hard bottom edge is structure
 for (var f2 of fs.readdirSync(cssDir)) {
   var s2 = fs.readFileSync(path.join(cssDir, f2), "utf8");
   if (f2 === "base.css") continue;
+  for (var sh of s2.matchAll(/box-shadow:[^;]*rgba\(0,\s*0,\s*0[^;]*;/g)) {
+    if (!SHADOW_ALLOW[f2]) fails.push(f2 + ": raw elevation shadow — use var(--tl-shadow-soft|pop|modal)");
+  }
   for (var b2 of s2.matchAll(/cubic-bezier\(/g)) {
     fails.push(f2 + ": raw cubic-bezier in CSS — use var(--tl-ease-*)");
   }
@@ -126,4 +130,4 @@ if (fails.length) {
   fails.forEach(function (x) { console.log("  - " + x); });
   process.exit(1);
 }
-console.log("MOTION OK — six canonical easings, durations in tier, no magic waits, tokens all defined");
+console.log("MOTION OK — six canonical easings, durations in tier, no magic waits, tokens all defined, elevation tokenised");

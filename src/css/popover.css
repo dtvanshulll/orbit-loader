@@ -23,7 +23,7 @@
   color: var(--tl-text);
   text-align: left;
   cursor: default;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--tl-shadow-pop);
 }
 
 .orbit-loader-popover.tpv-bottom .tpv-panel { top: calc(100% + 8px); }

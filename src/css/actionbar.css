@@ -8,7 +8,7 @@
   border-radius: 9px;
   border: 1px solid var(--tl-border);
   background: var(--tl-card);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--tl-shadow-pop);
   transform: translateY(8px);
   opacity: 0;
   transition: transform 200ms var(--tl-ease-enter), opacity 200ms ease;

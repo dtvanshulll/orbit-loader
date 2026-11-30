@@ -20,7 +20,7 @@
   background: var(--tl-card);
   color: var(--tl-text);
   font: 400 11px/1.5 var(--tl-font-head, "Poppins", Arial, sans-serif);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--tl-shadow-pop);
   transition: opacity 160ms ease, transform 160ms ease;
 }
 

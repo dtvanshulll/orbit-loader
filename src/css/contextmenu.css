@@ -13,7 +13,7 @@
   background: var(--tl-raised);
   border: 1px solid var(--tl-border);
   border-radius: 8px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+  box-shadow: var(--tl-shadow-pop);
   display: flex;
   flex-direction: column;
   gap: 1px;

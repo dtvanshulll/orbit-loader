@@ -15,7 +15,7 @@
   font-weight: 500;
   line-height: 1;
   cursor: pointer;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--tl-shadow-soft);
   transition: transform 200ms var(--tl-ease-spring);
   z-index: 2;
 }
@@ -52,7 +52,7 @@
   font-size: 12px;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--tl-shadow-soft);
 }
 .orbit-loader-speeddial .tsd-action:hover {
   border-color: currentColor;

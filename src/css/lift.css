@@ -7,7 +7,7 @@
 }
 
 .orbit-loader-lift.is-lifted {
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.38), 0 3px 8px rgba(0, 0, 0, 0.24);
+  box-shadow: var(--tl-shadow-pop);
 }
 
 /* Reduced motion keeps the shadow (a lift without travel is still feedback). */

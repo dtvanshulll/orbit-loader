@@ -20,7 +20,7 @@
   border: 1px solid var(--tl-border);
   background: var(--tl-card);
   color: var(--tl-text);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--tl-shadow-pop);
 }
 
 .tcm-title {

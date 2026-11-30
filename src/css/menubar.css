@@ -36,7 +36,7 @@
   border-radius: 8px;
   border: 1px solid var(--tl-border);
   background: var(--tl-card);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--tl-shadow-pop);
 }
 
 .tmb-pop[hidden] { display: none; }

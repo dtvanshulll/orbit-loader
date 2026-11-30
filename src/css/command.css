@@ -51,7 +51,7 @@
   background: var(--tl-cmd-bg);
   border: 1px solid rgba(128, 128, 128, 0.35);
   border-radius: 10px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--tl-shadow-pop);
   opacity: 0;
   pointer-events: none;
   transition: opacity 240ms ease, transform 240ms var(--tl-ease-out);

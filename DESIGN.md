@@ -121,6 +121,14 @@ so the site feels like the product.
 | `--tl-ease-enter` | `cubic-bezier(0.22, 1, 0.36, 1)` | component entrances (drawers, toasts, popovers) |
 | `--tl-ease-spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | the one overshoot curve — playful arrivals |
 | `--tl-ease-in` | `cubic-bezier(0.4, 0, 1, 1)` | exits, things leaving |
+| `--tl-shadow-soft` | `0 1px 3px rgba(0,0,0,.35)` | small controls: thumbs, segments, tooltips |
+| `--tl-shadow-pop` | `0 12px 32px rgba(0,0,0,.42), 0 2px 8px rgba(0,0,0,.24)` | floating overlays: menus, popovers, toasts, panels |
+| `--tl-shadow-modal` | `0 18px 60px rgba(0,0,0,.5)` | a full-screen surface over everything |
+
+Elevation is three tiers and nothing ad hoc. On the dark theme depth
+comes from surface steps and hairlines; these shadows exist for the
+surfaces that genuinely float. The keycap's hard bottom edge (kbd.css)
+is structure, not elevation, and stays literal.
 
 Six curves, defined once in `src/css/base.css` and used nowhere as a raw
 literal outside it (CSS reads `var()`; JS repeats the canonical string,
