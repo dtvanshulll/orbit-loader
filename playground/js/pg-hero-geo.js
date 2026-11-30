@@ -78,5 +78,27 @@
     { r: 2.05, tilt: -0.31, speed: 0.62, phase: 2.4 }
   ];
 
-  PG.heroGeo = { BASE: BASE, EDGES: EDGES, FACES: FACES, ORBITS: ORBITS };
+  var CLOUD = (function () {
+    // Deterministic sample cloud: a seeded PRNG, so the scene is the same on
+    // every load (a randomised hero makes review and screenshot comparison
+    // meaningless). Pure data, so it lives here with the rest of the geometry.
+    var seed = 20261129;
+    function rnd() {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    }
+    var out = [];
+    for (var c = 0; c < 220; c++) {
+      var u = rnd() * 2 - 1, th = rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u);
+      out.push([r * Math.cos(th), u, r * Math.sin(th)]);
+    }
+    return out;
+  })();
+
+  // The far ghost: a second, larger icosahedron behind the solid — edges only,
+  // much fainter, turning slower. It is the cheapest remaining depth cue: a
+  // layer that answers the pointer late and dimly reads as *further away*.
+  var GHOST = { scale: 1.35, spinRate: 0.0006, ease: 0.028, amp: 0.55, alpha: 0.10 };
+
+  PG.heroGeo = { BASE: BASE, EDGES: EDGES, FACES: FACES, ORBITS: ORBITS, CLOUD: CLOUD, GHOST: GHOST };
 })(typeof window !== "undefined" ? window : this);

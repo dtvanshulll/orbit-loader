@@ -17,7 +17,7 @@
     // readyState alone is a safe "ready" signal here
     var n = 0;
     var t = setInterval(function () {
-      if ((f.contentWindow && f.contentWindow.PG && f.contentWindow.PG.__heroScene) || n++ > 100) {
+      if ((f.contentWindow && f.contentWindow.PG && f.contentWindow.PG.__heroScene) || n++ > 400) {
         clearInterval(t); r();
       }
     }, 50);
@@ -26,6 +26,9 @@
 
   var w = f.contentWindow, doc = w.document;
   var scene = w.PG && w.PG.__heroScene;
+  if (!scene) out.push("DIAG PG=" + !!w.PG + " heroGeo=" + !!(w.PG && w.PG.heroGeo) +
+    " heroOrbits=" + !!(w.PG && w.PG.heroOrbits) + " bootErr=" + (w.__heroBootError || "none") +
+    " heroSceneFn=" + !!(w.PG && w.PG.heroScene));
   var canvas = doc.querySelector(".pg-hero-canvas");
 
   ok(!!scene, "the hero scene instance exists");

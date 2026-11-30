@@ -22,7 +22,8 @@
   var doc = global.document;
   var GEO = global.PG && global.PG.heroGeo;
   var BASE = GEO && GEO.BASE, EDGES = GEO && GEO.EDGES,
-      FACES = GEO && GEO.FACES, ORBITS = GEO && GEO.ORBITS;
+      FACES = GEO && GEO.FACES, ORBITS = GEO && GEO.ORBITS,
+      CLOUD = GEO && GEO.CLOUD, GHOST = GEO && GEO.GHOST;
 
   function vec(x, y, z) { return [x, y, z]; }
 
@@ -50,22 +51,11 @@
     var W = 0, H = 0, dpr = 1;
     var yaw = 0.6, pitch = -0.2, spin = 0;
     var targetYaw = 0.6, targetPitch = -0.2;
+    // the ghost layer's own camera state: it eases toward the same pointer
+    // target but slower and shallower, which is what sells the distance
+    var ghostYaw = 0.6, ghostPitch = -0.2, ghostSpin = 0;
     var scrollTilt = 0;
     var raf = 0, running = false, visible = true;
-
-    // Deterministic sample cloud: a seeded PRNG, so the scene is the same on
-    // every load (a randomised hero makes review and screenshot comparison
-    // meaningless).
-    var seed = 20261129;
-    function rnd() {
-      seed = (seed * 1664525 + 1013904223) % 4294967296;
-      return seed / 4294967296;
-    }
-    var CLOUD = [];
-    for (var c = 0; c < 220; c++) {
-      var u = rnd() * 2 - 1, th = rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u);
-      CLOUD.push([r * Math.cos(th), u, r * Math.sin(th)]);
-    }
 
     function resize() {
       var rect = host.getBoundingClientRect();
@@ -100,6 +90,17 @@
       return vec(x1, y1, z2);
     }
 
+    // the ghost's rotate+project in one: its own yaw/pitch/spin, pushed
+    // further from the camera so it reads as behind the solid
+    function ghostProject(p, cy, sy, cp, sp) {
+      var x1 = p[0] * cy - p[2] * sy;
+      var z1 = p[0] * sy + p[2] * cy;
+      var y1 = p[1] * cp - z1 * sp;
+      var z2 = p[1] * sp + z1 * cp;
+      var s = GHOST.scale;
+      return project([x1 * s, y1 * s, z2 * s + 1.1]);
+    }
+
     function draw() {
       ctx.clearRect(0, 0, W, H);
 
@@ -127,50 +128,36 @@
         pts.push(project(rotate(BASE[i])));
       }
 
-      // orbit rings + satellites, split around the solid's centre plane so
-      // the near arc passes in front and the far arc disappears behind it
-      var satFar = [], satNear = [], ringPaths = [];
-      for (i = 0; i < ORBITS.length; i++) {
-        var ob = ORBITS[i];
-        var path = [];
-        var lastZ = 0;
-        for (var s = 0; s <= 48; s++) {
-          var ang = (s / 48) * Math.PI * 2;
-          var ox = Math.cos(ang) * ob.r, oz = Math.sin(ang) * ob.r;
-          var oy = -oz * Math.sin(ob.tilt);
-          var rp = rotate([ox, oy, oz * Math.cos(ob.tilt)]);
-          var pp = project(rp);
-          if (pp) { path.push(pp); lastZ = rp[2]; }
-        }
-        if (path.length > 2) ringPaths.push(path);
-        var sa = spin * ob.speed * 2.2 + ob.phase;
-        var sx = Math.cos(sa) * ob.r, sz = Math.sin(sa) * ob.r;
-        var sp2 = rotate([sx, -sz * Math.sin(ob.tilt), sz * Math.cos(ob.tilt)]);
-        var sp3 = project(sp2);
-        if (sp3) (sp2[2] < 0 ? satFar : satNear).push(sp3);
-      }
-
-      function drawRingHalf(paths, behind) {
-        for (var q = 0; q < paths.length; q++) {
-          var path = paths[q];
-          for (var w = 1; w < path.length; w++) {
-            var mid = (path[w - 1][2] + path[w][2]) / 2;
-            if ((behind && mid >= 0) || (!behind && mid < 0)) continue;
-            ctx.strokeStyle = "rgba(250,250,250," +
-              (behind ? 0.07 : 0.15).toFixed(3) + ")";
-            ctx.beginPath();
-            ctx.moveTo(path[w - 1][0], path[w - 1][1]);
-            ctx.lineTo(path[w][0], path[w][1]);
-            ctx.stroke();
-          }
-        }
-      }
-      drawRingHalf(ringPaths, true);
-      for (i = 0; i < satFar.length; i++) {
+      // orbit rings + satellites, sampled and stroke-split by the shared
+      // module so the near arc passes in front and the far arc behind
+      var orbits = global.PG.heroOrbits.sample(ORBITS, spin, rotate, project);
+      global.PG.heroOrbits.drawHalf(ctx, orbits.paths, true);
+      for (i = 0; i < orbits.satFar.length; i++) {
         ctx.fillStyle = "rgba(250,250,250,0.30)";
         ctx.beginPath();
-        ctx.arc(satFar[i][0], satFar[i][1], 1.6, 0, Math.PI * 2);
+        ctx.arc(orbits.satFar[i][0], orbits.satFar[i][1], 1.6, 0, Math.PI * 2);
         ctx.fill();
+      }
+
+      // the far ghost: drawn before the solid so every near face occludes it,
+      // edges only, its own slower spin and shallower pointer ease
+      if (GHOST) {
+        var gYaw = ghostYaw + ghostSpin;
+        var gcy = Math.cos(gYaw), gsy = Math.sin(gYaw);
+        var gcp = Math.cos(ghostPitch), gsp = Math.sin(ghostPitch);
+        ctx.lineWidth = 1;
+        for (i = 0; i < EDGES.length; i++) {
+          var ga = ghostProject(BASE[EDGES[i][0]], gcy, gsy, gcp, gsp);
+          var gb = ghostProject(BASE[EDGES[i][1]], gcy, gsy, gcp, gsp);
+          if (!ga || !gb) continue;
+          var gNear = 1 - Math.min(1, Math.max(0, (ga[2] + gb[2]) / 2 - 2.2) / 3.2);
+          ctx.strokeStyle = "rgba(250,250,250," +
+            (GHOST.alpha * (0.4 + gNear * 0.6)).toFixed(3) + ")";
+          ctx.beginPath();
+          ctx.moveTo(ga[0], ga[1]);
+          ctx.lineTo(gb[0], gb[1]);
+          ctx.stroke();
+        }
       }
 
       // faces: painter-sorted far to near, lit from one fixed direction and
@@ -253,11 +240,11 @@
       }
 
       // near orbit arcs pass in front of everything but the cloud's nearest
-      drawRingHalf(ringPaths, false);
-      for (i = 0; i < satNear.length; i++) {
+      global.PG.heroOrbits.drawHalf(ctx, orbits.paths, false);
+      for (i = 0; i < orbits.satNear.length; i++) {
         ctx.fillStyle = "rgba(250,250,250,0.85)";
         ctx.beginPath();
-        ctx.arc(satNear[i][0], satNear[i][1], 2.2, 0, Math.PI * 2);
+        ctx.arc(orbits.satNear[i][0], orbits.satNear[i][1], 2.2, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -277,6 +264,12 @@
       spin += 0.0016 * settings.speed * dt;
       yaw += (targetYaw - yaw) * Math.min(1, 0.06 * dt);
       pitch += (targetPitch + scrollTilt - pitch) * Math.min(1, 0.06 * dt);
+      // the ghost answers late and shallow — the parallax that reads as depth
+      if (GHOST) {
+        ghostSpin += GHOST.spinRate * settings.speed * dt;
+        ghostYaw += (0.6 + (targetYaw - 0.6) * GHOST.amp - ghostYaw) * Math.min(1, GHOST.ease * dt);
+        ghostPitch += (-0.2 + (targetPitch + 0.2) * GHOST.amp - ghostPitch) * Math.min(1, GHOST.ease * dt);
+      }
       var baseYaw = yaw + spin;
       var keep = yaw;
       yaw = baseYaw;
@@ -357,6 +350,7 @@
       reset: function () {
         settings.speed = 1; settings.density = 1; settings.depth = 1;
         settings.pointer = 1; spin = 0; targetYaw = 0.6; targetPitch = -0.2;
+        ghostYaw = 0.6; ghostPitch = -0.2; ghostSpin = 0;
         draw();
       },
       isRunning: function () { return running; },
@@ -385,7 +379,7 @@
   function boot() {
     var host = doc.getElementById("pg-hero-scene");
     if (!host || !global.PG.heroScene) return;
-    try { global.PG.__heroScene = create(host, {}); } catch (e) { return; }
+    try { global.PG.__heroScene = create(host, {}); } catch (e) { global.PG.__heroBootError = String(e && e.message || e); return; }
   }
 
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", boot);
