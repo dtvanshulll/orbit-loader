@@ -362,3 +362,40 @@ Four audits the gate set did not cover, all machine-run:
 
 Regression sweep after the fixes: 10/10 gates, functionality 112 pass,
 polish audit 331 cards / 0 findings, forms 24/24, hero 19/19.
+
+## Re-audit + removal — done
+
+Every cloned repository was re-audited one by one against the full
+catalogue (340 cards at the time, 93 categories, 157 styles — a 917-word
+vocabulary of card names, tags, categories and style names) before its
+clone was deleted. Method: a scripted inventory of each repo's HTML
+pages, TSX and Vue components, diffed against the vocabulary; every
+unmatched name triaged by hand against the catalogue and this file's
+rejected/deferred lists.
+
+Genuinely new patterns found and implemented (six blocks + one style):
+
+| Harvest | Source | Where |
+|---|---|---|
+| Digital Wallet (Wallet) | juice-shop wallet + wallet-web3 | `scenes-25.js` |
+| Passkeys Manager (Security) | juice-shop manage-passkeys | `scenes-25.js` |
+| Lock Screen (Authentication) | srtdash screenlock + bootstrap 08-lock | `scenes-25.js` |
+| Chain of Thought (AI Assistant) | shadcn-ui trace examples | `scenes-25.js` |
+| Questionnaire (Form) | shadcn-ui questionnaire examples | `scenes-25.js` |
+| Password Strength (Form) | bootstrap-templates 06-strength | `scenes-25.js` |
+| RichTextLoader (style, forms) | vue-element-admin tinymce, payload lexical | `src/styles/richtext-loader.js` |
+
+Verdicts that closed candidates without a card: Splitter → Split Panes;
+dropzone → File Drop; FAB → Action FAB; spotlight → Command palette;
+consent banner → Consent Bar; two-factor → OTP Verify; predictive
+search → Search Suggestions; order tracking → Order Tracker;
+blockquote → Testimonial Quote; careers → Job Posting; saasfly's
+decorative effects (meteors, sparkles, glowing text) → rejected by the
+motion policy. Markdown/JSON editors: deferred — the editor primitive
+now exists; a dedicated markdown editor is a new request.
+
+All 35 clones deleted from `.tmp/template-harvest/repositories/` after
+their verdicts were recorded. The tracker, licence audit and batch
+history above remain the permanent record. Catalogue after the
+re-audit: 340 cards, 93 categories, 157 styles; npm test 14/14 gates
+green at every harvest commit.
