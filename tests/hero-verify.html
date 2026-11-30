@@ -150,11 +150,13 @@
   scene.reset(); await sleep(60);
   sure("reset() restores the defaults", pixels().lit > 500);
 
-  // The swept paths: the hero's reason for being. The solid's silhouette
-  // reaches about 0.42 of the min dimension; the paths' visible arcs run
-  // roughly 0.45–0.65, so a band from 0.46 to 0.68 of the min dimension is
-  // path-and-star country the solid cannot reach. Crawlers are brighter than
-  // the lines they ride, so the band must light up well above the stars.
+  // The swept paths: the hero's reason for being. Under the short-focal
+  // camera (focal 3.1, dist 3.55, scale 0.30) the solid's silhouette
+  // reaches about 0.26 of the min dimension and the paths' visible arcs
+  // run roughly 0.35–0.58, so a band from 0.36 to 0.58 of the min
+  // dimension is path-and-star country the solid cannot reach. Crawlers
+  // are brighter than the lines they ride, so the band must light up well
+  // above the stars.
   function bandLit(innerFrac, outerFrac) {
     var c = canvas.getContext("2d");
     var d = c.getImageData(0, 0, canvas.width, canvas.height).data;
@@ -173,7 +175,7 @@
     return lit;
   }
   scene.pause();
-  var pathBand = bandLit(0.46, 0.68);
+  var pathBand = bandLit(0.36, 0.58);
   ok(pathBand > 300, "the swept paths paint beyond the solid", pathBand + " lit in the path band");
   // crawlers move along their paths: two frames a half-second apart must
   // differ inside the band even with the camera held still (pointer at rest,

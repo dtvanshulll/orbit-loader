@@ -312,8 +312,11 @@
       // sides and only a far cluster stays in frame. Scroll sinks the eye
       // and tips the gaze further: reading the page descends into the field.
       var eyeY = 1.1 + panY - scrollP * 0.55 * scrollAmt;
+      /* the descent is diagonal, not vertical: reading the page drifts the
+         camera sideways too, which reads as moving through the field
+         rather than an elevator ride */
       Core.lookAt(view,
-        [panX * 1.6 + idleX, eyeY, dist],
+        [panX * 1.6 + idleX + scrollP * 0.7 * scrollAmt, eyeY, dist],
         [0, -1.8 - scrollP * 0.8 * scrollAmt, -4],
         [0, 1, 0]);
 

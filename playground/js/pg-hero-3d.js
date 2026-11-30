@@ -73,11 +73,15 @@
     // Perspective: one focal length, a real camera distance, no magic numbers
     // hidden in the draw call.
     function project(p) {
-      var fov = 5.0;
-      var dist = 4.2 / settings.depth;
+      /* A shorter focal length is the whole 3D-feel lever: the old 5.0
+         compressed depth to about +/-24% scale across the form — telephoto,
+         a flat cutout. 3.1 over a slightly nearer camera spreads that to
+         about +/-45%, so near edges visibly sweep larger than far ones. */
+      var fov = 3.1;
+      var dist = 3.55 / settings.depth;
       var z = p[2] + dist;
       if (z < 0.2) return null;
-      var s = (Math.min(W, H) * 0.34 * fov) / z;
+      var s = (Math.min(W, H) * 0.30 * fov) / z;
       return [W / 2 + p[0] * s, H / 2 + p[1] * s, z, s];
     }
 
@@ -182,7 +186,13 @@
         var facing = -lit; // normal may point either way; take the lit side
         if (facing < 0) facing = -facing * 0.25; // back faces: faint subsurface
         var fog = 1 - Math.min(1, Math.max(0, fc.z - 3.0) / 3.6);
-        var alpha = (0.08 + facing * 0.22) * (0.35 + fog * 0.65);
+        /* fresnel rim: a face whose normal runs perpendicular to the view
+           axis sits on the silhouette — brightening it is what makes a
+           shaded solid read as a volume instead of a flat facets diagram */
+        var nxr = rotate([nx / nl, ny / nl, nz / nl]);
+        var nlen = Math.sqrt(nxr[0] * nxr[0] + nxr[1] * nxr[1] + nxr[2] * nxr[2]) || 1;
+        var rim = 1 - Math.abs(nxr[2] / nlen);
+        var alpha = (0.08 + facing * 0.22 + rim * 0.10) * (0.35 + fog * 0.65);
         ctx.fillStyle = "rgba(250,250,250," + alpha.toFixed(3) + ")";
         ctx.beginPath();
         ctx.moveTo(fc.p[0][0], fc.p[0][1]);
@@ -225,7 +235,7 @@
       // rule as everything else so depth reads as brightness. The field lags
       // the solid's pointer response — parallax that reads as distance.
       var count = Math.round(STARS.length * Math.min(1.6, Math.max(0.15, settings.density)));
-      var parX = (targetYaw - 0.6) * -9; // the stars lag the solid: parallax
+      var parX = (targetYaw - 0.6) * -15 + spin * 14; // the stars lag the solid: parallax
       var starScale = 0.75 + Math.min(1.6, Math.max(0.15, settings.density)) * 0.35;
       for (i = 0; i < STARS.length; i++) {
         var p = rotate(STARS[i]);
@@ -260,12 +270,12 @@
        verified — only assumed. */
     function advance(ms) {
       var dt = (ms || 16.7) / 16.7;
-      spin += 0.0016 * settings.speed * dt;
+      spin += 0.0038 * settings.speed * dt;
       yaw += (targetYaw - yaw) * Math.min(1, 0.06 * dt);
       pitch += (targetPitch + scrollTilt - pitch) * Math.min(1, 0.06 * dt);
       // the ghost answers late and shallow — the parallax that reads as depth
       if (GHOST) {
-        ghostSpin += GHOST.spinRate * settings.speed * dt;
+        ghostSpin += GHOST.spinRate * 2.0 * settings.speed * dt;
         ghostYaw += (0.6 + (targetYaw - 0.6) * GHOST.amp - ghostYaw) * Math.min(1, GHOST.ease * dt);
         ghostPitch += (-0.2 + (targetPitch + 0.2) * GHOST.amp - ghostPitch) * Math.min(1, GHOST.ease * dt);
       }

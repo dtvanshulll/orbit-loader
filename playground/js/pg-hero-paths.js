@@ -83,7 +83,7 @@
      a crawler crossing behind the solid disappears into the far pass and
      re-emerges — the occlusion that makes the depth real. */
   function drawCrawlers(ctx, sampled, spin, samples, behind) {
-    var TRAIL = 14;
+    var TRAIL = 18;
     for (var q = 0; q < sampled.length; q++) {
       var ob = sampled[q].cfg;
       var pts = sampled[q].pts;
@@ -97,7 +97,7 @@
         var fade = 1 - k / TRAIL;
         var near = 1 - Math.min(1, Math.abs(mid) / 2.4);
         ctx.strokeStyle = "rgba(250,250,250," +
-          ((behind ? 0.10 : 0.30) * fade * (0.45 + near * 0.55)).toFixed(3) + ")";
+          ((behind ? 0.12 : 0.38) * fade * (0.45 + near * 0.55)).toFixed(3) + ")";
         ctx.lineWidth = 1.4;
         ctx.beginPath();
         ctx.moveTo(a[0], a[1]);
@@ -110,9 +110,9 @@
         var hNear = 1 - Math.min(1, Math.abs(hp[3]) / 2.4);
         if ((behind && hp[3] > 0) || (!behind && hp[3] <= 0)) {
           ctx.fillStyle = "rgba(250,250,250," +
-            ((behind ? 0.35 : 0.90) * (0.5 + hNear * 0.5)).toFixed(3) + ")";
+            ((behind ? 0.40 : 0.95) * (0.5 + hNear * 0.5)).toFixed(3) + ")";
           ctx.beginPath();
-          ctx.arc(hp[0], hp[1], behind ? 1.3 : 2.1, 0, Math.PI * 2);
+          ctx.arc(hp[0], hp[1], behind ? 1.4 : 2.4, 0, Math.PI * 2);
           ctx.fill();
         }
       }
