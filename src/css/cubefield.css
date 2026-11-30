@@ -8,12 +8,13 @@
 }
 
 /* Background mode: the canvas leaves the host's flow and paints behind the
-   page. The consumer keeps the host element where stacking is decided; the
-   style only fixes the canvas to the viewport and makes it untouchable. */
+   page. z-index -1 puts it above the page's own background but below every
+   content element, so the consumer adds nothing — no stacking context to
+   manage, no z-index arms race. It is untouchable: pointer-events none. */
 .orbit-loader-cubefield-bg {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   pointer-events: none;
   border: 0;
 }

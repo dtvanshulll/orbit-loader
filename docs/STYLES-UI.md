@@ -3051,10 +3051,14 @@ carries its centre and phase as attributes, so the CPU draws one static
 buffer and the GPU does the motion. The pointer pans the camera; far
 rows sink into the page through a depth fade.
 
-`fill: "background"` mounts the canvas fixed behind the page's content:
-place the host element where stacking is decided and give the content a
-higher stacking context. The style only paints — pointer-events none,
-inset 0.
+`fill: "background"` mounts the canvas fixed behind the page's content
+at `z-index: -1` — above the page's own background, below every content
+element, so the consumer adds nothing: no stacking context to manage,
+no z-index arms race. The canvas renders at devicePixelRatio 1 without
+MSAA (a dim full-bleed surface nobody inspects up close; on software GL
+the full-rate surface is the difference between a page and a crash),
+pointer events are off, and the pointer listeners move to the window so
+the whole page steers the backdrop.
 
 | Option | Default | Meaning |
 |---|---|---|

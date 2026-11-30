@@ -55,7 +55,7 @@
 
     function resize() {
       var box = host.getBoundingClientRect();
-      dpr = Math.min(2, global.devicePixelRatio || 1);
+      dpr = Math.min(opts.maxDpr || 2, global.devicePixelRatio || 1);
       w = Math.max(1, Math.round(box.width));
       h = Math.max(1, Math.round(box.height));
       canvas.width = Math.round(w * dpr);

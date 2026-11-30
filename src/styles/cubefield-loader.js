@@ -117,7 +117,11 @@
       global.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
     var shell = Core.shell(el, {
-      antialias: true,
+      // a backdrop is dim and full-bleed: rendering it at devicePixelRatio 2
+      // with MSAA quadruples a surface nobody inspects up close, and on
+      // software GL that is the difference between a page and a crash
+      antialias: fill !== "background",
+      maxDpr: fill === "background" ? 1 : 2,
       draw: function (t, dt) { drawFrame(t, dt); }
     });
 
@@ -204,6 +208,9 @@
     }
     buildField();
 
+    /* In background mode the host is pointer-events:none, so the listeners
+       live on the window: the whole page's pointer steers the backdrop. */
+    var listenEl = fill === "background" ? global : el;
     function onPointer(e) {
       if (!pointerOn) return;
       var r = el.getBoundingClientRect();
@@ -214,8 +221,8 @@
     }
     function onLeave() { targetX = 0; targetY = 0; }
     if (pointerOn) {
-      el.addEventListener("pointermove", onPointer);
-      el.addEventListener("pointerleave", onLeave);
+      listenEl.addEventListener("pointermove", onPointer);
+      listenEl.addEventListener("pointerleave", onLeave);
     }
 
     function drawFrame(t) {
@@ -264,8 +271,8 @@
       destroy: function () {
         shell.destroy();
         if (pointerOn) {
-          el.removeEventListener("pointermove", onPointer);
-          el.removeEventListener("pointerleave", onLeave);
+          listenEl.removeEventListener("pointermove", onPointer);
+          listenEl.removeEventListener("pointerleave", onLeave);
         }
         el.classList.remove("orbit-loader-cubefield", "orbit-loader-cubefield-bg");
       }
