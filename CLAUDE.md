@@ -183,6 +183,37 @@ Radius and grid are gated too:
 Both run beside the token and grid gates; the craft audit in
 `tests/polish-audit-test.html` now also checks tab order against layout.
 
+## Unslop rules (adopted after a proven audit run)
+
+The unslop audit (AI-slop signs, run across every demo config, style
+source and stylesheet on 2026-12-02) found one real defect class —
+unsystematic elevation, fixed as the `--tl-shadow-*` tokens — and
+confirmed the rest of the discipline was already holding. These rules
+are adopted permanently; the craft gate (scripts/check-motion.js)
+enforces what can be enforced mechanically:
+
+- **No emoji or unicode glyphs as icons or decoration** — inline SVG
+  stroke paths only (already binding; the audit re-verified it).
+- **No hype words in interface copy** — supercharge, seamless, unlock,
+  magic, revolutionary, game-changing, AI-powered, effortless. Demo
+  copy and `note` fields included. (Words describing behaviour in dev
+  doc comments are prose, not copy.)
+- **No exclamation marks in interface text**, and no trailing periods
+  on short strings.
+- **Mock data looks real** — plausible names and numbers, never `[X]`,
+  `123,456`, `asdf`, lorem.
+- **No gradient text, no coloured glows, no `transition: all`, no
+  hover-scale on cards.** A small (≤8%) scale on a primary press
+  affordance (FAB trigger) is allowed, deliberately.
+- **Elevation is three tokens** — `--tl-shadow-soft` (small controls),
+  `--tl-shadow-pop` (floating overlays), `--tl-shadow-modal`
+  (full-screen surfaces) — never an ad-hoc box-shadow. The keycap's
+  hard bottom edge is structure, not elevation, and is the one
+  documented exception.
+- **Uppercase mono micro-labels stay.** The unslop skill flags
+  uppercase tracked labels as a slop sign; here they are the deliberate
+  signature detail of the design language and are explicitly kept.
+
 ## Files
 
 - `src/styles/orbit-loader.js` — the core style: `create(pathEl, options)` and
