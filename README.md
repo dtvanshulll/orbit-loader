@@ -259,6 +259,8 @@ are the per-project one.
 | `src/styles/terminal-loader.js` | `TerminalLoader` | a console that runs commands and prints their output |
 | `src/styles/datepicker-loader.js` | `DatePickerLoader` | a month grid that opens from an input |
 | `src/styles/textarea-loader.js` | `TextareaLoader` | an autosizing textarea with counter and invalid shake |
+| `src/styles/table-loader.js` | `TableLoader` | a real sortable table with FLIP row reordering |
+| `src/styles/timepicker-loader.js` | `TimePickerLoader` | hour/minute steppers with a live value line |
 | `src/styles/textilluminate-loader.js` | `TextIlluminateLoader` | a sentence that lights up word by word as it crosses the viewport |
 | `src/styles/gooeymorph-loader.js` | `GooeyMorphLoader` | a round search button that unwinds into a field |
 | `src/styles/cornerbrackets-loader.js` | `CornerBracketsLoader` | corner brackets growing from their dots on hover |

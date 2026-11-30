@@ -2978,3 +2978,41 @@ motion.
 | `onInput` | `null` | called with the value as it changes |
 
 Controller: `get()`, `set(v)`, `invalid(msg)`, `clearInvalid()`, `focus()`, `destroy()`.
+
+## TableLoader — `src/styles/table-loader.js`
+
+A real <table> — thead, tbody, th scope=col, so the accessibility is
+the element, not an aria re-creation. Sortable headers carry aria-sort and
+arrow between columns; rows FLIP to their new positions on a sort at state
+scale (160ms, transform only, collapsed under reduced motion).
+
+| Option | Default | Meaning |
+|---|---|---|
+| `columns` | `[]` | `[{ key, label, align?, width? }]` |
+| `rows` | `[]` | row objects keyed by column key |
+| `sortable` | `true` | headers sort on click |
+| `zebra` | `true` | odd-row tint |
+| `dense` | `false` | tighter row height |
+| `caption` | `null` | accessible table caption |
+| `empty` | `'No rows'` | message when rows is empty |
+| `onRowClick` | `null` | called with (row, index); rows become focusable |
+| `onSort` | `null` | called with `{ key, dir }` |
+
+Controller: `setRows(rows)`, `sort(key, dir)`, `getSort()`, `destroy()`.
+
+## TimePickerLoader — `src/styles/timepicker-loader.js`
+
+Two steppers either side of a colon, each a real spinbutton
+(role, valuemin, valuemax, valuenow, arrow keys, typed entry); minutes step
+in fives by default and wrap within the hour. The value line is a live
+region reading HH:MM.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `value` | `'09:00'` | `'HH:MM'` or a Date (local time used) |
+| `minuteStep` | `5` | minute stepper increment, 1-30 |
+| `format24` | `true` | 24-hour value line; false adds an AM/PM toggle |
+| `label` | `'Time'` | accessible group name |
+| `onChange` | `null` | called with `'HH:MM'` |
+
+Controller: `get()`, `set(v)`, `bumpHour(n)`, `bumpMinute(n)`, `destroy()`.

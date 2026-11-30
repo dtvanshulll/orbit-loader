@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>DATA: RUNNING</title>
+<style>body{margin:0;background:#141413;color:#faf9f5;font:12px/1.5 ui-monospace,monospace}
+.host{width:360px;min-height:280px;border:1px solid #33312c;padding:12px;box-sizing:border-box;margin:8px}</style>
+</head><body>
+<div class="host" id="tb"></div>
+<div class="host" id="tp"></div>
+<div class="host" id="tp2"></div>
+<pre id="log"></pre>
+<script src="../src/styles/table-loader.js"></script>
+<script src="../src/styles/timepicker-loader.js"></script>
+<script>
+window.onerror = function (m) { document.getElementById("log").textContent = "ERROR " + m; document.title = "DATA: ERROR"; };
+(function () {
+  "use strict";
+  var out = [];
+  var fails = 0;
+  function ok(c, label, detail) { out.push((c ? "PASS " : "FAIL ") + label + (detail != null ? " [" + detail + "]" : "")); if (!c) fails++; return c; }
+
+  var ROWS = [
+    { service: "checkout", env: "prod", deploys: 14 },
+    { service: "search", env: "prod", deploys: 9 },
+    { service: "billing", env: "stage", deploys: 21 },
+    { service: "auth", env: "prod", deploys: 6 }
+  ];
+  var COLS = [
+    { key: "service", label: "Service" },
+    { key: "env", label: "Env" },
+    { key: "deploys", label: "Deploys", align: "right" }
+  ];
+  var clicked = null;
+  var sortedWith = null;
+  var tb = TableLoader.create(document.getElementById("tb"), {
+    columns: COLS, rows: ROWS, caption: "Deploys", sortable: true,
+    onRowClick: function (r) { clicked = r.service; },
+    onSort: function (s) { sortedWith = s; }
+  });
+  var tbl = document.querySelector("#tb table");
+  ok(tbl && tbl.tagName === "TABLE", "a real <table> is mounted");
+  ok(tbl.rows.length === 5, "header + 4 body rows", tbl.rows.length);
+  var ths = tbl.querySelectorAll("thead th");
+  ok(ths.length === 3 && ths[0].getAttribute("scope") === "col", "three column headers with scope=col");
+  var sortBtn = ths[0].querySelector(".tltb-sort");
+  ok(!!sortBtn, "headers are sort buttons");
+  sortBtn.click();
+  ok(tbl.tBodies[0].rows[0].cells[0].textContent === "auth", "sort by service asc puts auth first",
+    tbl.tBodies[0].rows[0].cells[0].textContent);
+  ok(ths[0].getAttribute("aria-sort") === "ascending", "aria-sort ascending on the sorted column");
+  ok(sortedWith && sortedWith.key === "service" && sortedWith.dir === 1, "onSort fired", JSON.stringify(sortedWith));
+  sortBtn.click();
+  ok(tbl.tBodies[0].rows[0].cells[0].textContent === "search", "second click flips to desc",
+    tbl.tBodies[0].rows[0].cells[0].textContent);
+  ok(ths[0].getAttribute("aria-sort") === "descending", "aria-sort descending");
+  // numeric sort on deploys
+  tb.sort("deploys", 1);
+  ok(tbl.tBodies[0].rows[0].cells[2].textContent === "6", "numeric sort by deploys asc", tbl.tBodies[0].rows[0].cells[2].textContent);
+  // row click + focusable
+  var bodyRow = tbl.tBodies[0].rows[0];
+  ok(bodyRow.getAttribute("tabindex") === "0", "rows are focusable with onRowClick");
+  bodyRow.click();
+  ok(clicked === "auth", "onRowClick fires with the row", clicked);
+  // setRows replaces
+  tb.setRows([{ service: "solo", env: "dev", deploys: 1 }]);
+  ok(tbl.tBodies[0].rows.length === 1 && tbl.tBodies[0].rows[0].cells[0].textContent === "solo", "setRows replaces the body");
+  // empty state
+  tb.setRows([]);
+  var empty = document.querySelector("#tb .tltb-empty");
+  ok(empty && !empty.hidden, "empty message shows when rows is empty");
+  tb.destroy();
+  ok(document.getElementById("tb").innerHTML === "", "destroy clears the host");
+
+  /* ---- timepicker ---- */
+  var changed = null;
+  var tp = TimePickerLoader.create(document.getElementById("tp"), {
+    value: "09:45", minuteStep: 5, onChange: function (v) { changed = v; }
+  });
+  var spins = document.querySelectorAll("#tp [role='spinbutton']");
+  ok(spins.length === 2, "two spinbuttons", spins.length);
+  ok(spins[0].getAttribute("aria-valuenow") === "9" && spins[1].getAttribute("aria-valuenow") === "45",
+    "initial value painted into both spinbuttons",
+    spins[0].getAttribute("aria-valuenow") + ":" + spins[1].getAttribute("aria-valuenow"));
+  ok(spins[0].getAttribute("aria-valuemax") === "23" && spins[1].getAttribute("aria-valuemax") === "59",
+    "spinbutton ranges bound");
+  // hour up
+  tp.bumpHour(1);
+  ok(tp.get() === "10:45", "bumpHour(+1) -> 10:45", tp.get());
+  // minute +5 wraps in fives
+  tp.bumpMinute(2);
+  ok(tp.get() === "10:55", "two minute bumps -> 10:55", tp.get());
+  tp.bumpMinute(1);
+  ok(tp.get() === "11:00", "minute wraps to the next hour at :55 + 5", tp.get());
+  ok(changed === "11:00", "onChange fired with the value", changed);
+  // typed entry
+  spins[0].value = "23";
+  spins[0].dispatchEvent(new Event("blur"));
+  ok(tp.get() === "23:00", "typed hour commits on blur", tp.get());
+  spins[0].value = "99";
+  spins[0].dispatchEvent(new Event("blur"));
+  ok(tp.get() === "23:00", "out-of-range entry clamps", tp.get());
+  // set()
+  tp.set("00:30");
+  ok(tp.get() === "00:30", "set() paints", tp.get());
+  ok(document.querySelector("#tp .tltp-value").textContent === "00:30", "value line reads 00:30");
+  tp.destroy();
+  ok(document.getElementById("tp").innerHTML === "", "destroy clears the host");
+
+  // 12-hour mode
+  var tp2 = TimePickerLoader.create(document.getElementById("tp2"), { value: "15:30", format24: false });
+  ok(document.querySelector("#tp2 .tltp-ampm").textContent === "PM", "12-hour mode shows PM");
+  ok(document.querySelector("#tp2 .tltp-value").textContent === "3:30 PM",
+    "value line reads 3:30 PM", document.querySelector("#tp2 .tltp-value").textContent);
+  document.querySelector("#tp2 .tltp-ampm").click();
+  ok(tp2.get() === "03:30", "AM/PM toggle flips the hour", tp2.get());
+  tp2.destroy();
+
+  out.forEach(function (l) { if (l.indexOf("FAIL") === 0) fails++; });
+  document.getElementById("log").textContent = out.join("\n");
+  document.title = "DATA: " + fails + " FAILED";
+})();
+</script>
+</body></html>

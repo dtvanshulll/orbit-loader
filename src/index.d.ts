@@ -651,6 +651,14 @@ export const Solid3DLoader: {
     destroy(): void;
   };
 };
+export const TableLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+};
+export const TimePickerLoader: {
+  create(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+  wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
+};
 export const SequenceLoader: {
   create(steps: SequenceStep[], options?: {
     loop?: boolean;

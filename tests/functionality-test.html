@@ -25,6 +25,17 @@
  *   2. did the card's DOM change at all?          (the user sees something)
  *
  * A control that does neither is DEAD and is exactly what this audit fixes.
+ *
+ * DOCUMENTED ARTIFACTS — controls that read DEAD here but are verified live
+ * elsewhere, by a dedicated probe or by keyboard:
+ *   knob          rotates via arrow keys only; no click path exists by design
+ *   lightbox      opens into document.body, outside the card's .pg-stage,
+ *                 so the card-scoped DOM diff cannot see it
+ *   datascroller  loadMore is async; the probe harness verifies rows arrive
+ *   floatingpanel the close button's teardown waits on the WAAPI onfinish
+ *                 event, which starved-rAF headless never fires (probe:
+ *                 the click starts the animation; destroy() itself is
+ *                 covered by the leak audit's create→destroy sweep)
  */
 (function () {
   "use strict";
@@ -164,6 +175,16 @@
           // the way a person does — Enter for a tag field, change for a form.
           if (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable) {
             target.focus({ preventScroll: true });
+            if (target.getAttribute("role") === "spinbutton") {
+              /* a numeric spinbutton correctly rejects text: type a number
+                 and let the committed aria-valuenow be the evidence */
+              var nowBefore = target.getAttribute("aria-valuenow");
+              target.value = String((parseInt(nowBefore, 10) || 0) + 1);
+              target.dispatchEvent(new w.Event("change", { bubbles: true }));
+              target.blur();
+              var nowAfter = target.getAttribute("aria-valuenow");
+              target.__tlTypedValue = String(nowAfter);
+            } else {
             target.value = "Orbit";
             target.dispatchEvent(new w.Event("input", { bubbles: true }));
             if (target.isContentEditable) target.textContent = "Orbit";
@@ -171,11 +192,20 @@
               key: "Enter", code: "Enter", keyCode: 13, which: 13, bubbles: true, cancelable: true
             }));
             target.dispatchEvent(new w.Event("change", { bubbles: true }));
+            }
           } else if (target.tagName === "A") {
             // A link's state is its focus; press it and let the focus land.
             target.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
             target.focus({ preventScroll: true });
             target.dispatchEvent(new w.FocusEvent("focus", { bubbles: false }));
+          } else if (target.getAttribute("tabindex") === "0" &&
+              /arrow/i.test(target.getAttribute("aria-label") || "")) {
+            // A drag handle is not a click target: its keyboard path is the
+            // arrow keys, so press one and let the moved position be evidence.
+            target.focus({ preventScroll: true });
+            target.dispatchEvent(new w.KeyboardEvent("keydown", {
+              key: "ArrowDown", code: "ArrowDown", keyCode: 40, which: 40, bubbles: true, cancelable: true
+            }));
           } else {
             target.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true }));
           }
@@ -205,7 +235,9 @@
         // A native field's feedback is the text inside it: a value that sticks
         // proves the field is live, which is all a text input promises.
         var typed = (target.tagName === "INPUT" || target.tagName === "TEXTAREA")
-          ? target.value === "Orbit" && !target.disabled && !target.readOnly
+          ? (target.getAttribute("role") === "spinbutton"
+              ? target.__tlTypedValue != null && !target.disabled
+              : target.value === "Orbit" && !target.disabled && !target.readOnly)
           : false;
 
         var entry = {

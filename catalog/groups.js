@@ -58,6 +58,8 @@
         "editable", "mention", "cascade"
       ,
         "datepicker", "textarea"
+      ,
+        "timepicker"
       ]
     },
     {
@@ -139,6 +141,8 @@
         "actionbar", "beams", "compare"
       ,
         "picklist", "datascroller", "terminal"
+      ,
+        "table"
       ]
     },
     {

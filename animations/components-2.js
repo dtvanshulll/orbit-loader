@@ -231,6 +231,50 @@
       value: "Ships the shaded hero faces and the orbit split.\nFixes the split button's dead main action.",
       minRows: 2, maxRows: 5, maxLength: 160
     }
+  },
+
+  {
+    name: "Data Table",
+    style: "table",
+    group: "data",
+    motion: "state",
+    note: "A real table: sortable headers carry aria-sort, rows FLIP to their new order",
+    tags: ['table','grid','sort','data','columns','rows'],
+    box: {
+      width: 320, height: 248, borderRadius: 8, background: "#1c1b19",
+      border: "1px solid #33312c",
+      styleCss: "padding:14px;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:center;overflow:hidden"
+    },
+    options: {
+      caption: "Deploys this week",
+      columns: [
+        { key: "service", label: "Service" },
+        { key: "env", label: "Env" },
+        { key: "deploys", label: "Deploys", align: "right" }
+      ],
+      rows: [
+        { service: "checkout", env: "prod", deploys: 14 },
+        { service: "search", env: "prod", deploys: 9 },
+        { service: "billing", env: "stage", deploys: 21 },
+        { service: "auth", env: "prod", deploys: 6 },
+        { service: "media", env: "stage", deploys: 17 }
+      ]
+    }
+  },
+
+  {
+    name: "Time Picker",
+    style: "timepicker",
+    group: "forms",
+    motion: "state",
+    note: "Hour and minute steppers, real spinbuttons, minutes wrap in fives",
+    tags: ['time','picker','stepper','hour','minute','schedule'],
+    box: {
+      width: 320, height: 148, borderRadius: 8, background: "#1c1b19",
+      border: "1px solid #33312c",
+      styleCss: "padding:16px;box-sizing:border-box;display:flex;align-items:center;justify-content:center"
+    },
+    options: { value: "09:45", minuteStep: 5, label: "Start time" }
   }
   );
 })(typeof window !== "undefined" ? window : this);

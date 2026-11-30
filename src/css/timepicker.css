@@ -1,0 +1,110 @@
+/* TimePickerLoader — hour/minute steppers around a colon, live value line.
+   Tokens only; the value tick is a state change, not motion. */
+
+.orbit-loader-timepicker {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: var(--tl-raised);
+  border: 1px solid var(--tl-border);
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.tltp-row {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  grid-auto-rows: auto;
+  justify-content: center;
+  align-items: center;
+  column-gap: 4px;
+  row-gap: 2px;
+}
+
+.tltp-mid {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+
+.tltp-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tltp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--tl-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--tl-text);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.tltp-btn:hover { background: var(--tl-sunken); }
+
+.tltp-btn:focus-visible {
+  outline: 2px solid var(--tl-accent);
+  outline-offset: 2px;
+}
+
+.tltp-field {
+  width: 34px;
+  padding: 6px 2px;
+  border: 1px solid var(--tl-border);
+  border-radius: 6px;
+  background: var(--tl-sunken);
+  color: var(--tl-text);
+  font: 500 15px/1 var(--tl-font-display, "Poppins", Arial, sans-serif);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.tltp-field:focus-visible {
+  outline: 2px solid var(--tl-accent);
+  outline-offset: 1px;
+  border-color: var(--tl-border-hi);
+}
+
+.tltp-colon {
+  font: 500 18px/1 var(--tl-font-display, "Poppins", Arial, sans-serif);
+  color: var(--tl-light);
+  padding: 0 2px;
+}
+
+.tltp-ampm {
+  padding: 8px 10px;
+  margin-left: 6px;
+  border: 1px solid var(--tl-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--tl-text);
+  font: 500 11px/1 var(--tl-font-display, "Poppins", Arial, sans-serif);
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+.tltp-ampm:hover { background: var(--tl-sunken); }
+
+.tltp-ampm:focus-visible {
+  outline: 2px solid var(--tl-accent);
+  outline-offset: 2px;
+}
+
+.tltp-value {
+  font: 400 12px/1 var(--tl-font-body, "Lora", Georgia, serif);
+  color: var(--tl-light);
+  font-variant-numeric: tabular-nums;
+  min-height: 12px;
+}

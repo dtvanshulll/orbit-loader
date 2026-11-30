@@ -60,6 +60,8 @@ import './styles/terminal-loader.js';
 
 import './styles/datepicker-loader.js';
 import './styles/textarea-loader.js';
+import './styles/table-loader.js';
+import './styles/timepicker-loader.js';
 import './styles/countup-loader.js';
 import './styles/shake-loader.js';
 import './styles/shuffle-loader.js';
@@ -347,6 +349,8 @@ export const DataScrollerLoader = typeof window !== "undefined" ? window.DataScr
 export const TerminalLoader = typeof window !== "undefined" ? window.TerminalLoader : undefined;
 export const DatePickerLoader = typeof window !== "undefined" ? window.DatePickerLoader : undefined;
 export const TextareaLoader = typeof window !== "undefined" ? window.TextareaLoader : undefined;
+export const TableLoader = typeof window !== "undefined" ? window.TableLoader : undefined;
+export const TimePickerLoader = typeof window !== "undefined" ? window.TimePickerLoader : undefined;
 export const shapes = typeof window !== "undefined" ? window.OrbitLoaderShapes : undefined;
 
 /** Every style keyed by name — handy for config-driven UIs. */
@@ -505,5 +509,7 @@ export const styles = {
   terminal: TerminalLoader,
   datepicker: DatePickerLoader,
   textarea: TextareaLoader,
+  table: TableLoader,
+  timepicker: TimePickerLoader,
   sequence: SequenceLoader
 };

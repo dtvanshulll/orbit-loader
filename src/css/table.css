@@ -1,0 +1,117 @@
+/* TableLoader — a real table: header sort buttons, zebra body, empty state.
+   Tokens only; the row FLIP on sort is the one motion, collapsed twice over
+   (JS class + media query). */
+
+.orbit-loader-table {
+  max-width: 100%;
+}
+
+.tltb-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--tl-raised);
+  border: 1px solid var(--tl-border);
+  border-radius: 8px;
+  overflow: hidden;
+  font: 400 12px/1.4 var(--tl-font-body, "Lora", Georgia, serif);
+  color: var(--tl-text);
+}
+
+.tltb-caption {
+  text-align: left;
+  font: 500 11px/1 var(--tl-font-display, "Poppins", Arial, sans-serif);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tl-light);
+  padding: 0 0 8px;
+}
+
+.tltb-th {
+  padding: 2px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--tl-border);
+  background: var(--tl-sunken);
+  font: 500 11px/1 var(--tl-font-display, "Poppins", Arial, sans-serif);
+  letter-spacing: 0.03em;
+  color: var(--tl-light);
+}
+
+.tltb-sort {
+  padding: 0 2px;
+  min-height: 24px;
+  box-sizing: border-box;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tltb-sort:hover { color: var(--tl-text); }
+
+.tltb-sort:focus-visible {
+  outline: 2px solid var(--tl-accent);
+  outline-offset: 2px;
+}
+
+/* the sort direction marker: a CSS triangle, aria-sort carries the meaning */
+.tltb-th[aria-sort="ascending"] .tltb-sort::after,
+.tltb-th[aria-sort="descending"] .tltb-sort::after {
+  content: "";
+  border: 4px solid transparent;
+  margin-top: 3px;
+}
+
+.tltb-th[aria-sort="ascending"] .tltb-sort::after {
+  border-bottom-color: var(--tl-text);
+}
+
+.tltb-th[aria-sort="descending"] .tltb-sort::after {
+  border-top-color: var(--tl-text);
+}
+
+.tltb-td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--tl-border);
+}
+
+.orbit-loader-table.is-dense .tltb-td { padding: 5px 12px; }
+
+.tltb-tr:last-child .tltb-td { border-bottom: 0; }
+
+.tltb-tr.is-odd { background: var(--tl-sunken); }
+
+.tltb-tr[tabindex]:hover { background: var(--tl-raised); }
+
+.tltb-tr[tabindex]:focus-visible {
+  outline: 2px solid var(--tl-accent);
+  outline-offset: -2px;
+}
+
+.tltb-right { text-align: right; }
+.tltb-center { text-align: center; }
+
+.tltb-empty {
+  padding: 18px 12px;
+  text-align: center;
+  font: 400 12px/1.4 var(--tl-font-body, "Lora", Georgia, serif);
+  color: var(--tl-light);
+  background: var(--tl-raised);
+  border: 1px solid var(--tl-border);
+  border-radius: 8px;
+}
+
+/* sort FLIP: transform/opacity only */
+.orbit-loader-table.tltb-no-anim .tltb-tr {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader-table .tltb-tr {
+    transition: none !important;
+  }
+}
