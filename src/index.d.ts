@@ -590,6 +590,67 @@ export const TextareaLoader: {
   create(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
   wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
 };
+export const Solid3DLoader: {
+  create(el: HTMLElement | string, options?: {
+    shape?: 'icosahedron' | 'sphere' | 'torus' | 'box';
+    detail?: number;
+    material?: 'matte' | 'metal' | 'glass' | 'wire';
+    speed?: number;
+    light?: number;
+    zoom?: number;
+    scroll?: number;
+    pointer?: boolean;
+    tone?: number | null;
+  }): {
+    el: HTMLElement;
+    canvas: HTMLCanvasElement;
+    unsupported: boolean;
+    start(): void;
+    stop(): void;
+    pause(): void;
+    resume(): void;
+    /** One frame at `ms` — the deterministic path for tests and captures. */
+    step(ms: number): void;
+    isRunning(): boolean;
+    reduced: boolean;
+    setShape(next: 'icosahedron' | 'sphere' | 'torus' | 'box'): void;
+    setMaterial(next: 'matte' | 'metal' | 'glass' | 'wire'): void;
+    setSpeed(v: number): void;
+    setLight(v: number): void;
+    setZoom(v: number): void;
+    reset(): void;
+    destroy(): void;
+  };
+  wrap(el: HTMLElement | string, options?: {
+    shape?: 'icosahedron' | 'sphere' | 'torus' | 'box';
+    detail?: number;
+    material?: 'matte' | 'metal' | 'glass' | 'wire';
+    speed?: number;
+    light?: number;
+    zoom?: number;
+    scroll?: number;
+    pointer?: boolean;
+    tone?: number | null;
+  }): {
+    el: HTMLElement;
+    canvas: HTMLCanvasElement;
+    unsupported: boolean;
+    start(): void;
+    stop(): void;
+    pause(): void;
+    resume(): void;
+    step(ms: number): void;
+    isRunning(): boolean;
+    reduced: boolean;
+    setShape(next: 'icosahedron' | 'sphere' | 'torus' | 'box'): void;
+    setMaterial(next: 'matte' | 'metal' | 'glass' | 'wire'): void;
+    setSpeed(v: number): void;
+    setLight(v: number): void;
+    setZoom(v: number): void;
+    reset(): void;
+    destroy(): void;
+  };
+};
 export const SequenceLoader: {
   create(steps: SequenceStep[], options?: {
     loop?: boolean;

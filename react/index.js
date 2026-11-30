@@ -27,6 +27,7 @@ import {
   CompareLoader, LikeLoader, FlipLoader, AvatarLoader, PaginationLoader, ShimmerLoader, OtpLoader, RatingLoader, KbdLoader, CarouselLoader, RevealLoader, MagneticLoader, DockLoader, BeamsLoader, ScrollProgressLoader, TextRotateLoader, ComboboxLoader, SegmentLoader, ContextMenuLoader, SplitLoader, ChatLoader, ThreadLoader, StatusDotLoader, AlertLoader, LiftLoader, LinkUnderlineLoader, TickerLoader, SparklineLoader, MeterLoader, ProgressRingLoader, NotificationBadgeLoader, CountdownLoader, QuoteFadeLoader, TiltLoader, HighlightLoader, ZoomLoader, SpeedDialLoader, BannerLoader, CharFlipLoader, WordMorphLoader, LetterStaggerLoader, CoverflowLoader, KineticTextLoader, PixelDissolveLoader, CursorCardLoader, HoverPreviewLoader, SharedTooltipLoader, DeckFanLoader, AuroraLoader, RaysLoader, LightLinesLoader, WaveGridLoader, GridPlaneLoader, GooeyMorphLoader, CornerBracketsLoader, ScattersettleLoader, StackCardsLoader, FlipMoveLoader, LiquidHoverLoader, GlowFollowLoader, CursorTrailLoader, ElasticStackLoader, CellGlideLoader, DropzoneLoader, AttachmentLoader, PopoverLoader, CreditCardLoader, CookieBarLoader, ShareBarLoader, BlurUpLoader, RippleButtonLoader, TextMaskLoader, MaskInputLoader, SwatchLoader, ProgressPillsLoader, ScrollShadowLoader, StickyHeaderLoader, EmptyStateLoader, TabBarLoader, MenuBarLoader, ActionListLoader, ActionBarLoader, ScrollTopLoader, CoachmarkLoader, BreadcrumbLoader, SortHeaderLoader, SortableLoader, SwipeLoader, TreeViewLoader, ToastStackLoader, ChipLoader, ToggletipLoader, ThemeSwitchLoader, CopyButtonLoader, BookmarkLoader, IconButtonLoader, StepperInputLoader, TagInputLoader, VotingLoader, SubscribeLoader, FabLoader, CharCounterLoader,
   PathWipeLoader, ShakeLoader, ShuffleLoader, TypewriterLoader,
   ScrollVelocityLoader, DitherFieldLoader, TextIlluminateLoader, ParticleFieldLoader,
+  Solid3DLoader,
   shapes
 } from '../src/traceloop.js';
 
@@ -267,3 +268,4 @@ export const DataScroller = makeComponent(DataScrollerLoader, 'DataScroller', tr
 export const Terminal = makeComponent(TerminalLoader, 'Terminal', true);
 export const DatePicker = makeComponent(DatePickerLoader, 'DatePicker', true);
 export const Textarea = makeComponent(TextareaLoader, 'Textarea', true);
+export const Solid3D = makeComponent(Solid3DLoader, 'Solid3D', true);
