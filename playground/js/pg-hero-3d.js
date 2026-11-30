@@ -20,34 +20,9 @@
   "use strict";
 
   var doc = global.document;
-
-  // An icosahedron, normalised. Small enough to read as a solid, open enough to
-  // see through — the wireframe is the point.
-  var PHI = (1 + Math.sqrt(5)) / 2;
-  var BASE = [
-    [-1, PHI, 0], [1, PHI, 0], [-1, -PHI, 0], [1, -PHI, 0],
-    [0, -1, PHI], [0, 1, PHI], [0, -1, -PHI], [0, 1, -PHI],
-    [PHI, 0, -1], [PHI, 0, 1], [-PHI, 0, -1], [-PHI, 0, 1]
-  ].map(function (v) {
-    var l = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
-    return [v[0] / l, v[1] / l, v[2] / l];
-  });
-
-  // Edges are the pairs at the shortest vertex distance — no table to maintain.
-  var EDGES = (function () {
-    var out = [];
-    for (var i = 0; i < BASE.length; i++) {
-      for (var j = i + 1; j < BASE.length; j++) {
-        var d = Math.sqrt(
-          Math.pow(BASE[i][0] - BASE[j][0], 2) +
-          Math.pow(BASE[i][1] - BASE[j][1], 2) +
-          Math.pow(BASE[i][2] - BASE[j][2], 2)
-        );
-        if (d < 1.2) out.push([i, j]);
-      }
-    }
-    return out;
-  })();
+  var GEO = global.PG && global.PG.heroGeo;
+  var BASE = GEO && GEO.BASE, EDGES = GEO && GEO.EDGES,
+      FACES = GEO && GEO.FACES, ORBITS = GEO && GEO.ORBITS;
 
   function vec(x, y, z) { return [x, y, z]; }
 
@@ -107,8 +82,8 @@
     // Perspective: one focal length, a real camera distance, no magic numbers
     // hidden in the draw call.
     function project(p) {
-      var fov = 2.6;
-      var dist = 2.6 / settings.depth;
+      var fov = 2.9;
+      var dist = 2.35 / settings.depth;
       var z = p[2] + dist;
       if (z < 0.2) return null;
       var s = (Math.min(W, H) * 0.42 * fov) / z;
@@ -137,10 +112,100 @@
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
 
+      // contact shadow: grounds the object — without it the solid floats on
+      // the panel instead of standing in the space
+      var shadowY = H / 2 + Math.min(W, H) * 0.34;
+      var shadowR = Math.min(W, H) * 0.24 * (1 + pitch * 0.35);
+      ctx.fillStyle = "rgba(0,0,0,0.16)";
+      ctx.beginPath();
+      ctx.ellipse(W / 2, shadowY, shadowR, shadowR * 0.22, 0, 0, Math.PI * 2);
+      ctx.fill();
+
       var i;
       var pts = [];
       for (i = 0; i < BASE.length; i++) {
         pts.push(project(rotate(BASE[i])));
+      }
+
+      // orbit rings + satellites, split around the solid's centre plane so
+      // the near arc passes in front and the far arc disappears behind it
+      var satFar = [], satNear = [], ringPaths = [];
+      for (i = 0; i < ORBITS.length; i++) {
+        var ob = ORBITS[i];
+        var path = [];
+        var lastZ = 0;
+        for (var s = 0; s <= 48; s++) {
+          var ang = (s / 48) * Math.PI * 2;
+          var ox = Math.cos(ang) * ob.r, oz = Math.sin(ang) * ob.r;
+          var oy = -oz * Math.sin(ob.tilt);
+          var rp = rotate([ox, oy, oz * Math.cos(ob.tilt)]);
+          var pp = project(rp);
+          if (pp) { path.push(pp); lastZ = rp[2]; }
+        }
+        if (path.length > 2) ringPaths.push(path);
+        var sa = spin * ob.speed * 2.2 + ob.phase;
+        var sx = Math.cos(sa) * ob.r, sz = Math.sin(sa) * ob.r;
+        var sp2 = rotate([sx, -sz * Math.sin(ob.tilt), sz * Math.cos(ob.tilt)]);
+        var sp3 = project(sp2);
+        if (sp3) (sp2[2] < 0 ? satFar : satNear).push(sp3);
+      }
+
+      function drawRingHalf(paths, behind) {
+        for (var q = 0; q < paths.length; q++) {
+          var path = paths[q];
+          for (var w = 1; w < path.length; w++) {
+            var mid = (path[w - 1][2] + path[w][2]) / 2;
+            if ((behind && mid >= 0) || (!behind && mid < 0)) continue;
+            ctx.strokeStyle = "rgba(250,250,250," +
+              (behind ? 0.07 : 0.15).toFixed(3) + ")";
+            ctx.beginPath();
+            ctx.moveTo(path[w - 1][0], path[w - 1][1]);
+            ctx.lineTo(path[w][0], path[w][1]);
+            ctx.stroke();
+          }
+        }
+      }
+      drawRingHalf(ringPaths, true);
+      for (i = 0; i < satFar.length; i++) {
+        ctx.fillStyle = "rgba(250,250,250,0.30)";
+        ctx.beginPath();
+        ctx.arc(satFar[i][0], satFar[i][1], 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // faces: painter-sorted far to near, lit from one fixed direction and
+      // fogged by depth — this is what turns the drawing into a solid
+      var faces = [];
+      for (i = 0; i < FACES.length; i++) {
+        var f = FACES[i];
+        var pa = pts[f[0]], pb = pts[f[1]], pc = pts[f[2]];
+        if (!pa || !pb || !pc) continue;
+        var zAvg = (pa[2] + pb[2] + pc[2]) / 3;
+        faces.push({ z: zAvg, p: [pa, pb, pc], i: f });
+      }
+      faces.sort(function (a, b) { return b.z - a.z; });
+      var LX = -0.44, LY = -0.62, LZ = -0.65; // fixed light, normalised below
+      var LLen = Math.sqrt(LX * LX + LY * LY + LZ * LZ);
+      LX /= LLen; LY /= LLen; LZ /= LLen;
+      for (i = 0; i < faces.length; i++) {
+        var fc = faces[i];
+        var A = BASE[fc.i[0]], B = BASE[fc.i[1]], C = BASE[fc.i[2]];
+        var ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2];
+        var vx = C[0] - A[0], vy = C[1] - A[1], vz = C[2] - A[2];
+        var nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+        var nl = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+        var lit = (nx * LX + ny * LY + nz * LZ) / nl; // -1..1
+        var facing = -lit; // normal may point either way; take the lit side
+        if (facing < 0) facing = -facing * 0.25; // back faces: faint subsurface
+        var fog = 1 - Math.min(1, Math.max(0, fc.z - 1.4) / 2.6);
+        var alpha = (0.05 + facing * 0.16) * (0.35 + fog * 0.65);
+        ctx.fillStyle = "rgba(250,250,250," + alpha.toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.moveTo(fc.p[0][0], fc.p[0][1]);
+        ctx.lineTo(fc.p[1][0], fc.p[1][1]);
+        ctx.lineTo(fc.p[2][0], fc.p[2][1]);
+        ctx.closePath();
+        ctx.fill();
       }
 
       // far edges first so the near ones cross over them
@@ -166,29 +231,35 @@
       // the cloud: same shading rule, so depth reads as brightness
       var count = Math.round(CLOUD.length * Math.min(1.6, Math.max(0.15, settings.density)));
       var cloudPts = [];
+      var parX = (targetYaw - 0.6) * -9; // the cloud lags the solid: parallax
       for (i = 0; i < CLOUD.length; i++) {
         var p = rotate(CLOUD[i]);
         p = [p[0] * 1.26, p[1] * 1.26, p[2] * 1.26];
         cloudPts.push(project(p));
+        if (cloudPts[cloudPts.length - 1]) cloudPts[cloudPts.length - 1][0] += parX;
       }
       for (i = 0; i < count && i < cloudPts.length; i++) {
         var cp2 = cloudPts[i];
         if (!cp2) continue;
         var near2 = 1 - Math.min(1, Math.max(0, cp2[2] - 1.5) / 2.6);
-        var rr = 0.7 + near2 * 1.5;
+        // density scales the dots as well as the count: a density control that
+        // only added points barely moved the lit-pixel count once the shaded
+        // faces arrived, and a control you cannot see work is a dead control
+        var rr = (0.7 + near2 * 1.5) * (0.75 + Math.min(1.6, Math.max(0.15, settings.density)) * 0.4);
         ctx.fillStyle = "rgba(250,250,250," + (0.14 + near2 * 0.70).toFixed(3) + ")";
         ctx.beginPath();
         ctx.arc(cp2[0], cp2[1], rr, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // one elliptical ring around the solid: a second depth cue, and the thing
-      // that makes the object look like it is *in* a space rather than alone
-      ctx.strokeStyle = "rgba(250,250,250,0.16)";
-      ctx.beginPath();
-      ctx.ellipse(W / 2, H / 2, Math.min(W, H) * 0.38, Math.min(W, H) * 0.11,
-        0.35 + spin * 0.4, 0, Math.PI * 2);
-      ctx.stroke();
+      // near orbit arcs pass in front of everything but the cloud's nearest
+      drawRingHalf(ringPaths, false);
+      for (i = 0; i < satNear.length; i++) {
+        ctx.fillStyle = "rgba(250,250,250,0.85)";
+        ctx.beginPath();
+        ctx.arc(satNear[i][0], satNear[i][1], 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
       // the anchor dot: the object's centre, one clean point of focus
       ctx.fillStyle = "rgba(250,250,250,0.9)";
