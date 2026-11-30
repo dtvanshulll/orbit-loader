@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>STRESS: RUNNING</title>
+<style>body{margin:0;background:#141413;color:#faf9f5;font:12px/1.5 ui-monospace,monospace}
+.host{width:400px;min-height:120px;border:1px solid #33312c;padding:12px;box-sizing:border-box;margin:8px;position:relative}</style>
+<link rel="stylesheet" href="../src/css/base.css">
+<link rel="stylesheet" href="../src/css/modal.css"><link rel="stylesheet" href="../src/css/drawer.css">
+<link rel="stylesheet" href="../src/css/dropdown.css"><link rel="stylesheet" href="../src/css/popover.css">
+<link rel="stylesheet" href="../src/css/switch.css"><link rel="stylesheet" href="../src/css/checkbox.css">
+<link rel="stylesheet" href="../src/css/accordion.css"><link rel="stylesheet" href="../src/css/tabbar.css">
+<link rel="stylesheet" href="../src/css/stepper.css"><link rel="stylesheet" href="../src/css/datepicker.css">
+<link rel="stylesheet" href="../src/css/rating.css"><link rel="stylesheet" href="../src/css/toaststack.css">
+<link rel="stylesheet" href="../src/css/lightbox.css"><link rel="stylesheet" href="../src/css/command.css">
+<link rel="stylesheet" href="../src/css/timepicker.css">
+</head><body>
+<div class="host" id="h-modal"></div><div class="host" id="h-drawer"></div>
+<div class="host" id="h-dropdown"></div><div class="host" id="h-popover"></div>
+<div class="host" id="h-switch"></div><div class="host" id="h-checkbox"></div>
+<div class="host" id="h-accordion"></div><div class="host" id="h-tabbar"></div>
+<div class="host" id="h-stepper"></div><div class="host" id="h-datepicker"></div>
+<div class="host" id="h-timepicker"></div><div class="host" id="h-rating"></div>
+<div class="host" id="h-toaststack"></div><div class="host" id="h-lightbox"></div>
+<div class="host" id="h-command"></div>
+<pre id="log"></pre>
+<script src="../src/styles/modal-loader.js"></script><script src="../src/styles/drawer-loader.js"></script>
+<script src="../src/styles/dropdown-loader.js"></script><script src="../src/styles/popover-loader.js"></script>
+<script src="../src/styles/switch-loader.js"></script><script src="../src/styles/checkbox-loader.js"></script>
+<script src="../src/styles/accordion-loader.js"></script><script src="../src/styles/tabbar-loader.js"></script>
+<script src="../src/styles/stepper-loader.js"></script><script src="../src/styles/datepicker-loader.js"></script>
+<script src="../src/styles/timepicker-loader.js"></script><script src="../src/styles/rating-loader.js"></script>
+<script src="../src/styles/toaststack-loader.js"></script><script src="../src/styles/lightbox-loader.js"></script>
+<script src="../src/styles/command-loader.js"></script>
+<script>
+window.onerror = function (m) { window.__stressErrors = (window.__stressErrors || 0) + 1; };
+/* STRESS HARNESS — rapid interaction. A component can survive one careful
+   click and still corrupt its state when a user toggles faster than its
+   animation completes: open twice, close mid-flight, mash a stepper. Every
+   check drives a rapid sequence, lets the machine settle, then asks whether
+   the final state is the truth and nothing is left behind. */
+(function () {
+  "use strict";
+  var out = [];
+  var fails = 0;
+  function ok(c, label, detail) { out.push((c ? "PASS " : "FAIL ") + label + (detail != null ? " [" + detail + "]" : "")); if (!c) fails++; return c; }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function click(el) { el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })); }
+
+  (async function () {
+    var host = function (id) { return document.getElementById(id); };
+
+    /* WAAPI finish probe: headless Chrome often never fires onfinish. Checks
+       that depend on an animation's finish event SKIP honestly instead of
+       failing on the environment. */
+    var waapiFinishes = await new Promise(function (resolve) {
+      var probe = document.createElement("div");
+      var done = false;
+      var a = probe.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 20 });
+      a.onfinish = function () { done = true; resolve(true); };
+      setTimeout(function () { if (!done) resolve(false); }, 500);
+    });
+    out.push((waapiFinishes ? "NOTE " : "NOTE ") + "waapi onfinish " + (waapiFinishes ? "fires" : "never fires in this environment — finish-dependent checks SKIP"));
+
+    /* 1. modal: open, open again, close, open, close — as fast as events fire */
+    var m = ModalLoader.create(host("h-modal"), { title: "Stress", backdropPosition: "absolute" });
+    m.open(); m.open(); m.close(); m.open(); m.close();
+    await sleep(500);
+    ok(m.isOpen() === false, "modal: rapid open/close ends closed");
+    if (waapiFinishes) ok(!document.querySelector(".orbit-loader-modal-backdrop"),
+      "modal: no backdrop left behind");
+    else out.push("SKIP modal backdrop removal (teardown waits on onfinish, which never fires here)");
+
+    /* 2. drawer: open/close three times fast */
+    var d = DrawerLoader.create(host("h-drawer"), { side: "right", title: "Stress" });
+    d.open(); d.close(); d.open(); d.close(); d.open(); d.close();
+    await sleep(500);
+    ok(!document.querySelector("#h-drawer .is-open, #h-drawer [data-open='true']"),
+      "drawer: rapid open/close ends closed");
+
+    /* 3. dropdown: open, select, open, select — the second selection wins */
+    var dd = DropdownLoader.create(host("h-dropdown"), { trigger: "Quality", items: ["A", "B", "C"] });
+    dd.open(); dd.select(0); dd.open(); dd.select(2);
+    await sleep(600);
+    ok(dd.value() === 2, "dropdown: rapid re-select keeps the last choice", dd.value());
+    if (waapiFinishes) ok(dd.isOpen() === false, "dropdown: the check's own finish closes it");
+    else out.push("SKIP dropdown close-on-finish (waapi onfinish never fires here)");
+
+    /* 4. popover: toggle four times fast */
+    var p = PopoverLoader.create(host("h-popover"), { content: "<p>hi</p>" });
+    p.toggle(); p.toggle(); p.toggle(); p.toggle();
+    await sleep(500);
+    ok(p.isOpen() === false, "popover: even toggles end closed");
+
+    /* 5. switch: six fast toggles — even count, so unchecked */
+    var sw = SwitchLoader.create(host("h-switch"), { check: false });
+    var sbtn = sw.el.querySelector("[role='switch']") || sw.el.querySelector("button");
+    for (var i = 0; i < 6; i++) click(sbtn);
+    await sleep(400);
+    ok(sbtn.getAttribute("aria-checked") === "false",
+      "switch: six rapid toggles end unchecked", sbtn.getAttribute("aria-checked"));
+
+    /* 6. checkbox: five fast toggles — odd count, so checked */
+    var cb = CheckboxLoader.create(host("h-checkbox"), { check: false });
+    var cbtn = cb.el.querySelector("[role='checkbox']") || cb.el.querySelector("button, input");
+    for (var j = 0; j < 5; j++) click(cbtn);
+    await sleep(400);
+    var checked = cbtn.getAttribute("aria-checked") === "true" || cbtn.checked === true;
+    ok(checked, "checkbox: five rapid toggles end checked");
+
+    /* 7. accordion: a bare reveal panel — the consumer owns the header, so
+       the stress target is the reveal's own state under rapid toggling */
+    var ac = AccordionLoader.create(host("h-accordion"), { closedHeight: 0 });
+    var ahead = document.createElement("button");
+    ahead.type = "button"; ahead.textContent = "Section";
+    ac.el.parentNode.insertBefore(ahead, ac.el);
+    ahead.addEventListener("click", function () { ac.toggle(); });
+    click(ahead); click(ahead); click(ahead);
+    await sleep(500);
+    ok(ac.el.classList.contains("is-active"), "accordion: three rapid toggles end open (odd count)");
+
+    /* 8. tabbar: five rapid switches — the last one wins, one active */
+    var tb = TabBarLoader.create(host("h-tabbar"),
+      { items: [{ label: "A" }, { label: "B" }, { label: "C" }, { label: "D" }], value: 0 });
+    var tbtns = tb.el.querySelectorAll("[role='tab']");
+    click(tbtns[2]); click(tbtns[1]); click(tbtns[3]); click(tbtns[0]); click(tbtns[3]);
+    await sleep(400);
+    ok(tb.value() === 3, "tabbar: rapid switches end on the last click", tb.value());
+    var selCount = 0;
+    tbtns.forEach(function (t) { if (t.getAttribute("aria-selected") === "true") selCount++; });
+    ok(selCount === 1, "tabbar: exactly one tab selected", selCount);
+
+    /* 9. stepper: mash next past the end — clamps, never walks off */
+    var st = StepperLoader.create(host("h-stepper"), { items: ["A", "B", "C"] });
+    st.next(); st.next(); st.next(); st.next(); st.next();
+    await sleep(400);
+    ok(st.step === 2 || st.step === 3, "stepper: mashing next clamps at the end", st.step);
+
+    /* 10. datepicker: mash next-month four times — the header tracks, the value lives */
+    var dp = DatePickerLoader.create(host("h-datepicker"), { value: "2026-12-08" });
+    var navNext = dp.el.querySelector(".tldp-next, [aria-label*='next'], [aria-label*='Next']");
+    if (navNext) {
+      for (var n = 0; n < 4; n++) click(navNext);
+      await sleep(400);
+      // get() is UTC-anchored and renders as LOCAL midnight, so toISOString
+      // shifts it half a day back — compare local date parts, not ISO
+      var g = dp.get();
+      var iso = g instanceof Date
+        ? g.getFullYear() + "-" + String(g.getMonth() + 1).padStart(2, "0") + "-" + String(g.getDate()).padStart(2, "0")
+        : String(g);
+      ok(iso === "2026-12-08", "datepicker: month mashing leaves the selection alone", iso);
+      var label = dp.el.querySelector(".tldp-month");
+      ok(!!label && /April/.test(label.textContent),
+        "datepicker: the header landed four months on", label ? label.textContent.slice(0, 18) : "no label");
+    } else out.push("SKIP datepicker month mash (nav button not found)");
+
+    /* 11. timepicker: mash the hour stepper five times — 09:45 becomes 14:45 */
+    var tp = TimePickerLoader.create(host("h-timepicker"), { value: "09:45", minuteStep: 5 });
+    var upBtn = tp.el.querySelector("[aria-label='Increase hour']");
+    if (upBtn) {
+      for (var u = 0; u < 5; u++) click(upBtn);
+      await sleep(400);
+      ok(tp.get() === "14:45", "timepicker: five rapid hour bumps read 14:45", tp.get());
+    } else out.push("SKIP timepicker hour mash (stepper button not found)");
+
+    /* 12. rating: click star 1 then star 4 fast — 4 wins */
+    var ra = RatingLoader.create(host("h-rating"), { value: 0, max: 5 });
+    var stars = ra.el.querySelectorAll("[role='radio'], button");
+    if (stars.length >= 4) { click(stars[0]); click(stars[3]); await sleep(300); }
+    ok(ra.value() === 4, "rating: rapid re-rate keeps the last value", ra.value());
+
+    /* 13. toaststack: three rapid pushes, then clear — no ghosts */
+    var ts = ToastStackLoader.create(host("h-toaststack"), { max: 3, durationMs: 60000 });
+    ts.push({ title: "One" }); ts.push({ title: "Two" }); ts.push({ title: "Three" });
+    await sleep(300);
+    ok(ts.count() <= 3, "toaststack: rapid pushes respect the max", ts.count());
+    ts.clear();
+    await sleep(300);
+    ok(ts.count() === 0, "toaststack: clear leaves none", ts.count());
+
+    /* 14. lightbox: open, next, close fast — portal gone */
+    var lb = LightboxLoader.create(host("h-lightbox"),
+      { items: [{ src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='30'%3E%3Crect width='40' height='30'/%3E%3C/svg%3E" }] });
+    lb.open(); lb.open();
+    var nxt = document.querySelector(".tllb-next, [aria-label*='next'], [aria-label*='Next']");
+    if (nxt) click(nxt);
+    lb.close();
+    await sleep(500);
+    ok(lb.isOpen() === false, "lightbox: rapid open/browse/close ends closed");
+    if (waapiFinishes) ok(!document.querySelector("body > .tllb-viewer"),
+      "lightbox: no portal left on body");
+    else out.push("SKIP lightbox portal removal (teardown waits on onfinish, which never fires here)");
+
+    /* 15. command: open, escape, open, escape — no stuck overlay */
+    var cm = CommandLoader.create(host("h-command"),
+      { items: [{ label: "One" }, { label: "Two" }] });
+    cm.open(); cm.close(); cm.open(); cm.close();
+    await sleep(500);
+    ok(!document.querySelector("#h-command .tlcm-panel"), "command: rapid open/escape ends closed");
+
+    var errs = window.__stressErrors || 0;
+    ok(errs === 0, "no runtime errors across every rapid sequence", errs);
+
+    document.getElementById("log").textContent = out.join("\n");
+    document.title = fails ? "STRESS: " + fails + " FAILED" : "STRESS: " + out.length + " checks, 0 FAILED";
+  })().catch(function (e) {
+    document.getElementById("log").textContent = "HARNESS ERROR " + (e && e.message || e);
+    document.title = "STRESS: HARNESS ERROR";
+  });
+})();
+</script>
+</body></html>

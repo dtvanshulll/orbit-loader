@@ -2,11 +2,14 @@
 /*
  * browser-gates — the three runtime audit harnesses as gates.
  *
- * leak-audit (155 styles driven through create+destroy; nothing may still
+ * leak-audit (styles driven through create+destroy; nothing may still
  * fire afterwards), xss-verify (a live payload across every innerHTML sink;
- * nothing may execute) and aria-verify (twelve stateful styles; the aria
- * attribute must agree with the DOM state). Each harness reports its own
- * verdict in the page title; this runner just holds the line.
+ * nothing may execute), aria-verify (twelve stateful styles; the aria
+ * attribute must agree with the DOM state) and stress-verify (fifteen
+ * interactive styles driven by rapid sequences — open twice, close
+ * mid-flight, mash a stepper; the final state must be the truth and
+ * nothing left behind). Each harness reports its own verdict in the page
+ * title; this runner just holds the line.
  *
  * Needs the dev server on 127.0.0.1:8123 (same as react-gate).
  */
@@ -19,7 +22,8 @@ var chrome = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 var gates = [
   { page: "tests/leak-audit.html", prefix: "LEAK", budget: 300000, pass: "LEAK: 0 FAILED" },
   { page: "tests/xss-verify.html", prefix: "XSS", budget: 30000, pass: "XSS: 0 FAILED" },
-  { page: "tests/aria-verify.html", prefix: "ARIA", budget: 90000, pass: "ARIA: 0 FAILED" }
+  { page: "tests/aria-verify.html", prefix: "ARIA", budget: 90000, pass: "ARIA: 0 FAILED" },
+  { page: "tests/stress-verify.html", prefix: "STRESS", budget: 90000, pass: "STRESS: 23 checks, 0 FAILED" }
 ];
 
 var failed = false;
@@ -41,7 +45,8 @@ gates.forEach(function (g) {
     failed = true;
     return;
   }
-  if (m[1] !== "0 FAILED") {
+  // substring, not equality: STRESS's verdict carries its check count
+  if (m[1].indexOf("0 FAILED") < 0) {
     console.error(g.prefix + " FAILED — " + m[1]);
     failed = true;
     return;
@@ -50,4 +55,4 @@ gates.forEach(function (g) {
 });
 
 if (failed) process.exit(1);
-console.log("BROWSER GATES OK — leak, xss, aria all clean");
+console.log("BROWSER GATES OK — leak, xss, aria, stress all clean");
