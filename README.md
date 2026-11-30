@@ -257,6 +257,8 @@ are the per-project one.
 | `src/styles/lightbox-loader.js` | `LightboxLoader` | a full-screen viewer that opens from the thumbnail's rect |
 | `src/styles/datascroller-loader.js` | `DataScrollerLoader` | an infinite list with a skeleton tail |
 | `src/styles/terminal-loader.js` | `TerminalLoader` | a console that runs commands and prints their output |
+| `src/styles/datepicker-loader.js` | `DatePickerLoader` | a month grid that opens from an input |
+| `src/styles/textarea-loader.js` | `TextareaLoader` | an autosizing textarea with counter and invalid shake |
 | `src/styles/textilluminate-loader.js` | `TextIlluminateLoader` | a sentence that lights up word by word as it crosses the viewport |
 | `src/styles/gooeymorph-loader.js` | `GooeyMorphLoader` | a round search button that unwinds into a field |
 | `src/styles/cornerbrackets-loader.js` | `CornerBracketsLoader` | corner brackets growing from their dots on hover |

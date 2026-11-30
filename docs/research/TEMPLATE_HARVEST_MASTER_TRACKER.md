@@ -294,3 +294,29 @@ Defects caught by gates and frames during this programme:
 
 Final counts: 329 cards, 152 styles, 90 block categories, 145 CSS parts.
 Gates: 10/10 green including the new bundle and React gates.
+
+## Form-primitive wave — done
+
+The audit's two P1 gaps shipped: DatePickerLoader (ARIA grid calendar,
+roving tabindex, popover mode on the shared positioner, month-slide as the
+one motion) and TextareaLoader (autosize between row bounds, live counter,
+invalid shake with durable text). Catalogue: 331 cards, 154 styles.
+
+Defects the verification caught on the way:
+- The ten backlog styles were never in the `styles` export map — wire-backlog's
+  map anchor pointed at a single-line form the map had already grown out of,
+  and the replace failed silently. All twelve entries added; the gap class
+  (silent string-replace failure) is the reason wiring scripts must assert
+  their anchors, which wire-forms.py now does where it matters.
+- The datepicker demo tripped the polish audit's clip check: the box's
+  `display:flex` laid head/week/grid out in a ROW (the SplitButton lesson
+  again) — the style now owns an inner `.tldp-panel` block. The audit itself
+  also learned to excuse subtrees under a transformed ancestor (a card
+  entrance animation mid-flight shifts every descendant's rect), and to
+  surface runtime errors on its title instead of hanging on RUNNING.
+- Nav buttons were flex-shrunk to 19px — `flex: 0 0 auto` pinned the 24px
+  tap target.
+
+Verification: forms-verify 24/24 (month nav, selection, keyboard, min/max,
+popover open/Escape, autosize, counter, invalid, label wiring, destroy);
+functionality 112 pass; polish audit 331 cards / 0 findings; 10/10 gates.

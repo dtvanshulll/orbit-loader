@@ -56,6 +56,8 @@
         "kbd"
       ,
         "editable", "mention", "cascade"
+      ,
+        "datepicker", "textarea"
       ]
     },
     {

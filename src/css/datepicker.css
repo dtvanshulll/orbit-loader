@@ -1,0 +1,144 @@
+/* DatePickerLoader — month grid: header nav, weekday row, day grid.
+   Tokens only; 8px surface radius, 6px control radius; the month-change
+   slide is the one motion, collapsed under reduced motion. */
+
+.orbit-loader-datepicker {
+  display: inline-block;
+  padding: 12px;
+  background: var(--tl-raised);
+  border: 1px solid var(--tl-border);
+  border-radius: 8px;
+  box-sizing: border-box;
+  font: 400 12px/1 var(--tl-font-body, "Lora", Georgia, serif);
+  color: var(--tl-text);
+  user-select: none;
+}
+
+.tldp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.tldp-month {
+  font: 500 12.5px/1 var(--tl-font-display, "Poppins", Arial, sans-serif);
+  letter-spacing: 0.01em;
+}
+
+.tldp-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto; /* a flex sibling must never shrink the tap target */
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--tl-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--tl-text);
+  cursor: pointer;
+}
+
+.tldp-nav:hover { background: var(--tl-sunken); }
+.tldp-nav:focus-visible {
+  outline: 2px solid var(--tl-accent);
+  outline-offset: 2px;
+}
+
+.tldp-week {
+  display: grid;
+  grid-template-columns: repeat(7, 32px);
+  gap: 2px 0;
+  margin-bottom: 2px;
+}
+
+.tldp-dow {
+  text-align: center;
+  font: 500 10px/16px var(--tl-font-display, "Poppins", Arial, sans-serif);
+  color: var(--tl-light);
+  letter-spacing: 0.04em;
+}
+
+.tldp-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 32px);
+  grid-auto-rows: 28px;
+  gap: 2px 0;
+}
+
+.tldp-row {
+  display: contents;
+}
+
+.tldp-day {
+  width: 32px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--tl-text);
+  font: 400 11.5px/1 var(--tl-font-body, "Lora", Georgia, serif);
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.tldp-day:hover { background: var(--tl-sunken); }
+.tldp-day:focus-visible {
+  outline: 2px solid var(--tl-accent);
+  outline-offset: 1px;
+}
+
+.tldp-day.is-out { color: var(--tl-light); }
+
+.tldp-day.is-today {
+  border-color: var(--tl-border-hi);
+}
+
+.tldp-day.is-selected {
+  background: var(--tl-accent);
+  border-color: var(--tl-accent);
+  color: var(--tl-accent-ink);
+  font-weight: 500;
+}
+
+.tldp-day.is-disabled {
+  color: var(--tl-light);
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* month change: one column-width slide in the direction of travel */
+.tldp-grid.tldp-slide-next { animation: tldp-next 160ms cubic-bezier(0.22, 1, 0.36, 1); }
+.tldp-grid.tldp-slide-prev { animation: tldp-prev 160ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+@keyframes tldp-next {
+  from { opacity: 0.4; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes tldp-prev {
+  from { opacity: 0.4; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.orbit-loader-datepicker.tldp-no-anim .tldp-grid.tldp-slide-next,
+.orbit-loader-datepicker.tldp-no-anim .tldp-grid.tldp-slide-prev {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader-datepicker .tldp-grid.tldp-slide-next,
+  .orbit-loader-datepicker .tldp-grid.tldp-slide-prev {
+    animation: none;
+  }
+}
+
+/* the panel owns the internal stacking so a consumer's box display
+   (flex, grid…) cannot lay the calendar out sideways */
+.tldp-panel {
+  display: inline-block;
+  text-align: left;
+}

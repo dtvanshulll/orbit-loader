@@ -166,8 +166,8 @@ command palette, combobox, mention, dropzone, …).
 - [!] `editable`, `lightbox` — tap targets (M2)
 - [!] `splitbutton` — menu fallback + `:active` (H2)
 - [!] datascroller demo — `loadMore` (H1)
-- [ ] DatePicker (P1)
-- [ ] Textarea (P1)
+- [x] DatePicker (P1) — shipped as DatePickerLoader
+- [x] Textarea (P1) — shipped as TextareaLoader
 - [ ] Table / DataGrid (P2)
 - [ ] TimePicker (P2)
 - [ ] Resizable panels (P3)

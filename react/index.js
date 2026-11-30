@@ -265,3 +265,5 @@ export const Cascade = makeComponent(CascadeLoader, 'Cascade', true);
 export const Lightbox = makeComponent(LightboxLoader, 'Lightbox', true);
 export const DataScroller = makeComponent(DataScrollerLoader, 'DataScroller', true);
 export const Terminal = makeComponent(TerminalLoader, 'Terminal', true);
+export const DatePicker = makeComponent(DatePickerLoader, 'DatePicker', true);
+export const Textarea = makeComponent(TextareaLoader, 'Textarea', true);

@@ -7,3 +7,4 @@ tests/react-test.b*.js
 
 # temporary research checkouts (never shipped)
 .tmp/
+.audit/

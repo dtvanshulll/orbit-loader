@@ -1,0 +1,81 @@
+/* TextareaLoader — autosizing field with label, live counter and invalid
+   state. Tokens only; the height change is functional motion (120ms), the
+   shake is WAAPI from the JS and skipped under reduced motion. */
+
+.orbit-loader-textarea {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 100%;
+}
+
+.tlta-label {
+  font: 500 11px/1 var(--tl-font-display, "Poppins", Arial, sans-serif);
+  letter-spacing: 0.04em;
+  color: var(--tl-light);
+  text-transform: uppercase;
+}
+
+.tlta-field {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--tl-border);
+  border-radius: 6px;
+  background: var(--tl-sunken);
+  color: var(--tl-text);
+  font: 400 13px/20px var(--tl-font-body, "Lora", Georgia, serif);
+  box-sizing: border-box;
+  resize: none;
+  transition: height 120ms ease, border-color 140ms ease;
+}
+
+.tlta-field::placeholder { color: var(--tl-light); }
+
+.tlta-field:hover { border-color: var(--tl-border-hi); }
+
+.tlta-field:focus-visible {
+  outline: 2px solid var(--tl-accent);
+  outline-offset: 1px;
+  border-color: var(--tl-border-hi);
+}
+
+.tlta-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 16px;
+}
+
+.tlta-msg {
+  font: 400 11px/16px var(--tl-font-body, "Lora", Georgia, serif);
+  color: var(--tl-text);
+}
+
+.tlta-count {
+  font: 400 10.5px/16px var(--tl-font-display, "Poppins", Arial, sans-serif);
+  color: var(--tl-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.tlta-count.is-full { color: var(--tl-text); font-weight: 500; }
+
+/* invalid: the border and message carry the state; the shake is WAAPI */
+.orbit-loader-textarea.is-invalid .tlta-field {
+  border-color: var(--tl-accent-ink);
+}
+
+.orbit-loader-textarea.is-invalid .tlta-msg {
+  font-weight: 500;
+}
+
+/* autosize is functional motion; reduced motion collapses it */
+.orbit-loader-textarea.tlta-no-anim .tlta-field {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader-textarea .tlta-field {
+    transition: none;
+  }
+}

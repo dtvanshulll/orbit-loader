@@ -197,6 +197,40 @@
       styleCss: "padding:0;overflow:hidden;display:flex"
     },
     options: { prompt: "$", greeting: "TraceLoop console — type help" }
+  },
+
+  {
+    name: "Date Picker",
+    style: "datepicker",
+    group: "forms",
+    motion: "state",
+    note: "A real ARIA calendar grid — arrows move focus, Enter selects, the month slides",
+    tags: ['date','calendar','picker','form','month','booking'],
+    box: {
+      width: 320, height: 288, borderRadius: 8, background: "#1c1b19",
+      border: "1px solid #33312c",
+      styleCss: "padding:16px;box-sizing:border-box;display:flex;align-items:flex-start;justify-content:center"
+    },
+    options: { value: "2026-12-08", weekStartsOn: 1 }
+  },
+
+  {
+    name: "Text Area",
+    style: "textarea",
+    group: "forms",
+    motion: "state",
+    note: "Grows with its content between a floor and ceiling; the counter is live",
+    tags: ['textarea','input','form','autosize','message','feedback'],
+    box: {
+      width: 320, height: 172, borderRadius: 8, background: "#1c1b19",
+      border: "1px solid #33312c",
+      styleCss: "padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center"
+    },
+    options: {
+      label: "Release notes",
+      value: "Ships the shaded hero faces and the orbit split.\nFixes the split button's dead main action.",
+      minRows: 2, maxRows: 5, maxLength: 160
+    }
   }
   );
 })(typeof window !== "undefined" ? window : this);

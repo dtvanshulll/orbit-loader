@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>FORMS: RUNNING</title>
+<style>body{margin:0;background:#141413;color:#faf9f5;font:12px/1.5 ui-monospace,monospace}
+.host{width:360px;min-height:320px;border:1px solid #33312c;padding:12px;box-sizing:border-box;margin:8px}</style>
+</head><body>
+<div class="host" id="dp"></div>
+<div class="host" id="dp2"><input id="when" aria-label="Start date" style="width:200px"></div>
+<div class="host" id="ta"></div>
+<pre id="log"></pre>
+<script src="../src/internals/roving.js"></script>
+<script src="../src/internals/focus-trap.js"></script>
+<script src="../src/internals/dismissable.js"></script>
+<script src="../src/internals/positioner.js"></script>
+<script src="../src/internals/ticker.js"></script>
+<script src="../src/styles/datepicker-loader.js"></script>
+<script src="../src/styles/textarea-loader.js"></script>
+<script>
+window.onerror = function (m, src, line) {
+    document.getElementById("log").textContent = "ERROR " + m + " @" + line;
+    document.title = "FORMS: ERROR";
+  };
+  window.addEventListener("error", function (e) {
+    document.getElementById("log").textContent = "ERROR " + e.message;
+    document.title = "FORMS: ERROR";
+  });
+(function () {
+  "use strict";
+  var out = [];
+  function ok(c, label, detail) { out.push((c ? "PASS " : "FAIL ") + label + (detail != null ? " [" + detail + "]" : "")); return c; }
+  var fails = 0;
+
+  /* ---- date picker, inline ---- */
+  var picked = null;
+  var dp = DatePickerLoader.create(document.getElementById("dp"), {
+    value: "2026-12-08", weekStartsOn: 1,
+    onSelect: function (d) { picked = d; }
+  });
+  var days = document.querySelectorAll("#dp .tldp-day:not(.is-out)");
+  ok(days.length === 31, "december paints 31 day cells", days.length);
+  var sel = document.querySelector("#dp .tldp-day.is-selected");
+  ok(sel && sel.textContent === "8", "the 8th is selected", sel && sel.textContent);
+  // month nav
+  document.querySelector("#dp .tldp-next").click();
+  ok(document.querySelector("#dp .tldp-month").textContent.indexOf("January 2027") >= 0,
+    "next goes to January 2027", document.querySelector("#dp .tldp-month").textContent);
+  document.querySelector("#dp .tldp-prev").click();
+  document.querySelector("#dp .tldp-prev").click();
+  ok(document.querySelector("#dp .tldp-month").textContent.indexOf("November 2026") >= 0, "prev goes to November 2026");
+  // select a day
+  var target = null;
+  document.querySelectorAll("#dp .tldp-day:not(.is-out)").forEach(function (b) {
+    if (b.textContent === "14") target = b;
+  });
+  target.click();
+  ok(picked && picked.getDate() === 14 && picked.getMonth() === 10,
+    "onSelect fires with Nov 14 (local calendar day)", picked && picked.toDateString());
+  ok(document.querySelector("#dp .tldp-day.is-selected").textContent === "14", "selection moves to the 14th");
+  // keyboard: focus the selected day, ArrowRight moves focus, Enter selects
+  var sel2 = document.querySelector("#dp .tldp-day.is-selected");
+  sel2.focus();
+  sel2.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+  var focused = document.activeElement;
+  ok(focused && focused.classList.contains("tldp-day") && focused.textContent === "15",
+    "ArrowRight moves focus to the 15th", focused && focused.textContent);
+  focused.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+  ok(picked && picked.getDate() === 15, "Enter selects the focused day", picked && picked.getDate());
+  // min/max disable out-of-range
+  var dp3 = DatePickerLoader.create(document.createElement("div"), {
+    value: "2026-12-08", min: "2026-12-05", max: "2026-12-20"
+  });
+  var disabled = dp3.grid.querySelectorAll(".tldp-day.is-disabled:not(.is-out)");
+  ok(disabled.length === 15, "min/max disable the 15 out-of-range in-month days", disabled.length);
+  dp3.destroy();
+
+  /* ---- date picker, popover mode ---- */
+  var dp2 = DatePickerLoader.create(document.getElementById("dp2"), { trigger: "#when" });
+  var grid2 = document.getElementById("dp2").querySelector(".orbit-loader-datepicker") ||
+    document.querySelector("#dp2 > .orbit-loader-datepicker");
+  var host2 = document.getElementById("dp2");
+  var panel = host2.classList.contains("orbit-loader-datepicker") ? host2 : host2.querySelector(".orbit-loader-datepicker");
+  ok(panel.hidden === true, "popover starts hidden");
+  document.getElementById("when").click();
+  ok(panel.hidden === false, "trigger click opens the popover");
+  ok(dp2.isOpen(), "isOpen true while open");
+  document.getElementById("when").dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  ok(panel.hidden === true && !dp2.isOpen(), "Escape closes it");
+  dp2.destroy();
+
+  /* ---- textarea ---- */
+  var ta = TextareaLoader.create(document.getElementById("ta"), {
+    label: "Notes", value: "line one\nline two\nline three", minRows: 2, maxRows: 5, maxLength: 120
+  });
+  var field = document.querySelector("#ta .tlta-field");
+  ok(field && field.tagName === "TEXTAREA", "field is a textarea");
+  var h3 = field.style.height;
+  ok(parseFloat(h3) >= 2 * 20, "sized to at least minRows", h3);
+  field.value = "l1\nl2\nl3\nl4\nl5\nl6\nl7\nl8\nl9";
+  field.dispatchEvent(new Event("input", { bubbles: true }));
+  var h9 = parseFloat(field.style.height);
+  ok(h9 > parseFloat(h3), "grows with content", h3 + " -> " + h9);
+  field.value = "";
+  for (var i = 0; i < 30; i++) field.value += "word ";
+  field.dispatchEvent(new Event("input", { bubbles: true }));
+  var count = document.querySelector("#ta .tlta-count");
+  ok(count && /150 \/ 120/.test(count.textContent) && count.classList.contains("is-full"),
+    "counter shows 150 / 120 and flags full", count && count.textContent);
+  ta.invalid("Say a little more");
+  ok(field.getAttribute("aria-invalid") === "true" &&
+    document.querySelector("#ta .tlta-msg").textContent === "Say a little more",
+    "invalid() sets aria-invalid and the message");
+  ta.clearInvalid();
+  ok(!field.hasAttribute("aria-invalid") && document.querySelector("#ta .tlta-msg").textContent === "",
+    "clearInvalid() clears both");
+  // label is wired
+  ok(document.querySelector("#ta .tlta-label").getAttribute("for") === field.id, "label points at the field");
+  ta.destroy();
+  ok(document.getElementById("ta").innerHTML === "", "destroy clears the host");
+
+  out.forEach(function (l) { if (l.indexOf("FAIL") === 0) fails++; });
+  document.getElementById("log").textContent = out.join("\n");
+  document.title = "FORMS: " + fails + " FAILED";
+})();
+</script>
+</body></html>

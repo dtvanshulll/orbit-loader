@@ -57,6 +57,9 @@ import './styles/cascade-loader.js';
 import './styles/lightbox-loader.js';
 import './styles/datascroller-loader.js';
 import './styles/terminal-loader.js';
+
+import './styles/datepicker-loader.js';
+import './styles/textarea-loader.js';
 import './styles/countup-loader.js';
 import './styles/shake-loader.js';
 import './styles/shuffle-loader.js';
@@ -342,6 +345,8 @@ export const CascadeLoader = typeof window !== "undefined" ? window.CascadeLoade
 export const LightboxLoader = typeof window !== "undefined" ? window.LightboxLoader : undefined;
 export const DataScrollerLoader = typeof window !== "undefined" ? window.DataScrollerLoader : undefined;
 export const TerminalLoader = typeof window !== "undefined" ? window.TerminalLoader : undefined;
+export const DatePickerLoader = typeof window !== "undefined" ? window.DatePickerLoader : undefined;
+export const TextareaLoader = typeof window !== "undefined" ? window.TextareaLoader : undefined;
 export const shapes = typeof window !== "undefined" ? window.OrbitLoaderShapes : undefined;
 
 /** Every style keyed by name — handy for config-driven UIs. */
@@ -488,5 +493,17 @@ export const styles = {
   subscribe: SubscribeLoader,
   fab: FabLoader,
   charcounter: CharCounterLoader,
+  floatingpanel: FloatingPanelLoader,
+  editable: EditableLoader,
+  knob: KnobLoader,
+  mention: MentionLoader,
+  splitbutton: SplitButtonLoader,
+  picklist: PickListLoader,
+  cascade: CascadeLoader,
+  lightbox: LightboxLoader,
+  datascroller: DataScrollerLoader,
+  terminal: TerminalLoader,
+  datepicker: DatePickerLoader,
+  textarea: TextareaLoader,
   sequence: SequenceLoader
 };

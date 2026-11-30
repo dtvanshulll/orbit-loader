@@ -3471,3 +3471,5 @@ of a breadcrumb now that there are thirteen of them.
 
 **One copy bug, measured.** The hero's "N styles" counted the `static` marker
 that blocks carry, so the page claimed 138 styles for a library of 137.
+
+- Form primitives: DatePickerLoader + TextareaLoader shipped (audit P1 gaps); catalogue 331 cards / 154 styles; forms-verify 24/24.

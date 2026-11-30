@@ -2942,3 +2942,39 @@ A handler that never calls done is released after eight seconds.
 | `onCommand` | `null` | `(cmd, done)` — call `done(lines)` to print |
 
 Controller: `print(text, cls)`, `input`, `focus()`, `clear()`, `isRunning()`, `destroy()`.
+
+## DatePickerLoader — `src/styles/datepicker-loader.js`
+
+A real ARIA calendar grid: arrows move focus across the weeks,
+Enter selects, PageUp/PageDown change month, and the month slide is the one
+motion. With a `trigger` the grid becomes a popover under the input, placed
+by the shared positioner and closed by Escape and outside presses.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `value` | `null` | selected date: `Date` or `'YYYY-MM-DD'` |
+| `weekStartsOn` | `1` | `0` = Sunday, `1` = Monday |
+| `min`, `max` | `null` | disable days outside the range |
+| `trigger` | `null` | input element/selector; popover mode when set |
+| `onSelect` | `null` | called with the chosen `Date` |
+
+Controller: `get()`, `set(v)`, `show()`, `hide()`, `isOpen()`, `destroy()`.
+
+## TextareaLoader — `src/styles/textarea-loader.js`
+
+The field grows with its content between a row floor and ceiling, then
+scrolls. With `maxLength` a live count rides the footer; `invalid(msg)` shakes
+once and says why — durable text first, motion second, nothing under reduced
+motion.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `label` | `null` | visible label above the field |
+| `value` | `''` | initial text |
+| `placeholder` | `''` | |
+| `minRows` | `3` | height floor, in rows |
+| `maxRows` | `8` | height ceiling; beyond it the field scrolls |
+| `maxLength` | `0` | `0` = no counter; otherwise a live count |
+| `onInput` | `null` | called with the value as it changes |
+
+Controller: `get()`, `set(v)`, `invalid(msg)`, `clearInvalid()`, `focus()`, `destroy()`.

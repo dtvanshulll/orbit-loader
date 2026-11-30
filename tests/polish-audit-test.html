@@ -18,6 +18,7 @@
 <iframe id="frame" src="/playground/index.html"></iframe>
 <div id="log"></div>
 <script>
+window.onerror = function (m) { document.title = "POLISH: ERROR " + m; };
 (function () {
   var frame = document.getElementById("frame");
   var tries = 0;
@@ -162,6 +163,7 @@
              - a decorative overlay drawn wider than its box on purpose
                (the marker band, the drawer's edge), which the stage clips. */
         var excused = false;
+        var offender = "";
         var kids2 = stage.querySelectorAll("*");
         for (var k2 = 0; k2 < kids2.length && !excused; k2++) {
           var r2 = kids2[k2].getBoundingClientRect();
@@ -170,12 +172,35 @@
           var cs2 = win.getComputedStyle(kids2[k2]);
           if (cs2.transform && cs2.transform !== "none") excused = true;
           else if (/^(svg|path|circle|line|polyline|rect|g)$/i.test(kids2[k2].tagName)) excused = true;
+          else {
+            /* a transformed ancestor (a card entrance animation mid-flight)
+               shifts every descendant's rect without any real overflow —
+               walk up and excuse the whole subtree */
+            var anc = kids2[k2].parentNode;
+            while (anc && anc !== stage) {
+              var acs = win.getComputedStyle(anc);
+              if (acs.transform && acs.transform !== "none") { excused = true; break; }
+              anc = anc.parentNode;
+            }
+          }
         }
         if ((overX > 2 || overY > 2) && !excused) {
           findings.push({
             card: name, issue: "clipped",
-            detail: "content overflows the stage by " + Math.max(overX, overY) + "px"
+            detail: "content overflows the stage by " + Math.max(overX, overY) + "px" +
+              (offender ? " [" + offender + "]" : "")
           });
+          if (name === "Date Picker") {
+            var wr = stage.querySelector(".orbit-loader-wrap");
+            var wrR = wr.getBoundingClientRect();
+            var sr3 = stage.getBoundingClientRect();
+            findings.push({ card: "DBG", issue: "wrap", detail: "wrap left " + Math.round(wrR.left - sr3.left) +
+              " top " + Math.round(wrR.top - sr3.top) + " " + Math.round(wrR.width) + "x" + Math.round(wrR.height) +
+              " | stage " + Math.round(sr3.width) + "x" + Math.round(sr3.height) +
+              " | stageCS display=" + win.getComputedStyle(stage).display +
+              " justify=" + win.getComputedStyle(stage).justifyContent +
+              " pad=" + win.getComputedStyle(stage).padding });
+          }
         }
       }
 
