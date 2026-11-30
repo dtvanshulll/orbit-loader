@@ -276,3 +276,4 @@ export const RichText = makeComponent(RichTextLoader, 'RichText', true);
 export const CubeField = makeComponent(CubeFieldLoader, 'CubeField', true);
 export const WireGlobe = makeComponent(WireGlobeLoader, 'WireGlobe', true);
 export const DepthStack = makeComponent(DepthStackLoader, 'DepthStack', true);
+export const Gyro = makeComponent(GyroLoader, 'Gyro', true);

@@ -321,5 +321,18 @@
       gap: 36
     }
   },
+  {
+    name: "Gyroscope",
+    style: "gyro",
+    group: "loaders",
+    motion: "functional",
+    note: "Concentric rings tumbling about their own axes with dots riding each one — the far side of every ring sinks into the page, so it reads as a machine in depth, not a drawn spinner",
+    tags: ['gyroscope','rings','3d','webgl','spin','loader','depth'],
+    box: {
+      width: 132, height: 132, borderRadius: 8, background: "#141413",
+      border: "1px solid #33312c"
+    },
+    options: { rings: 3, speed: 1, dots: true, zoom: 1 }
+  }
   );
 })(typeof window !== "undefined" ? window : this);

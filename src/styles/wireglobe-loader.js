@@ -182,7 +182,9 @@
       if (!ready || !lines) return;
       var g = shell.gl;
       if (dragger) dragger.update(dt || 0);
-      var yaw = dragger ? dragger.state.yaw : t * 0.001 * speed;
+      /* t is seconds and speed is radians per second — the 0.001 here made
+         the pointer-less idle spin a thousand times slower than documented */
+      var yaw = dragger ? dragger.state.yaw : t * speed;
       var pitch = dragger ? dragger.state.pitch : 0;
 
       g.clearColor(0, 0, 0, 0);
@@ -210,10 +212,13 @@
       uni.set("uAlpha", 0.9, "1f");
 
       g.lineWidth = 1;
+      /* attribute state is global: each geometry must re-bind its own
+         pointers or the other's buffer serves this draw */
+      lines.bind();
       g.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, lines.indexBuffer);
       g.drawElements(gl.LINES, lines.count, gl.UNSIGNED_SHORT, 0);
       if (points) {
-        g.bindBuffer(gl.ARRAY_BUFFER, points.buffer);
+        points.bind();
         g.drawArrays(gl.POINTS, 0, points.count);
       }
     }

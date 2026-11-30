@@ -177,16 +177,30 @@
     }
     var stride = 0;
     for (i = 0; i < layout.length; i++) stride += layout[i].size;
+    /* Attribute state is GLOBAL per context, not per draw: the pointers set
+       here stay until the next geometry() call overwrites them. A style with
+       two geometries (a solid and its wireframe, rings and a core) must call
+       bind() before EACH draw or the later geometry's buffer silently serves
+       the earlier one — out-of-range indices, draws skipped, shapes missing. */
+    var pointers = [];
     var offsetBytes = 0;
     for (i = 0; i < layout.length; i++) {
       var loc = gl.getAttribLocation(prog, layout[i].name);
       if (loc >= 0) {
-        gl.enableVertexAttribArray(loc);
-        gl.vertexAttribPointer(loc, layout[i].size, gl.FLOAT, false, stride * 4,
-          hasOffset ? layout[i].offset * 4 : offsetBytes);
+        pointers.push({ loc: loc, size: layout[i].size,
+          offset: hasOffset ? layout[i].offset * 4 : offsetBytes });
       }
       if (!hasOffset) offsetBytes += layout[i].size * 4;
     }
+    function bind() {
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      for (var p = 0; p < pointers.length; p++) {
+        gl.enableVertexAttribArray(pointers[p].loc);
+        gl.vertexAttribPointer(pointers[p].loc, pointers[p].size, gl.FLOAT,
+          false, stride * 4, pointers[p].offset);
+      }
+    }
+    bind();
     var ibo = null, count = data.length / stride;
     if (indices) {
       ibo = gl.createBuffer();
@@ -199,6 +213,7 @@
       indexBuffer: ibo,
       count: count,
       indexed: !!indices,
+      bind: bind,
       dispose: function () {
         gl.deleteBuffer(buf);
         if (ibo) gl.deleteBuffer(ibo);

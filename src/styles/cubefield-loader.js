@@ -337,6 +337,7 @@
         accent && accent.tone != null ? accent.tone - 0.04 : 0.94
       ]), "3fv");
       uni.set("uTintAmt", accent ? (accent.strength != null ? accent.strength : 0.85) : 0, "1f");
+      mesh.bind();
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.indexBuffer);
       gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
     }

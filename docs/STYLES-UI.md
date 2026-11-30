@@ -3098,6 +3098,27 @@ Controller: `setSpeed(v)` (takes effect on the next create — the orbit
 helper's idle rate is fixed at construction), `pause()`, `resume()`,
 `step(ms)`, `destroy()`.
 
+## GyroLoader — `src/styles/gyro-loader.js`
+
+The gyroscope: concentric rings, each rotating about its own world axis,
+with a bright core and dots riding every ring. A perfect circle spinning
+about its own normal shows nothing — the visible motion is each ring's
+PLANE tumbling, which the dots accent: they reveal direction and speed,
+and they pass in front of and behind the core. Same rule as WireGlobe —
+brightness is depth, the far side of every ring sinks into the page.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `rings` | `3` | concentric rings, 2–4 |
+| `speed` | `1` | rate multiplier for every ring, 0–3 |
+| `dots` | `true` | riding dots that reveal each ring's spin |
+| `zoom` | `1` | camera distance factor, 0.7–1.8 |
+| `tone` | `null` | override the ring tone (0–1 grey) |
+
+Controller: `setSpeed(v)`, `pause()`, `resume()`, `step(ms)`, `destroy()`.
+Reduced motion holds the rings at staggered resting angles — the frame is
+complete on the first paint and never tumbles.
+
 ## DepthStackLoader — `src/styles/depthstack-loader.js`
 
 Floating panels in real perspective: stacked sheets translated apart on

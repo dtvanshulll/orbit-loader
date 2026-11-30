@@ -152,7 +152,7 @@
       note: "waiting, drawn",
       styles: [
         "orbit", "dot", "ripple", "pulse", "chase", "typing", "handshake",
-        "skeleton", "marquee", "scrollvelocity", "kinetictext"
+        "skeleton", "marquee", "scrollvelocity", "kinetictext", "gyro"
       ]
     },
     {

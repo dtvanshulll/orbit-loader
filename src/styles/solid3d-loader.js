@@ -253,13 +253,18 @@
       uni.set("uEnv", m.env, "1f");
       uni.set("uRimW", m.rimW != null ? m.rimW : 0.28, "1f");
 
+      /* attribute state is global per context: each geometry re-binds its
+         own pointers before its draw (mesh and wire share vertex DATA but
+         not buffer objects — relying on that coincidence is how shapes
+         silently vanish) */
       if (material === "wire") {
         uni.set("uWire", 1, "1f");
+        wire.bind();
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, wire.indexBuffer);
         gl.drawElements(gl.LINES, wire.count, gl.UNSIGNED_SHORT, 0);
       } else {
         uni.set("uWire", 0, "1f");
-        gl.bindBuffer(gl.ARRAY_BUFFER, mesh.buffer);
+        mesh.bind();
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.indexBuffer);
         gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
         /* A hairline edge keeps a faceted form legible where the shading goes
@@ -269,6 +274,7 @@
         if ((shape === "icosahedron" || shape === "box") && material !== "metal" && material !== "glass") {
           uni.set("uWire", 1, "1f");
           uni.set("uAlpha", Math.min(0.18, m.alpha * 0.2), "1f");
+          wire.bind();
           gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, wire.indexBuffer);
           gl.drawElements(gl.LINES, wire.count, gl.UNSIGNED_SHORT, 0);
           uni.set("uAlpha", m.alpha, "1f");

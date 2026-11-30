@@ -63,6 +63,7 @@ import './styles/textarea-loader.js';
 import './styles/richtext-loader.js';
 import './styles/cubefield-loader.js';
 import './styles/wireglobe-loader.js';
+import './styles/gyro-loader.js';
 import './styles/depthstack-loader.js';
 import './styles/table-loader.js';
 import './styles/timepicker-loader.js';
@@ -357,6 +358,7 @@ export const RichTextLoader = typeof window !== "undefined" ? window.RichTextLoa
 export const CubeFieldLoader = typeof window !== "undefined" ? window.CubeFieldLoader : undefined;
 export const WireGlobeLoader = typeof window !== "undefined" ? window.WireGlobeLoader : undefined;
 export const DepthStackLoader = typeof window !== "undefined" ? window.DepthStackLoader : undefined;
+export const GyroLoader = typeof window !== "undefined" ? window.GyroLoader : undefined;
 export const TableLoader = typeof window !== "undefined" ? window.TableLoader : undefined;
 export const TimePickerLoader = typeof window !== "undefined" ? window.TimePickerLoader : undefined;
 export const shapes = typeof window !== "undefined" ? window.OrbitLoaderShapes : undefined;
@@ -521,6 +523,7 @@ export const styles = {
   cubefield: CubeFieldLoader,
   wireglobe: WireGlobeLoader,
   depthstack: DepthStackLoader,
+  gyro: GyroLoader,
   table: TableLoader,
   timepicker: TimePickerLoader,
   sequence: SequenceLoader

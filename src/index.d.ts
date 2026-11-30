@@ -653,6 +653,17 @@ export const WireGlobeLoader: {
   };
   wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
 };
+export const GyroLoader: {
+  create(el: HTMLElement | string, options?: {
+    rings?: number; speed?: number; dots?: boolean; zoom?: number; tone?: number;
+  }): {
+    el: HTMLElement; reduced: boolean; isRunning(): boolean;
+    setSpeed(v: number): void;
+    pause(): void; resume(): void; start(): void; stop(): void; step(ms: number): void;
+    destroy(): void;
+  };
+  wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
+};
 export const DepthStackLoader: {
   create(el: HTMLElement | string, options?: {
     layers?: number; spread?: number; drift?: number; pointer?: number; tone?: number;
