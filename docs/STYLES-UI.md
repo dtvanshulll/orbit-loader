@@ -3071,6 +3071,8 @@ the whole page steers the backdrop.
 | `pointer` | `true` | the pointer pans the view |
 | `fill` | `'panel'` | `'panel'` or `'background'` |
 | `tone` | `null` | override the base tone (0–1 grey) |
+| `accent` | `null` | `{ corner, tone, strength }` — one corner cluster in the paper tone |
+| `mix` | `0` | a deterministic sprinkle of bright cubes through the field (0–0.3); inside the accent corner it inverts, leaving a few dark cubes among the bright |
 
 Controller: `setWave(v)`, `setSpeed(v)`, `setDepth(v)`, `pause()`,
 `resume()`, `step(ms)`, `destroy()`. Reduced motion shows the field

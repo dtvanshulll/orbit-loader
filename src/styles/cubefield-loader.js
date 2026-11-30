@@ -120,6 +120,11 @@
     // denser than the rest — the one bright element, in the palette's own
     // language (the accent is the paper ramp, not a hue)
     var accent = options.accent || null;
+    // mix: a deterministic sprinkle of bright cubes through the dark field
+    // (and, inside the accent corner, dark cubes through the bright cluster)
+    // — a field of one tone reads as a texture; a few outliers make it read
+    // as individual objects sitting in space
+    var mix = options.mix != null ? Math.max(0, Math.min(0.3, options.mix)) : 0;
 
     el.classList.add("orbit-loader-cubefield");
     if (fill === "background") el.classList.add("orbit-loader-cubefield-bg");
@@ -203,8 +208,21 @@
           var cz = -(r * gap * 1.35); // rows recede: the far rows are the fog
           var cy = 0;
           phase = (c * 0.7 + r * 1.31) % (Math.PI * 2);
+          /* a stable hash of the cube's grid position: the same sprinkle
+             every load, never a flicker between frames */
+          var h = Math.sin(c * 127.1 + r * 311.7) * 43758.5453;
+          h -= Math.floor(h);
           var isTint = 0;
-          if (accent && cx > axMin && cx < axMax && cz > azMin && cz < azMax) { isTint = 1; tintCount++; }
+          if (accent && cx > axMin && cx < axMax && cz > azMin && cz < azMax) {
+            // inside the cluster the sprinkle inverts: a few dark cubes
+            // among the bright ones give the cluster texture
+            isTint = h < 0.18 ? 0 : 1;
+            tintCount++;
+          } else if (h < mix) {
+            // bright cubes scattered through the dark field, slightly
+            // quieter than the accent cluster so the cluster stays the hero
+            isTint = 0.75;
+          }
           for (var f = 0; f < 6; f++) {
             var n = faces[f][0], u = faces[f][1], w = faces[f][2];
             for (var i = 0; i < 4; i++) {
@@ -339,7 +357,11 @@
         accent && accent.tone != null ? accent.tone - 0.01 : 0.97,
         accent && accent.tone != null ? accent.tone - 0.04 : 0.94
       ]), "3fv");
-      uni.set("uTintAmt", accent ? (accent.strength != null ? accent.strength : 0.85) : 0, "1f");
+      /* the tint amount serves the accent cluster AND the mix sprinkle —
+         gating it on accent alone made a mix-only field multiply to zero */
+      uni.set("uTintAmt",
+        accent ? (accent.strength != null ? accent.strength : 0.85)
+               : (mix > 0 ? 0.8 : 0), "1f");
       mesh.bind();
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.indexBuffer);
       gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);

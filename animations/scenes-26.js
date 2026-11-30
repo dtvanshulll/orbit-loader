@@ -24,7 +24,8 @@
       width: 380, height: 260, borderRadius: 8, background: "#141413",
       border: "1px solid #33312c"
     },
-    options: { cols: 10, rows: 6, wave: 1, speed: 1, pointer: true }
+    options: { cols: 10, rows: 6, wave: 1, speed: 1, pointer: true, mix: 0.07,
+      accent: { corner: "se", tone: 0.92, strength: 0.85 } }
   },
 
   {

@@ -43,6 +43,7 @@
         pointer: true,
         scroll: 0.55,
         accent: { corner: "se", tone: 0.92, strength: 0.85 },
+        mix: 0.07,
         fill: "background"
       });
       /* The quiet zone — the rule the shader-backgrounds research keeps
