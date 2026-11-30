@@ -70,7 +70,7 @@
   var SCENE_SECTIONS = [
     "Navbar", "Hero", "Stats", "FAQ", "Feedback", "CTA", "Pricing", "Newsletter", "Testimonial", "Application Shell", "Countdown", "Stepper", "Feature Grid", "Banners & Toasts", "Footer", "Data Table", "Team", "Leaderboard", "Audio Player", "Contact", "Reviews", "Sidebar", "Dashboard", "Chart Card", "Kanban", "Calendar", "Gallery", "Bento", "Shopping Cart", "Checkout", "Product Card", "About", "Inbox", "Issue List", "Settings", "Order History", "Integrations", "Activity", "File Manager", "Empty State", "Search",
     "Authentication", "Form", "Button", "Social", "Upload", "Download", "List", "Rating", "Poll", "Chat", "Checklist", "Annotation", "Confirmation", "Breadcrumbs", "Pagination",
-    "Error Pages", "Billing", "Changelog", "Developer", "Onboarding", "Status", "Booking", "Article", "Profile", "Help", "Maps", "Reports", "Media", "Product", "Programme", "Case Study", "Detail Page", "Legal", "Contacts", "Listings", "Jobs", "Music", "Menu", "Fundraising", "Forum", "Education", "Customers", "Events", "Schedule", "Styleguide", "Landing", "Social Proof", "Services", "Privacy"
+    "Error Pages", "Billing", "Changelog", "Developer", "Onboarding", "Status", "Booking", "Article", "Profile", "Help", "Maps", "Reports", "Media", "Product", "Programme", "Case Study", "Detail Page", "Legal", "Contacts", "Listings", "Jobs", "Music", "Menu", "Fundraising", "Forum", "Education", "Customers", "Events", "Schedule", "Styleguide", "Landing", "Social Proof", "Services", "Privacy", "Wallet", "Security"
   ];
 
   PG.SECTIONS = SECTIONS;
