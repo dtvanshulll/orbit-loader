@@ -41,6 +41,8 @@
         depth: 1.2,
         tone: 0.16,
         pointer: true,
+        scroll: 0.55,
+        accent: { corner: "se", tone: 0.92, strength: 0.85 },
         fill: "background"
       });
     } catch (e) {

@@ -32,6 +32,7 @@
     "attribute vec3 normal;",
     "attribute vec3 center;",
     "attribute float phase;",
+    "attribute float tint;",
     "uniform mat4 uProj;",
     "uniform mat4 uView;",
     "uniform float uTime;",
@@ -39,6 +40,7 @@
     "uniform vec2 uPan;",
     "varying vec3 vN;",
     "varying float vDepth;",
+    "varying float vTint;",
     "void main() {",
     "  vec3 c = center;",
     "  c.y += sin(uTime * 0.9 + phase) * uAmp;",
@@ -47,6 +49,7 @@
     "  vN = normalize(normal);",
     "  gl_Position = uProj * uView * world;",
     "  vDepth = gl_Position.w;",
+    "  vTint = tint;",
     "}"
   ].join("\n");
 
@@ -59,14 +62,19 @@
     "uniform vec3 uRim;",
     "uniform float uLight;",
     "uniform float uFog;",
+    "uniform float uFogRange;",
+    "uniform vec3 uTintCol;",
+    "uniform float uTintAmt;",
     "varying vec3 vN;",
     "varying float vDepth;",
+    "varying float vTint;",
     "void main() {",
     "  vec3 n = normalize(vN);",
     "  float lambert = max(dot(n, normalize(vec3(0.5, 0.75, 0.45))), 0.0);",
     "  float fillL = 0.10 + max(dot(n, normalize(vec3(-0.5, -0.3, 0.6))), 0.0) * 0.14;",
     "  vec3 col = uBase * (fillL + lambert * uLight);",
-    "  float fog = clamp((vDepth - uFog) / 9.0, 0.0, 1.0);",
+    "  col = mix(col, uTintCol * (0.55 + lambert * 0.45), vTint * uTintAmt);",
+    "  float fog = clamp((vDepth - uFog) / uFogRange, 0.0, 1.0);",
     "  float alpha = mix(0.92, 0.06, fog);",
     "  float dn = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);",
     "  col += (dn - 0.5) / 191.0;",
@@ -105,6 +113,13 @@
     var pointerOn = options.pointer !== false;
     var fill = options.fill === "background" ? "background" : "panel";
     var tone = options.tone != null ? Math.max(0, Math.min(1, options.tone)) : 0.62;
+    // scroll: the page's progress drifts the camera down and eases the wave
+    // up, so the backdrop answers reading the way the hero answers the pointer
+    var scrollAmt = options.scroll != null ? Math.max(0, Math.min(1.5, options.scroll)) : 0;
+    // accent: one corner of the field carries the paper tone brighter and
+    // denser than the rest — the one bright element, in the palette's own
+    // language (the accent is the paper ramp, not a hue)
+    var accent = options.accent || null;
 
     el.classList.add("orbit-loader-cubefield");
     if (fill === "background") el.classList.add("orbit-loader-cubefield-bg");
@@ -144,15 +159,34 @@
     var gl = shell.gl;
     program = Core.program(gl, VERT, FRAG);
     uni = Core.uniforms(gl, program, [
-      "uProj", "uView", "uTime", "uAmp", "uPan", "uBase", "uLight", "uFog"
+      "uProj", "uView", "uTime", "uAmp", "uPan", "uBase", "uLight", "uFog", "uFogRange",
+      "uTintCol", "uTintAmt"
     ]);
 
+    var tintInfo = { count: 0 };
     /* One merged buffer: every cube's 24 vertices offset by its centre, with
-       the centre and a per-cube wave phase as attributes. The CPU never
+       the centre, wave phase and accent tint as attributes. The CPU never
        touches this again — the wave is GPU-side arithmetic. */
     function buildField() {
-      var pos = [], nrm = [], cen = [], pha = [], idx = [];
+      var pos = [], nrm = [], cen = [], pha = [], tint = [], idx = [];
       var v = 0;
+      // the accent corner: cubes whose centre lands in the chosen corner's
+      // zone get tint 1 — derived from the same layout, never a hand list.
+      // Screen-top is the FAR rows (z recedes), so each corner is an x side
+      // plus a depth side: ne/nw take the far rows, se/sw the near ones.
+      var axMin = 0, axMax = 0, azMin = 0, azMax = 0;
+      if (accent) {
+        var C = {
+          ne: { x: [0.62, 99], z: [-99, -3.5] },
+          nw: { x: [-99, -0.62], z: [-99, -3.5] },
+          se: { x: [0.62, 99], z: [-3.5, 99] },
+          sw: { x: [-99, -0.62], z: [-3.5, 99] }
+        };
+        var zone = C[accent.corner] || C.se;
+        axMin = zone.x[0]; axMax = zone.x[1];
+        azMin = zone.z[0]; azMax = zone.z[1];
+      }
+      var tintCount = 0;
       var faces = [
         [[1, 0, 0], [0, 0, -1], [0, 1, 0]], [[-1, 0, 0], [0, 0, 1], [0, 1, 0]],
         [[0, 1, 0], [1, 0, 0], [0, 0, -1]], [[0, -1, 0], [1, 0, 0], [0, 0, 1]],
@@ -160,12 +194,17 @@
       ];
       var half = size / 2;
       var phase = 0;
-      for (var r = 0; r < rows; r++) {
+      // rows start at -5 so the plane continues UNDER the camera: without
+      // those rows the near edge floats mid-frame and the screen bottom is
+      // void — a filling backdrop needs the ground to run past the viewer
+      for (var r = -5; r < rows; r++) {
         for (var c = 0; c < cols; c++) {
           var cx = (c - (cols - 1) / 2) * gap;
           var cz = -(r * gap * 1.35); // rows recede: the far rows are the fog
           var cy = 0;
           phase = (c * 0.7 + r * 1.31) % (Math.PI * 2);
+          var isTint = 0;
+          if (accent && cx > axMin && cx < axMax && cz > azMin && cz < azMax) { isTint = 1; tintCount++; }
           for (var f = 0; f < 6; f++) {
             var n = faces[f][0], u = faces[f][1], w = faces[f][2];
             for (var i = 0; i < 4; i++) {
@@ -177,34 +216,40 @@
               nrm.push(n[0], n[1], n[2]);
               cen.push(cx, cy, cz);
               pha.push(phase);
+              tint.push(isTint);
             }
             idx.push(v, v + 1, v + 2, v, v + 2, v + 3);
             v += 4;
           }
         }
       }
-      var data = new Float32Array(pos.length * 3 + pha.length);
-      // layout: position(3) normal(3) center(3) phase(1) = 10 floats/vertex
-      var packed = new Float32Array(v * 10);
+      // layout: position(3) normal(3) center(3) phase(1) tint(1) = 11 floats
+      var packed = new Float32Array(v * 11);
       for (var i2 = 0; i2 < v; i2++) {
-        packed[i2 * 10] = pos[i2 * 3];
-        packed[i2 * 10 + 1] = pos[i2 * 3 + 1];
-        packed[i2 * 10 + 2] = pos[i2 * 3 + 2];
-        packed[i2 * 10 + 3] = nrm[i2 * 3];
-        packed[i2 * 10 + 4] = nrm[i2 * 3 + 1];
-        packed[i2 * 10 + 5] = nrm[i2 * 3 + 2];
-        packed[i2 * 10 + 6] = cen[i2 * 3];
-        packed[i2 * 10 + 7] = cen[i2 * 3 + 1];
-        packed[i2 * 10 + 8] = cen[i2 * 3 + 2];
-        packed[i2 * 10 + 9] = pha[i2];
+        packed[i2 * 11] = pos[i2 * 3];
+        packed[i2 * 11 + 1] = pos[i2 * 3 + 1];
+        packed[i2 * 11 + 2] = pos[i2 * 3 + 2];
+        packed[i2 * 11 + 3] = nrm[i2 * 3];
+        packed[i2 * 11 + 4] = nrm[i2 * 3 + 1];
+        packed[i2 * 11 + 5] = nrm[i2 * 3 + 2];
+        packed[i2 * 11 + 6] = cen[i2 * 3];
+        packed[i2 * 11 + 7] = cen[i2 * 3 + 1];
+        packed[i2 * 11 + 8] = cen[i2 * 3 + 2];
+        packed[i2 * 11 + 9] = pha[i2];
+        packed[i2 * 11 + 10] = tint[i2];
       }
       if (mesh) mesh.dispose();
+      // offsets are in FLOATS (the core multiplies by 4 itself) — byte
+      // values here read every attribute from 4x too far and the whole
+      // field collapses into one origin cluster
       mesh = Core.geometry(gl, program, packed, [
         { name: "position", size: 3, offset: 0 },
-        { name: "normal", size: 3, offset: 12 },
-        { name: "center", size: 3, offset: 24 },
-        { name: "phase", size: 1, offset: 36 }
-      ], new Uint16Array(idx), 10);
+        { name: "normal", size: 3, offset: 3 },
+        { name: "center", size: 3, offset: 6 },
+        { name: "phase", size: 1, offset: 9 },
+        { name: "tint", size: 1, offset: 10 }
+      ], new Uint16Array(idx), 11);
+      tintInfo.count = tintCount;
     }
     buildField();
 
@@ -225,11 +270,31 @@
       listenEl.addEventListener("pointerleave", onLeave);
     }
 
+    /* Scroll: the page's progress (0 at top, 1 at bottom) drifts the camera
+       down toward the field and eases the wave up — reading the page sinks
+       you into it. Computed on scroll, eased in the draw loop like the
+       pointer, so both inputs share one gentle response. */
+    var scrollP = 0, scrollTarget = 0;
+    function onScroll() {
+      if (!scrollAmt) return;
+      var doc = global.document;
+      var max = Math.max(1, doc.documentElement.scrollHeight - global.innerHeight);
+      scrollTarget = Math.max(0, Math.min(1, (global.scrollY || doc.documentElement.scrollTop || 0) / max));
+    }
+    if (scrollAmt) global.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
     function drawFrame(t) {
       if (!ready || !mesh) return;
       var g = shell.gl;
-      panX += (targetX - panX) * 0.045;
-      panY += (targetY - panY) * 0.045;
+      // the refined response: a slower ease than the hero's (a backdrop
+      // should feel heavier), plus a slow idle drift so the field breathes
+      // even when nothing touches it
+      panX += (targetX - panX) * 0.032;
+      panY += (targetY - panY) * 0.032;
+      scrollP += (scrollTarget - scrollP) * 0.028;
+      var idleX = Math.sin(t * 0.00021) * 0.06 * (speed > 0 ? 1 : 0);
+      var idleY = Math.cos(t * 0.00016) * 0.035 * (speed > 0 ? 1 : 0);
 
       g.clearColor(0, 0, 0, 0);
       g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
@@ -240,17 +305,38 @@
       var w = shell.width(), h = shell.height();
       Core.perspective(proj, 0.72, w / Math.max(1, h), 0.1, 60);
       var dist = 7.2 / depth;
-      Core.lookAt(view, [panX * 1.6, 1.1 + panY, dist], [0, 0.2, -3], [0, 1, 0]);
+      // The filling camera: a LOW eye just above the plane with a STEEP
+      // down-tilt. Near rows then land at the bottom edge and exit the
+      // sides (that is what fills the corners), far rows climb toward the
+      // top. A high camera does the opposite — the wide field exits the
+      // sides and only a far cluster stays in frame. Scroll sinks the eye
+      // and tips the gaze further: reading the page descends into the field.
+      var eyeY = 1.1 + panY - scrollP * 0.55 * scrollAmt;
+      Core.lookAt(view,
+        [panX * 1.6 + idleX, eyeY, dist],
+        [0, -1.8 - scrollP * 0.8 * scrollAmt, -4],
+        [0, 1, 0]);
 
       g.useProgram(program);
       uni.set("uProj", proj, "4fv");
       uni.set("uView", view, "4fv");
       uni.set("uTime", reduced ? 0 : t * 0.001 * speed, "1f");
-      uni.set("uAmp", wave * 0.42, "1f");
+      uni.set("uAmp", wave * 0.42 * (1 + scrollP * 0.5 * scrollAmt), "1f");
       uni.set("uPan", new Float32Array([panX, panY]), "2fv");
       uni.set("uBase", new Float32Array([tone, tone, tone]), "3fv");
       uni.set("uLight", 0.95, "1f");
-      uni.set("uFog", dist * 0.42, "1f");
+      // the fog window tracks the FIELD's depth range, not the camera
+      // distance: with the low camera the rows sit dist..dist+depthSpan
+      // away, so haze must start past the mid rows or it erases the wide
+      // far rows that actually fill the frame
+      uni.set("uFog", dist + depth * 2.2, "1f");
+      uni.set("uFogRange", Math.max(5, depth * 6), "1f");
+      uni.set("uTintCol", new Float32Array([
+        accent && accent.tone != null ? accent.tone : 0.98,
+        accent && accent.tone != null ? accent.tone - 0.01 : 0.97,
+        accent && accent.tone != null ? accent.tone - 0.04 : 0.94
+      ]), "3fv");
+      uni.set("uTintAmt", accent ? (accent.strength != null ? accent.strength : 0.85) : 0, "1f");
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.indexBuffer);
       gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
     }
@@ -270,6 +356,7 @@
       step: function (ms) { shell.step(ms); },
       destroy: function () {
         shell.destroy();
+        if (scrollAmt) global.removeEventListener("scroll", onScroll);
         if (pointerOn) {
           listenEl.removeEventListener("pointermove", onPointer);
           listenEl.removeEventListener("pointerleave", onLeave);
