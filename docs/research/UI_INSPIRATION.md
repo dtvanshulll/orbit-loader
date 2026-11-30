@@ -549,3 +549,49 @@ style harnesses green.
 **Remaining opportunities (next batch):** rating, kbd, in-view reveal, scroll
 progress, magnetic, tilt, dock, node-to-node beams, combobox composition, OTP
 verification flow.
+
+## 3D homepage templates — reference catalog (awesome-casestudy, 152 entries mined)
+
+Scraped from luruke/awesome-casestudy (raw README via Scrapling). The
+entries that are actually 3D HOMEPAGES — what pattern each proves, and
+what our equivalent already has or would need. Inventory only; every
+implementation stays original.
+
+### The five structural patterns
+
+1. **The object hero** — one signature 3D object centre-stage, type
+   beside or over it, the object idle-animating so the page breathes.
+   Proven by: Lusion (case study of Lusion, awwwards SOTM), Taotajima.jp
+   (WebGL deconstruction), Akaru 2019 (codrops). Ours: the paths-in-space
+   hero is exactly this pattern; the short-focal pass closed the depth
+   gap. KEEP.
+2. **The world** — the whole page is a navigable 3D scene; navigation
+   IS the interface. Proven by: Bruno Simon's portfolio (medium case
+   study). Ours: NOT NEEDED — a component library's home must stay a
+   catalogue; a world hides the product.
+3. **The data globe** — a globe/earth as the hero device carrying real
+   data points. Proven by: Stripe's interactive globe (stripe.com/blog/globe).
+   Ours: WireGlobeLoader is the primitive; a block recipe (globe +
+   pinned stats) could compose it. NEW VARIANT, low priority.
+4. **HTML-in-WebGL hybrid** — the DOM content itself projected into the
+   3D scene; scroll moves the camera through real content. Proven by:
+   Martin Laxenaire's portfolio 2021 (medium). Ours: RESEARCH FURTHER —
+   the cost (a DOM-to-texture pipeline) outweighs a catalogue's needs.
+5. **Scroll-driven camera through a scene** — the page's scroll moves
+   the camera along a path; sections are stations. Proven by: Google
+   Cloud Infrastructure experience (hellomonday), We Cargo (epic).
+   Ours: the backdrop's scroll descent is a whisper of this. A full
+   version would fight the catalogue. NOT NEEDED beyond the backdrop.
+
+### Case studies worth reading for craft (not patterns)
+
+- Prior Holdings / Orano Innovations — corporate 3D homepages that keep
+  type legible over full-bleed scenes: the quiet-zone problem we just
+  solved on the backdrop.
+- Chang Liu Portfolio V4, Portfolio of Bruno Arizio — portfolio
+  homepages where the 3D is ONE element in an otherwise editorial
+  layout — the restraint our own home should keep.
+- Netflix: Our Planet, Chile20 (Active Theory) — scene-to-section
+  transitions; the scroll grammar.
+- Journey's Sand Shader (Alan Zucconi) — shader craft reference for
+  any future terrain/sand style.
