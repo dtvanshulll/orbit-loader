@@ -110,6 +110,33 @@
         "</div>"
     },
     parts: []
+  },
+
+  /* ---------------- Authentication ---------------- */
+  {
+    name: "Lock Screen",
+    style: "static",
+    category: "Authentication",
+    motion: "static",
+    note: "The in-between state a dashboard owns but rarely designs: you are still signed in, the screen is not yours until the password comes back — and signing out stays one click away",
+    tags: ['lock','screenlock','authentication','password','session','idle','security'],
+    box: {
+      width: 360, height: 328, borderRadius: 8,
+      html:
+        "<div style='padding:24px;display:flex;flex-direction:column;align-items:center;text-align:center;height:100%;box-sizing:border-box;justify-content:center;gap:0'>" +
+          "<div style='width:56px;height:56px;border-radius:50%;background:#262420;border:1px solid #45423a;display:flex;align-items:center;justify-content:center;" + HEAD + ";font-size:18px;font-weight:600;" + SOFT + ";margin-bottom:10px'>AO</div>" +
+          "<div style='" + HEAD + ";font-size:14px;font-weight:600;" + INK + "'>Ada Okafor</div>" +
+          "<div style='" + BODY + ";font-size:11px;" + QUIET + ";margin-bottom:16px'>ada@studio.co · locked 14 min ago</div>" +
+          "<div style='width:100%;padding:9px 12px;border-radius:6px;background:#262420;border:1px solid #45423a;display:flex;align-items:center;gap:8px;margin-bottom:6px'>" +
+            "<span style='" + MONO + ";font-size:12px;letter-spacing:0.18em;" + INK + "'>••••••••••</span>" +
+            "<span style='flex:1'></span>" +
+            "<span style='" + BODY + ";font-size:10px;color:#6d6c6a'>show</span></div>" +
+          "<div style='width:100%;text-align:left;margin-bottom:16px'><span style='" + BODY + ";font-size:10.5px;color:#6d6c6a'>Three attempts before the session ends.</span></div>" +
+          "<button type='button' style='width:100%;padding:10px 0;border-radius:6px;border:0;background:#faf9f5;color:#141413;" + HEAD + ";font-size:12px;font-weight:600;cursor:pointer'>Unlock</button>" +
+          "<div style='margin-top:12px'><span style='" + BODY + ";font-size:10.5px;color:#6d6c6a'>Not you? <span style='text-decoration:underline;" + QUIET + ";cursor:pointer'>Sign out</span></span></div>" +
+        "</div>"
+    },
+    parts: []
   }
 
   );
