@@ -383,6 +383,13 @@ means a frozen frame, not a broken page.
   partials): renders every animation in `animations/` as a live,
   editable card with generated controls, letter/word text boxes, and
   "Copy code" / "Copy config" buttons. Dev tool, not a distributable.
+  The library reaches the page through three GENERATED bundles
+  (`styles.bundle.css`, `styles.bundle.js`, `configs.bundle.js`) —
+  regenerate with `node scripts/build-playground-bundle.js` after any
+  change under `src/` or `animations/`; the registry gate reads the
+  bundles' `@source` manifests, so a style added but not regenerated
+  fails `npm test` instead of silently not rendering. Never edit the
+  bundles by hand.
 - `animations/` — the config files that drive the playground, one per
   playground section (`looping.js`, `transitions.js`, `components.js`):
   lists of named blocks (`name`, `style`, `box`, `options`), each holding

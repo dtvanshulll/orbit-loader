@@ -204,12 +204,19 @@ function hasTag(name, term) {
 var pgData = fs.readFileSync(path.join(root, "playground", "js", "pg-data.js"), "utf8");
 var globalBlock = pgData.match(/var GLOBALS = \{([^}]*)\}/);
 var pageHtml = fs.readFileSync(path.join(root, "playground", "index.html"), "utf8");
+/* The page loads src/styles through playground/styles.bundle.js (generated
+   by scripts/build-playground-bundle.js -- 185 individual script tags was
+   the single biggest cost of opening the playground), whose manifest lists
+   every concatenated file with a `// @source <file>` line. The check reads
+   that manifest: a style registered in GLOBALS but not regenerated into
+   the bundle fails here instead of rendering as undefined. */
+var bundleJs = fs.readFileSync(path.join(root, "playground", "styles.bundle.js"), "utf8");
 if (globalBlock) {
   for (const m of globalBlock[1].matchAll(/(\w+):\s*"(\w+)"/g)) {
     const style = m[1];
     if (style === "static") continue;
-    check(pageHtml.indexOf("src/styles/" + style + "-loader.js") >= 0,
-      "playground/index.html never loads src/styles/" + style + "-loader.js, so \"" +
+    check(bundleJs.indexOf("@source src/styles/" + style + "-loader.js") >= 0,
+      "playground/styles.bundle.js never loads src/styles/" + style + "-loader.js, so \"" +
       style + "\" would render as undefined");
   }
 }
@@ -218,15 +225,16 @@ if (globalBlock) {
    used to be hand-kept in two places (here and the MCP server) and a new
    scenes-*.js had to be added to both or the catalogue silently shrank —
    which is exactly what happened the day scenes-15 was written. */
-var pageList = fs.readFileSync(path.join(root, "playground", "index.html"), "utf8")
-  .match(/var files = \[([^\]]*)\]/);
-if (pageList) {
-  var listed = pageList[1].match(/"([^"]+)"/g).map(function (s) { return s.slice(1, -1); });
-  var onDisk = fs.readdirSync(path.join(root, "animations")).filter(function (f) { return f.slice(-3) === ".js"; });
-  onDisk.forEach(function (f) {
-    check(listed.indexOf(f) >= 0, "playground/index.html never loads animations/" + f);
-  });
-}
+/* The configs load through playground/configs.bundle.js (same generator),
+   whose manifest lists every concatenated file -- the check reads that, so
+   a new scenes-*.js written but not regenerated fails here instead of
+   silently shrinking the catalogue. */
+var bundleCfg = fs.readFileSync(path.join(root, "playground", "configs.bundle.js"), "utf8");
+var onDisk = fs.readdirSync(path.join(root, "animations")).filter(function (f) { return f.slice(-3) === ".js"; });
+onDisk.forEach(function (f) {
+  check(bundleCfg.indexOf("@source animations/" + f) >= 0,
+    "playground/configs.bundle.js never loads animations/" + f);
+});
 
 /* The page must also link every stylesheet the build concatenates. The
    wire-up used to add script tags but not link tags, so eighteen styles
@@ -240,12 +248,13 @@ var cssOrder = [];
 for (const m of buildCss.matchAll(/"([a-z0-9-]+)"/g)) {
   if (cssOrder.indexOf(m[1]) < 0) cssOrder.push(m[1]);
 }
-var linkedCss = new Set();
-for (const m of pageHtml.matchAll(/css\/([a-z0-9-]+)\.css/g)) linkedCss.add(m[1]);
+/* The styles load through playground/styles.bundle.css (same generator,
+   same order as dist/traceloop.css); the check reads its manifest. */
+var bundleCss = fs.readFileSync(path.join(root, "playground", "styles.bundle.css"), "utf8");
 for (const part of cssOrder) {
   if (part === "fs" || part === "utf8" || part === "dist" || part === "page-variants") continue;
-  check(linkedCss.has(part),
-    "playground/index.html never links src/css/" + part + ".css, so \"" + part +
+  check(bundleCss.indexOf("@source src/css/" + part + ".css") >= 0,
+    "playground/styles.bundle.css never loads src/css/" + part + ".css, so " + part +
     "\" renders unstyled on the playground");
 }
 
