@@ -479,6 +479,26 @@
     },
     mount: ".twv-demo",
     options: { bars: 44, sweepMs: 6000, restMs: 1200 }
+  },
+
+  {
+    name: "Video Seek Bar",
+    style: "videoscrubber",
+    group: "media",
+    motion: "functional",
+    note: "Hovering raises a thumbnail bubble that slides along the track — you see the frame you are about to land on before you commit",
+    tags: ['scrubber', 'seek', 'video', 'preview', 'thumbnail', 'player', 'timeline'],
+    box: {
+      width: 240, height: 84, borderRadius: 8,
+      styleCss: "display:flex;flex-direction:column;justify-content:center;gap:9px;padding:0 16px",
+      html: "<div style='display:flex;align-items:center;gap:9px'>" +
+        "<span style='display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:50%;background:#33312c;border:1px solid #45423a;color:#faf9f5'><svg width='11' height='11' viewBox='0 0 24 24' fill='currentColor'><path d='M8 5v14l11-7z'/></svg></span>" +
+        "<div><div style='font:400 11.5px/1.3 Lora,Georgia,serif;color:#faf9f5'>Release review recording</div>" +
+        "<div style='font:400 10px/1.3 Lora,Georgia,serif;color:#8f8d84'>1:36 total</div></div></div>" +
+        "<div class='tvs-demo'></div>"
+    },
+    mount: ".tvs-demo",
+    options: { total: 96, value: 0.35, bubbleMs: 140 }
   }
   );
 })(typeof window !== "undefined" ? window : this);

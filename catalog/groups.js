@@ -145,6 +145,8 @@
       ,
         "waveform"
       ,
+        "videoscrubber"
+      ,
         "lightbox"
       ]
     },

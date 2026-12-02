@@ -1752,3 +1752,15 @@ export const WaveformLoader: {
   };
   wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
 };
+export const VideoScrubberLoader: {
+  create(el: HTMLElement | string, options?: {
+    duration?: number; value?: number; preview?: (p: number) => string;
+    onScrub?: (p: number) => void; onInput?: (p: number) => void;
+    bubbleMs?: number;
+  }): {
+    el: HTMLElement;
+    value(): number; seek(p: number): void;
+    destroy(): void; isRunning(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
+};

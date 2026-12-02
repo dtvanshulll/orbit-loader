@@ -3387,6 +3387,33 @@ Controller: `play()`, `pause()`, `progress(p)`, `value()`,
 `destroy()`, `isRunning()`. Reduced motion: no breathing ever; the
 playhead still moves — it is the functional state.
 
+## VideoScrubberLoader — `src/styles/videoscrubber-loader.js`
+
+The seek bar with the preview: a scrub track whose hover raises a
+thumbnail bubble that slides along the track, so you can see the frame
+you are about to land on before you commit. Why a standalone style
+when slider exists: a slider picks a value; a scrubber shows you where
+you will land — the preview bubble is the whole point. The preview
+content is the caller's (real frames, a filmstrip sprite, or the
+generated timestamp placeholder); the loader owns the track, the
+thumb, the bubble's positioning and the scrub interaction. Scrubbing
+is a state change driven by the pointer, not an animation. Keyboard:
+the track is a slider; arrows seek by 5% (shift for 10%), Home/End
+jump.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `total` | `0` | the media length in seconds, for the timestamp; 0 hides it |
+| `value` | `0` | starting position, 0–1 |
+| `preview` | `null` | `(p) => html` for the bubble's frame; omit for the timestamp placeholder |
+| `onScrub` | `null` | called with `(p)` on release |
+| `onInput` | `null` | called with `(p)` while scrubbing |
+| `bubbleMs` | `140` | the bubble's slide ease |
+
+Controller: `value()`, `seek(p)`, `destroy()`, `isRunning()`. Reduced
+motion: the bubble appears and moves instantly; scrubbing itself is
+pointer-driven and unchanged.
+
 ## DepthStackLoader — `src/styles/depthstack-loader.js`
 
 Floating panels in real perspective: stacked sheets translated apart on

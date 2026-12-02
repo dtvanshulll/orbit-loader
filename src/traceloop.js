@@ -66,6 +66,7 @@ import './styles/wireglobe-loader.js';
 import './styles/gyro-loader.js';
 import './styles/press-loader.js';
 import './styles/iconswap-loader.js';
+import './styles/videoscrubber-loader.js';
 import './styles/waveform-loader.js';
 import './styles/draghandle-loader.js';
 import './styles/hoveractions-loader.js';
@@ -372,6 +373,7 @@ export const DepthStackLoader = typeof window !== "undefined" ? window.DepthStac
 export const GyroLoader = typeof window !== "undefined" ? window.GyroLoader : undefined;
 export const PressLoader = typeof window !== "undefined" ? window.PressLoader : undefined;
 export const IconSwapLoader = typeof window !== "undefined" ? window.IconSwapLoader : undefined;
+export const VideoScrubberLoader = typeof window !== "undefined" ? window.VideoScrubberLoader : undefined;
 export const WaveformLoader = typeof window !== "undefined" ? window.WaveformLoader : undefined;
 export const DragHandleLoader = typeof window !== "undefined" ? window.DragHandleLoader : undefined;
 export const HoverActionsLoader = typeof window !== "undefined" ? window.HoverActionsLoader : undefined;
@@ -557,6 +559,7 @@ export const styles = {
   hoveractions: HoverActionsLoader,
   draghandle: DragHandleLoader,
   waveform: WaveformLoader,
+  videoscrubber: VideoScrubberLoader,
   table: TableLoader,
   timepicker: TimePickerLoader,
   sequence: SequenceLoader

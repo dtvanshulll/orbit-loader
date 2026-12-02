@@ -1,0 +1,79 @@
+/* VideoScrubberLoader — the seek bar with the preview. The track is a
+   thin rail; the fill and thumb are the scrub state; the bubble floats
+   above the pointer with the frame you are about to land on. */
+
+.orbit-loader-videoscrubber {
+  position: relative;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.orbit-loader-videoscrubber .tvs-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.orbit-loader-videoscrubber .tvs-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 2px;
+  background: var(--tl-tone-info);
+}
+
+.orbit-loader-videoscrubber .tvs-thumb {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--tl-text);
+  transform: translate(-50%, -50%);
+  box-shadow: var(--tl-shadow-soft);
+  transition: transform 120ms ease;
+}
+
+.orbit-loader-videoscrubber.is-scrubbing .tvs-thumb,
+.orbit-loader-videoscrubber:hover .tvs-thumb {
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+.tvs-bubble {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  transform: translate(-50%, 0);
+  padding: 3px;
+  background: var(--tl-raised);
+  border: 1px solid var(--tl-border);
+  border-radius: 6px;
+  box-shadow: var(--tl-shadow-pop);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.tvs-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 48px;
+  background: var(--tl-sunken);
+  border-radius: 4px;
+  font: 500 11px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
+  color: var(--tl-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.orbit-loader-videoscrubber:focus-visible {
+  outline: 2px solid var(--tl-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader-videoscrubber .tvs-thumb { transition: none; }
+}
