@@ -161,7 +161,8 @@ body.pg-docs-open .pg-footer { display: none; }
   top: calc(var(--pg-header-h) + 16px);
   max-height: calc(100vh - var(--pg-header-h) - 32px);
   overflow-y: auto;
-  padding: 28px 16px 28px 0;
+  padding: 28px 16px;
+  background: var(--pg-rail, #171614);
   border-right: 1px solid var(--pg-border);
   scrollbar-width: thin;
 }
@@ -316,7 +317,17 @@ body.pg-docs-open .pg-footer { display: none; }
 /* Copy for AI: a small split control next to each section heading so a
    reader can hand the real reference text to an assistant instead of
    screen-scraping the rendered page. */
-.pg-docs-copybar { position: relative; display: inline-block; margin: 0 0 16px; }
+.pg-docs-copybar {
+  position: sticky;
+  top: calc(var(--pg-header-h) + 10px);
+  z-index: 5;
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 4px 6px 4px 0;
+  /* Opaque page background: the bar pins under the header while its
+     section scrolls, and body text must not show through it. */
+  background: var(--pg-bg);
+}
 .pg-docs-copybar-btn {
   font: 500 12.5px/1 var(--pg-font-body);
   color: var(--pg-secondary);
@@ -369,7 +380,12 @@ body.pg-docs-open .pg-footer { display: none; }
 }
 .pg-docs-p strong { color: var(--pg-text); font-weight: 500; }
 .pg-docs-p a,
-.pg-docs-list a { color: var(--pg-text); }
+.pg-docs-list a,
+.pg-docs-table a,
+.pg-docs-h3 a { color: var(--pg-text); }
+/* Links inside rendered tables and headings were falling through to the
+   browser default blue (#0000EE) — the loader table in STYLES-MOTION.md
+   is all links, so the whole grid read as a wall of unstyled hyperlinks. */
 .pg-docs-list {
   margin: 0 0 14px;
   padding-left: 18px;
