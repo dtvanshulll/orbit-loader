@@ -44,7 +44,9 @@
         "button", "like", "bookmark", "copybutton", "iconbutton",
         "ripplebutton", "voting", "magnetic", "fab", "sharebar", "liquidhover"
       ,
-        "splitbutton", "press", "iconswap"]
+        "splitbutton", "press", "iconswap"
+      ,
+        "draghandle"]
     },
     {
       id: "forms",

@@ -1,0 +1,52 @@
+/* DragHandleLoader — the grip affordance. The grip sits at the
+   element's leading edge, reveals on hover of the element (and always
+   for the keyboard: focus-visible), and lifts the element while
+   dragging. */
+
+.orbit-loader-draghandle { touch-action: none; }
+
+.tdh-grip {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 26px;
+  padding: 0;
+  background: var(--tl-raised);
+  border: 1px solid var(--tl-border);
+  border-radius: 6px;
+  color: var(--tl-muted);
+  cursor: grab;
+  opacity: 0;
+  transition: opacity 140ms ease, color 140ms ease, border-color 140ms ease;
+  box-shadow: var(--tl-shadow-soft);
+}
+
+.tdh-grip.tdh-left { left: -9px; }
+.tdh-grip.tdh-right { right: -9px; }
+
+.orbit-loader-draghandle:hover .tdh-grip,
+.tdh-grip:focus-visible,
+.orbit-loader-draghandle.is-lifted .tdh-grip {
+  opacity: 1;
+}
+
+.tdh-grip:hover { color: var(--tl-text); border-color: var(--tl-border-hi, var(--tl-border)); }
+.tdh-grip:focus-visible { outline: 2px solid var(--tl-accent); outline-offset: 2px; }
+
+.orbit-loader-draghandle.is-lifted {
+  box-shadow: var(--tl-shadow-pop);
+  transition: box-shadow 140ms ease;
+}
+
+.orbit-loader-draghandle.is-lifted .tdh-grip { cursor: grabbing; }
+
+/* Reduced motion: the settle is instant (handled in JS); the grip
+   reveal keeps its opacity transition, which is a state change, not
+   motion. */
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader-draghandle.is-lifted { transition: none; }
+}

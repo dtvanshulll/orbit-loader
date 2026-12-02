@@ -3333,6 +3333,31 @@ the row.
 Controller: `rows`, `destroy()`, `isRunning()` (false). Reduced motion:
 the reveal is instant — the actions appear without the slide.
 
+## DragHandleLoader — `src/styles/draghandle-loader.js`
+
+The grip affordance: a six-dot handle that marks an element as
+draggable, drags it with the pointer, and settles it back with a
+spring on release. Why a standalone style when sortable exists:
+sortable reorders a list — it owns the *order*; this owns the
+*affordance*, attachable to any element whether or not anything is
+being reordered. The grip is a real button with an accessible name,
+and dragging has a keyboard path: arrow keys nudge by a step, Home
+returns the element to its start. A drag only a mouse can start is a
+locked door for keyboard users. Reduced motion: the drag still
+follows the pointer exactly (that is the feature, not decoration);
+only the settle spring is skipped.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `axis` | `'both'` | `'both'`, `'x'` or `'y'` |
+| `position` | `'left'` | which edge carries the grip |
+| `label` | `'Drag'` | the grip's accessible name |
+| `step` | `8` | one keyboard nudge, px |
+| `durationMs` | `260` | the settle on release |
+| `onDrop` | `null` | called with `(x, y)`, the offset from start |
+
+Controller: `grip`, `reset()`, `destroy()`, `isRunning()`.
+
 ## DepthStackLoader — `src/styles/depthstack-loader.js`
 
 Floating panels in real perspective: stacked sheets translated apart on

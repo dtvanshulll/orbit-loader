@@ -1730,3 +1730,13 @@ export const HoverActionsLoader: {
   };
   wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
 };
+export const DragHandleLoader: {
+  create(el: HTMLElement | string, options?: {
+    axis?: 'both' | 'x' | 'y'; position?: 'left' | 'right'; label?: string;
+    step?: number; durationMs?: number; onDrop?: (x: number, y: number) => void;
+  }): {
+    el: HTMLElement; grip: HTMLButtonElement;
+    reset(): void; destroy(): void; isRunning(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
+};

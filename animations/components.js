@@ -1919,6 +1919,27 @@
   },
 
   {
+    name: "Drag Handle",
+    style: "draghandle",
+    group: "buttons",
+    motion: "functional",
+    note: "A six-dot grip that marks the element as draggable — pointer drags, arrow keys nudge, release settles with a spring; the affordance, not the reorder",
+    tags: ['drag', 'handle', 'grip', 'move', 'reorder', 'affordance', 'dragging'],
+    box: {
+      width: 220, height: 108, borderRadius: 8,
+      styleCss: "display:flex;align-items:center;justify-content:center;position:relative;overflow:visible",
+      html: "<div class='tdh-demo' style='position:relative;width:170px;padding:11px 13px;background:#262420;border:1px solid #33312c;border-radius:8px'>" +
+        "<div style='font:500 10.5px/1 Poppins,Arial,sans-serif;letter-spacing:0.04em;color:#8f8d84;margin-bottom:5px'>PHASE 2 — IN PROGRESS</div>" +
+        "<div style='font:400 12px/1.4 Lora,Georgia,serif;color:#faf9f5'>Ship the block-groups gate</div>" +
+        "<div style='display:flex;gap:5px;margin-top:8px'>" +
+        "<span style='width:18px;height:18px;border-radius:50%;background:#788c5d;display:inline-flex;align-items:center;justify-content:center'><svg width='9' height='9' viewBox='0 0 24 24' fill='none' stroke='#0f0e0d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M20 6L9 17l-5-5'/></svg></span>" +
+        "<span style='width:18px;height:18px;border-radius:50%;background:#33312c;display:inline-flex;align-items:center;justify-content:center;color:#8f8d84;font:600 9px/1 Poppins,Arial,sans-serif'>2</span>" +
+        "<span style='width:18px;height:18px;border-radius:50%;background:#33312c;display:inline-flex;align-items:center;justify-content:center;color:#8f8d84;font:600 9px/1 Poppins,Arial,sans-serif'>3</span></div></div>"
+    },
+    options: { axis: "both", durationMs: 260 }
+  },
+
+  {
     name: "Speed Dial",
     style: "speeddial",
     group: "overlays",
