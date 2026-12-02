@@ -275,6 +275,7 @@ are the per-project one.
 | `src/styles/readmore-loader.js` | `ReadMoreLoader` | the truncation disclosure: clamped lines with a fade on the cut edge, expanding releases the clamp |
 | `src/styles/hoveractions-loader.js` | `HoverActionsLoader` | the row that reveals its own controls at the trailing edge on hover or focus |
 | `src/styles/draghandle-loader.js` | `DragHandleLoader` | the six-dot grip: pointer drags, arrow keys nudge, release settles with a spring |
+| `src/styles/waveform-loader.js` | `WaveformLoader` | the playback waveform: bars light behind the playhead, the shape breathes only while playing |
 | `src/styles/depthstack-loader.js` | `DepthStackLoader` | floating panels in real CSS perspective, parted by the pointer |
 | `src/styles/textilluminate-loader.js` | `TextIlluminateLoader` | a sentence that lights up word by word as it crosses the viewport |
 | `src/styles/gooeymorph-loader.js` | `GooeyMorphLoader` | a round search button that unwinds into a field |

@@ -3358,6 +3358,35 @@ only the settle spring is skipped.
 
 Controller: `grip`, `reset()`, `destroy()`, `isRunning()`.
 
+## WaveformLoader — `src/styles/waveform-loader.js`
+
+The playback waveform: a row of bars with a playhead sweeping through
+them; bars behind it are lit, bars ahead are dim, and while playing
+the whole shape breathes gently. Why a standalone style when progress
+exists: a progress bar says "this much has happened"; a waveform says
+"this is what the sound looks like, and here is where you are in it".
+The heights are data (or a plausible generated shape for previews);
+wiring a real analyser node is the caller's job — the loader takes
+`heights` and `progress` and stays dependency-free. The breathing is
+the only continuous motion and stops the moment playback does — a
+waveform that idles-bounces while paused is lying about the sound.
+The element is a slider role; click or arrow keys seek.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `bars` | `48` | bar count when no heights are given |
+| `heights` | `null` | array of 0–1 amplitudes |
+| `color` | `null` | unplayed bar color; omit for currentColor |
+| `played` | `null` | played bar color; omit for the success tone |
+| `gap` | `2` | px between bars |
+| `sweepMs` | `6000` | the demo playhead's traverse |
+| `restMs` | `1200` | the demo loop's pause at the end |
+| `autoStart` | `true` | run the demo sweep immediately |
+
+Controller: `play()`, `pause()`, `progress(p)`, `value()`,
+`destroy()`, `isRunning()`. Reduced motion: no breathing ever; the
+playhead still moves — it is the functional state.
+
 ## DepthStackLoader — `src/styles/depthstack-loader.js`
 
 Floating panels in real perspective: stacked sheets translated apart on

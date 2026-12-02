@@ -459,6 +459,26 @@
         "<svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='8.5' cy='8.5' r='1.5'/><path d='M21 15l-5-5L5 21'/></svg></div>"
     },
     options: { maxWidth: 0.85, maxHeight: 0.85, durationMs: 380, restMs: 1600 }
+  },
+
+  {
+    name: "Waveform",
+    style: "waveform",
+    group: "media",
+    motion: "functional",
+    note: "Bars behind the playhead are lit, bars ahead are dim, and the shape breathes only while playing — it carries the audio's shape, not just a percentage",
+    tags: ['waveform', 'audio', 'playback', 'player', 'podcast', 'progress'],
+    box: {
+      width: 240, height: 84, borderRadius: 8,
+      styleCss: "display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 16px",
+      html: "<div style='display:flex;align-items:center;gap:9px'>" +
+        "<span style='display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:50%;background:#788c5d;color:#0f0e0d'><svg width='11' height='11' viewBox='0 0 24 24' fill='currentColor'><path d='M8 5v14l11-7z'/></svg></span>" +
+        "<div><div style='font:400 11.5px/1.3 Lora,Georgia,serif;color:#faf9f5'>Episode 12 — Shipping the gate</div>" +
+        "<div style='font:400 10px/1.3 Lora,Georgia,serif;color:#8f8d84'>24:16 remaining</div></div></div>" +
+        "<div class='twv-demo' style='height:30px'></div>"
+    },
+    mount: ".twv-demo",
+    options: { bars: 44, sweepMs: 6000, restMs: 1200 }
   }
   );
 })(typeof window !== "undefined" ? window : this);

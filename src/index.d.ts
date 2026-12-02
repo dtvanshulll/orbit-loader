@@ -1740,3 +1740,15 @@ export const DragHandleLoader: {
   };
   wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
 };
+export const WaveformLoader: {
+  create(el: HTMLElement | string, options?: {
+    bars?: number; heights?: number[]; color?: string; played?: string;
+    gap?: number; sweepMs?: number; restMs?: number; autoStart?: boolean;
+  }): {
+    el: HTMLElement;
+    play(): void; pause(): void;
+    progress(p: number): void; value(): number;
+    destroy(): void; isRunning(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
+};

@@ -143,6 +143,8 @@
         "cursortrail",
         "pixeldissolve", "compare"
       ,
+        "waveform"
+      ,
         "lightbox"
       ]
     },

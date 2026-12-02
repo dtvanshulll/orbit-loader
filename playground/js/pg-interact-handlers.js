@@ -368,6 +368,12 @@
     readmore: function (x) {
       pressable(x.el, function () { x.c.toggle(); }, "Toggle the disclosure");
     },
+    waveform: function (x) {
+      pressable(x.el, function () {
+        if (x.c.value() >= 1) x.c.progress(0);
+        if (x.c.isRunning()) x.c.pause(); else x.c.play();
+      }, "Play or pause");
+    },
     shuffle: function (x) {
       pressable(x.el, function () { x.c.shuffle(); }, "Shuffle the text");
     },
