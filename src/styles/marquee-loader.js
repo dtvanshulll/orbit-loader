@@ -115,7 +115,15 @@
         if (!running) return;
         anim = build();
         if (!anim) {
-          if (++tries > 60) { running = false; return; }
+          if (++tries > 60) {
+            running = false;
+            // A host that never becomes measurable leaves the
+            // controller dead with no signal — say so once.
+            if (global.console && global.console.warn) {
+              global.console.warn("MarqueeLoader: host never became measurable; marquee not started");
+            }
+            return;
+          }
           (global.requestAnimationFrame || global.setTimeout)(attempt, 16);
           return;
         }
@@ -145,6 +153,9 @@
     }
 
     if (pauseOnHover && !reducedMotion) {
+      // Named: destroy() has to remove them — anonymous versions stayed
+      // attached to the caller's element after teardown, calling
+      // pause()/resume() against a controller with no track left.
       el.addEventListener("pointerenter", pause);
       el.addEventListener("pointerleave", resume);
       el.addEventListener("focusin", pause);
@@ -153,6 +164,12 @@
 
     function destroy() {
       stop();
+      if (pauseOnHover && !reducedMotion) {
+        el.removeEventListener("pointerenter", pause);
+        el.removeEventListener("pointerleave", resume);
+        el.removeEventListener("focusin", pause);
+        el.removeEventListener("focusout", resume);
+      }
       while (track.firstChild) track.removeChild(track.firstChild);
       if (track.parentNode) track.parentNode.removeChild(track);
       // Put the caller's items back where they were.

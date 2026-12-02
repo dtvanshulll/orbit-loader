@@ -36,11 +36,14 @@
   /* Lucide `x` geometry for the dismiss button. */
   var X_D = "M6 6 L18 18 M18 6 L6 18";
 
+  /* Roles only — the tone colors live in banner.css as --tb-accent-*
+     custom properties, so the stylesheet owns the palette (alert.css's
+     pattern) and check-tokens.js can actually see the values. */
   var TONES = {
-    info:    { accent: "#6a9bcc", role: "status"  },
-    success: { accent: "#788c5d", role: "status"  },
-    warning: { accent: "#d97757", role: "status"  },
-    error:   { accent: "#d97757", role: "alert"   }
+    info:    { role: "status" },
+    success: { role: "status" },
+    warning: { role: "status" },
+    error:   { role: "alert"  }
   };
 
   /**
@@ -86,9 +89,7 @@
        surface with a 12% tint of the tone, and the tone itself moves to the
        leading edge and the dot, which is what "one accent per component"
        means: the eye reads the tone, the text stays readable. */
-    var accent = TONES[tone].accent;
-    bar.style.background = "linear-gradient(0deg, " + accent + "1f, " + accent + "1f), var(--tl-raised, #262420)";
-    bar.style.borderLeft = "2px solid " + accent;
+    el.classList.add("tb-" + tone);
     var edge = document.createElement("div");
     edge.className = "tb-edge";
     var dot = document.createElement("span");
@@ -134,7 +135,7 @@
     svg.setAttribute("aria-hidden", "true");
     var edgePath = document.createElementNS(SVG_NS, "path");
     edgePath.setAttribute("class", "tb-edge-path");
-    edgePath.style.stroke = TONES[tone].accent;
+    edgePath.style.stroke = "var(--tb-accent, var(--tl-blue))";
     svg.appendChild(edgePath);
     el.appendChild(svg);
 
@@ -267,7 +268,7 @@
       cancelAnims();
       if (bar.parentNode) bar.parentNode.removeChild(bar);
       if (svg.parentNode) svg.parentNode.removeChild(svg);
-      el.classList.remove("orbit-loader-banner");
+      el.classList.remove("orbit-loader-banner", "tb-info", "tb-success", "tb-warning", "tb-error");
       if (forcedPosition) el.style.position = "";
     }
 

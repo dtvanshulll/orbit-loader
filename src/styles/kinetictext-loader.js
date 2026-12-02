@@ -17,6 +17,7 @@
    *   staggerMs  (default 90)
    *   lift       (default 6)     px
    *   skew       (default 8)     degrees
+   *   color      (default null)  accent; omit for currentColor
    *   autoStart  (default true)
    */
   function create(el, options) {
@@ -35,6 +36,11 @@
       global.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
     el.classList.add("orbit-loader-kinetictext");
+    // The one sibling in the group without a color hook — letters inherit
+    // currentColor with no way to override per instance. Same pattern
+    // skeleton/marquee use.
+    var prevColor = el.style.color;
+    if (options.color != null) el.style.color = options.color;
     el.setAttribute("role", "status");
     el.setAttribute("aria-label", text);
     el.innerHTML = "";
@@ -86,6 +92,7 @@
         el.classList.remove("orbit-loader-kinetictext");
         el.removeAttribute("role");
         el.removeAttribute("aria-label");
+        el.style.color = prevColor;
       }
     };
   }

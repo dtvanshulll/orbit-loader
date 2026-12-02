@@ -14,7 +14,7 @@
   "use strict";
   var list = global.ORBIT_ANIMATIONS = global.ORBIT_ANIMATIONS || [];
 
-  var SHADOW = "0 2px 8px rgba(0, 0, 0, 0.22)";
+  var SHADOW = "var(--tl-shadow-soft)";
   var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:8px;box-shadow:" + SHADOW + ";";
   var SEND = "<svg viewBox='0 0 24 24' width='14' height='14' aria-hidden='true'><path d='M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11zm7.318-19.539l-10.94 10.939' fill='none' stroke='#0f0e0d' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>";
   var COOKIE = "<svg viewBox='0 0 24 24' width='20' height='20' aria-hidden='true'><path d='M11 17h.01m.486-15c.324-.016.558.292.529.615a4 4 0 0 0 4.235 4.368a.713.713 0 0 1 .758.757a4 4 0 0 0 4.366 4.237c.323-.03.63.204.614.527a10 10 0 0 1-2.915 6.566A1 1 0 1 1 4.93 4.918A10 10 0 0 1 11.496 2M12 12h.01M16 16h.01M16 3h.01M21 4h.01M21 8h.01M7 14h.01M9 8h.01' fill='none' stroke='#939290' stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/></svg>";
@@ -151,7 +151,7 @@
             "<div style='height:44px;display:flex;align-items:center;padding:0 14px'><span style='" + DISPLAY + "font-size:13px;font-weight:500;color:#faf9f5'>Does it work without a bundler?</span></div>" +
             "<div style='padding:2px 14px 12px;font-size:12px;line-height:1.55;color:#b0aea5;" + BODY + "'>Yes &mdash; every style is a plain script tag.</div>" +
             "</div>" +
-            "<div style='flex:none;height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;box-sizing:border-box;background:#262420;border:1px solid #33312c;border-radius:8px;overflow:hidden'>" +
+            "<div class='tl-acc2' style='position:relative;flex:none;background:#262420;border:1px solid #33312c;border-radius:8px;overflow:hidden'>" +
             "<span style='" + DISPLAY + "font-size:13px;font-weight:500;color:#b0aea5'>Can I restyle the trail?</span>" +
             "<svg style='margin-left:auto;flex:none' viewBox='0 0 24 24' width='14' height='14' aria-hidden='true' fill='none' " +
             "stroke='#8f8d84' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>" +
@@ -170,7 +170,7 @@
     name: "Feedback Typing",
     category: "Feedback",
     style: "typing",
-    motion: "showcase",
+    motion: "state",
     note: "A support chat: your question sent, the agent online and already typing back",
     box: {
       width: 320, height: 224,

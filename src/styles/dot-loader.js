@@ -159,6 +159,15 @@
     // modulo one lap — either way the dot begins at the path's start.
     var pos = 0;
 
+    /** The reduced-motion resting frame: every dot at its formation
+        position for pos = 0, visible and still — no ticker, no rAF.
+        onTicker is set first so frame()'s tail doesn't schedule a loop
+        we never asked for. */
+    function placeStatic() {
+      onTicker = true;
+      frame(0);
+    }
+
     function frame(ts) {
       if (lastTs == null) lastTs = ts;
       // Clamp dt: a backgrounded tab pauses rAF entirely, and on return
@@ -230,7 +239,7 @@
     }
 
     function start() {
-      if (reducedMotion || unsub != null) return;
+      if (unsub != null) return;
       // Restart semantics, matching OrbitLoader's fresh lap: a
       // stop()/start() cycle begins again from the path's start with
       // an empty breadcrumb trail (stop() already cleared the ghosts'
@@ -239,6 +248,12 @@
       history.length = 0;
       for (var i = 0; i < dots.length; i++) dots[i].classList.add(activeClass);
       for (var j = 0; j < twins.length; j++) twins[j].classList.add(activeClass);
+      if (reducedMotion) {
+        // A resting frame, not invisibility: the lead dot sits at the
+        // path's start, visible and still.
+        placeStatic();
+        return;
+      }
       lastTs = null;
       rafId = null;
       if (global.TraceLoopInternals && global.TraceLoopInternals.tickerAdd) {
@@ -256,13 +271,17 @@
     function stop() {
       if (unsub) { unsub(); unsub = null; }
       rafId = null;
-      for (var i = 0; i < dots.length; i++) {
-        dots[i].classList.remove(activeClass);
-        dots[i].style.opacity = "";
-      }
-      for (var j = 0; j < twins.length; j++) {
-        twins[j].classList.remove(activeClass);
-        twins[j].style.opacity = "";
+      // Under reduced motion the static resting frame stays — removing
+      // the active class here would blank the loader entirely.
+      if (!reducedMotion) {
+        for (var i = 0; i < dots.length; i++) {
+          dots[i].classList.remove(activeClass);
+          dots[i].style.opacity = "";
+        }
+        for (var j = 0; j < twins.length; j++) {
+          twins[j].classList.remove(activeClass);
+          twins[j].style.opacity = "";
+        }
       }
       // Ghosts too: their opacity is driven per-frame, so without this
       // a stopped loader left its breadcrumb trail frozen visible —

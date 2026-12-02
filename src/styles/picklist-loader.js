@@ -78,6 +78,11 @@
     connector.innerHTML = "<svg viewBox='0 0 40 12' preserveAspectRatio='none' aria-hidden='true'><path d='M2,6 H38' stroke='currentColor' stroke-width='2' stroke-linecap='round' fill='none'/></svg>";
     el.appendChild(connector);
 
+    // Checked once at creation, like every sibling — picklist was the
+    // one data-group style that never read prefers-reduced-motion.
+    var reducedMotion = !!(global.matchMedia &&
+      global.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
     function render() {
       [left, right].forEach(function (box, side) {
         var list = box.querySelector(".tlpl-list");
@@ -90,6 +95,15 @@
           li.setAttribute("aria-selected", "false");
           li.textContent = item.label;
           li.dataset.idx = String(i);
+          // Keyboard-operable rows: every sibling with discrete rows
+          // supports the keyboard; picklist was mouse-only.
+          li.tabIndex = 0;
+          li.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+              e.preventDefault();
+              move(Number(li.dataset.idx), side === 0 ? 1 : -1);
+            }
+          });
           list.appendChild(li);
         });
       });
@@ -97,6 +111,7 @@
     render();
 
     function flash(direction) {
+      if (reducedMotion) return;
       var path = connector.querySelector("path");
       if (!path.animate) return;
       var len = 40;

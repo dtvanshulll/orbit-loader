@@ -8,7 +8,7 @@
   "use strict";
   var list = global.ORBIT_ANIMATIONS = global.ORBIT_ANIMATIONS || [];
 
-  var SHADOW = "0 2px 8px rgba(0, 0, 0, 0.22)";
+  var SHADOW = "var(--tl-shadow-soft)";
   var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:8px;box-shadow:" + SHADOW + ";";
   var DISPLAY = "font-family:var(--pg-font-head,Poppins,Arial,sans-serif);";
   var BODY = "font-family:var(--pg-font-body,Lora,Georgia,serif);";
@@ -95,7 +95,7 @@
       styleCss: CARD
     },
     parts: [
-      { style: "input", el: ".tl-card", options: { label: "Card number", value: "4242 4242 4242 4242", durationMs: 420, restMs: 1600, color: "#989795" } }
+      { style: "input", el: ".tl-card", options: { label: "Card number", value: "4929 8031 7746 5512", durationMs: 420, restMs: 1600, color: "#989795" } }
     ]
   },
   {
@@ -138,7 +138,7 @@
       styleCss: CARD
     },
     parts: [
-      { style: "input", el: ".tl-comment", options: { label: "Add a comment", value: "Beautiful trace!", durationMs: 340, restMs: 1500, delayMs: 2400, color: "#939290" } }
+      { style: "input", el: ".tl-comment", options: { label: "Add a comment", value: "Beautiful trace.", durationMs: 340, restMs: 1500, delayMs: 2400, color: "#939290" } }
     ]
   },
   {
@@ -180,7 +180,7 @@
     name: "App Download",
     category: "Download",
     style: "button",
-    motion: "micro",
+    motion: "functional",
     note: "A store listing: the primary store button fills while it \u201Cdownloads\u201D, the rating sits beside",
     box: {
       width: 320, height: 152,

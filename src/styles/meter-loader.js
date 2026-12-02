@@ -14,6 +14,8 @@
    * options:
    *   value      (default 0)     0–100
    *   tone       (default "auto") "auto" | "ok" | "warn" | "bad"
+   *   warnAt     (default 70)    auto-tone warn threshold, 0-100
+   *   badAt      (default 90)    auto-tone bad threshold, 0-100
    *   thickness  (default 6)     px
    *   durationMs (default 600)
    *   label      (default "Level")
@@ -27,6 +29,10 @@
     var doc = global.document;
     var value = Math.max(0, Math.min(100, Number(options.value) || 0));
     var tone = ["auto", "ok", "warn", "bad"].indexOf(options.tone) >= 0 ? options.tone : "auto";
+    // Thresholds were hardcoded 70/90; a "disk used" meter wants warn-at-80,
+        // so they are options now (countdown's warnAt set the precedent).
+    var warnAt = Math.min(100, Math.max(0, options.warnAt != null ? options.warnAt : 70));
+    var badAt = Math.min(100, Math.max(0, options.badAt != null ? options.badAt : 90));
     var thickness = Math.max(2, options.thickness != null ? options.thickness : 6);
     var durationMs = Math.max(1, options.durationMs != null ? options.durationMs : 600);
     var label = options.label != null ? options.label : "Level";
@@ -50,7 +56,7 @@
 
     function effectiveTone(v) {
       if (tone !== "auto") return tone;
-      return v >= 90 ? "bad" : v >= 70 ? "warn" : "ok";
+      return v >= badAt ? "bad" : v >= warnAt ? "warn" : "ok";
     }
 
     function paint(animate) {

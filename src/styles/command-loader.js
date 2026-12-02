@@ -111,13 +111,11 @@
     panel.appendChild(svg);
     el.appendChild(backdrop);
     el.appendChild(panel);
-    // Clicking the dimmed area dismisses — modal's backdrop does this and
-    // every real palette does too; command was the one silent backdrop.
+    // Backdrop click dismisses — modal's does; command's was silent.
     backdrop.addEventListener("pointerdown", function (ev) {
       if (isOpen) { ev.preventDefault(); close(); }
     });
-    // aria-modal is asserted, so enforce it: Tab must not walk out of the
-    // palette into the page behind it (modal and drawer both trap).
+    // aria-modal is asserted, so enforce it with a focus trap.
     var trap = null;
 
     // Checked once at creation, not live — same reasoning as the core.

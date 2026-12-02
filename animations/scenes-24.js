@@ -77,7 +77,7 @@
     style: "static",
     category: "Privacy",
     motion: "static",
-    note: "The GDPR page done honestly: the formats that really exist, the ones still disabled shown as disabled, and thecaptcha where the law requires it",
+    note: "The GDPR page done honestly: the formats that really exist, the ones still disabled shown as disabled, and the captcha where the law requires it",
     tags: ['privacy','gdpr','data export','download','account','request','compliance'],
     box: {
       width: 440, height: 356, borderRadius: 8,
@@ -104,7 +104,7 @@
             "<div style='margin:12px 0 10px;" + RULE + "'></div>" +
             "<div style='" + BODY + ";font-size:11px;line-height:1.5;" + QUIET + "'>For your protection we verify the request with a short challenge before sending anything.</div>" +
             "<div style='display:flex;align-items:center;gap:8px;margin-top:8px'>" +
-              "<span style='padding:6px 10px;border-radius:6px;background:#262420;border:1px solid #45423a;" + MONO + ";font-size:12px;letter-spacing:0.2em;color:#faf9f5;text-decoration:line-through'>7H4K9</span>" +
+              "<span style='padding:6px 10px;border-radius:6px;background:#262420;border:1px solid #45423a;" + MONO + ";font-size:12px;letter-spacing:0.2em;color:#faf9f5;>7H4K9</span>" +
               "<span style='flex:1;padding:8px 10px;border-radius:6px;background:#262420;border:1px solid #33312c;" + BODY + ";font-size:11px;color:#6d6c6a'>Type the code above</span>" +
             "</div>" +
           "</div>" +

@@ -58,20 +58,14 @@
   outline-offset: 2px;
 }
 
-/* the sort direction marker: a CSS triangle, aria-sort carries the meaning */
-.tltb-th[aria-sort="ascending"] .tltb-sort::after,
-.tltb-th[aria-sort="descending"] .tltb-sort::after {
-  content: "";
-  border: 4px solid transparent;
-  margin-top: 3px;
-}
+/* the sort direction marker: an inline SVG stroke arrow (the same
+   geometry sortheader draws), rotated by aria-sort state */
+.tltb-sort-arrow { display: inline-block; margin-left: 4px; opacity: 0; transition: opacity 140ms ease, transform 200ms var(--tl-ease-out); transform: rotate(0deg); }
+.tltb-th[aria-sort="ascending"] .tltb-sort-arrow { opacity: 1; transform: rotate(0deg); }
+.tltb-th[aria-sort="descending"] .tltb-sort-arrow { opacity: 1; transform: rotate(180deg); }
 
-.tltb-th[aria-sort="ascending"] .tltb-sort::after {
-  border-bottom-color: var(--tl-text);
-}
-
-.tltb-th[aria-sort="descending"] .tltb-sort::after {
-  border-top-color: var(--tl-text);
+@media (prefers-reduced-motion: reduce) {
+  .tltb-sort-arrow { transition: none; }
 }
 
 .tltb-td {

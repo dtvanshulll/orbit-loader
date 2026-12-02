@@ -158,19 +158,19 @@
           "<ul style='list-style:none;margin:0;padding:0;display:grid;gap:8px'>" +
             "<li style='display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;background:#1c1b19;border:1px solid #33312c'>" +
               "<span style='width:18px;height:18px;border-radius:50%;background:#faf9f5;display:grid;place-items:center'>" + ic(CHECK, 11, "#141413", 3) + "</span>" +
-              "<span style='flex:1;" + HEAD + ";font-size:12.5px;color:#faf9f5;text-decoration:line-through;text-decoration-color:#6d6c6a'>Offer signed</span>" +
+              "<span style='flex:1;" + HEAD + ";font-size:12.5px;color:#faf9f5;text-decoration:line-through;text-decoration-color:#6d6c6a'>Connect a data source</span>" +
               "<span style='" + MONO + ";font-size:10px;" + MUTED + "'>5 / 5</span></li>" +
             "<li style='display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;background:#1c1b19;border:1px solid #33312c'>" +
               "<span style='width:18px;height:18px;border-radius:50%;background:#faf9f5;display:grid;place-items:center'>" + ic(CHECK, 11, "#141413", 3) + "</span>" +
-              "<span style='flex:1;" + HEAD + ";font-size:12.5px;color:#faf9f5;text-decoration:line-through;text-decoration-color:#6d6c6a'>Laptop ordered</span>" +
+              "<span style='flex:1;" + HEAD + ";font-size:12.5px;color:#faf9f5;text-decoration:line-through;text-decoration-color:#6d6c6a'>Invite your team</span>" +
               "<span style='" + MONO + ";font-size:10px;" + MUTED + "'>4 / 4</span></li>" +
             "<li style='display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;background:#1c1b19;border:1px solid #45423a'>" +
               "<span style='width:18px;height:18px;border-radius:50%;border:2px solid #e8e6dc'></span>" +
-              "<span style='flex:1;" + HEAD + ";font-size:12.5px;color:#faf9f5'>First day</span>" +
+              "<span style='flex:1;" + HEAD + ";font-size:12.5px;color:#faf9f5'>Configure billing</span>" +
               "<span style='" + CHIP + "'>now</span></li>" +
             "<li style='display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;background:#1c1b19;border:1px solid #33312c'>" +
               "<span style='width:18px;height:18px;border-radius:50%;border:1px solid #45423a'></span>" +
-              "<span style='flex:1;" + HEAD + ";font-size:12.5px;" + QUIET + "'>First week</span>" +
+              "<span style='flex:1;" + HEAD + ";font-size:12.5px;" + QUIET + "'>Publish the workspace</span>" +
               "<span style='" + MONO + ";font-size:10px;" + MUTED + "'>0 / 5</span></li>" +
           "</ul>" +
         "</div>"
@@ -378,7 +378,7 @@
               "<th style='text-align:right;padding:0 0 7px;border-bottom:1px solid #45423a;" + MONO + ";font-size:9.5px;letter-spacing:0.08em;text-transform:uppercase;font-weight:500;" + MUTED + "'>Status</th>" +
             "</tr></thead>" +
             "<tbody style='color:#e8e6dc'>" +
-              "<tr><td style='padding:7px 0;border-bottom:1px solid #33312c;" + MONO + ";font-size:11px'>0142</td><td style='padding:7px 0;border-bottom:1px solid #33312c'>Northwind Studio</td><td style='text-align:right;padding:7px 0;border-bottom:1px solid #33312c'>£936.00</td><td style='text-align:right;padding:7px 0;border-bottom:1px solid #33312c'><span style='" + CHIP + "'>paid</span></td></tr>" +
+              "<tr><td style='padding:7px 0;border-bottom:1px solid #33312c;" + MONO + ";font-size:11px'>0142</td><td style='padding:7px 0;border-bottom:1px solid #33312c'>Northwind Studio</td><td style='text-align:right;padding:7px 0;border-bottom:1px solid #33312c'>£828.00</td><td style='text-align:right;padding:7px 0;border-bottom:1px solid #33312c'><span style='" + CHIP + "'>paid</span></td></tr>" +
               "<tr><td style='padding:7px 0;border-bottom:1px solid #33312c;" + MONO + ";font-size:11px'>0141</td><td style='padding:7px 0;border-bottom:1px solid #33312c'>Kite Labs</td><td style='text-align:right;padding:7px 0;border-bottom:1px solid #33312c'>£480.00</td><td style='text-align:right;padding:7px 0;border-bottom:1px solid #33312c'><span style='" + CHIP + "'>paid</span></td></tr>" +
               "<tr><td style='padding:7px 0;border-bottom:1px solid #33312c;" + MONO + ";font-size:11px'>0140</td><td style='padding:7px 0;border-bottom:1px solid #33312c'>Sable &amp; Co</td><td style='text-align:right;padding:7px 0;border-bottom:1px solid #33312c'>£1,240.00</td><td style='text-align:right;padding:7px 0;border-bottom:1px solid #33312c'><span style='" + CHIP + "'>due</span></td></tr>" +
               "<tr><td style='padding:7px 0;border-bottom:1px solid #33312c;" + MONO + ";font-size:11px'>0139</td><td style='padding:7px 0;border-bottom:1px solid #33312c'>Vertice</td><td style='text-align:right;padding:7px 0;border-bottom:1px solid #33312c'>£310.00</td><td style='text-align:right;padding:7px 0;border-bottom:1px solid #33312c'><span style='" + CHIP + "'>overdue</span></td></tr>" +

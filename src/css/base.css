@@ -85,6 +85,13 @@
      steps derive with color-mix(), never a second literal. */
   --tl-control-line: rgba(128, 128, 128, 0.55);
   --tl-scrim: rgba(10, 10, 9, 0.55);
+  --tl-skeleton-block: rgba(128, 128, 128, 0.22);
+  --tl-skeleton-band: rgba(255, 255, 255, 0.16);
+  /* Status tones the banner family reads by class — the hexes lived
+     inline in banner-loader.js where the token gate couldn't see them. */
+  --tl-tone-info: #6a9bcc;
+  --tl-tone-success: #788c5d;
+  --tl-tone-warning: #d97757;
 }
 
 /* Brand typography for the text the components themselves render

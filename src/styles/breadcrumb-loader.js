@@ -73,7 +73,18 @@
     return {
       el: el,
       items: function () { return items.slice(); },
-      set: function (next) { items = (next || []).slice(); rebuild(); },
+      set: function (next) {
+        items = (next || []).slice();
+        // Stale Animation objects tied to the removed <li>s would linger
+        // in anims (isRunning/destroy iterate them for nothing).
+        for (var i = anims.length - 1; i >= 0; i--) anims[i].cancel();
+        anims = [];
+        rebuild();
+        // A replaced trail animates in the same way the first one did —
+        // set() used to rebuild silently, so updates appeared with no
+        // entrance while the initial render had one.
+        play();
+      },
       play: play,
       isRunning: function () {
         for (var i = 0; i < anims.length; i++) if (anims[i].playState === "running") return true;

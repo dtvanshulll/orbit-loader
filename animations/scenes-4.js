@@ -8,7 +8,7 @@
   "use strict";
   var list = global.ORBIT_ANIMATIONS = global.ORBIT_ANIMATIONS || [];
 
-  var SHADOW = "0 2px 8px rgba(0, 0, 0, 0.22)";
+  var SHADOW = "var(--tl-shadow-soft)";
   var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:8px;box-shadow:" + SHADOW + ";";
   var DISPLAY = "font-family:var(--pg-font-head,Poppins,Arial,sans-serif);";
   var BODY = "font-family:var(--pg-font-body,Lora,Georgia,serif);";
@@ -53,7 +53,7 @@
       width: 320, height: 180,
       html: "<div style='display:grid;grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr;gap:8px;height:100%;padding:12px;box-sizing:border-box'>" +
             "<div style='grid-row:span 2;background:#262420;border:1px solid #33312c;border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:8px'>" +
-            "<div style='display:flex;align-items:center;gap:7px'><span class='tl-live' style='position:relative;width:18px;height:18px;display:flex;align-items:center;justify-content:center;flex:none'><span style='width:7px;height:7px;border-radius:50%;background:#868583'></span></span><span style='" + DISPLAY + "font-size:10px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#868583'>Live</span></div>" +
+            "<div style='display:flex;align-items:center;gap:7px'><span style='width:18px;height:18px;display:flex;align-items:center;justify-content:center;flex:none'><span style='width:7px;height:7px;border-radius:50%;background:#868583'></span></span><span style='" + DISPLAY + "font-size:10px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#868583'>Live</span></div>" +
             "<div style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>Everything ships as one file</div>" +
             "<div style='" + BODY + "font-size:10.5px;line-height:1.5;color:#8f8d84'>Flat, script-tag friendly, no import graph to learn.</div></div>" +
             "<div style='background:#262420;border:1px solid #33312c;border-radius:8px;padding:12px'><div style='" + DISPLAY + "font-size:15px;font-weight:600;color:#939290'>19</div><div style='" + DISPLAY + "font-size:9.5px;color:#8f8d84'>styles</div></div>" +
@@ -108,7 +108,7 @@
       styleCss: CARD
     },
     parts: [
-      { style: "input", el: ".tl-card", options: { label: "Card number", value: "4242 4242 4242 4242", durationMs: 300, restMs: 1500, color: "#868583" } },
+      { style: "input", el: ".tl-card", options: { label: "Card number", value: "4929 8031 7746 5512", durationMs: 300, restMs: 1500, color: "#868583" } },
       { style: "button", el: ".tl-pay", options: { variant: "fill", durationMs: 1100, color: "#0f0e0d" } }
     ],
     form: { submit: ".tl-pay" }

@@ -98,7 +98,9 @@
     var direction = DIRECTIONS[options.direction] ? options.direction : "left";
     var exitMs = Math.max(1, options.exitMs != null ? options.exitMs : 170);
     var durationMs = Math.max(1, options.durationMs != null ? options.durationMs : 300);
-    var distance = options.distance != null ? options.distance : 8;
+    // Clamped like pathwipe's amplitude: 500 would slide pages far
+    // past the container with nothing to stop them.
+    var distance = Math.min(50, Math.max(0, options.distance != null ? options.distance : 8));
     var wipeColor = options.wipeColor != null ? options.wipeColor : null;
     var items = options.items && options.items.length ? options.items : null;
     var restMs = Math.max(0, options.restMs != null ? options.restMs : 2400);

@@ -92,8 +92,15 @@
     var animation = null;
 
     function start() {
-      if (reducedMotion || animation) return;
+      if (animation) return;
       pathEl.classList.add(activeClass);
+      if (reducedMotion) {
+        // The doc comment always claimed the dashes "sit still on the
+        // path" under reduced motion — make that true: visible, static,
+        // at their formation position, instead of opacity-0 invisibility.
+        pathEl.style.strokeDashoffset = "0";
+        return;
+      }
       // One lap = one dasharray period, so the loop point is invisible:
       // -total is congruent with 0 modulo the dash pattern.
       animation = pathEl.animate(
@@ -104,12 +111,16 @@
 
     function stop() {
       if (animation) { animation.cancel(); animation = null; }
-      pathEl.classList.remove(activeClass);
+      // Keep the static frame visible under reduced motion; destroy()
+      // does the full teardown.
+      if (!reducedMotion) pathEl.classList.remove(activeClass);
     }
 
     function destroy() {
       stop();
+      pathEl.classList.remove(activeClass);
       pathEl.style.strokeDasharray = "";
+      pathEl.style.strokeDashoffset = "";
       if (color != null) pathEl.style.stroke = "";
       if (strokeWidth != null) pathEl.style.strokeWidth = "";
     }

@@ -192,10 +192,14 @@
 
     var ro = null;
     function onResize() {
-      var was = unitWidth;
-      unitWidth = copies.length ? copies[0].scrollWidth + gap : 0;
-      if (Math.abs(unitWidth - was) > 1) buildCopies();
-      unitWidth = copies.length ? copies[0].scrollWidth + gap : 0;
+      // The content unit's width doesn't change with the container — what
+      // changes is HOW MANY copies the wider/narrower viewport needs.
+      // Compare the needed count against the built count and rebuild when
+      // they diverge (the old code compared unitWidth to itself, so
+      // buildCopies() could never fire from here).
+      if (!unitWidth) return;
+      var needed = Math.max(2, Math.ceil(el.clientWidth / unitWidth) + 2);
+      if (needed !== copies.length) buildCopies();
     }
 
     doc.addEventListener("visibilitychange", onVisibility);

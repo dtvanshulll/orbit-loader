@@ -273,9 +273,14 @@
     }
 
     el.addEventListener("pointermove", onPointer);
-    el.addEventListener("pointerleave", function () { targetX = 0; targetY = 0; });
+    // Named: the anonymous version could never be removed, and el (the
+    // host) is NOT removed by destroy() — a genuine listener leak on
+    // every destroy/recreate cycle.
+    el.addEventListener("pointerleave", onPointerLeave);
 
     if (autoStart && !reduced) start();
+
+    function onPointerLeave() { targetX = 0; targetY = 0; }
 
     function destroy() {
       stop();
@@ -284,6 +289,7 @@
       global.removeEventListener("resize", onResize);
       doc.removeEventListener("visibilitychange", onVisibility);
       el.removeEventListener("pointermove", onPointer);
+      el.removeEventListener("pointerleave", onPointerLeave);
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
       el.classList.remove("orbit-loader-particlefield");
     }

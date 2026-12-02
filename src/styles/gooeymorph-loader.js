@@ -35,6 +35,7 @@
     el.innerHTML = "";
 
     var input = doc.createElement("input");
+    var inputFade = null;
     input.type = "search";
     input.className = "tgm-input";
     input.setAttribute("aria-label", options.label || "Search");
@@ -63,8 +64,12 @@
       if (open) {
         input.focus();
         if (!reducedMotion) {
-          input.animate([{ opacity: 0 }, { opacity: 1 }],
+          var fade = input.animate([{ opacity: 0 }, { opacity: 1 }],
             { duration: Math.min(220, durationMs), easing: "ease-out" });
+          // Tracked so destroy() can cancel an in-flight fade like every
+          // value-control in the group does.
+          inputFade = fade;
+          fade.onfinish = function () { if (inputFade === fade) inputFade = null; };
         }
       } else if (input.value) {
         input.value = "";
@@ -92,6 +97,7 @@
       query: function () { return input.value; },
       isRunning: function () { return false; },
       destroy: function () {
+        if (inputFade) { inputFade.cancel(); inputFade = null; }
         while (el.firstChild) el.removeChild(el.firstChild);
         el.classList.remove("orbit-loader-gooeymorph", "is-open");
         el.style.removeProperty("--tgm-duration");

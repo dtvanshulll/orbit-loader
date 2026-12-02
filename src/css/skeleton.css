@@ -17,7 +17,7 @@
   position: relative;
   display: block;
   overflow: hidden;
-  background: rgba(128, 128, 128, 0.22);
+  background: var(--tl-skeleton-block);
   border-radius: 6px;
 }
 .orbit-loader-skeleton .tsk-avatar {
@@ -39,7 +39,7 @@
   bottom: 0;
   left: 0;
   width: 40%;
-  background: var(--tsk-band, rgba(255, 255, 255, 0.16));
+  background: var(--tsk-band, var(--tl-skeleton-band));
   transform: translateX(-130%) skewX(-18deg);
   border-radius: 4px;
 }

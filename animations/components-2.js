@@ -196,7 +196,19 @@
       width: 380, height: 212, borderRadius: 8, background: "#141413",
       styleCss: "padding:0;overflow:hidden;display:flex"
     },
-    options: { prompt: "$", greeting: "TraceLoop console — type help" }
+    options: {
+      prompt: "$", greeting: "TraceLoop console — type help",
+      // The headline feature is "you own the handler" — without one the
+      // card echoes commands and prints nothing, demoing nothing.
+      onCommand: function (cmd, done) {
+        var c = String(cmd || "").trim().toLowerCase();
+        if (c === "help") done(["help — this list", "clear — wipe the transcript", "echo <text> — print it back"]);
+        else if (c === "clear") { this.clear(); done(null); }
+        else if (c.indexOf("echo ") === 0) done(cmd.slice(5));
+        else if (c) done("command not found: " + cmd + " — try help");
+        else done(null);
+      }
+    }
   },
 
   {

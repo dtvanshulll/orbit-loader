@@ -290,8 +290,8 @@
     function onDocKey(ev) {
       if (isOpen && ev.key === "Escape") close();
     }
-    doc.addEventListener("pointerdown", onDocPointer, true);
-    doc.addEventListener("keydown", onDocKey);
+    document.addEventListener("pointerdown", onDocPointer, true);
+    document.addEventListener("keydown", onDocKey);
 
     /** Select row i: its check draws, then the menu closes. */
     function select(i) {
@@ -352,8 +352,8 @@
 
     function destroy() {
       stop();
-      doc.removeEventListener("pointerdown", onDocPointer, true);
-      doc.removeEventListener("keydown", onDocKey);
+      document.removeEventListener("pointerdown", onDocPointer, true);
+      document.removeEventListener("keydown", onDocKey);
       for (var i = 0; i < anims.length; i++) anims[i].cancel();
       anims = [];
       if (panel && panel.parentNode) panel.parentNode.removeChild(panel);

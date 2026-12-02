@@ -109,16 +109,20 @@
       return part.charAt(0).toUpperCase() + part.slice(1);
     }
 
-    /** The pressed state: caps go down left to right, then come back up. */
+    /** The pressed state: caps go down left to right, then come back up.
+        Under reduced motion the stagger is skipped (the checked-but-unused
+        flag becomes the branch): all caps press and release together, so
+        the state change still reads without the wave. */
     function press() {
       stop();
       for (var i = 0; i < caps.length; i++) {
         (function (cap, index) {
           cap.classList.add("is-down");
+          var delay = reducedMotion ? durationMs : durationMs + index * 40;
           var t = global.setTimeout(function () {
             cap.classList.remove("is-down");
             if (index === caps.length - 1) timers.length = 0;
-          }, durationMs + index * 40);
+          }, delay);
           timers.push(t);
         })(caps[i], i);
       }

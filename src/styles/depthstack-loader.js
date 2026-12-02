@@ -123,10 +123,21 @@
     layout();
     if (!reduced) start();
 
+    // Stop animating when scrolled offscreen, like dither/particlefield/
+    // gl-shell all do — depthstack was the one scene style whose rAF
+    // ran forever once out of view.
+    var io = null;
+    if (typeof global.IntersectionObserver === "function") {
+      io = new global.IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { if (!running && !reduced) start(); }
+        else if (running) stop();
+      }, { threshold: 0 });
+      io.observe(el);
+    }
+
     return {
       el: el,
       reduced: reduced,
-      isRunning: function () { return running; },
       setSpread: function (v) {
         spread = Math.max(12, Math.min(140, Number(v) || 46));
         if (!running) layout();
@@ -145,6 +156,7 @@
       },
       destroy: function () {
         stop();
+        if (io) { io.disconnect(); io = null; }
         el.removeEventListener("pointermove", onPointer);
         el.removeEventListener("pointerleave", onLeave);
         if (scene.parentNode) scene.parentNode.removeChild(scene);

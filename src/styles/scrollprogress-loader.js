@@ -21,6 +21,7 @@
    *   orientation (default "x")   "x" (top bar) | "y" (side rail)
    *   color     (default null)    fill color
    *   thickness (default 3)       px
+   *   label     (default "Reading position")  the aria-label
    */
   function create(el, options) {
     options = options || {};
@@ -102,7 +103,9 @@
 
     paint(read());
     el.setAttribute("role", "progressbar");
-    el.setAttribute("aria-label", "Reading position");
+    // A label option, like tabbar/pagination/themeswitch carry — a
+    // vertical side-rail on a dashboard may want a different name.
+    el.setAttribute("aria-label", options.label != null ? String(options.label) : "Reading position");
     el.setAttribute("aria-valuemin", "0");
     el.setAttribute("aria-valuemax", "100");
 

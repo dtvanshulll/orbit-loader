@@ -8,7 +8,7 @@
   "use strict";
   var list = global.ORBIT_ANIMATIONS = global.ORBIT_ANIMATIONS || [];
 
-  var SHADOW = "0 2px 8px rgba(0, 0, 0, 0.22)";
+  var SHADOW = "var(--tl-shadow-soft)";
   var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:8px;box-shadow:" + SHADOW + ";";
   var DISPLAY = "font-family:var(--pg-font-head,Poppins,Arial,sans-serif);";
   var BODY = "font-family:var(--pg-font-body,Lora,Georgia,serif);";
@@ -62,7 +62,7 @@
   {
     name: "Dashboard Mini",
     category: "Dashboard",
-    style: "progress",
+    style: "orbit",
     motion: "functional",
     note: "An admin overview: stat tiles over a revenue line plotting itself",
     box: {
@@ -89,9 +89,9 @@
   {
     name: "Revenue Chart",
     category: "Chart Card",
-    style: "progress",
+    style: "orbit",
     motion: "functional",
-    note: "A chart card whose data line plots itself � the guide is the rest of the series",
+    note: "A chart card whose data line plots itself — the guide is the rest of the series",
     box: {
       width: 320, height: 212,
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box'>" +

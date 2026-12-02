@@ -44,6 +44,13 @@
     });
 
     var visible = false;
+    // isRunning reflects the enter/exit transition actually in flight —
+    // every other animated style in the group ties it to real playback
+    // state; a constant false gave callers no signal at all. Chained to
+    // transitionend, not a guessed duration.
+    var inTransition = false;
+
+    el.addEventListener("transitionend", function () { inTransition = false; });
 
     function show(n) {
       var total = Math.max(0, Number(n) || 0);
@@ -53,6 +60,7 @@
       visible = true;
       el.hidden = false;
       el.classList.add("is-up");
+      inTransition = true;
     }
 
     function hide() {
@@ -60,6 +68,7 @@
       visible = false;
       el.classList.remove("is-up");
       el.hidden = true;
+      inTransition = false;
     }
 
     el.hidden = true;
@@ -70,7 +79,7 @@
       hide: hide,
       count: function () { return visible ? count.textContent : 0; },
       isVisible: function () { return visible; },
-      isRunning: function () { return false; },
+      isRunning: function () { return inTransition; },
       destroy: function () {
         while (el.firstChild) el.removeChild(el.firstChild);
         el.classList.remove("orbit-loader-actionbar", "is-up");

@@ -72,9 +72,12 @@
     function nodeOf(ref) {
       if (!ref) return null;
       if (typeof ref !== "string") return ref;
-      // Scoped first: two cards can carry the same class names, and a beam
-      // must join the nodes inside ITS box, not the first match on the page.
-      return el.querySelector(ref) || doc.querySelector(ref);
+      // Strictly scoped: two instances can carry the same class names,
+      // and the old global-querySelector fallback silently lit up the
+      // FIRST instance's endpoints from the second. A ref that isn't
+      // inside this box is a caller mistake — skip the pair, don't
+      // guess page-wide.
+      return el.querySelector(ref);
     }
 
     /** Both endpoints in the container's own coordinate space. */

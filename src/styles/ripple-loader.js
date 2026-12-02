@@ -97,8 +97,15 @@
     var anims = [];
 
     function start() {
-      if (reducedMotion || anims.length) return;
+      if (anims.length) return;
       el.classList.add(activeClass);
+      if (reducedMotion) {
+        // A resting frame, not invisibility: one ring held at its birth
+        // scale and opacity — "waiting" reads, a blank box doesn't.
+        circles[0].style.transform = "scale(" + startScale + ")";
+        circles[0].style.opacity = "0.9";
+        return;
+      }
       for (var i = 0; i < circles.length; i++) {
         anims.push(circles[i].animate(
           [
@@ -121,11 +128,16 @@
     function stop() {
       for (var i = 0; i < anims.length; i++) anims[i].cancel();
       anims = [];
-      el.classList.remove(activeClass);
+      // Under reduced motion the static ring stays visible; destroy()
+      // does the full teardown.
+      if (!reducedMotion) el.classList.remove(activeClass);
     }
 
     function destroy() {
       stop();
+      el.classList.remove(activeClass);
+      circles[0].style.transform = "";
+      circles[0].style.opacity = "";
       if (svg.parentNode) svg.parentNode.removeChild(svg);
       if (forcedPosition) el.style.position = "";
     }

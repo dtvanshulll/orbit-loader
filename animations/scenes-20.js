@@ -134,7 +134,7 @@
       html:
         "<div style='padding:24px 22px;text-align:center'>" +
           "<span style='width:40px;height:40px;border-radius:50%;background:#faf9f5;display:inline-grid;place-items:center;margin-bottom:10px'>" + ic(CHECK, 18, "#141413", 3) + "</span>" +
-          "<h3 style='margin:0 0 6px;" + HEAD + ";font-size:18px;font-weight:600;" + INK + "'>You are on the list.</h3>" +
+          "<h3 style='margin:0 0 6px;" + HEAD + ";font-size:18px;font-weight:600;" + INK + "'>You are on the list</h3>" +
           "<p style='margin:0 0 14px;" + BODY + ";font-size:12.5px;line-height:1.55;" + QUIET + "'>Position <b style='" + INK + "'>1,401</b>. We let in about eighty people a week, so that is roughly a fortnight. You will get one email when it is your turn and nothing before it.</p>" +
           "<div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;margin-bottom:12px'>" +
             "<div style='padding:12px;" + CARD + "'>" +

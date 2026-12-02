@@ -9,7 +9,7 @@
   "use strict";
   var list = global.ORBIT_ANIMATIONS = global.ORBIT_ANIMATIONS || [];
 
-  var SHADOW = "0 2px 8px rgba(0, 0, 0, 0.22)";
+  var SHADOW = "var(--tl-shadow-soft)";
   var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:8px;box-shadow:" + SHADOW + ";";
   var DISPLAY = "font-family:var(--pg-font-head,Poppins,Arial,sans-serif);";
   var BODY = "font-family:var(--pg-font-body,Lora,Georgia,serif);";
@@ -203,7 +203,7 @@
             "<div class='tl-checkout' style='position:relative;flex:1'>" +
             "<div style='position:absolute;inset:0;display:flex;flex-direction:column;gap:9px'>" +
             row("TraceLoop license", "$49", "#989795") +
-            row("Team seats \u00d7 3", "$0", "#868583") +
+            row("Team seats \u00d7 3", "included", "#868583") +
             "<div style='display:flex;align-items:baseline;margin-top:auto'><span style='" + DISPLAY + "font-size:11px;color:#8f8d84'>Total</span><span style='" + DISPLAY + "margin-left:auto;font-size:15px;font-weight:600;color:#faf9f5'>$49.00</span></div>" +
             "</div>" +
             "<div style='position:absolute;inset:0;display:flex;flex-direction:column;gap:9px'>" +

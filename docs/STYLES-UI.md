@@ -89,6 +89,8 @@ leaving the bar where it is. Container-based; the container is made
 | `color` | `null` | bar color |
 | `d` | `null` | optional path `d` — a curved bottom edge |
 | `pauseOnHover` | `true` | hover pauses the countdown |
+| `onComplete` | `null` | fired once the countdown reaches zero (not on an early `dismiss()`); under reduced motion the bar paints drained and the callback still lands when the lifetime elapses |
+| `onComplete` | `null` | fired once the countdown reaches zero (not on an early `dismiss()`); under reduced motion the bar paints drained and the callback still lands when the lifetime elapses |
 
 Controller also exposes: `svg`, `bar`, `begin(ms)`, `dismiss()`,
 `start()`, `stop()`, `destroy()`, `isRunning()`. `begin(0)` is floored
@@ -778,6 +780,7 @@ A passive scroll listener on the target is coalesced into one
 | `orientation` | `'x'` | `'x'` (top bar) \| `'y'` (side rail) |
 | `thickness` | `3` | px |
 | `color` | `null` | fill color |
+| `label` | `'Reading position'` | the aria-label |
 
 Controller: `update()`, `value()`, `isRunning()`, `destroy()`. Renders
 `role="progressbar"` with `aria-valuenow`; a selector resolves inside the
@@ -1160,7 +1163,7 @@ on any background without blend modes.
 
 | Option | Default | Meaning |
 |---|---|---|
-| `color` | accent tint | band color; use `rgba()` — it paints over the text |
+| `color` | `var(--tl-accent-rule)` | band color; pass an `rgba()` for real emphasis — it paints over the text |
 | `durationMs` | `500` | one sweep |
 | `restMs` | `1600` | the demo loop's pause per state |
 | `coverage` | `0.72` | band height as a fraction of the text box |
@@ -1291,6 +1294,7 @@ grab handle that draws after the edge lands).
 | `backdrop` | `true` | inject and fade a backdrop sibling |
 | `backdropPosition` | `'fixed'` | `'fixed'` for real drawers; `'absolute'` for previews |
 | `handle` | `true` | bottom-sheet grab handle; `false` to skip |
+| `label` | `null` | aria-label for the dialog panel |
 | `autoStart` | `true` | run the demo loop immediately |
 
 Controller also exposes: `open()`, `close()`, `toggle()`, `edge`,
@@ -1394,6 +1398,8 @@ no CSS file. Reduced motion: the final value is set once, no count.
 | `separator` | `','` | thousands separator; `null` for none |
 | `prefix` / `suffix` | `''` | e.g. `"$"` / `"%"` |
 | `restMs` | `0` | `0` runs once; `> 0` repeats the count after this pause (demo loops) |
+| `delayMs` | `0` | pause before the count begins — for staggering several counters |
+| `onComplete` | `null` | called once the count lands on `to` |
 | `autoStart` | `true` | start counting at creation |
 
 Controller also exposes: `el`, `start()`, `stop()`, `destroy()`,
@@ -1443,6 +1449,7 @@ character.
 | `startDelay` | `0` | pause before the first character |
 | `caret` | `true` | show the blinking caret |
 | `restMs` | `1600` | the demo loop's pause per cycle |
+| `onComplete` | `null` | called once when the line finishes |
 | `color` | `null` | accent; omit for currentColor |
 | `autoStart` | `true` | run the demo loop immediately |
 
@@ -1549,6 +1556,7 @@ Equalizer bars, out of step: the "a stream is playing" gesture. Distinct from
 | `durationMs` | `900` | one bar's cycle |
 | `staggerMs` | `90` | offset between bars |
 | `color` | `null` | bar colour |
+| `label` | `'Activity'` | the aria-label; pass a specific one (`'Audio playing'`, `'Sync running'`) |
 | `autoStart` | `true` | play on creation |
 
 Controller: `start()`, `stop()`, `bars`, `isRunning()`, `destroy()`.
@@ -1579,6 +1587,8 @@ turns it warm past 70 and red past 90.
 |---|---|---|
 | `value` | `0` | 0–100 |
 | `tone` | `'auto'` | `'auto'` \| `'ok'` \| `'warn'` \| `'bad'` |
+| `warnAt` | `70` | auto-tone warn threshold, 0–100 |
+| `badAt` | `90` | auto-tone bad threshold, 0–100 |
 | `thickness` | `6` | px |
 | `durationMs` | `600` | the fill |
 | `label` | `'Level'` | accessible name |
@@ -1745,6 +1755,7 @@ The button itself never moves, which is what keeps a toolbar still.
 | `label` | `'Button'` | accessible name |
 | `tone` | `'neutral'` | `'neutral'` \| `'accent'` \| `'danger'` |
 | `size` | `30` | px |
+| `durationMs` | `380` | one press ring |
 | `onPress` | `null` | called on activate |
 
 Controller: `press()`, `isRunning()`, `destroy()`.
@@ -1867,6 +1878,7 @@ its own button with no guessed coordinates.
 |---|---|---|
 | `menus` | one menu | `[{ label, items: [{ label, shortcut, onSelect }] }]` |
 | `label` | `'Menu bar'` | accessible name |
+| `durationMs` | `180` | one open (close runs at 0.7×) |
 
 Controller: `open(i)`, `close()`, `isOpen()`, `openIndex()`, `buttons`,
 `isRunning()` (false), `destroy()`. `role="menubar"` with `menuitem` buttons and
@@ -2021,7 +2033,8 @@ renumbers the rest.
 | `max` | `3` | visible at once |
 | `durationMs` | `1000` | each toast's lifetime |
 
-Controller: `push({ text, tone, sticky })` (returns an id), `dismiss(id)`,
+Controller: `push({ text, tone, sticky })` (returns an id; `tone` is
+`success | error | warning | info`), `dismiss(id)`,
 `clear()`, `count()`, `ids()`, `isRunning()` (true while any timer is live),
 `destroy()`. The container is `role="status" aria-live="polite"
 aria-relevant="add remove"`, so additions and removals are both announced.
@@ -2231,6 +2244,7 @@ title. The threshold is crossed once per direction, so it never flutters.
 |---|---|---|
 | `after` | `40` | px before it compacts |
 | `target` | `window` | the scroller |
+| `onToggle` | `null` | called with `(isCompact)` when the state flips |
 
 Controller: `refresh()`, `compact()`, `isRunning()` (true only while a scroll
 check is queued), `destroy()`. One passive listener and one rAF per burst.
@@ -2440,6 +2454,7 @@ geometric; this one uses words the product already speaks.
 | `durationMs` | `900` | one letter's cycle |
 | `staggerMs` | `90` | offset between letters |
 | `lift` | `6` | px |
+| `color` | `null` | accent; omit for currentColor |
 | `skew` | `8` | degrees |
 
 Controller: `start()`, `stop()`, `letters`, `isRunning()`, `destroy()`. The
@@ -2836,6 +2851,7 @@ with the arc as a stroke path like every other path in the library.
 |---|---|---|
 | `value` | `0` | 0-100 |
 | `size` | `84` | px, square |
+| `color` | `null` | accent; omit for currentColor |
 | `label` | `'Value'` | accessible name |
 | `step` | `2` | keyboard step |
 | `onInput` | `null` | called with the value on change |
@@ -3165,6 +3181,7 @@ moment — feedback that says yes with its whole body.
 | Option | Default | Meaning |
 |---|---|---|
 | `scale` | `1.12` | the overshoot peak, 1.02–1.3 |
+| `autoStart` | `false` | play on create — pop is event-triggered; the option makes the four attention-gesture styles' API shape uniform |
 | `durationMs` | `450` | the whole pop |
 | `restMs` | `0` | 0 plays once; > 0 repeats after this pause |
 
@@ -3197,6 +3214,7 @@ is the confirmation. The just-saved, row-copied moment.
 | Option | Default | Meaning |
 |---|---|---|
 | `intensity` | `1.35` | the brightness peak, 1.05–1.8 |
+| `autoStart` | `false` | play on create — flash is event-triggered; the option makes the four attention-gesture styles' API shape uniform |
 | `durationMs` | `450` | the whole pulse |
 | `restMs` | `0` | 0 flashes once; > 0 repeats after this pause |
 

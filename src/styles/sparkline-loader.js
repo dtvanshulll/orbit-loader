@@ -18,6 +18,8 @@
    *   durationMs (default 700)
    *   color      (default null)
    *   area       (default true)  a faint fill under the line
+   *   label      (default auto)  aria-label; defaults to a
+   *                              "Trend: a to b" summary of values
    *   autoStart  (default true)
    */
   function create(el, options) {
@@ -38,6 +40,12 @@
     var prevColor = el.style.color;
     if (options.color != null) el.style.color = options.color;
     el.classList.add("orbit-loader-sparkline");
+    // The chart is aria-hidden, so the container must carry the meaning
+    // in text — every other value-bearing style in the group does. A
+    // caller-supplied label wins; the default summarizes the trend.
+    el.setAttribute("role", "img");
+    el.setAttribute("aria-label", options.label != null ? String(options.label) :
+      "Trend: " + values[0] + " to " + values[values.length - 1]);
 
     var svg = doc.createElementNS(SVG_NS, "svg");
     svg.setAttribute("width", width);
@@ -90,11 +98,16 @@
       el: el,
       svg: svg,
       play: play,
+      /** The rendered data, so a consumer building its own accessible
+          table/tooltip doesn't keep a second copy of the same array. */
+      values: function () { return values.slice(); },
       isRunning: function () { return !!anim; },
       destroy: function () {
         if (anim) { anim.cancel(); anim = null; }
         if (svg.parentNode) svg.parentNode.removeChild(svg);
         el.classList.remove("orbit-loader-sparkline");
+        el.removeAttribute("role");
+        el.removeAttribute("aria-label");
         el.style.color = prevColor;
       }
     };

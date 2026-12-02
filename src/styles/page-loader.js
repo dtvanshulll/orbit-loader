@@ -65,6 +65,7 @@
     var thickness = Math.max(1, options.thickness != null ? options.thickness : 3);
     var durationMs = Math.max(1, options.durationMs != null ? options.durationMs : 3600);
     var restMs = Math.max(0, options.restMs != null ? options.restMs : 1400);
+    var onDone = typeof options.onDone === "function" ? options.onDone : null;
     var color = options.color != null ? options.color : null;
     var autoStart = options.autoStart !== false;
 
@@ -263,14 +264,15 @@
       raf = global.requestAnimationFrame(tick);
     }
 
-    /**
-     * Begin trickling. Safe to call while already running. Under
-     * reduced motion this is a no-op.
-     */
+    /** Begin trickling. Safe to call while already running. */
     function start() {
       if (running || reducedMotion) return;
       running = true;
       el.classList.add("is-active");
+      // done()-then-start() must not leave the old sweep writing the
+      // same SVG properties the new trickle loop writes.
+      if (fadeAnim) { fadeAnim.cancel(); fadeAnim = null; }
+      if (restTimer != null) { global.clearTimeout(restTimer); restTimer = null; }
       if (variant !== "bar") {
         // Wipe variants: cover the page once, then loop the cycle.
         runCycle();
@@ -283,13 +285,29 @@
       doneTimer = global.setTimeout(done, durationMs);
     }
 
-    /**
-     * Finish: sweep the segment to 100% of the path, fade the bar
-     * out, then reset so the next start() begins clean. Returns
-     * immediately; the sweep is a WAAPI animation.
-     */
+    /** Finish: bar sweeps to 100% and fades; wipe variants let the
+        in-flight cycle finish, then stop re-arming the loop — done()
+        means "the real content arrived" and was a silent no-op for
+        four of the five variants. Returns immediately. */
     function done() {
-      if (!running || variant !== "bar") return;
+      if (!running) return;
+      if (variant !== "bar") {
+        running = false;
+        if (cycleTimer != null) { global.clearTimeout(cycleTimer); cycleTimer = null; }
+        // Let the short in-flight cycle finish; retract when it ends.
+        var last = cycleAnims[cycleAnims.length - 1] || null;
+        var finishCycle = function () {
+          for (var c = 0; c < cycleAnims.length; c++) {
+            try { cycleAnims[c].cancel(); } catch (e) { /* already finished */ }
+          }
+          cycleAnims = [];
+          el.classList.remove("is-active");
+          if (onDone) onDone();
+        };
+        if (last && last.onfinish !== undefined) last.onfinish = finishCycle;
+        else finishCycle();
+        return;
+      }
       running = false;
       if (raf != null) { global.cancelAnimationFrame(raf); raf = null; }
       if (doneTimer != null) { global.clearTimeout(doneTimer); doneTimer = null; }
@@ -318,6 +336,7 @@
         pos = 0;
         bar.style.strokeDasharray = "0 " + total;
         el.classList.remove("is-active");
+        if (onDone) onDone();
         // Demo mode: go again after a rest.
         restTimer = global.setTimeout(start, restMs);
       };

@@ -14,7 +14,7 @@
   align-items: center;
   gap: 8px;
   padding: 7px 9px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid color-mix(in srgb, var(--tl-border) 50%, transparent);
   color: var(--tl-text);
   font: 400 11.5px/1.4 var(--tl-font-head, "Poppins", Arial, sans-serif);
   background: var(--tl-raised);

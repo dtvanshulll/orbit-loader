@@ -8,7 +8,7 @@
   "use strict";
   var list = global.ORBIT_ANIMATIONS = global.ORBIT_ANIMATIONS || [];
 
-  var SHADOW = "0 2px 8px rgba(0, 0, 0, 0.22)";
+  var SHADOW = "var(--tl-shadow-soft)";
   var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:8px;box-shadow:" + SHADOW + ";";
   var DISPLAY = "font-family:var(--pg-font-head,Poppins,Arial,sans-serif);";
   var BODY = "font-family:var(--pg-font-body,Lora,Georgia,serif);";
@@ -62,7 +62,7 @@
     name: "Chat Conversation",
     category: "Chat",
     style: "typing",
-    motion: "showcase",
+    motion: "state",
     note: "A thread with the typing indicator alive at the bottom — three dots taking turns",
     box: {
       width: 320, height: 168,
@@ -91,7 +91,7 @@
             "<div style='display:flex;align-items:baseline'><span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Get set up</span><span style='" + DISPLAY + "margin-left:auto;font-size:10px;color:#8f8d84'>2 of 4</span></div>" +
             checkRow("Create your account", true, "") +
             checkRow("Install the CLI", true, "") +
-            checkRow("<span class='tl-check-live' style='position:relative;display:inline-flex;width:15px;height:15px;flex:none'></span>", false, "live") +
+            checkRow("Connect your first project", false, "live") +
             checkRow("Invite your team", false, "") +
             "</div>",
       styleCss: CARD
@@ -216,19 +216,19 @@
     category: "Chart Card",
     style: "countup",
     motion: "showcase",
-    note: "The number counts itself up with an expo tail while the trend line plots beneath it",
+    note: "The number counts itself up with an expo tail, then settles on the real figure",
     box: {
-      width: 320, height: 140,
+      width: 320, height: 96,
       html: "<div style='padding:14px 16px;display:flex;flex-direction:column;gap:6px;height:100%;box-sizing:border-box'>" +
             "<span style='" + DISPLAY + "font-size:10.5px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:#8f8d84'>Requests today</span>" +
             "<div class='tl-live-num' style='" + DISPLAY + "font-size:26px;font-weight:600;color:#faf9f5;font-variant-numeric:tabular-nums'>0</div>" +
-            "<div class='tl-live-spark' style='position:relative;flex:1'></div>" +
+            "<span style='" + DISPLAY + "font-size:11px;color:#b0aea5'>+18% vs yesterday</span>" +
             "</div>",
       styleCss: CARD
     },
     parts: [
       { style: "countup", el: ".tl-live-num",
-        options: { d: "M2,38 L34,30 L66,34 L98,20 L130,26 L162,12 L194,18 L226,6", viewBox: "0 0 228 42", durationMs: 2200, restMs: 2800, strokeWidth: 2, color: "#989795", guideOpacity: 0.2, headRadius: 2.5 } }
+        options: { to: 12840, durationMs: 2200, restMs: 2800, suffix: "" } }
     ]
   },
   {
@@ -291,7 +291,7 @@
     box: {
       width: 320, height: 168,
       html: "<div style='padding:14px 18px;display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box'>" +
-            "<span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Weekly traces</span>" +
+            "<span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>Early-week traces</span>" +
             "<div style='display:flex;align-items:flex-end;gap:18px;flex:1;padding:0 6px'>" +
             "<div style='flex:1;display:flex;flex-direction:column;align-items:center;gap:5px'><div class='rc-b1' style='position:relative;width:100%;height:64px'></div><span style='" + DISPLAY + "font-size:9.5px;color:#8f8d84'>Mon</span></div>" +
             "<div style='flex:1;display:flex;flex-direction:column;align-items:center;gap:5px'><div class='rc-b2' style='position:relative;width:100%;height:64px'></div><span style='" + DISPLAY + "font-size:9.5px;color:#8f8d84'>Tue</span></div>" +

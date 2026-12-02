@@ -13,6 +13,7 @@
    * options:
    *   after   (default 40)      px before it compacts
    *   target  (default window)  the scroller
+   *   onToggle (default null)   called with (isCompact) when the state flips
    */
   function create(el, options) {
     options = options || {};
@@ -42,6 +43,9 @@
       compact = next;
       el.classList.toggle("is-compact", compact);
       el.setAttribute("data-compact", compact ? "true" : "false");
+      // Notify on change, like tabbar/pagination/themeswitch do —
+      // polling compact() was the only way to know before.
+      if (typeof options.onToggle === "function") options.onToggle(compact);
     }
 
     function onScroll() {

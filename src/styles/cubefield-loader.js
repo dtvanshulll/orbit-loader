@@ -302,7 +302,13 @@
     if (scrollAmt) global.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    function drawFrame(t) {
+        // Reusable uniform buffers — three small `new Float32Array` per
+    // frame was the per-frame allocation the canvas styles forbid.
+    var panBuf = new Float32Array(2);
+    var baseBuf = new Float32Array(3);
+    var tintBuf = new Float32Array(3);
+
+function drawFrame(t) {
       if (!ready || !mesh) return;
       var g = shell.gl;
       // the refined response: a slower ease than the hero's (a backdrop
@@ -311,8 +317,10 @@
       panX += (targetX - panX) * 0.032;
       panY += (targetY - panY) * 0.032;
       scrollP += (scrollTarget - scrollP) * 0.028;
-      var idleX = Math.sin(t * 0.00021) * 0.06 * (speed > 0 ? 1 : 0);
-      var idleY = Math.cos(t * 0.00016) * 0.035 * (speed > 0 ? 1 : 0);
+      // Reduced motion means a motionless frame: the drift was gated on
+      // speed only, so a reduced-motion user still got a slow sway.
+      var idleX = Math.sin(t * 0.00021) * 0.06 * (speed > 0 && !reduced ? 1 : 0);
+      var idleY = Math.cos(t * 0.00016) * 0.035 * (speed > 0 && !reduced ? 1 : 0);
 
       g.clearColor(0, 0, 0, 0);
       g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
@@ -343,8 +351,10 @@
       uni.set("uView", view, "4fv");
       uni.set("uTime", reduced ? 0 : t * 0.001 * speed, "1f");
       uni.set("uAmp", wave * 0.42 * (1 + scrollP * 0.5 * scrollAmt), "1f");
-      uni.set("uPan", new Float32Array([panX, panY]), "2fv");
-      uni.set("uBase", new Float32Array([tone, tone, tone]), "3fv");
+      panBuf[0] = panX; panBuf[1] = panY;
+      uni.set("uPan", panBuf, "2fv");
+      baseBuf[0] = tone; baseBuf[1] = tone; baseBuf[2] = tone;
+      uni.set("uBase", baseBuf, "3fv");
       uni.set("uLight", 0.95, "1f");
       // the fog window tracks the FIELD's depth range, not the camera
       // distance: with the low camera the rows sit dist..dist+depthSpan
@@ -352,11 +362,11 @@
       // far rows that actually fill the frame
       uni.set("uFog", dist + depth * 2.2, "1f");
       uni.set("uFogRange", Math.max(5, depth * 6), "1f");
-      uni.set("uTintCol", new Float32Array([
-        accent && accent.tone != null ? accent.tone : 0.98,
-        accent && accent.tone != null ? accent.tone - 0.01 : 0.97,
-        accent && accent.tone != null ? accent.tone - 0.04 : 0.94
-      ]), "3fv");
+      var at = accent && accent.tone != null ? accent.tone : null;
+      tintBuf[0] = at != null ? at : 0.98;
+      tintBuf[1] = at != null ? at - 0.01 : 0.97;
+      tintBuf[2] = at != null ? at - 0.04 : 0.94;
+      uni.set("uTintCol", tintBuf, "3fv");
       /* the tint amount serves the accent cluster AND the mix sprinkle —
          gating it on accent alone made a mix-only field multiply to zero */
       uni.set("uTintAmt",

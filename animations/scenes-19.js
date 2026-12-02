@@ -102,7 +102,7 @@
             "<div style='display:grid;gap:6px;" + BODY + ";font-size:11px;" + SOFT + "'>" +
               "<div style='display:flex;justify-content:space-between'><span style='" + QUIET + "'>Team</span><span>4 engineers</span></div>" +
               "<div style='display:flex;justify-content:space-between'><span style='" + QUIET + "'>Posted</span><span>3 days ago</span></div>" +
-              "<div style='display:flex;justify-content:space-between'><span style='" + QUIET + "'> Applicants</span><span>9 so far</span></div>" +
+              "<div style='display:flex;justify-content:space-between'><span style='" + QUIET + "'>Applicants</span><span>9 so far</span></div>" +
             "</div>" +
           "</div>" +
         "</div>"

@@ -85,7 +85,13 @@
       if (loading || done || typeof options.loadMore !== "function") return;
       loading = true;
       tail.classList.add("is-loading");
-      options.loadMore(function (newRows) {
+      // Same safety net terminal has: a handler that never calls done
+      // must not leave the tail spinning forever.
+      var settled = false;
+      var finish = function (newRows) {
+        if (settled) return;
+        settled = true;
+        if (stuckTimer) { global.clearTimeout(stuckTimer); stuckTimer = null; }
         loading = false;
         tail.classList.remove("is-loading");
         if (!newRows || !newRows.length) {
@@ -96,16 +102,24 @@
         }
         appendRows(newRows);
         observe();
-      });
+      };
+      stuckTimer = global.setTimeout(function () { finish(null); }, 8000);
+      options.loadMore(finish);
     }
 
     var io = null;
+    var stuckTimer = null;
     function observe() {
       if (!global.IntersectionObserver) return; // headless/old: the More button still works
-      if (io) io.disconnect();
-      io = new global.IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) load();
-      }, { root: el, rootMargin: "80px" });
+      // One observer for the component's lifetime — the sentinel node
+      // never changes, so re-observe it instead of rebuilding the
+      // IntersectionObserver after every page.
+      if (!io) {
+        io = new global.IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting) load();
+        }, { root: el, rootMargin: "80px" });
+      }
+      io.unobserve(sentinel);
       io.observe(sentinel);
     }
     observe();
@@ -127,6 +141,7 @@
       count: function () { return rows.length; },
       isRunning: function () { return false; },
       destroy: function () {
+        if (stuckTimer) { global.clearTimeout(stuckTimer); stuckTimer = null; }
         if (io) io.disconnect();
         el.classList.remove("orbit-loader-dscroller");
         if (list.parentNode) list.parentNode.removeChild(list);

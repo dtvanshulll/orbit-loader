@@ -172,11 +172,32 @@
         grid.appendChild(row);
       }
 
+      // Roving tabindex, as the header promises: one tab stop in the
+      // grid (the selected day, else today, else the first in-month
+      // cell) instead of ~42 native button stops.
+      applyRovingTabindex();
+
       if (dir && !reduced) {
         grid.classList.add(dir > 0 ? "tldp-slide-next" : "tldp-slide-prev");
         setTimeout(function () {
           grid.classList.remove("tldp-slide-next", "tldp-slide-prev");
         }, 170);
+      }
+    }
+
+    /** One tab stop across the whole day grid: the selected day wins,
+        then today, then the first in-month cell. Called after every
+        repaint so the stop always lands on a visible, enabled day. */
+    function applyRovingTabindex() {
+      var stopSet = false;
+      var cells = grid.querySelectorAll(".tldp-day");
+      for (var i = 0; i < cells.length; i++) {
+        var cell = cells[i];
+        var take = !stopSet && !cell.disabled && !cell.classList.contains("is-out") &&
+          (cell.classList.contains("is-selected") || cell.classList.contains("is-today") ||
+           i === cells.length - 1);
+        cell.tabIndex = take ? 0 : -1;
+        if (take) stopSet = true;
       }
     }
 
@@ -237,7 +258,7 @@
       var idx = lead + (target.getUTCDate() - 1);
       var row2 = grid.childNodes[Math.floor(idx / 7)];
       var cell = row2 && row2.childNodes[idx % 7];
-      if (cell && !cell.disabled) cell.focus();
+      if (cell && !cell.disabled) { applyRovingTabindex(); cell.focus(); }
     });
 
     /* Popover mode: hidden until the trigger focuses, placed below it by the
@@ -293,6 +314,7 @@
           trigger.removeEventListener("keydown", esc);
         }
         el.classList.remove("orbit-loader-datepicker", "tldp-no-anim");
+        delete el.dataset.tldpBuilt;
         el.innerHTML = "";
       }
     };

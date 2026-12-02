@@ -459,7 +459,7 @@
         "<div style='padding:16px 18px;border-radius:8px;background:#1c1b19;border:1px solid #33312c;height:94px;box-sizing:border-box'><div style='font:600 12px/1.4 Poppins,Arial,sans-serif;color:#faf9f5'>Trace it</div><div style='font:400 10.5px/1.5 Lora,Georgia,serif;color:#8f8d84;margin-top:4px'>Follow the path, not the box</div></div>",
         "<div style='padding:16px 18px;border-radius:8px;background:#1c1b19;border:1px solid #33312c;height:94px;box-sizing:border-box'><div style='font:600 12px/1.4 Poppins,Arial,sans-serif;color:#faf9f5'>Zero deps</div><div style='font:400 10.5px/1.5 Lora,Georgia,serif;color:#8f8d84;margin-top:4px'>ES5 IIFEs, one file per style</div></div>"
       ],
-      gap: 12, loop: false, drag: true, autoStart: false, label: "Release highlights"
+      gap: 12, loop: false, drag: true, label: "Release highlights"
     }
   },
 
@@ -800,7 +800,7 @@
       html: "<div style='font-family:var(--pg-font-head,Poppins,Arial,sans-serif);font-size:12.5px;font-weight:600'>Q3 report</div>" +
             "<div style='margin-top:5px;font-family:var(--pg-font-body,Lora,Georgia,serif);font-size:11.5px;line-height:1.55;color:#b0aea5'>Twelve pages, updated an hour ago.</div>"
     },
-    options: { rise: 4, scale: 1.012, spring: 220 }
+    options: { rise: 4, spring: 220 }
   },
 
   {
@@ -1661,7 +1661,11 @@
     options: {
       side: "right",
       value: 0,
-      items: [{ label: "Motion tokens", image: "" }, { label: "Reduced motion", image: "" }, { label: "Pointer physics", image: "" }]
+      items: [
+        { label: "Motion tokens", image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 56'%3E%3Cpath d='M6 44 C24 10 40 50 74 12' fill='none' stroke='%23faf9f5' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" },
+        { label: "Reduced motion", image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 56'%3E%3Ccircle cx='40' cy='28' r='16' fill='none' stroke='%23e8e6dc' stroke-width='3'/%3E%3C/svg%3E" },
+        { label: "Pointer physics", image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 56'%3E%3Cpath d='M8 48 L40 8 L72 48 Z' fill='none' stroke='%23b0aea5' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" }
+      ]
     }
   },
 

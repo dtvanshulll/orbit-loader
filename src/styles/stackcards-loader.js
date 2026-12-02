@@ -31,6 +31,11 @@
     var scaleStep = options.scaleStep != null ? Number(options.scaleStep) : 0.04;
     var fadeStep = options.fadeStep != null ? Number(options.fadeStep) : 0.12;
     var target = options.target || global;
+    // A non-EventTarget would throw a raw TypeError deep in
+    // addEventListener; name the option in the error instead.
+    if (!target || typeof target.addEventListener !== "function") {
+      throw new Error("StackCardsLoader.create: options.target must be an EventTarget (window | element)");
+    }
 
     var reducedMotion = !!(global.matchMedia &&
       global.matchMedia("(prefers-reduced-motion: reduce)").matches);

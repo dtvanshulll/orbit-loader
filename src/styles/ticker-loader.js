@@ -35,7 +35,9 @@
     if (options.color != null) el.style.color = options.color;
     el.classList.add("orbit-loader-ticker");
     el.setAttribute("role", "img");
-    el.setAttribute("aria-label", options.label != null ? options.label : "Audio playing");
+    // A state-neutral default: "Audio playing" baked in an assumption
+    // about what the ticker represents; callers pass a specific label.
+    el.setAttribute("aria-label", options.label != null ? options.label : "Activity");
 
     var bars = [];
     for (var i = 0; i < count; i++) {

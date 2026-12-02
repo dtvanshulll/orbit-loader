@@ -73,7 +73,9 @@
         anim = inner.animate(
           [{ transform: "rotateY(" + (flipped ? 0 : 180) + "deg)" },
            { transform: "rotateY(" + (flipped ? 180 : 0) + "deg)" }],
-          { duration: durationMs, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+          // fill: forwards, like every sibling — without it a cancelled
+          // mid-flight animation could leave class and transform disagreeing.
+          { duration: durationMs, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
         var mine = anim;
         anim.onfinish = function () { if (anim === mine) anim = null; };
       }

@@ -194,14 +194,15 @@
       head.setAttribute("cx", pt.x);
       head.setAttribute("cy", pt.y);
       head.style.opacity = progress > 0 && progress < 1 ? 1 : 0;
+      // The fill is the value's only representation — expose it to AT.
+      container.setAttribute("role", "progressbar");
+      container.setAttribute("aria-valuemin", "0");
+      container.setAttribute("aria-valuemax", "100");
+      container.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
     }
 
-    /**
-     * Fill to fraction `p` (0..1). Animates from the current fill at
-     * a constant rate — progress bars should move at a speed that
-     * matches the data, but a short eased glide reads better than a
-     * jump for small updates.
-     */
+    /** Fill to fraction p (0..1): a short eased glide from the current
+        fill — progress should move at the data's speed, not jump. */
     // The eased fill shared by every variant; setProgress routes to it.
     function fillTo(p) {
       var from = progress;
@@ -359,6 +360,9 @@
 
     function destroy() {
       stop();
+      ["role", "aria-valuemin", "aria-valuemax", "aria-valuenow"].forEach(function (a) {
+        container.removeAttribute(a);
+      });
       if (ownsSvg) {
         var svg = pathEl.parentNode;
         if (svg && svg.parentNode) svg.parentNode.removeChild(svg);

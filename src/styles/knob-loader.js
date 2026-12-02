@@ -33,6 +33,11 @@
     el.classList.add("orbit-loader-knob");
     el.style.width = size + "px";
     el.style.height = size + "px";
+    // Same per-instance accent hook checkbox/radio/slider/switch carry:
+    // the CSS paints from currentColor, so `color` themes the knob
+    // without touching the stylesheet.
+    var prevColor = el.style.color;
+    if (options.color != null) el.style.color = options.color;
 
     var svg = doc.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 100 100");
@@ -160,6 +165,7 @@
         el.removeAttribute("aria-orientation");
         el.style.width = "";
         el.style.height = "";
+        el.style.color = prevColor;
         if (svg.parentNode) svg.parentNode.removeChild(svg);
         if (readout.parentNode) readout.parentNode.removeChild(readout);
       }

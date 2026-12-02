@@ -25,6 +25,8 @@
     var prompt = options.prompt != null ? options.prompt : "$";
 
     el.classList.add("orbit-loader-terminal");
+    var runawayTimer = null;
+    var controller = null; // the returned api, bound so onCommand can call back
 
     var scroll = doc.createElement("div");
     scroll.className = "tlte-scroll";
@@ -83,13 +85,13 @@
           (Array.isArray(lines) ? lines : (lines != null ? [lines] : []))
             .forEach(function (l) { print(l); });
         };
-        options.onCommand(cmd, done);
+        options.onCommand.call(controller, cmd, done);
         // A handler that never calls done must not hold the caret forever.
-        global.setTimeout(function () { done(null); }, 8000);
+        runawayTimer = global.setTimeout(function () { done(null); }, 8000);
       }
     });
 
-    return {
+    controller = {
       el: el,
       print: print,
       input: input,
@@ -97,11 +99,15 @@
       clear: function () { scroll.innerHTML = ""; },
       isRunning: function () { return busy; },
       destroy: function () {
+        // An in-flight command's runaway timer must not fire against
+        // detached DOM after teardown (compare/beams clear theirs too).
+        if (runawayTimer) { global.clearTimeout(runawayTimer); runawayTimer = null; }
         el.classList.remove("orbit-loader-terminal");
         if (scroll.parentNode) scroll.parentNode.removeChild(scroll);
         if (line.parentNode) line.parentNode.removeChild(line);
       }
     };
+    return controller;
   }
 
   var api = { create: create, wrap: create };

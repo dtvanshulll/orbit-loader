@@ -33,7 +33,9 @@ var CANON = [
 // file -> allowed magic-wait timers (ms), each a documented class:
 // demo-restart beats, the countdown's own tick, reduced-motion sequencing
 // beats (no animation runs, the timer just sequences the next step),
-// press-release feedback, and the terminal's command watchdog.
+// press-release feedback, the terminal's command watchdog, and the
+// data scroller's loadMore watchdog (same class: a consumer callback
+// that may never resolve must not hold the UI hostage).
 var WAIT_ALLOW = {
   "button-loader.js": [1600],
   "countdown-loader.js": [200],
@@ -43,7 +45,8 @@ var WAIT_ALLOW = {
   "dropdown-loader.js": [120],
   "iconbutton-loader.js": [120],
   "toaststack-loader.js": [160],
-  "terminal-loader.js": [8000]
+  "terminal-loader.js": [8000],
+  "datascroller-loader.js": [8000]
 };
 // file -> allowed out-of-band durations (ms), each a documented class:
 // drag/press micro-response snaps, control-scale loop periods (a small

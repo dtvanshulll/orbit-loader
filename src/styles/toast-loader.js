@@ -39,6 +39,8 @@
    *   ringSize    (default 22)    the ring variant's corner circle, px
    *   durationMs  (default 3200)  the demo loop's countdown length
    *   restMs      (default 1200)  the demo loop's pause between toasts
+   *   onComplete  (default null)  fired once the countdown reaches zero
+   *                               (not on an early dismiss())
    *   color       (default null)  bar color; omit for currentColor
    *   d           (default null)  optional path `d` string in a
    *                               100×100 box — a curved edge
@@ -58,6 +60,7 @@
     var ringSize = Math.max(thickness * 3, options.ringSize != null ? options.ringSize : 22);
     var durationMs = Math.max(1, options.durationMs != null ? options.durationMs : 3200);
     var restMs = Math.max(0, options.restMs != null ? options.restMs : 1200);
+    var onComplete = typeof options.onComplete === "function" ? options.onComplete : null;
     var color = options.color != null ? options.color : null;
     var autoStart = options.autoStart !== false;
 
@@ -216,6 +219,7 @@
         paint();
         running = false;
         el.classList.remove("is-active");
+        if (onComplete) onComplete();
         if (demo) restTimer = global.setTimeout(start, restMs);
         return;
       }
@@ -258,7 +262,25 @@
      * this is a no-op.
      */
     function begin(ms) {
-      if (reducedMotion) return;
+      if (reducedMotion) {
+        // Reduced motion still deserves a timing cue: the bar paints
+        // fully drained at once and the end state (active class off,
+        // onComplete) lands when the lifetime actually elapses —
+        // previously a reduced-motion user got no signal at all.
+        lifetime = Math.max(16, ms != null ? ms : durationMs);
+        dismiss();
+        left = 0;
+        paint();
+        running = true;
+        el.classList.add("is-active");
+        endTimer = global.setTimeout(function () {
+          endTimer = null;
+          running = false;
+          el.classList.remove("is-active");
+          if (onComplete) onComplete();
+        }, lifetime);
+        return;
+      }
       // A zero/negative lifetime would divide the per-frame drain by
       // zero (NaN dasharray) — floor it at one frame's worth.
       lifetime = Math.max(16, ms != null ? ms : durationMs);

@@ -31,7 +31,7 @@
     var selected = (options.selected || []).slice();
 
     el.classList.add("orbit-loader-actionlist");
-    el.setAttribute("role", multiple ? "listbox" : "listbox");
+    el.setAttribute("role", "listbox");
     if (multiple) el.setAttribute("aria-multiselectable", "true");
     el.setAttribute("aria-label", options.label || "Items");
     el.innerHTML = "";

@@ -7,7 +7,7 @@
   "use strict";
   var list = global.ORBIT_ANIMATIONS = global.ORBIT_ANIMATIONS || [];
 
-  var SHADOW = "0 2px 8px rgba(0, 0, 0, 0.22)";
+  var SHADOW = "var(--tl-shadow-soft)";
   var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:8px;box-shadow:" + SHADOW + ";";
   var DISPLAY = "font-family:var(--pg-font-head,Poppins,Arial,sans-serif);";
   var BODY = "font-family:var(--pg-font-body,Lora,Georgia,serif);";
@@ -251,7 +251,7 @@
       width: 320, height: 200,
       html: "<div style='padding:12px 16px;display:flex;flex-direction:column;gap:9px;height:100%;box-sizing:border-box'>" +
             "<div class='tl-search' style='position:relative;height:38px'></div>" +
-            "<div style='" + DISPLAY + "font-size:9.5px;color:#8f8d84;text-transform:uppercase;letter-spacing:0.06em'>6 results</div>" +
+            "<div style='" + DISPLAY + "font-size:9.5px;color:#8f8d84;text-transform:uppercase;letter-spacing:0.06em'>3 results</div>" +
             resultRow("wrap(container, options)", "orbit-loader.js") +
             resultRow("create(pathEl, options)", "orbit-loader.js") +
             resultRow("DotLoader", "dot-loader.js") +

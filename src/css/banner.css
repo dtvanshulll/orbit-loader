@@ -1,6 +1,15 @@
 /* banner: the announcement bar, its accent edge, and the dismiss X.
-   The accent comes from the tone, set inline by the loader. */
+   Tone accents live here as custom properties (alert.css's pattern) —
+   the loader only toggles the tone class, so a re-theme reaches them
+   and the token gate can see the values. */
+.orbit-loader-banner.tb-info    { --tb-accent: var(--tl-tone-info); }
+.orbit-loader-banner.tb-success { --tb-accent: var(--tl-tone-success); }
+.orbit-loader-banner.tb-warning { --tb-accent: var(--tl-tone-warning); }
+.orbit-loader-banner.tb-error   { --tb-accent: var(--tl-tone-warning); }
 .orbit-loader-banner .tb-bar {
+  background: color-mix(in srgb, var(--tb-accent, var(--tl-blue)) 12%, var(--tl-raised));
+  border-left: 2px solid var(--tb-accent, var(--tl-blue));
+
   position: absolute;
   left: 0;
   right: 0;

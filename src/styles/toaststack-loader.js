@@ -15,7 +15,7 @@
    * options:
    *   max        (default 3)     how many are visible at once
    *   durationMs (default 1000)  the timer bar's length per toast
-   *                              tones are success | error | info (fixed set)
+   *                              tones are success | error | warning | info
    */
   function create(el, options) {
     options = options || {};
@@ -61,12 +61,15 @@
 
     function push(toast) {
       var id = String(Date.now()) + "-" + String(Math.random()).slice(2, 7);
-      var tone = ["success", "error", "info"].indexOf(toast && toast.tone) >= 0 ? toast.tone : "info";
+      var tone = ["success", "error", "warning", "info"].indexOf(toast && toast.tone) >= 0 ? toast.tone : "info";
       var node = doc.createElement("div");
       node.className = "tts-toast tts-" + tone;
       node.setAttribute("data-id", id);
       node.innerHTML = "<span class='tts-text'>" + esc(toast && toast.text) + "</span>" +
-        "<button type='button' class='tts-close' aria-label='Dismiss'>&times;</button>" +
+        "<button type='button' class='tts-close' aria-label='Dismiss'>" +
+        "<svg viewBox='0 0 24 24' width='12' height='12' aria-hidden='true'>" +
+        "<path d='M6 6 L18 18 M18 6 L6 18' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round'/>" +
+        "</svg></button>" +
         "<span class='tts-timer' aria-hidden='true'></span>";
       el.appendChild(node);
 
@@ -94,8 +97,8 @@
       return id;
     }
 
-    function clear() {
-      toasts.slice().forEach(function (t) { dismiss(t.id); });
+    function clear(immediate) {
+      toasts.slice().forEach(function (t) { dismiss(t.id, immediate); });
     }
 
     return {
@@ -112,7 +115,10 @@
         return false;
       },
       destroy: function () {
-        clear();
+        // immediate: destroy() must synchronously empty the container —
+        // the deferred 160ms fade-out would leave nodes a caller reading
+        // el.children right after destroy() can still see.
+        clear(true);
         while (el.firstChild) el.removeChild(el.firstChild);
         el.classList.remove("orbit-loader-toaststack");
         el.removeAttribute("role");

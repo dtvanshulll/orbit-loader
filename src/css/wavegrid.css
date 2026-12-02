@@ -13,8 +13,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--tl-paper) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--tl-paper) 6%, transparent) 1px, transparent 1px);
   background-size: var(--twg-size, 26px) var(--twg-size, 26px);
 }
 
@@ -28,7 +28,7 @@
   height: 100%;
   background: radial-gradient(
     ellipse 60% 26% at 50% 50%,
-    var(--twg-color, rgba(147, 146, 144, 0.45)),
+    var(--twg-color, color-mix(in srgb, var(--tl-muted) 45%, transparent)),
     transparent 70%
   );
   animation: twg-cross var(--twg-duration, 6000ms) ease-in-out infinite;

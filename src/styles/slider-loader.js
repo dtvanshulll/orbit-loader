@@ -116,6 +116,23 @@
       global.matchMedia("(prefers-reduced-motion: reduce)").matches);
     if (reducedMotion) el.classList.add("tsl-no-anim");
 
+    /** Re-measure the rail on resize — stepper and segment re-measure;
+        a slider in a responsive layout otherwise keeps a stale rail
+        width and a thumb that drifts off the true track. */
+    function onResize() {
+      var next = Math.max(el.clientWidth || 0, 40);
+      if (next === W) return;
+      W = next;
+      trackLen = Math.max(W - PAD * 2, 1);
+      svg.setAttribute("width", W);
+      svg.setAttribute("viewBox", "0 0 " + W + " 28");
+      track.setAttribute("x2", W - PAD);
+      fill.setAttribute("x2", W - PAD);
+      fill.style.strokeDasharray = trackLen + " " + trackLen;
+      fill.style.strokeDashoffset = String(trackLen * (1 - fracOf(value)));
+    }
+    global.addEventListener("resize", onResize);
+
     var value = min;
     var anims = [];
     var timer = null;
@@ -227,6 +244,7 @@
 
     function destroy() {
       stop();
+      global.removeEventListener("resize", onResize);
       while (anims.length) {
         var a = anims.pop();
         if (a && a.cancel) a.cancel();

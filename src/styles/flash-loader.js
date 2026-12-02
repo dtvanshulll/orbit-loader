@@ -30,6 +30,10 @@
    *   durationMs (default 450)   the whole pulse
    *   restMs     (default 0)     0 flashes once; > 0 repeats after
    *                              this pause (demo loops)
+   *   autoStart  (default false) play immediately on create — shake and
+   *                              wiggle default this true; flash stays
+   *                              event-triggered, the option just makes
+   *                              the four styles' API shape uniform
    */
   function create(el, options) {
     options = options || {};
@@ -40,6 +44,7 @@
       ? Math.max(1.05, Math.min(1.8, options.intensity)) : 1.35;
     var durationMs = Math.max(1, options.durationMs != null ? options.durationMs : 450);
     var restMs = Math.max(0, options.restMs != null ? options.restMs : 0);
+    var autoStart = options.autoStart === true;
     var reduced = !!(global.matchMedia &&
       global.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -72,6 +77,8 @@
       running = false;
       el.style.filter = "";
     }
+
+    if (autoStart) play();
 
     return {
       el: el,

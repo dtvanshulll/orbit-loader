@@ -237,6 +237,9 @@
       stop: function () { shell.stop(); },
       step: function (ms) { shell.step(ms); },
       destroy: function () {
+        // Core.orbit() attaches five pointer listeners to el; without
+        // dispose() they outlive the style (solid3d gets this right).
+        if (dragger) { dragger.dispose(); dragger = null; }
         shell.destroy();
         el.classList.remove("orbit-loader-wireglobe");
       }

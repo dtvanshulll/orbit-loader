@@ -166,8 +166,16 @@
     var anims = [];
 
     function start() {
-      if (reducedMotion || anims.length) return;
+      if (anims.length) return;
       el.classList.add(activeClass);
+      if (reducedMotion) {
+        // A resting frame, not invisibility: the innermost ring and the
+        // anchor dot held at their mid-breath state.
+        circles[0].style.transform = "scale(" + ((minScale + 1) / 2).toFixed(3) + ")";
+        circles[0].style.opacity = String(maxOpacity / 2);
+        if (dot) dot.style.opacity = "1";
+        return;
+      }
       for (var i = 0; i < circles.length; i++) {
         // Sine-eased in-out both ways: the breath has no start or end
         // to accent, so symmetric easing keeps it seamless. Ring i is
@@ -208,11 +216,17 @@
     function stop() {
       for (var i = 0; i < anims.length; i++) anims[i].cancel();
       anims = [];
-      el.classList.remove(activeClass);
+      // Under reduced motion the static frame stays visible; destroy()
+      // does the full teardown.
+      if (!reducedMotion) el.classList.remove(activeClass);
     }
 
     function destroy() {
       stop();
+      el.classList.remove(activeClass);
+      circles[0].style.transform = "";
+      circles[0].style.opacity = "";
+      if (dot) dot.style.opacity = "";
       if (svg.parentNode) svg.parentNode.removeChild(svg);
       if (forcedPosition) el.style.position = "";
     }

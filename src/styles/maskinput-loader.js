@@ -36,6 +36,10 @@
     }
     input.setAttribute("inputmode", "numeric");
     input.setAttribute("aria-label", options.label || "Phone");
+    // Snapshot the caller's placeholder: the derived one below is ours,
+    // and destroy() must restore what was there before, not leave a
+    // pattern the caller never wrote.
+    var prevPlaceholder = input.getAttribute("placeholder");
     if (input.placeholder == null || input.placeholder === "") input.placeholder = pattern.replace(/#/g, "0");
 
     /** Why: a mask that only appends breaks the moment someone edits the
@@ -78,6 +82,8 @@
         el.classList.remove("orbit-loader-maskinput");
         input.removeAttribute("inputmode");
         input.removeAttribute("aria-label");
+        if (prevPlaceholder != null) input.setAttribute("placeholder", prevPlaceholder);
+        else input.removeAttribute("placeholder");
       }
     };
   }

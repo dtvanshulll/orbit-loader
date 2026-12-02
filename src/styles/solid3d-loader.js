@@ -209,7 +209,14 @@
     global.addEventListener("scroll", onScrollTilt, { passive: true });
     onScrollTilt();
 
-    function drawFrame(t, dt) {
+        // Reusable uniform buffers: the draw loop ran four `new
+    // Float32Array` constructions per frame, the one per-frame
+    // allocation the canvas styles' own standard forbids.
+    var keyBuf = new Float32Array(keyDir);
+    var baseBuf = new Float32Array(3);
+    var rimBuf = new Float32Array(3);
+
+function drawFrame(t, dt) {
       if (!ready) return;
       var gl = shell.gl;
       if (dragger) dragger.update(dt || 0);
@@ -235,18 +242,16 @@
       uni.set("uView", view, "4fv");
       uni.set("uModel", model, "4fv");
       uni.set("uNormal", Core.normalMatrix(model), "3fm");
-      uni.set("uKey", new Float32Array(keyDir), "3fv");
+      keyBuf[0] = keyDir[0]; keyBuf[1] = keyDir[1]; keyBuf[2] = keyDir[2];
+      uni.set("uKey", keyBuf, "3fv");
       uni.set("uLight", light, "1f");
 
       var m = MATERIALS[material];
-      var base = new Float32Array([tone, tone * 0.995, tone * 0.985]);
-      var rim = new Float32Array([
-        ((P.paper ? hexNorm(P.paper) : 0.98)),
-        ((P.paper ? hexNorm(P.paper) : 0.98)),
-        ((P.paper ? hexNorm(P.paper) : 0.96))
-      ]);
-      uni.set("uBase", base, "3fv");
-      uni.set("uRim", rim, "3fv");
+      baseBuf[0] = tone; baseBuf[1] = tone * 0.995; baseBuf[2] = tone * 0.985;
+      var pr = P.paper ? hexNorm(P.paper) : 0.98;
+      rimBuf[0] = pr; rimBuf[1] = pr; rimBuf[2] = P.paper ? hexNorm(P.paper) : 0.96;
+      uni.set("uBase", baseBuf, "3fv");
+      uni.set("uRim", rimBuf, "3fv");
       uni.set("uSpec", m.spec, "1f");
       uni.set("uShine", m.shine, "1f");
       uni.set("uAlpha", m.alpha, "1f");

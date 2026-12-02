@@ -87,6 +87,11 @@
           if (cmd === "createLink") {
             var url = global.prompt("Link URL");
             if (!url) return;
+            // Scheme allowlist: a javascript: URL typed into the prompt
+            // would otherwise be inserted as a live href (project
+            // security rule — user-supplied URLs are never trusted).
+            var scheme = url.slice(0, url.indexOf(":")).toLowerCase();
+            if (["http", "https", "mailto"].indexOf(scheme) < 0) return;
             doc.execCommand("createLink", false, url);
           } else {
             doc.execCommand(cmd, false, null);

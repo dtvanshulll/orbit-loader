@@ -43,15 +43,17 @@
   overflow: visible;
 }
 .orbit-loader-compare .tcmp-line {
-  stroke: var(--tcmp-line, rgba(250, 249, 245, 0.9));
+  stroke: var(--tcmp-line, var(--tl-paper));
   stroke-width: 2;
   fill: none;
 }
 .orbit-loader-compare .tcmp-knob {
   fill: var(--tcmp-knob, var(--tl-stage));
-  stroke: var(--tcmp-line, rgba(250, 249, 245, 0.9));
+  stroke: var(--tcmp-line, var(--tl-paper));
   stroke-width: 2;
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+  /* box-shadow doesn't apply to SVG shapes; the numbers are
+     --tl-shadow-soft's geometry restated for drop-shadow. */
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
 }
 .orbit-loader-compare .tcmp-chev {
   stroke: currentColor;

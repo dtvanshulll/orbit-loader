@@ -8,6 +8,9 @@
   background: var(--tl-raised);
   border: 1px solid var(--tl-border);
   border-radius: 8px;
+  /* In trigger mode the panel floats under an input — without the pop
+     elevation it reads as a recolored block, not a floating layer. */
+  box-shadow: var(--tl-shadow-pop);
   box-sizing: border-box;
   font: 400 12px/1 var(--tl-font-body, "Lora", Georgia, serif);
   color: var(--tl-text);

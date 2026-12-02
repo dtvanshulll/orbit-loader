@@ -69,6 +69,24 @@
         btn.type = "button";
         btn.className = "tltb-sort";
         btn.textContent = col.label || col.key;
+        // Real inline SVG stroke arrow, not a CSS border-triangle — the
+        // SVG-iconography rule, and the same geometry sortheader draws,
+        // so the two sort affordances match visually and in motion.
+        var arrow = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
+        arrow.setAttribute("class", "tltb-sort-arrow");
+        arrow.setAttribute("viewBox", "0 0 24 24");
+        arrow.setAttribute("width", "10");
+        arrow.setAttribute("height", "10");
+        arrow.setAttribute("aria-hidden", "true");
+        var arrowPath = doc.createElementNS("http://www.w3.org/2000/svg", "path");
+        arrowPath.setAttribute("d", "M12 5 L12 19 M6 13 L12 19 L18 13");
+        arrowPath.setAttribute("fill", "none");
+        arrowPath.setAttribute("stroke", "currentColor");
+        arrowPath.setAttribute("stroke-width", "2.4");
+        arrowPath.setAttribute("stroke-linecap", "round");
+        arrowPath.setAttribute("stroke-linejoin", "round");
+        arrow.appendChild(arrowPath);
+        btn.appendChild(arrow);
         btn.addEventListener("click", function () { sortBy(col.key, ci); });
         btn.addEventListener("keydown", function (e) {
           if (e.key === "ArrowRight" && columns[ci + 1]) {
@@ -202,6 +220,7 @@
       isRunning: function () { return false; },
       destroy: function () {
         el.classList.remove("orbit-loader-table", "tltb-no-anim");
+        delete el.dataset.tltbBuilt;
         el.innerHTML = "";
       }
     };

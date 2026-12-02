@@ -26,6 +26,11 @@
     if (typeof target === "string") target = doc.querySelector(target);
     var after = Math.max(1, options.after != null ? options.after : 480);
     var smooth = options.smooth !== false;
+    // The user's OS-level motion preference outranks the option: with
+    // prefers-reduced-motion set, an animated smooth scroll is exactly
+    // the motion they asked not to see.
+    var reducedMotion = !!(global.matchMedia &&
+      global.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
     el.classList.add("orbit-loader-scrolltop");
     el.setAttribute("role", "button");
@@ -66,9 +71,9 @@
 
     function goUp() {
       if (target === global) {
-        global.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+        global.scrollTo({ top: 0, behavior: smooth && !reducedMotion ? "smooth" : "auto" });
       } else if (typeof target.scrollTo === "function") {
-        target.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+        target.scrollTo({ top: 0, behavior: smooth && !reducedMotion ? "smooth" : "auto" });
       } else {
         target.scrollTop = 0;
       }

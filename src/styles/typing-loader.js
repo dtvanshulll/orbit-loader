@@ -118,11 +118,15 @@
     function stop() {
       for (var i = 0; i < anims.length; i++) anims[i].cancel();
       anims = [];
-      el.classList.remove(activeClass);
+      // Under reduced motion the static dots stay visible; destroy()
+      // does the full teardown.
+      if (!reducedMotion) el.classList.remove(activeClass);
     }
 
     function destroy() {
       stop();
+      el.classList.remove(activeClass);
+      for (var r = 0; r < circles.length; r++) circles[r].style.opacity = "";
       if (svg.parentNode) svg.parentNode.removeChild(svg);
       if (forcedPosition) el.style.position = "";
     }

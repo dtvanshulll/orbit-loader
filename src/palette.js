@@ -49,7 +49,10 @@
     gold: "#c3c2c0",
     greenSoft: "#b4b3b1",
     dangerSoft: "#b2b1af",
-    sand: "#adacaa"
+    sand: "#adacaa",
+    toneInfo: "#6a9bcc",
+    toneSuccess: "#788c5d",
+    toneWarning: "#d97757"
   };
 
   /**

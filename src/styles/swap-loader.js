@@ -142,9 +142,22 @@
      * classes behind, and a swap interrupted by the next one simply
      * retargets — the newer animation wins per property.
      */
-    function swapTo(i) {
+        /** Cancel any in-flight trade; shared by swapTo's re-entry guard
+        and destroy()'s teardown. */
+    function cancelSwapAnims() {
+      for (var s = 0; s < swapAnims.length; s++) {
+        try { swapAnims[s].cancel(); } catch (e) { /* already finished */ }
+      }
+      swapAnims = [];
+    }
+
+function swapTo(i) {
       i = ((i % panels.length) + panels.length) % panels.length;
       if (i === index) return;
+      // Cancel the previous trade explicitly rather than trusting
+      // WAAPI's "last animate wins" stacking — cheap insurance against
+      // a future duration change making the overlap visible.
+      cancelSwapAnims();
       var fromIdx = index < 0 ? i : index;
       var from = panels[fromIdx];
       var to = panels[i];
@@ -228,10 +241,7 @@
       // An in-flight trade holds fill:forwards on both panels — cancel
       // it or the leaving panel stays stuck at opacity 0 after the
       // classes are removed.
-      for (var s = 0; s < swapAnims.length; s++) {
-        try { swapAnims[s].cancel(); } catch (e) { /* already finished */ }
-      }
-      swapAnims = [];
+      cancelSwapAnims();
       for (var b = 0; b < bound.length; b++) {
         bound[b][0].removeEventListener("click", bound[b][1]);
       }

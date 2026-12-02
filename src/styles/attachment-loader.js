@@ -26,6 +26,10 @@
     var name = options.name != null ? String(options.name) : "file";
     var size = options.size != null ? String(options.size) : "";
     var value = options.progress != null ? Number(options.progress) : -1;
+    // Read once at creation, like every sibling: gates the leave-delay
+    // (a transition that will never play under reduced motion).
+    var reducedMotion = !!(global.matchMedia &&
+      global.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
     el.classList.add("orbit-loader-attachment");
     el.setAttribute("role", "group");
@@ -62,10 +66,14 @@
       " stroke-width='2.4' stroke-linecap='round' aria-hidden='true'><path d='M6 6l12 12M18 6L6 18'/></svg>";
     close.addEventListener("click", function () {
       el.classList.add("is-leaving");
+      // The 130ms delay exists only so the is-leaving transition can
+      // play; under reduced motion there is no transition, so the wait
+      // is pure dead time and the row leaves at once.
+      var wait = reducedMotion ? 0 : 130;
       global.setTimeout(function () {
         if (el.parentNode) el.parentNode.removeChild(el);
         if (typeof options.onRemove === "function") options.onRemove(name);
-      }, 130);
+      }, wait);
     });
 
     el.appendChild(icon);
@@ -86,7 +94,15 @@
 
     return {
       el: el,
-      progress: function (next) { if (next != null) { value = Number(next); paint(); } return value; },
+      progress: function (next) {
+        if (next != null) {
+          // Clamp the stored value too, not just the painted bar — a
+          // caller passing 150 should read back 100, not 150.
+          value = Math.max(0, Math.min(100, Number(next)));
+          paint();
+        }
+        return value;
+      },
       name: function () { return name; },
       isRunning: function () { return false; },
       destroy: function () {

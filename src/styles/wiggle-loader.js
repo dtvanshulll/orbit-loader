@@ -64,6 +64,10 @@
         var t = i / steps;
         var damp = decay > 0 ? 1 - decay * 0.75 * t : 1;
         var angle = Math.sin(t * cycles * Math.PI * 2) * amp * damp;
+        // Pin the final frame to exactly 0 like shake does — for a
+        // non-half-integer `cycles` the sine alone doesn't land on zero,
+        // and "returns to rest" should hold by construction, not luck.
+        if (i === steps) angle = 0;
         keyframes.push({
           transform: "rotate(" + angle.toFixed(2) + "deg)",
           offset: t

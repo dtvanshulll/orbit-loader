@@ -8,7 +8,7 @@
   "use strict";
   var list = global.ORBIT_ANIMATIONS = global.ORBIT_ANIMATIONS || [];
 
-  var SHADOW = "0 2px 8px rgba(0, 0, 0, 0.22)";
+  var SHADOW = "var(--tl-shadow-soft)";
   var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:8px;box-shadow:" + SHADOW + ";";
   var DISPLAY = "font-family:var(--pg-font-head,Poppins,Arial,sans-serif);";
   var BODY = "font-family:var(--pg-font-body,Lora,Georgia,serif);";
@@ -115,7 +115,7 @@
       html: "<div style='padding:14px 16px;display:flex;align-items:center;gap:16px;height:100%;box-sizing:border-box'>" +
             "<div style='position:relative;width:96px;height:96px;flex:none;display:flex;align-items:center;justify-content:center'>" +
             "<span class='tl-donut' style='position:absolute;inset:0'></span>" +
-            "<span style='" + DISPLAY + "font-size:15px;font-weight:600;color:#faf9f5'>68%</span></div>" +
+            "<span style='" + DISPLAY + "font-size:15px;font-weight:600;color:#faf9f5'>100%</span></div>" +
             "<div style='display:flex;flex-direction:column;gap:8px'>" +
             legend("#939290", "Video", "52%") +
             legend("#989795", "Docs", "31%") +
@@ -160,7 +160,7 @@
     box: {
       width: 320, height: 152,
       html: "<div style='display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;height:100%;box-sizing:border-box;padding:14px'>" +
-            "<span class='tl-mag' style='position:relative;width:56px;height:56px;display:flex;align-items:center;justify-content:center;color:#8f8d84'></span>" +
+            "<span class='tl-mag' style='position:relative;width:56px;height:56px;display:flex;align-items:center;justify-content:center;color:#8f8d84'><svg viewBox='0 0 24 24' width='26' height='26' aria-hidden='true' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='11' cy='11' r='7'/><path d='m20 20-3.5-3.5'/></svg></span>" +
             "<span style='" + DISPLAY + "font-size:12.5px;font-weight:600;color:#faf9f5'>No matches</span>" +
             "<span style='" + BODY + "font-size:11.5px;color:#8f8d84;text-align:center'>Nothing in the library matches that query.<br>Try a style name or a category.</span>" +
             "</div>",

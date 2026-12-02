@@ -17,7 +17,7 @@
   "use strict";
   var list = global.ORBIT_ANIMATIONS = global.ORBIT_ANIMATIONS || [];
 
-  var SHADOW = "0 2px 8px rgba(0, 0, 0, 0.22)";
+  var SHADOW = "var(--tl-shadow-soft)";
   var HEAD = "font-family:var(--pg-font-head,Poppins,Arial,sans-serif)";
   var BODY = "font-family:var(--pg-font-body,Lora,Georgia,serif)";
   var MONO = "font-family:var(--pg-font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)";
@@ -131,9 +131,9 @@
             "</tbody>" +
           "</table>" +
           "<div style='margin-top:12px;padding-top:10px;border-top:1px solid #33312c;display:grid;gap:4px;justify-items:end'>" +
-            "<div style='display:flex;gap:18px;" + BODY + ";font-size:12px;" + QUIET + "'><span>Subtotal</span><b style='color:#e8e6dc;font-weight:500'>£780.00</b></div>" +
-            "<div style='display:flex;gap:18px;" + BODY + ";font-size:12px;" + QUIET + "'><span>VAT 20%</span><b style='color:#e8e6dc;font-weight:500'>£156.00</b></div>" +
-            "<div style='display:flex;gap:18px;" + HEAD + ";font-size:14px;color:#faf9f5;margin-top:4px'><span>Total</span><b style='font-weight:600'>£936.00</b></div>" +
+            "<div style='display:flex;gap:18px;" + BODY + ";font-size:12px;" + QUIET + "'><span>Subtotal</span><b style='color:#e8e6dc;font-weight:500'>£690.00</b></div>" +
+            "<div style='display:flex;gap:18px;" + BODY + ";font-size:12px;" + QUIET + "'><span>VAT 20%</span><b style='color:#e8e6dc;font-weight:500'>£138.00</b></div>" +
+            "<div style='display:flex;gap:18px;" + HEAD + ";font-size:14px;color:#faf9f5;margin-top:4px'><span>Total</span><b style='font-weight:600'>£828.00</b></div>" +
           "</div>" +
         "</div>"
     },

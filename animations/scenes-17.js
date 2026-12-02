@@ -76,7 +76,7 @@
               "</table>" +
             "</div>" +
             "<div style='padding:12px;" + CARD + ";display:flex;flex-direction:column'>" +
-              "<div style='" + HEAD + ";font-size:12px;font-weight:600;" + SOFT + ";margin-bottom:8px'>Top 5 this week</div>" +
+              "<div style='" + HEAD + ";font-size:12px;font-weight:600;" + SOFT + ";margin-bottom:8px'>Top 3 this week</div>" +
               "<div style='display:grid;gap:7px'>" +
                 "<div style='display:flex;align-items:center;gap:7px'><span style='width:22px;height:22px;border-radius:4px;background:#45423a;display:grid;place-items:center'>" + ic(PLAY, 10, "#faf9f5", 2) + "</span>" +
                 "<span style='flex:1;" + BODY + ";font-size:11px;" + SOFT + ";white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>Soup season</span><span style='" + MONO + ";font-size:9.5px;" + MUTED + "'>4.2k</span></div>" +

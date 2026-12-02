@@ -14,6 +14,7 @@
    *   label      (default "Button")  accessible name
    *   tone       (default "neutral") "neutral" | "accent" | "danger"
    *   size       (default 30)        px
+   *   durationMs (default 380)       one press ring
    *   onPress    (default null)
    */
   function create(el, options) {
@@ -23,6 +24,7 @@
 
     var doc = global.document;
     var tone = ["neutral", "accent", "danger"].indexOf(options.tone) >= 0 ? options.tone : "neutral";
+    var durationMs = Math.max(60, options.durationMs != null ? options.durationMs : 380);
     var size = Math.max(18, options.size != null ? options.size : 30);
 
     var reducedMotion = !!(global.matchMedia &&
@@ -48,7 +50,7 @@
       if (anim) anim.cancel();
       anim = ring.animate(
         [{ transform: "scale(0.55)", opacity: 0.5 }, { transform: "scale(1.35)", opacity: 0 }],
-        { duration: 380, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+        { duration: durationMs, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
       var mine = anim;
       anim.onfinish = function () { if (anim === mine) anim = null; };
       if (typeof options.onPress === "function") options.onPress();

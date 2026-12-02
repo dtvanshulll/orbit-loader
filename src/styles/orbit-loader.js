@@ -128,6 +128,12 @@
     var animation = null;
     var breatheAnim = null;
 
+    /** The reduced-motion resting frame: the segment sits at fraction 0
+        of the lap, visible and still — no rAF, no WAAPI. */
+    function paintStatic() {
+      pathEl.style.strokeDashoffset = "0";
+    }
+
     function beginAnimation() {
       if (steps > 1) {
         // Metronome: one keyframe pair per tick — hold the segment still
@@ -168,8 +174,15 @@
     }
 
     function start() {
-      if (reducedMotion || animation) return;
+      if (animation) return;
       pathEl.classList.add(activeClass);
+      if (reducedMotion) {
+        // A resting frame, not invisibility: the thread shows at its
+        // segmentFraction position with no motion — "the loader is
+        // there, waiting" beats a blank box.
+        paintStatic();
+        return;
+      }
       beginAnimation();
     }
 
@@ -182,12 +195,16 @@
         breatheAnim.cancel();
         breatheAnim = null;
       }
-      pathEl.classList.remove(activeClass);
+      // Under reduced motion the static resting frame stays visible —
+      // removing the class here would blank the loader entirely.
+      if (!reducedMotion) pathEl.classList.remove(activeClass);
     }
 
     function destroy() {
       stop();
+      pathEl.classList.remove(activeClass);
       pathEl.style.strokeDasharray = "";
+      pathEl.style.strokeDashoffset = "";
       if (color != null) pathEl.style.stroke = "";
       if (strokeWidth != null) pathEl.style.strokeWidth = "";
     }

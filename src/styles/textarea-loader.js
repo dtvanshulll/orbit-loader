@@ -143,6 +143,7 @@
       isRunning: function () { return false; },
       destroy: function () {
         el.classList.remove("orbit-loader-textarea", "tlta-no-anim", "is-invalid");
+        delete el.dataset.tltaBuilt;
         el.innerHTML = "";
       }
     };

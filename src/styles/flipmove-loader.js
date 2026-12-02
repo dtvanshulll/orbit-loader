@@ -78,7 +78,13 @@
     function track(anim) {
       running.push(anim);
       flight += 1;
-      var settle = function () { flight = Math.max(0, flight - 1); };
+      var settle = function () {
+        flight = Math.max(0, flight - 1);
+        // The move is "done" when the last tracked animation lands —
+        // the completion signal route/pathwipe expose and this style
+        // lacked entirely.
+        if (flight === 0 && typeof options.onDone === "function") options.onDone();
+      };
       anim.onfinish = settle;
       anim.oncancel = settle;
       return anim;
@@ -128,6 +134,12 @@
       });
     }
 
+    // Declared before the observer callback below closes over it — the
+    // callback only runs asynchronously so `var` hoisting made it work,
+    // but the declaration order was one careless reorder away from
+    // breaking.
+    var lastSnapshot = null;
+
     if (options.observe !== false && typeof global.MutationObserver === "function") {
       var pending = false;
       observer = new global.MutationObserver(function () {
@@ -146,8 +158,6 @@
     }
 
     // The observer cannot see the past, so a silent snapshot is kept current.
-    var lastSnapshot = null;
-
     function takeSnapshotSilent() {
       var keep = new Map();
       var list = children();

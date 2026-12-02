@@ -31,6 +31,10 @@
    *   durationMs (default 450)   the whole pop
    *   restMs     (default 0)     0 plays once; > 0 repeats after this
    *                              pause (demo loops)
+   *   autoStart  (default false) play immediately on create — shake and
+   *                              wiggle default this true; pop stays
+   *                              event-triggered, the option just makes
+   *                              the four styles' API shape uniform
    */
   function create(el, options) {
     options = options || {};
@@ -40,6 +44,7 @@
     var scale = options.scale != null ? Math.max(1.02, Math.min(1.3, options.scale)) : 1.12;
     var durationMs = Math.max(1, options.durationMs != null ? options.durationMs : 450);
     var restMs = Math.max(0, options.restMs != null ? options.restMs : 0);
+    var autoStart = options.autoStart === true;
     var reduced = !!(global.matchMedia &&
       global.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -74,6 +79,8 @@
       running = false;
       el.style.transform = "";
     }
+
+    if (autoStart) play();
 
     return {
       el: el,

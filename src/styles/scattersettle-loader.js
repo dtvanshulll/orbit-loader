@@ -75,6 +75,10 @@
         if (reducedMotion) settle();
         return;
       }
+      // reset() can land before the item re-settles, so an old observer
+      // may still be live — orphaning it would leave two callbacks
+      // watching the same element.
+      if (observer) observer.disconnect();
       observer = new global.IntersectionObserver(function (entries) {
         for (var i = 0; i < entries.length; i++) {
           if (entries[i].isIntersecting) settle();

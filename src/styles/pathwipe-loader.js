@@ -290,6 +290,7 @@
 
     /** Reveal: snap closed, then sweep the edge across. */
     function reveal(opts) {
+      if (destroyed) throw new Error("PathWipeLoader: reveal() after destroy()");
       opts = opts || {};
       var done = typeof opts.onDone === "function" ? opts.onDone : baseDone;
       var dir = DIRECTIONS[opts.direction] ? opts.direction : direction;
@@ -304,6 +305,8 @@
 
     /** Conceal: sweep the edge back from wherever it is now. */
     function conceal(opts) {
+      if (destroyed) throw new Error("PathWipeLoader: conceal() after destroy()");
+      if (destroyed) throw new Error("PathWipeLoader: conceal() after destroy()");
       opts = opts || {};
       var done = typeof opts.onDone === "function" ? opts.onDone : baseDone;
       var dir = DIRECTIONS[opts.direction] ? opts.direction : direction;
@@ -375,7 +378,9 @@
       if (loopTimer != null) { global.clearTimeout(loopTimer); loopTimer = null; }
     }
 
+    var destroyed = false;
     function destroy() {
+      destroyed = true;
       stop();
       cancelAnims();
       el.style.clipPath = "";

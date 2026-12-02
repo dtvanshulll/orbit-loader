@@ -7,7 +7,7 @@
   "use strict";
   var list = global.ORBIT_ANIMATIONS = global.ORBIT_ANIMATIONS || [];
 
-  var SHADOW = "0 2px 8px rgba(0, 0, 0, 0.22)";
+  var SHADOW = "var(--tl-shadow-soft)";
   var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:8px;box-shadow:" + SHADOW + ";";
   var DISPLAY = "font-family:var(--pg-font-head,Poppins,Arial,sans-serif);";
   var BODY = "font-family:var(--pg-font-body,Lora,Georgia,serif);";
@@ -229,7 +229,7 @@
     category: "Team",
     style: "static",
     motion: "static",
-    note: "A team roster with role, status dot and last-seen — the status is a static dot, so it stays readable in a screenshot.",
+    note: "A team roster with role and a static status dot — the dot reads as state without animating, so it stays readable in a screenshot.",
     box: {
       width: 308, height: 96,
       html: "<div style='display:flex;gap:8px;height:100%;padding:12px;box-sizing:border-box'>" +
@@ -326,7 +326,7 @@
             starRow() +
             "<span class='tl-star5' style='position:relative;width:17px;height:17px;flex:none'></span>" +
             "<span style='" + DISPLAY + "font-size:11px;color:#8f8d84'>2,314 reviews</span></div>" +
-            "<div style='" + BODY + "font-size:12.5px;line-height:1.6;color:#faf9f5'>The only loader library where the animation follows our logo instead of sitting next to it.</div>" +
+            "<div style='" + BODY + "font-size:12.5px;line-height:1.6;color:#faf9f5'>The underline is the product. Our docs read twice as fast since we shipped it.</div>" +
             "<div style='display:flex;align-items:center;gap:8px;margin-top:auto'>" +
             "<span style='width:22px;height:22px;border-radius:50%;background:#868583;flex:none'></span>" +
             "<span style='" + DISPLAY + "font-size:11px;font-weight:500;color:#faf9f5'>Mara Lindqvist</span>" +

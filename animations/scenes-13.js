@@ -7,7 +7,7 @@
   "use strict";
   var list = global.ORBIT_ANIMATIONS = global.ORBIT_ANIMATIONS || [];
 
-  var SHADOW = "0 2px 8px rgba(0, 0, 0, 0.22)";
+  var SHADOW = "var(--tl-shadow-soft)";
   var CARD = "background:#1c1b19;border:1px solid #33312c;border-radius:8px;box-shadow:" + SHADOW + ";";
   var CARD_LIGHT = "background:#faf9f5;border:1px solid #b0aea5;border-radius:8px;box-shadow:" + SHADOW + ";";
   var DISPLAY = "font-family:var(--pg-font-head,Poppins,Arial,sans-serif);";
@@ -199,7 +199,7 @@
       html: "<div style='padding:18px;display:flex;gap:10px;height:100%;box-sizing:border-box;align-items:flex-start'>" +
             "<div style='flex:1;display:flex;flex-direction:column;gap:8px'>" +
             "<div style='" + DISPLAY + "font-size:13px;font-weight:600;color:#faf9f5'>Trip photos</div>" +
-            "<div class='tl-zoom-thumb' style='position:relative;width:118px;height:78px;border-radius:8px;overflow:hidden;cursor:zoom-in;box-shadow:0 2px 8px rgba(0,0,0,0.3)'>" +
+            "<div class='tl-zoom-thumb' style='position:relative;width:118px;height:78px;border-radius:8px;overflow:hidden;cursor:zoom-in;box-shadow:var(--tl-shadow-soft)'>" +
             "<svg width='118' height='78' viewBox='0 0 118 78' aria-hidden='true'>" +
             "<defs><linearGradient id='zsky' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#1c1b19'/><stop offset='1' stop-color='#989795'/></linearGradient></defs>" +
             "<rect width='118' height='78' fill='url(#zsky)'/>" +
@@ -228,7 +228,7 @@
     name: "Compose Dial",
     category: "Application Shell",
     style: "speeddial",
-    motion: "static",
+    motion: "state",
     note: "The trigger fans its actions out upward with staggered scale-in; closing reverses the stagger so the last out is the first home",
     box: {
       width: 220, height: 248, position: "relative",

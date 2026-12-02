@@ -24,7 +24,7 @@
     var size = Math.max(10, Number(options.size) || 34);
     var durationMs = Math.max(500, options.durationMs != null ? options.durationMs : 3600);
     var tilt = options.tilt != null ? Number(options.tilt) : 62;
-    var fade = options.fade != null ? Number(options.fade) : 55;
+    var fade = Math.min(100, Math.max(0, options.fade != null ? Number(options.fade) : 55));
 
     var reducedMotion = !!(global.matchMedia &&
       global.matchMedia("(prefers-reduced-motion: reduce)").matches);

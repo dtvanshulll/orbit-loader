@@ -215,6 +215,7 @@
       isRunning: function () { return false; },
       destroy: function () {
         el.classList.remove("orbit-loader-timepicker", "tltp-no-anim");
+        delete el.dataset.tltpBuilt;
         el.innerHTML = "";
       }
     };
