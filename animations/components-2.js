@@ -580,6 +580,23 @@
       html: "<div style='font:400 10.5px/1.4 Lora,Georgia,serif;color:#8f8d84'>Accent color<br><span style='font:500 11.5px/1.6 Poppins,Arial,sans-serif;color:#faf9f5' id='tcp-readout'>#788C5D</span></div>"
     },
     options: { value: "#788c5d", swatches: ["#faf9f5", "#e8e6dc", "#788c5d", "#d97757", "#6a9bcc"], autoStart: true }
+  },
+
+  {
+    name: "Signature Pad",
+    style: "signaturepad",
+    group: "forms",
+    motion: "functional",
+    note: "Draw to sign — strokes smooth through quadratic midpoints, coalesced pointer events keep fast tails, Clear is one press away",
+    tags: ['signature', 'sign', 'draw', 'canvas', 'ink', 'consent', 'agreement'],
+    box: {
+      width: 240, height: 116, borderRadius: 8,
+      styleCss: "display:flex;flex-direction:column;justify-content:center;padding:0 16px",
+      html: "<div style='font:400 10.5px/1.3 Lora,Georgia,serif;color:#8f8d84;margin-bottom:7px'>Signed by</div>" +
+        "<div class='tsp-demo'></div>"
+    },
+    mount: ".tsp-demo",
+    options: { height: 64, lineWidth: 2 }
   }
   );
 })(typeof window !== "undefined" ? window : this);

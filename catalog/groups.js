@@ -69,6 +69,8 @@
         "passwordstrength"
       ,
         "colorpicker"
+      ,
+        "signaturepad"
       ]
     },
     {

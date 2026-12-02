@@ -26,6 +26,7 @@ const order = [
   "typewriter", "scrollvelocity", "dither", "textilluminate", "particlefield", "solid3d",
   "floatingpanel", "editable", "knob", "mention", "splitbutton", "picklist", "cascade", "lightbox",
   "datascroller", "terminal", "datepicker", "textarea", "table", "timepicker", "richtext", "cubefield", "wireglobe", "depthstack", "gyro", "iconswap",
+  "signaturepad",
   "colorpicker",
   "rangeslider",
   "passwordstrength",

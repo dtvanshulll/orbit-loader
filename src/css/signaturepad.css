@@ -1,0 +1,57 @@
+/* SignaturePadLoader — the draw-to-sign pad. The canvas is the pad;
+   the hint and the Clear button sit over it. */
+
+.orbit-loader-signaturepad {
+  position: relative;
+  background: var(--tl-sunken);
+  border: 1px solid var(--tl-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.orbit-loader-signaturepad .tsp-canvas {
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.orbit-loader-signaturepad .tsp-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: italic 400 13px/1 var(--tl-font-body, "Lora", Georgia, serif);
+  color: color-mix(in srgb, var(--tl-muted) 70%, transparent);
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.orbit-loader-signaturepad .tsp-clear {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 9px;
+  background: var(--tl-raised);
+  border: 1px solid var(--tl-border);
+  border-radius: 4px;
+  font: 500 10.5px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
+  color: var(--tl-muted);
+  cursor: pointer;
+  transition: color 120ms ease, border-color 120ms ease;
+}
+
+.orbit-loader-signaturepad .tsp-clear:hover {
+  color: var(--tl-text);
+  border-color: var(--tl-border-hi, var(--tl-border));
+}
+
+.orbit-loader-signaturepad .tsp-clear:focus-visible {
+  outline: 2px solid var(--tl-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader-signaturepad .tsp-hint,
+  .orbit-loader-signaturepad .tsp-clear { transition: none; }
+}

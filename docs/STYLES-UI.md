@@ -3522,6 +3522,34 @@ Controller: `trigger`, `panel`, `open()`, `close()`, `toggle()`,
 (false). Reduced motion: the panel opens instantly; dragging the pad
 and strip is pointer-driven and unchanged.
 
+## SignaturePadLoader — `src/styles/signaturepad-loader.js`
+
+The draw-to-sign pad: a canvas that captures pointer strokes as smooth
+ink, with a Clear affordance and a data URL out at the end — the
+"sign here" field on agreements, deliveries and consents. Why canvas
+and not SVG paths: a signature is hundreds of points per second of
+pointer travel; SVG nodes per point would drown the DOM. Strokes are
+smoothed with quadratic midpoints (draw to the midpoint of the last
+two samples, so fast strokes curve instead of cornering), and
+coalesced pointer events are used when the browser offers them, so a
+fast signature keeps its tails. Strokes are kept as point lists, so a
+resize redraws instead of stretching. The pad is a labelled group with
+a Clear button — a canvas with no name and no way out is a dead end
+for anyone who signed wrong.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `ink` | `null` | stroke color; omit for currentColor |
+| `lineWidth` | `2` | stroke width, px |
+| `height` | `120` | the pad's height, px |
+| `label` | `'Signature'` | accessible name |
+| `placeholder` | `'Sign here'` | shown while the pad is empty |
+| `onChange` | `null` | called with `(isEmpty)` when ink appears or the pad is cleared |
+
+Controller: `canvas`, `clear()`, `isEmpty()`, `toDataURL()`,
+`destroy()`, `isRunning()`. Reduced motion: drawing is the input
+itself, not motion — unchanged.
+
 ## DepthStackLoader — `src/styles/depthstack-loader.js`
 
 Floating panels in real perspective: stacked sheets translated apart on

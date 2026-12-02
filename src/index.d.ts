@@ -1811,3 +1811,14 @@ export const ColorPickerLoader: {
   };
   wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
 };
+export const SignaturePadLoader: {
+  create(el: HTMLElement | string, options?: {
+    ink?: string; lineWidth?: number; height?: number; label?: string;
+    placeholder?: string; onChange?: (isEmpty: boolean) => void;
+  }): {
+    el: HTMLElement; canvas: HTMLCanvasElement;
+    clear(): void; isEmpty(): boolean; toDataURL(): string;
+    destroy(): void; isRunning(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
+};
