@@ -27,7 +27,7 @@
 .orbit-loader-timeline .tlt-dot {
   border-radius: 50%;
   background: currentColor;
-  box-shadow: 0 0 0 3px rgba(128, 128, 128, 0.18);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tl-control-line) 33%, transparent);
   opacity: 0;
 }
 .orbit-loader-timeline .is-revealed .tlt-dot { opacity: 1; }

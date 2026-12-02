@@ -291,15 +291,15 @@
       // Preview loop: sweep in, hold, drain, rest, repeat — the full
       // cycle, never one dead frame.
       begin();
-      demoTimer = setTimeout(function () {
+      demoTimer = global.setTimeout(function () {
         success();
-        demoTimer = setTimeout(function () {
+        demoTimer = global.setTimeout(function () {
           demoTimer = null; start();
         }, durationMs * 0.7);
       }, durationMs);
     }
     function stop() {
-      if (demoTimer != null) { clearTimeout(demoTimer); demoTimer = null; }
+      if (demoTimer != null) { global.clearTimeout(demoTimer); demoTimer = null; }
       reset();
     }
     function destroy() {
@@ -342,7 +342,7 @@
           { duration: durationMs * 0.55, easing: "cubic-bezier(0.2, 0, 0.2, 1)" }
         ).onfinish = drop;
       } else {
-        setTimeout(drop, durationMs * 0.55);
+        global.setTimeout(drop, durationMs * 0.55);
       }
     }
     function press(ev) {
@@ -367,13 +367,13 @@
       // Demo: a center ripple every beat, so the preview keeps
       // showing the press acknowledgment.
       begin();
-      demoTimer = setTimeout(function () {
+      demoTimer = global.setTimeout(function () {
         demoTimer = null;
         start();
       }, durationMs + 400);
     }
     function stop() {
-      if (demoTimer != null) { clearTimeout(demoTimer); demoTimer = null; }
+      if (demoTimer != null) { global.clearTimeout(demoTimer); demoTimer = null; }
       reset();
     }
     function destroy() {

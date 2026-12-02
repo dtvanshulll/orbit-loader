@@ -25,7 +25,11 @@
    *   durationMs (default 260)           the indicator's travel
    *   size       (default "md")          "sm" | "md" | "lg"
    *   label      (default "Options")     accessible name for the group
-   *   onChange   (default null)          called with the selection
+   *   onChange   (default null)          called with the selection. The
+   *                                      payload shape follows the mode:
+   *                                      single → (index, label),
+   *                                      multi → (array of indexes,
+   *                                      array of labels).
    */
   function create(el, options) {
     options = options || {};
@@ -76,7 +80,10 @@
           if (btn.tagName !== "BUTTON" && !btn.hasAttribute("role")) btn.setAttribute("role", "button");
         }
         btn.setAttribute("role", multiple ? "button" : "radio");
-        btn.setAttribute("aria-checked", multiple ? undefined : "false");
+        // aria-checked only exists in single-select mode; setting it to
+        // the string "undefined" in multi-select mode put a false ARIA
+        // state next to the truthful aria-pressed.
+        if (!multiple) btn.setAttribute("aria-checked", "false");
         if (multiple) btn.setAttribute("aria-pressed", "false");
         btn.addEventListener("click", function () { choose(index); });
         btn.addEventListener("keydown", function (e) { onKey(e, index); });

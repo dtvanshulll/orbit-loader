@@ -65,6 +65,17 @@
            { opacity: 1, filter: "blur(0)", transform: "scale(1)" }],
           { duration: durationMs, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
         anims = [out, into];
+        // Prune on completion rather than only on the next swap() call,
+        // mirroring textrotate/quotefade so `anims` never holds a stale
+        // reference between a finished animation and the next swap.
+        out.onfinish = function () {
+          var i = anims.indexOf(out);
+          if (i >= 0) anims.splice(i, 1);
+        };
+        into.onfinish = function () {
+          var i = anims.indexOf(into);
+          if (i >= 0) anims.splice(i, 1);
+        };
       }
       var t = front;
       front = back;

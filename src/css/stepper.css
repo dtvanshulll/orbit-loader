@@ -1,7 +1,7 @@
 /* stepper: step circles, labels, and the connector SVG the loader
    draws between them. Colors ride currentColor so the `color` option
    (or the consumer's own color) themes the whole component. */
-.orbit-loader-stepper { --tls-line: rgba(128, 128, 128, 0.35); }
+.orbit-loader-stepper { --tls-line: color-mix(in srgb, var(--tl-control-line) 64%, transparent); }
 
 .orbit-loader-stepper .tls-list {
   display: flex;

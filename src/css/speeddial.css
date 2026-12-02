@@ -44,7 +44,7 @@
   min-width: 44px;
   height: 44px;
   padding: 0 12px;
-  border: 1px solid rgba(128, 128, 128, 0.35);
+  border: 1px solid color-mix(in srgb, var(--tl-control-line) 64%, transparent);
   border-radius: 22px;
   background: var(--tsd-bg, var(--tl-card));
   color: inherit;

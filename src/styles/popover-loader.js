@@ -42,6 +42,10 @@
     var open = false;
 
     var openAnim = null, closeAnim = null;
+    // Read once at creation like every overlay sibling — popover was the
+    // one style in the group that never checked prefers-reduced-motion.
+    var reducedMotion = !!(global.matchMedia &&
+      global.matchMedia("(prefers-reduced-motion: reduce)").matches);
     /* The family entrance (tooltip, dropdown and contextmenu all share it):
        the panel scales from the edge it was triggered from, so the popup
        reads as coming FROM its trigger rather than appearing from nowhere.
@@ -66,6 +70,13 @@
       el.classList.toggle("tpv-top", wanted === "top");
       el.classList.toggle("tpv-bottom", wanted === "bottom");
       panel.style.transformOrigin = wanted === "top" ? "bottom center" : "top center";
+      if (reducedMotion) {
+        el.setAttribute("aria-expanded", "true");
+        var f0 = panel.querySelector("input, button, a, select, textarea, [tabindex]");
+        if (f0) f0.focus();
+        if (typeof options.onOpen === "function") options.onOpen();
+        return;
+      }
       openAnim = panel.animate(
         [{ opacity: 0, transform: "scale(0.98)" }, { opacity: 1, transform: "none" }],
         { duration: 180, easing: EASE_OUT });
@@ -79,14 +90,23 @@
       if (!open) return;
       open = false;
       if (openAnim) { openAnim.cancel(); openAnim = null; }
-      closeAnim = panel.animate(
-        [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.98)" }],
-        { duration: 130, easing: EASE_OUT });
-      closeAnim.onfinish = function () {
+      if (reducedMotion) {
         panel.hidden = true;
-        closeAnim = null;
-      };
+      } else {
+        closeAnim = panel.animate(
+          [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.98)" }],
+          { duration: 130, easing: EASE_OUT });
+        closeAnim.onfinish = function () {
+          panel.hidden = true;
+          closeAnim = null;
+        };
+      }
       el.setAttribute("aria-expanded", "false");
+      // Focus returns to the trigger on every close path, not just the
+      // Escape branch — command-loader's unconditional trigger.focus() is
+      // the model; outside-click and re-click closes otherwise strand a
+      // keyboard user inside the panel that just vanished.
+      el.focus();
     }
 
     el.addEventListener("click", function (ev) {
@@ -120,6 +140,10 @@
       isRunning: function () { return false; },
       destroy: function () {
         hide();
+        // destroy() can land mid-animation: cancel both explicitly
+        // instead of trusting hide()'s own bookkeeping.
+        if (openAnim) { openAnim.cancel(); openAnim = null; }
+        if (closeAnim) { closeAnim.cancel(); closeAnim = null; }
         doc.removeEventListener("pointerdown", onDocPointer, true);
         if (panel.parentNode) panel.parentNode.removeChild(panel);
         el.classList.remove("orbit-loader-popover", "tpv-top", "tpv-bottom");

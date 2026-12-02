@@ -55,6 +55,9 @@
    *   suffix      (default "")    e.g. "%" or " ms"
    *   restMs      (default 0)     0 runs once; > 0 repeats the count
    *                               after this pause (demo loops)
+   *   delayMs     (default 0)     pause before the count begins — for
+   *                               staggering several counters on one page
+   *   onComplete  (default null)  called once the count lands on `to`
    *   autoStart   (default true)
    */
   function create(el, options) {
@@ -70,6 +73,8 @@
     var prefix = options.prefix != null ? options.prefix : "";
     var suffix = options.suffix != null ? options.suffix : "";
     var restMs = Math.max(0, options.restMs != null ? options.restMs : 0);
+    var delayMs = Math.max(0, options.delayMs != null ? options.delayMs : 0);
+    var onComplete = typeof options.onComplete === "function" ? options.onComplete : null;
     var autoStart = options.autoStart !== false;
 
     // The easing set that reads well on numbers, straight from the
@@ -102,6 +107,7 @@
 
     var rafId = null;
     var repeatTimer = null;
+    var delayTimer = null;
     var running = false;
 
     // Print-time formatting: fixed decimals first, then grouping only
@@ -132,6 +138,7 @@
       } else {
         rafId = null;
         running = false;
+        if (onComplete) onComplete();
         if (restMs > 0) {
           repeatTimer = global.setTimeout(function () { start(); }, restMs);
         }
@@ -141,15 +148,26 @@
     function start() {
       if (reducedMotion) {
         print(to);
+        if (onComplete) onComplete();
         return;
       }
       stop();
+      if (delayMs > 0) {
+        delayTimer = global.setTimeout(runCount, delayMs);
+        return;
+      }
+      runCount();
+    }
+
+    function runCount() {
+      delayTimer = null;
       running = true;
       var startTime = global.performance.now();
       rafId = global.requestAnimationFrame(function (now) { frame(now, startTime); });
     }
 
     function stop() {
+      if (delayTimer != null) { global.clearTimeout(delayTimer); delayTimer = null; }
       if (rafId != null) { global.cancelAnimationFrame(rafId); rafId = null; }
       if (repeatTimer != null) { global.clearTimeout(repeatTimer); repeatTimer = null; }
       running = false;
@@ -162,6 +180,7 @@
     function finish() {
       stop();
       print(to);
+      if (onComplete) onComplete();
     }
 
     function destroy() {

@@ -24,8 +24,6 @@
 (function (global) {
   "use strict";
 
-  var P = global.TraceLoopPalette || {};
-
   /**
    * Mount the illumination on `el` (an element or a selector).
    *

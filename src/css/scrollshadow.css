@@ -16,8 +16,8 @@
   z-index: 2;
 }
 
-.tss-top { top: 0; background: linear-gradient(to bottom, rgba(10, 10, 9, 0.55), transparent); }
-.tss-bottom { bottom: 0; background: linear-gradient(to top, rgba(10, 10, 9, 0.55), transparent); }
+.tss-top { top: 0; background: linear-gradient(to bottom, var(--tl-scrim), transparent); }
+.tss-bottom { bottom: 0; background: linear-gradient(to top, var(--tl-scrim), transparent); }
 
 .orbit-loader-scrollshadow.has-top .tss-top { opacity: 1; }
 .orbit-loader-scrollshadow.has-bottom .tss-bottom { opacity: 1; }

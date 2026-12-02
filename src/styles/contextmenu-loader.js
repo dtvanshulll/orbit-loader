@@ -84,10 +84,16 @@
     var open = false;
     var origin = { x: 0, y: 0 };
     var dismissal = null;
+    // Focus restoration: the keyboard context-menu key opens the menu from
+    // a focused element — closing must hand focus back to it, or a keyboard
+    // user is dropped at body with no idea where they are.
+    var prevFocus = null;
 
     function openAt(x, y) {
       if (!items.length) return;
       open = true;
+      // Capture focus before we move it into the menu.
+      prevFocus = doc.activeElement || null;
       var box = el.getBoundingClientRect();
       menu.hidden = false;
       el.classList.add("is-open");
@@ -133,6 +139,10 @@
         doc.removeEventListener("keydown", onKey, true);
       }
       global.removeEventListener("blur", close);
+      if (prevFocus && typeof prevFocus.focus === "function") {
+        try { prevFocus.focus(); } catch (e) { /* detached trigger */ }
+        prevFocus = null;
+      }
     }
 
     function pick(index) {

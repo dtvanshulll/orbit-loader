@@ -51,7 +51,7 @@
       b.type = "button";
       b.className = "tlsb-item" + (it.danger ? " tlsb-danger" : "");
       b.setAttribute("role", "menuitem");
-      b.textContent = it.label || String(it.value ?? i);
+      b.textContent = it.label || String(it.value != null ? it.value : i);
       b.addEventListener("click", function () {
         closeMenu();
         if (typeof options.onAction === "function") options.onAction(it.value);

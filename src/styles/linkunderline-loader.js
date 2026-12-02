@@ -32,7 +32,13 @@
         is treated exactly like hover and the class is shared. */
     return {
       el: el,
-      isActive: function () { return el.matches(":hover, :focus-visible"); },
+      // `:focus-visible` throws in a selector list on engines that don't
+      // recognize it, instead of simply not matching — guard the same
+      // way textilluminate guards its own matchMedia call.
+      isActive: function () {
+        try { return el.matches(":hover, :focus-visible"); }
+        catch (e) { return el.matches(":hover"); }
+      },
       isRunning: function () { return false; },
       destroy: function () {
         el.classList.remove("orbit-loader-linkunderline", "tlu-left", "tlu-right", "tlu-center");

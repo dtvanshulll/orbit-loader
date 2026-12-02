@@ -51,8 +51,12 @@
 
     var reducedMotion = !!(global.matchMedia &&
       global.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    // Same belt the checkbox/radio/slider/switch family wears: a host
+    // class the stylesheet uses to kill the fill's opacity transition.
+    if (reducedMotion) el.classList.add("trt-no-anim");
 
     var stars = [];
+    var anims = [];
 
     function makeStar() {
       var svg = global.document.createElementNS(SVG_NS, "svg");
@@ -92,19 +96,19 @@
           star.btn.tabIndex = (i === Math.floor(value) - 1 || (value === 0 && i === 0)) ? 0 : -1;
         }
       }
-      if (!readOnly) {
-        el.setAttribute("aria-label", (options.label != null ? options.label : "Rating") + ": " + value + " of " + max);
-      } else {
-        el.setAttribute("aria-label", (options.label != null ? options.label : "Rating") + ": " + value + " of " + max);
-      }
+      el.setAttribute("aria-label", (options.label != null ? options.label : "Rating") + ": " + value + " of " + max);
     }
 
     function pop(star) {
       if (reducedMotion) return;
-      star.svg.animate(
+      var a = star.svg.animate(
         [{ transform: "scale(0.86)" }, { transform: "scale(1.12)", offset: 0.55 }, { transform: "scale(1)" }],
         { duration: durationMs, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" }
       );
+      anims.push(a);
+      a.onfinish = function () {
+        var i = anims.indexOf(a); if (i >= 0) anims.splice(i, 1);
+      };
     }
 
     function set(next, silent) {
@@ -184,8 +188,10 @@
     }
 
     function destroy() {
+      for (var i = 0; i < anims.length; i++) if (anims[i].cancel) anims[i].cancel();
+      anims = [];
       while (el.firstChild) el.removeChild(el.firstChild);
-      el.classList.remove("orbit-loader-rating", "is-readonly");
+      el.classList.remove("orbit-loader-rating", "is-readonly", "trt-no-anim");
       el.removeAttribute("role");
       el.removeAttribute("aria-label");
       if (options.color != null) el.style.color = prevColor;

@@ -66,7 +66,3 @@
 }
 .tlsb-item:focus-visible { outline: 1px solid var(--tl-border-hi); }
 .tlsb-item.tlsb-danger { color: var(--tl-warn); }
-
-@media (prefers-reduced-motion: reduce) {
-  .tlsb-menu { transition: none; }
-}

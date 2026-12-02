@@ -35,6 +35,10 @@
     el.classList.add("orbit-loader-quotefade");
     el.setAttribute("role", "group");
     el.setAttribute("aria-label", "Testimonial");
+    // The quote changes without any user action, so screen readers need
+    // aria-live to announce the swap — a static group label alone only
+    // names the region, it never speaks the new quote.
+    el.setAttribute("aria-live", "polite");
 
     var stage = doc.createElement("div");
     stage.className = "tqf-stage";
@@ -138,6 +142,7 @@
         el.classList.remove("orbit-loader-quotefade");
         el.removeAttribute("role");
         el.removeAttribute("aria-label");
+        el.removeAttribute("aria-live");
       }
     };
   }

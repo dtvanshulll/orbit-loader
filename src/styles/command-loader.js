@@ -111,6 +111,14 @@
     panel.appendChild(svg);
     el.appendChild(backdrop);
     el.appendChild(panel);
+    // Clicking the dimmed area dismisses — modal's backdrop does this and
+    // every real palette does too; command was the one silent backdrop.
+    backdrop.addEventListener("pointerdown", function (ev) {
+      if (isOpen) { ev.preventDefault(); close(); }
+    });
+    // aria-modal is asserted, so enforce it: Tab must not walk out of the
+    // palette into the page behind it (modal and drawer both trap).
+    var trap = null;
 
     // Checked once at creation, not live — same reasoning as the core.
     var reducedMotion = !!(global.matchMedia &&
@@ -253,6 +261,9 @@
     function open() {
       if (isOpen) return;
       isOpen = true;
+      if (global.TraceLoopInternals && global.TraceLoopInternals.trapFocus && !trap) {
+        trap = global.TraceLoopInternals.trapFocus(panel);
+      }
       backdrop.classList.add("tl-open");
       panel.classList.add("tl-open");
       query = "";
@@ -273,6 +284,7 @@
     function close() {
       if (!isOpen) return;
       isOpen = false;
+      if (trap) { trap.destroy(); trap = null; }
       backdrop.classList.remove("tl-open");
       panel.classList.remove("tl-open");
       trigger.classList.remove("tl-open");
@@ -352,6 +364,7 @@
 
     function destroy() {
       stop();
+      if (trap) { trap.destroy(); trap = null; }
       while (anims.length) {
         var a = anims.pop();
         if (a && a.cancel) a.cancel();

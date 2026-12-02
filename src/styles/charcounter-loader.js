@@ -26,7 +26,7 @@
     if (!target) throw new Error("CharCounterLoader.create: target field not found");
 
     var max = Math.max(1, options.max != null ? options.max : 280);
-    var warnAt = options.warnAt != null ? options.warnAt : 0.8;
+    var warnAt = Math.min(1, Math.max(0, options.warnAt != null ? options.warnAt : 0.8));
 
     el.classList.add("orbit-loader-charcounter");
     el.setAttribute("aria-live", "polite");
@@ -46,7 +46,9 @@
       var ratio = n / max;
       el.classList.toggle("is-warm", ratio >= warnAt && ratio <= 1);
       el.classList.toggle("is-over", ratio > 1);
-      target.setAttribute("aria-describedby", el.id || "");
+      // An empty aria-describedby is invalid ARIA (a reference to
+      // nothing); only wire it up when the counter actually has an id.
+      if (el.id) target.setAttribute("aria-describedby", el.id);
       el.setAttribute("data-count", String(n));
     }
 
@@ -60,6 +62,7 @@
       isRunning: function () { return false; },
       destroy: function () {
         target.removeEventListener("input", update);
+        target.removeAttribute("aria-describedby");
         while (el.firstChild) el.removeChild(el.firstChild);
         el.classList.remove("orbit-loader-charcounter", "is-warm", "is-over");
         el.removeAttribute("aria-live");

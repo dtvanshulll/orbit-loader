@@ -47,7 +47,24 @@
     closeBtn.type = "button";
     closeBtn.className = "tlfp-close";
     closeBtn.setAttribute("aria-label", "Close panel");
-    closeBtn.textContent = "×";
+    // Inline SVG stroke path, not a text glyph — the unicode "×" broke
+    // the library's own SVG-iconography rule and scales like text, not
+    // like the icon every sibling close button uses.
+    var closeIcon = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
+    closeIcon.setAttribute("viewBox", "0 0 24 24");
+    closeIcon.setAttribute("width", "14");
+    closeIcon.setAttribute("height", "14");
+    closeIcon.setAttribute("aria-hidden", "true");
+    ["M18 6 L6 18", "M6 6 L18 18"].forEach(function (d) {
+      var p = doc.createElementNS("http://www.w3.org/2000/svg", "path");
+      p.setAttribute("d", d);
+      p.setAttribute("fill", "none");
+      p.setAttribute("stroke", "currentColor");
+      p.setAttribute("stroke-width", "2");
+      p.setAttribute("stroke-linecap", "round");
+      closeIcon.appendChild(p);
+    });
+    closeBtn.appendChild(closeIcon);
     bar.appendChild(closeBtn);
 
     var body = doc.createElement("div");
@@ -100,9 +117,11 @@
     panel.addEventListener("pointerup", function () { drag = null; });
     panel.addEventListener("pointercancel", function () { drag = null; });
 
-    // Keyboard move: arrows nudge by 8px when the bar has focus — the drag
-    // affordance is not pointer-only.
-    bar.addEventListener("keydown", function (e) {
+    // Keyboard move: arrows nudge by 8px when any part of the panel has
+    // focus — the drag affordance is not pointer-only. Bound on the whole
+    // panel (not just the bar) so Escape works from body content too,
+    // matching coachmark/command.
+    panel.addEventListener("keydown", function (e) {
       var step = e.shiftKey ? 24 : 8;
       var dx = 0, dy = 0;
       if (e.key === "ArrowLeft") dx = -step;

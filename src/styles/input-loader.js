@@ -278,6 +278,9 @@
       if (valueEl && valueEl.parentNode) valueEl.parentNode.removeChild(valueEl);
       if (status.parentNode) status.parentNode.removeChild(status);
       if (svg.parentNode) svg.parentNode.removeChild(svg);
+      // The state classes live on the caller's element — strip them so a
+      // reused field doesn't inherit a stale focus/success/error look.
+      el.classList.remove("is-active", "tl-focused", "tl-success", "tl-error");
       if (forcedPosition) el.style.position = "";
     }
 

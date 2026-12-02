@@ -11,8 +11,10 @@
 
   /**
    * options:
-   *   menus    (default [])     [{ label, items: [{ label, onSelect }] }]
-   *   label    (default "Menu bar")
+   *   menus      (default [])     [{ label, items: [{ label, onSelect }] }]
+   *   label      (default "Menu bar")
+   *   durationMs (default 180)    one open (close runs at 0.7x, like
+   *                               the other overlay styles' asymmetry)
    */
   function create(el, options) {
     options = options || {};
@@ -120,6 +122,11 @@
        reopens. */
     var EASE_OUT = "cubic-bezier(0.2, 0, 0.2, 1)";
     var closeAnim = null;
+    // Read once at creation like every overlay sibling — menubar was the
+    // one style in the group with no reduced-motion path at all.
+    var reducedMotion = !!(global.matchMedia &&
+      global.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var durationMs = Math.max(60, options.durationMs != null ? options.durationMs : 180);
 
     function open(i) {
       close();
@@ -128,9 +135,11 @@
       if (closeAnim) { closeAnim.cancel(); closeAnim = null; }
       entry.pop.hidden = false;
       entry.pop.style.transformOrigin = "top left";
-      entry.pop.animate(
-        [{ opacity: 0, transform: "scale(0.98)" }, { opacity: 1, transform: "none" }],
-        { duration: 180, easing: EASE_OUT });
+      if (!reducedMotion) {
+        entry.pop.animate(
+          [{ opacity: 0, transform: "scale(0.98)" }, { opacity: 1, transform: "none" }],
+          { duration: durationMs, easing: EASE_OUT });
+      }
       buttons[i].setAttribute("aria-expanded", "true");
       el.classList.add("has-open");
     }
@@ -140,14 +149,19 @@
       var pop = popups[openIndex].pop;
       var btn = buttons[openIndex];
       popups[openIndex].pop.setAttribute("aria-hidden", "true");
-      closeAnim = pop.animate(
-        [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.98)" }],
-        { duration: 130, easing: EASE_OUT });
-      closeAnim.onfinish = function () {
+      if (reducedMotion) {
         pop.hidden = true;
         pop.removeAttribute("aria-hidden");
-        closeAnim = null;
-      };
+      } else {
+        closeAnim = pop.animate(
+          [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.98)" }],
+          { duration: Math.round(durationMs * 0.7), easing: EASE_OUT });
+        closeAnim.onfinish = function () {
+          pop.hidden = true;
+          pop.removeAttribute("aria-hidden");
+          closeAnim = null;
+        };
+      }
       btn.setAttribute("aria-expanded", "false");
       openIndex = -1;
       el.classList.remove("has-open");
@@ -168,6 +182,9 @@
       isRunning: function () { return false; },
       destroy: function () {
         doc.removeEventListener("pointerdown", onDoc, true);
+        // Cancel an in-flight close before wiping the DOM so its
+        // onfinish can never fire against a detached popup.
+        if (closeAnim) { closeAnim.cancel(); closeAnim = null; }
         while (el.firstChild) el.removeChild(el.firstChild);
         el.classList.remove("orbit-loader-menubar", "has-open");
         el.removeAttribute("role");

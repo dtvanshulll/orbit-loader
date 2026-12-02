@@ -41,7 +41,10 @@
   border-radius: 6px;
   background: transparent;
   color: var(--tl-muted);
-  font: 600 13px/1 var(--tl-font-display, "Poppins", Arial, sans-serif);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   cursor: pointer;
 }
 .tlfp-close:hover { background: var(--tl-border); color: var(--tl-text); }

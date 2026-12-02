@@ -133,8 +133,10 @@
       start: start,
       stop: stop,
       index: function () { return index; },
-      /** Truthful: a swap in flight is the only thing that counts. */
-      isRunning: function () { return anims.length > 0; },
+      /** True while a swap is animating OR the rotation loop is ticking —
+          matching highlight's/typewriter's semantics, so a consumer
+          polling between swaps doesn't see a false "stopped". */
+      isRunning: function () { return anims.length > 0 || timer != null; },
       destroy: function () {
         stop();
         for (var i = anims.length - 1; i >= 0; i--) anims[i].cancel();

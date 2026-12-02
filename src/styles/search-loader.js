@@ -240,6 +240,12 @@
       if (placeholder && placeholder.parentNode) placeholder.parentNode.removeChild(placeholder);
       if (svg.parentNode) svg.parentNode.removeChild(svg);
       if (icon.parentNode) icon.parentNode.removeChild(icon);
+      // The caller's element keeps the width/transition inline styles and
+      // the state classes this style set — clear both so a reused host
+      // doesn't stay frozen at the collapsed width or flagged active.
+      el.style.transition = "";
+      el.style.width = "";
+      el.classList.remove("is-active", "tl-placeholder-in");
       if (forcedPosition) el.style.position = "";
     }
 

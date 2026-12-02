@@ -22,7 +22,7 @@
   display: block;
 }
 .orbit-loader-slider .tsl-track {
-  stroke: rgba(128, 128, 128, 0.35);
+  stroke: color-mix(in srgb, var(--tl-control-line) 64%, transparent);
   stroke-width: 4;
   stroke-linecap: round;
 }

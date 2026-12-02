@@ -170,6 +170,10 @@
 
     function isRunning() { return running || anims.length > 0; }
 
+    // The documented `on` option is the INITIAL state — apply it before
+    // anything else, mirroring checkbox's `if (options.checked) check();`.
+    // It was documented but never read, so `{ on: true }` rendered off.
+    if (options.on) on();
     if (autoStart) start();
 
     return {

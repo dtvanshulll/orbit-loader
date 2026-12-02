@@ -98,6 +98,7 @@
       el.hidden = false;
       el.classList.add("is-open");
       paint();
+      if (!trapHandle) trapHandle = trap();
       next.focus();
     }
 
@@ -105,6 +106,7 @@
       el.hidden = true;
       el.classList.remove("is-open");
       el.style.clipPath = "";
+      if (trapHandle) { trapHandle.destroy(); trapHandle = null; }
       if (typeof options.onDone === "function") options.onDone();
     }
 
@@ -123,11 +125,24 @@
     next.addEventListener("click", advance);
     back.addEventListener("click", retreat);
     global.addEventListener("resize", position);
-    el.addEventListener("keydown", function (ev) {
+    // Named so destroy() can remove it — the inline anonymous version
+    // could not be, and outlived teardown on the caller's own element.
+    function onKey(ev) {
       if (ev.key === "Escape") { ev.preventDefault(); finish(); }
       else if (ev.key === "ArrowRight") { ev.preventDefault(); advance(); }
       else if (ev.key === "ArrowLeft") { ev.preventDefault(); retreat(); }
-    });
+    }
+    el.addEventListener("keydown", onKey);
+    // aria-modal is asserted, so enforce it: Tab must not walk out into
+    // the page behind the spotlight (modal and drawer both trap).
+    var trap = null;
+    function trap() {
+      if (global.TraceLoopInternals && global.TraceLoopInternals.trapFocus) {
+        return global.TraceLoopInternals.trapFocus(el);
+      }
+      return null;
+    }
+    var trapHandle = null;
 
     return {
       el: el,
@@ -140,6 +155,8 @@
       isRunning: function () { return false; },
       destroy: function () {
         global.removeEventListener("resize", position);
+        el.removeEventListener("keydown", onKey);
+        if (trapHandle) { trapHandle.destroy(); trapHandle = null; }
         while (el.firstChild) el.removeChild(el.firstChild);
         el.classList.remove("orbit-loader-coachmark", "is-open");
         el.hidden = false;

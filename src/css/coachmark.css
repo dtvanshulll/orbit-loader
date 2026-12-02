@@ -4,7 +4,7 @@
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: rgba(10, 10, 9, 0.72);
+  background: color-mix(in srgb, var(--tl-stage) 72%, transparent);
   animation: tcm-fade 180ms ease both;
 }
 

@@ -35,8 +35,9 @@
    * the text run's container).
    *
    * options:
-   *   color      (default accent tint)  band color; use rgba() — the
-   *                                     band paints OVER the text
+   *   color      (default a neutral paper tint, --tl-accent-rule) band
+   *                                     color; use rgba() for emphasis —
+   *                                     the band paints OVER the text
    *   durationMs (default 500)          one sweep
    *   restMs     (default 1600)         the demo loop's pause per state
    *   coverage   (default 0.72)         band height as a fraction of
@@ -55,8 +56,10 @@
     var coverage = Math.min(1, Math.max(0.2,
       options.coverage != null ? options.coverage : 0.72));
     var autoStart = options.autoStart !== false;
-    var color = options.color != null ? options.color :
-      "rgba(217, 119, 87, 0.35)";
+    // Neutral by default — a hardcoded accent hue would contradict every
+    // other style's option-driven color; consumers pass an rgba() for
+    // real emphasis, as every demo config already does.
+    var color = options.color != null ? options.color : "var(--tl-accent-rule)";
 
     var forcedPosition = global.getComputedStyle(el).position === "static";
     if (forcedPosition) el.style.position = "relative";
@@ -77,9 +80,6 @@
     band.style.fill = "none";
     band.style.stroke = color;
     band.style.strokeLinecap = "round";
-    /* The overlay is positioned against this container, so the container must
-       be a containing block whether or not the caller set one. */
-    if (global.getComputedStyle(el).position === "static") el.style.position = "relative";
     svg.appendChild(band);
     el.appendChild(svg);
 

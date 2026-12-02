@@ -49,6 +49,7 @@
    *                  'absolute' for previews and embedded demos
    *   handle      (default auto)  bottom sheets get a grab handle;
    *                  pass false to skip it
+   *   label       (default null)  aria-label for the dialog panel
    *   autoStart   (default true)  run the demo loop immediately
    *
    * Reduced motion is checked once at creation: if set, open/close
@@ -72,6 +73,11 @@
     // The slide is an inline transform (the closed offset depends on
     // the side), animated by the CSS transition on the host class.
     el.classList.add("orbit-loader-drawer-host");
+    // The panel is a dialog surface in every real use — give AT the same
+    // story modal gives (role + modal flag), and take it back on destroy.
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "true");
+    if (options.label != null) el.setAttribute("aria-label", String(options.label));
     el.style.transform = CLOSED_TRANSFORM[side];
     // The panel must stack ABOVE its backdrop, or the backdrop dims
     // the very edge that's drawing.
@@ -150,6 +156,8 @@
 
     /** Open: backdrop fades, panel slides in, leading edge draws. */
     var trap = null;
+    var backdropClickWired = false;
+    var dismissal = null;
     function open() {
       if (isOpen) return;
       isOpen = true;
@@ -162,6 +170,22 @@
       el.classList.add("is-active");
       el.style.transform = "none";
       if (backdrop) backdrop.classList.add("is-active");
+      // Backdrop click closes, like modal's — the drawer was the one
+      // overlay whose backdrop only dimmed and never dismissed.
+      if (backdrop && !backdropClickWired) {
+        backdropClickWired = true;
+        backdrop.addEventListener("pointerdown", function (ev) {
+          if (isOpen) { ev.preventDefault(); close(); }
+        });
+      }
+      // Escape closes via the shared dismissal contract, matching modal
+      // and contextmenu; guarded so a style file loaded without the
+      // bundle keeps today's behaviour.
+      if (!dismissal && global.TraceLoopInternals && global.TraceLoopInternals.dismissable) {
+        dismissal = global.TraceLoopInternals.dismissable(el, {
+          onEscape: function () { if (isOpen) close(); }
+        });
+      }
       if (reducedMotion) return;
       var len = placeEdge();
       if (handleSvg) el.appendChild(handleSvg);
@@ -242,12 +266,16 @@
     function destroy() {
       stop();
       if (trap) { trap.destroy(); trap = null; }
+      if (dismissal) { dismissal.destroy(); dismissal = null; }
       for (var i = 0; i < anims.length; i++) anims[i].cancel();
       anims = [];
       if (backdrop && backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
       if (handleSvg && handleSvg.parentNode) handleSvg.parentNode.removeChild(handleSvg);
       if (svg.parentNode) svg.parentNode.removeChild(svg);
       el.classList.remove("orbit-loader-drawer-host");
+      el.removeAttribute("role");
+      el.removeAttribute("aria-modal");
+      el.removeAttribute("aria-label");
       el.style.transform = "";
       el.style.zIndex = "";
     }

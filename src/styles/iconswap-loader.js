@@ -64,6 +64,13 @@
 
     var showingA = true;
     var animA = null, animB = null;
+    // Read once at creation, like every sibling: under reduced motion the
+    // state change is information, so the icons jump straight to their
+    // final opacity with no journey at all.
+    var reducedMotion = false;
+    try {
+      reducedMotion = global.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch (e) { /* no matchMedia: assume motion is fine */ }
 
     /* The cross-fade itself. Whichever face is leaving shrinks and blurs
        out; the other grows in from the same state. Both animations are
@@ -75,6 +82,17 @@
       showingA = !showingA;
       if (animA) animA.cancel();
       if (animB) animB.cancel();
+      if (reducedMotion) {
+        out.style.opacity = "0";
+        out.style.transform = "scale(0.25)";
+        out.style.filter = "blur(" + blurPx + "px)";
+        inc.style.opacity = "1";
+        inc.style.transform = "scale(1)";
+        inc.style.filter = "blur(0px)";
+        inc.removeAttribute("aria-hidden");
+        out.setAttribute("aria-hidden", "true");
+        return;
+      }
       animA = out.animate(
         [{ opacity: 1, transform: "scale(1)", filter: "blur(0px)" },
          { opacity: 0, transform: "scale(0.25)", filter: "blur(" + blurPx + "px)" }],
@@ -108,7 +126,10 @@
         while (keep.firstChild) el.appendChild(keep.firstChild);
 
       },
-      isRunning: function () { return !!(animA && animA.effect && animA.playState === "running"); }
+      isRunning: function () {
+        return !!(animA && animA.effect && animA.playState === "running") ||
+               !!(animB && animB.effect && animB.playState === "running");
+      }
     };
   }
 

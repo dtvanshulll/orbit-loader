@@ -278,6 +278,21 @@
     }
     trigger.addEventListener("keydown", onTriggerKey);
 
+    /* Outside-click dismissal: every other menu-shaped overlay (popover,
+       contextmenu, toggletip) closes when the user clicks elsewhere —
+       dropdown was the one that didn't, leaving it open until Escape
+       happened to land on the trigger or the caller remembered to close
+       it. A document-level Escape also covers focus having moved away
+       from the component entirely. */
+    function onDocPointer(ev) {
+      if (isOpen && !panel.contains(ev.target) && !trigger.contains(ev.target)) close();
+    }
+    function onDocKey(ev) {
+      if (isOpen && ev.key === "Escape") close();
+    }
+    doc.addEventListener("pointerdown", onDocPointer, true);
+    doc.addEventListener("keydown", onDocKey);
+
     /** Select row i: its check draws, then the menu closes. */
     function select(i) {
       if (!isOpen) return; // a closed menu has no rows to select — same
@@ -337,6 +352,8 @@
 
     function destroy() {
       stop();
+      doc.removeEventListener("pointerdown", onDocPointer, true);
+      doc.removeEventListener("keydown", onDocKey);
       for (var i = 0; i < anims.length; i++) anims[i].cancel();
       anims = [];
       if (panel && panel.parentNode) panel.parentNode.removeChild(panel);

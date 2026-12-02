@@ -54,7 +54,10 @@
     function onDown(ev) { ripple(ev.clientX, ev.clientY); }
 
     function onKey(ev) {
-      if (!options.keyboard === true) return;
+      // Default on; only an explicit false opts out. (The old
+      // `!options.keyboard === true` read relied on double-negation
+      // luck — same behavior, but stated plainly.)
+      if (options.keyboard === false) return;
       if (ev.key === "Enter" || ev.key === " " || ev.key === "Spacebar") {
         var rect = el.getBoundingClientRect();
         ripple(rect.left + rect.width / 2, rect.top + rect.height / 2);
@@ -69,8 +72,14 @@
       ripple: ripple,
       isRunning: function () { return anims.length > 0; },
       destroy: function () {
+        // cancel() does not fire onfinish, so any ripple span still in
+        // flight must be removed here, not left to its own handler.
         for (var i = anims.length - 1; i >= 0; i--) anims[i].cancel();
         anims = [];
+        var dots = el.querySelectorAll(".trb-ripple");
+        for (var j = 0; j < dots.length; j++) {
+          if (dots[j].parentNode) dots[j].parentNode.removeChild(dots[j]);
+        }
         el.removeEventListener("pointerdown", onDown);
         el.removeEventListener("keydown", onKey);
         el.classList.remove("orbit-loader-ripplebutton");

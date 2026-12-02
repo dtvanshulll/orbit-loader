@@ -36,6 +36,7 @@
    *   caret      (default true)        show the blinking caret
    *   restMs     (default 1600)        the demo loop's pause per cycle
    *   color      (default null)        accent; omit for currentColor
+   *   onComplete (default null)      called once when the line finishes
    *   autoStart  (default true)        run the demo loop immediately
    *
    * Reduced motion is checked once at creation: if set, the text is
@@ -51,6 +52,7 @@
     var startDelay = Math.max(0, options.startDelay != null ? options.startDelay : 0);
     var withCaret = options.caret !== false;
     var restMs = options.restMs != null ? options.restMs : 1600;
+    var onComplete = typeof options.onComplete === "function" ? options.onComplete : null;
     var autoStart = options.autoStart !== false;
 
     var forcedPosition = global.getComputedStyle(el).position === "static";
@@ -124,6 +126,7 @@
       clearTimer();
       stopBlink();
       running = false;
+      if (onComplete) onComplete();
     }
 
     /** Draw the caret once, then blink it while typing. */
@@ -174,6 +177,7 @@
       shown = chars.length;
       stopBlink();
       running = false;
+      if (onComplete) onComplete();
     }
 
     /** Empty the line (caret stays, ready for the next sentence). */

@@ -76,6 +76,15 @@
   --tl-shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.35);
   --tl-shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.24);
   --tl-shadow-modal: 0 18px 60px rgba(0, 0, 0, 0.5);
+
+  /* ---- control line & scrim ---------------------------------------------
+     The resting line the control family (checkbox, radio, slider, switch)
+     draws its tracks and borders with, and the full-page dim behind the
+     overlay family. Both existed as identical rgba literals in four-plus
+     stylesheets; naming them is what lets a re-theme reach them. Lighter
+     steps derive with color-mix(), never a second literal. */
+  --tl-control-line: rgba(128, 128, 128, 0.55);
+  --tl-scrim: rgba(10, 10, 9, 0.55);
 }
 
 /* Brand typography for the text the components themselves render
