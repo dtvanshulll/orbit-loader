@@ -1697,3 +1697,15 @@ export const SuccessCheckLoader: {
   };
   wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
 };
+export const ConfettiLoader: {
+  create(el: HTMLElement | string, options?: {
+    pieces?: number; spread?: number; power?: number; durationMs?: number;
+    size?: number; colors?: string[]; restMs?: number;
+    onComplete?: () => void; autoStart?: boolean;
+  }): {
+    el: HTMLElement;
+    play(): void; stop(): void;
+    destroy(): void; isRunning(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
+};

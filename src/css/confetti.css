@@ -1,0 +1,26 @@
+/* ConfettiLoader — the celebration burst. The palette is token-owned
+   here: the loader reads these custom properties at runtime, so the
+   burst inherits the paper world — paper white, mark, the success and
+   warning tones, and muted. Festive within the design language, never
+   party-store saturation. */
+
+:root {
+  --tl-confetti-1: var(--tl-accent);
+  --tl-confetti-2: var(--tl-accent-mark);
+  --tl-confetti-3: var(--tl-tone-success);
+  --tl-confetti-4: var(--tl-tone-warning);
+  --tl-confetti-5: var(--tl-muted);
+}
+
+.tcf-host {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.tcf-piece {
+  position: absolute;
+  border-radius: 1px;
+  will-change: transform, opacity;
+}

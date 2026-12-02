@@ -3251,6 +3251,40 @@ Controller: `play()`, `stop()`, `destroy()`, `isRunning()`. Reduced
 motion: the finished state renders at create and `play()` is a no-op —
 the confirmation is information, only the journey is decoration.
 
+## ConfettiLoader — `src/styles/confetti-loader.js`
+
+The celebration burst: a fountain of small pieces erupts from the
+container's centre, arcs under gravity, tumbles as it falls and fades
+before it lands. The milestone moment — purchase complete, goal
+reached. Why a standalone style when like already throws a particle
+burst: like's burst is eight dots within a heart's radius, an accent
+on a toggle; a celebration is an event of its own, and confusing the
+two would make every like read as a launch party.
+
+The physics is sampled, not simulated per frame: each piece's parabola
+is computed once and emitted as WAAPI keyframes, so the main thread
+does no per-frame work. The palette is read at runtime from
+`--tl-confetti-*` custom properties defined in confetti.css over the
+design tokens — festive within the paper world, never party-store
+saturation.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `pieces` | `24` | how many pieces, 8–80 |
+| `spread` | `100` | the fountain's arc width, degrees |
+| `power` | `1` | launch speed multiplier, 0.5–1.6 |
+| `durationMs` | `1500` | one burst, launch to fade |
+| `size` | `7` | the long edge of a piece, px |
+| `colors` | `null` | array of CSS colors; omit for the token palette |
+| `restMs` | `0` | 0 plays once; > 0 repeats (demo loops) |
+| `onComplete` | `null` | called when the burst finishes |
+| `autoStart` | `false` | play immediately — a celebration is event-triggered |
+
+Controller: `play()`, `stop()`, `destroy()`, `isRunning()`. Reduced
+motion: `play()` is a no-op — a burst is pure celebration decoration;
+the state change it marks belongs to the caller's own styles (the same
+contract pop documents).
+
 ## DepthStackLoader — `src/styles/depthstack-loader.js`
 
 Floating panels in real perspective: stacked sheets translated apart on

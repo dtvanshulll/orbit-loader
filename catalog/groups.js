@@ -98,6 +98,8 @@
         "countup", "cookiebar"
       ,
         "successcheck"
+      ,
+        "confetti"
       ]
     },
     {

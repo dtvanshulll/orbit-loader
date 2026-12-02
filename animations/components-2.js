@@ -431,6 +431,21 @@
   },
 
   {
+    name: "Confetti",
+    style: "confetti",
+    group: "feedback",
+    motion: "state",
+    note: "A fountain of pieces erupts from the centre, arcs under gravity and tumbles away — the milestone moment, festive within the paper palette",
+    tags: ['confetti', 'celebrate', 'milestone', 'purchase', 'burst', 'party', 'success'],
+    box: {
+      width: 220, height: 108, borderRadius: 8,
+      styleCss: "display:flex;align-items:center;justify-content:center;position:relative;overflow:visible",
+      html: "<span style='font:600 12px/1 Poppins,Arial,sans-serif;letter-spacing:0.04em;color:#faf9f5;background:#33312c;border:1px solid #45423a;border-radius:99px;padding:9px 16px'>Goal reached</span>"
+    },
+    options: { pieces: 26, durationMs: 1500, restMs: 1800, autoStart: true }
+  },
+
+  {
     name: "Zoom",
     style: "zoom",
     group: "media",
