@@ -15,11 +15,14 @@
 .pg-card {
   /* Keep card tops clear of the sticky header when scrolled to. */
   scroll-margin-top: 136px;
-  /* Skip rendering work for cards the viewport cannot see: the browser
-     holds layout and paint for offscreen cards and restores them on
-     approach. Cheap cousin of lazy mounting — this one line, no JS. */
-  content-visibility: auto;
-  contain-intrinsic-size: auto 560px;
+  /* NO content-visibility here, deliberately: cv:auto skips offscreen
+     cards' boxes, so the lazy-activation observer sees 0x0 rects inside
+     its 600px margin, render() queues the card (offsetWidth 0), and when
+     the browser finally renders the card no further IO event fires — the
+     skeleton placeholder stayed forever (every "demo stuck after it
+     shone once" report traced here). The JS lazy system already does
+     this job with correct events: controllers are destroyed offscreen
+     and stages hold skeleton placeholders. */
   position: relative;
   background: linear-gradient(180deg, var(--pg-card-hi), var(--pg-card) 140px);
   border: 1px solid var(--pg-border);

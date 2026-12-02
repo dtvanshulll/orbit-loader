@@ -33,8 +33,40 @@
     var reducedMotion = !!(global.matchMedia &&
       global.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
+    /* Walk up from the element to the first opaque background and judge
+       its luminance — the same one-time read shimmer uses. */
+    function surfaceIsLight(node) {
+      var up = node;
+      while (up && up !== doc.body) {
+        var c = global.getComputedStyle(up).backgroundColor;
+        var m = c && c.match(/rgba?\(([^)]+)\)/);
+        if (m) {
+          var p = m[1].split(",").map(parseFloat);
+          if (p.length < 4 || p[3] > 0.5) {
+            var l = (0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]) / 255;
+            return l > 0.55;
+          }
+        }
+        up = up.parentNode;
+      }
+      return false;
+    }
+
     el.classList.add("orbit-loader-liquidhover");
-    if (options.color) el.style.setProperty("--tlq-color", String(options.color));
+    /* Surface-aware blob: the default rgba(255,255,255,0.22) vanished on
+       light surfaces (white on white) and a dark chosen color vanished on
+       dark ones — the shine-then-invisible class of bug. With no color
+       passed, read the surface once and pick the blob's polarity plus a
+       blend mode that keeps it visible on both; with a color passed, the
+       consumer's choice wins outright. */
+    if (options.color != null) {
+      el.style.setProperty("--tlq-color", String(options.color));
+    } else {
+      var light = surfaceIsLight(el);
+      el.style.setProperty("--tlq-color",
+        light ? "rgba(20, 19, 18, 0.16)" : "rgba(255, 255, 255, 0.22)");
+      el.style.setProperty("--tlq-blend", light ? "multiply" : "screen");
+    }
 
     var blob = doc.createElement("span");
     blob.className = "tlq-blob";

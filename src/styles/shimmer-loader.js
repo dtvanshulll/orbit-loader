@@ -54,7 +54,12 @@
     band.setAttribute("aria-hidden", "true");
     band.style.width = width + "%";
     band.style.opacity = String(intensity);
-    band.style.transform = "skewX(" + angle + "deg)";
+    /* Park OFF-element, matching the sweep keyframes' start: the band's
+       base transform is also its between-sweeps state (fill is "none"),
+       so a base of skewX alone parked a solid band across the middle of
+       the element for the whole gap — the shine shone once and then sat
+       there frozen (the stuck-shimmer defect on the Shine Badge). */
+    band.style.transform = "translateX(-140%) skewX(" + angle + "deg)";
     /* A white band is invisible on a white card, and a dark band is invisible
        on a black one. The band therefore reads the surface it travels over: on
        a light background it darkens (a shadow crossing a page), on a dark one it

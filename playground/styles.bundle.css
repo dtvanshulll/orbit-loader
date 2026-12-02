@@ -5488,6 +5488,7 @@ a.tbc-link:focus-visible { outline: 2px solid var(--tl-accent); outline-offset: 
   margin: 0;
   border-radius: 50%;
   background: var(--tlq-color, rgba(255, 255, 255, 0.22));
+  mix-blend-mode: var(--tlq-blend, screen);
   transform: translate(0, 0);
   translate: -50% -50%;
   opacity: 0;

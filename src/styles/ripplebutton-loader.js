@@ -25,8 +25,38 @@
     var reducedMotion = !!(global.matchMedia &&
       global.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
+    /* Walk up to the first opaque background and judge its luminance —
+       the same one-time read shimmer and liquidhover use. */
+    function surfaceIsLight(node) {
+      var up = node;
+      while (up && up !== doc.body) {
+        var c = global.getComputedStyle(up).backgroundColor;
+        var m = c && c.match(/rgba?\(([^)]+)\)/);
+        if (m) {
+          var p = m[1].split(",").map(parseFloat);
+          if (p.length < 4 || p[3] > 0.5) {
+            var l = (0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]) / 255;
+            return l > 0.55;
+          }
+        }
+        up = up.parentNode;
+      }
+      return false;
+    }
+
     el.classList.add("orbit-loader-ripplebutton");
-    if (options.color) el.style.setProperty("--trb-color", String(options.color));
+    /* Surface-aware ripple: the default rgba(255,255,255,0.35) is
+       invisible on a light button (white on white) — the same class of
+       bug as LiquidHover's blob and shimmer's band. With no color
+       passed, read the surface once and pick the polarity; an explicit
+       color always wins. */
+    if (options.color != null) {
+      el.style.setProperty("--trb-color", String(options.color));
+    } else {
+      el.style.setProperty("--trb-color", surfaceIsLight(el)
+        ? "rgba(20, 19, 18, 0.25)"
+        : "rgba(255, 255, 255, 0.35)");
+    }
 
     var anims = [];
 
