@@ -47,19 +47,18 @@
   /* One row on phones too: hamburger + wordmark left, GitHub right. */
   .pg-header-inner { gap: 12px; }
   .pg-credit { display: none; }
-  /* Hero stacks: copy first, instrument under it and smaller. On a phone the
-     hero has to leave the first card visible, so it collapses hard. */
+  /* On a phone the hero has to leave the first card visible, so it
+     collapses hard. */
   .pg-hero-inner {
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
-    min-height: 0;
     padding: 20px 0 0;
   }
-  .pg-hero-visual { width: 132px; height: 132px; align-self: center; }
-  .pg-hero-orbit { inset: 24px; }
-  .pg-hero-title { font-size: 26px; }
+  .pg-hero-title-sub { font-size: 16px; }
+  .pg-hero-title-main { font-size: 26px; }
   .pg-hero-sub { font-size: 14px; margin-top: 12px; }
+  .pg-hero-install { width: 100%; }
   .pg-hero-actions { margin-top: 16px; }
   .pg-hero { margin-bottom: 24px; }
   .pg-footer { padding: 16px 16px 0; margin-top: 32px; }

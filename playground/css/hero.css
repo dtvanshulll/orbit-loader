@@ -1,26 +1,52 @@
 /* ---------- hero ---------- */
 
-/* The hero is the site's one bright moment: a hero-scale instrument —
-   two live loaders on concentric rings — beside a display-size headline.
-   Everything else on the page stays quiet chrome. */
+/* The hero is the site's one bright moment: a display-size headline over
+   the page-wide cube-lattice background (pg-bg.js carries the 3D now,
+   not a hero-local instrument). Everything else on the page stays quiet
+   chrome. */
 .pg-hero {
   max-width: 1336px;
   margin: 0 auto 32px 0;
   padding: 0 32px;
-  /* The instrument's ambient glow bleeds 70px past the visual; without
-     this clip it widens the document and adds a horizontal scrollbar
-     on every viewport narrower than the hero's natural run. */
-  overflow: hidden;
 }
 .pg-hero-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 48px;
-  min-height: 260px;
-  padding: 32px 0 8px;
+  padding: 56px 0 24px;
 }
-.pg-hero-copy { max-width: 560px; }
+.pg-hero-copy { max-width: 560px; flex: 1 1 360px; min-width: 0; }
+
+/* The install command: the one fact a visitor who already knows what
+   TraceLoop is actually wants from the hero, styled like the terminal
+   line it really is rather than a stray badge. */
+.pg-hero-install {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+  padding: 20px 20px 20px 28px;
+  background: var(--pg-stage);
+  border: 1px solid var(--pg-border);
+  border-radius: 8px;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: pg-rise 0.6s ease-out 0.12s forwards;
+  transition: border-color 0.15s ease;
+}
+.pg-hero-install:hover { border-color: var(--pg-muted); }
+.pg-hero-install-prompt {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 17px;
+  color: var(--pg-accent-mark);
+}
+.pg-hero-install-cmd {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 17px;
+  color: var(--pg-text);
+  white-space: nowrap;
+}
+.pg-hero-install .pg-copy { padding: 10px 11px; }
 /* The kicker: one quiet line of provenance above the headline — the
    only new element in the hero, and the thing that makes it read as a
    product page instead of a bare H1. */
@@ -41,21 +67,54 @@
   height: 1px;
   background: var(--pg-accent-mark);
 }
-.pg-hero-title {
-  margin: 0;
-  font-family: var(--pg-font-head);
-  font-size: clamp(32px, 4.2vw, 48px);
-  line-height: 1.08;
+.pg-hero-title { margin: 0; font-family: var(--pg-font-head); }
+/* Two deliberate weight/scale steps instead of one uniform headline size —
+   the lead-in reads almost like a continuation of the kicker, then the
+   actual claim lands at full display weight. Two lines, two jobs. */
+.pg-hero-title-sub {
+  display: block;
+  font-size: clamp(20px, 2.6vw, 28px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--pg-secondary);
+  margin-bottom: 2px;
+}
+.pg-hero-title-main {
+  display: block;
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1.05;
   font-weight: 600;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
-.pg-hero-title em {
-  font-style: normal;
-  color: var(--pg-accent);
+.pg-hero-title-main em {
+  font-family: var(--pg-font-body);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--pg-accent-mark);
+}
+/* The one place the product demonstrates its own idea inside its own
+   typography: a real SVG path, stroked and drawn once on load, instead
+   of telling you "every animation follows a path" in a sentence. */
+.pg-hero-rule {
+  display: block;
+  width: 160px;
+  height: 10px;
+  margin: 16px 0 0;
+  color: var(--pg-accent-rule);
+}
+.pg-hero-rule-path {
+  stroke-dasharray: 480;
+  stroke-dashoffset: 480;
+  animation: pg-rule-draw 0.9s var(--pg-ease-out) 0.3s forwards;
+}
+@keyframes pg-rule-draw {
+  to { stroke-dashoffset: 0; }
 }
 .pg-hero-sub {
-  margin: 16px 0 0;
+  margin: 18px 0 0;
   font-family: var(--pg-font-body);
   font-size: 16px;
   line-height: 1.6;
@@ -83,7 +142,9 @@
 .pg-hero-cta:active { transform: translateY(1px); }
 .pg-hero-cta:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 2px; }
 .pg-hero-ghost {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 14px;
   font-weight: 500;
   color: var(--pg-secondary);
@@ -96,57 +157,17 @@
 .pg-hero-ghost:hover { color: var(--pg-text); border-color: #4a473e; }
 .pg-hero-ghost:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 2px; }
 
-/* The instrument: a large ring crawler with a dot train orbiting inside
-   it — the product demonstrating itself, carrying all the color. One
-   ambient pool of light sits behind it: the page's single glow, tied
-   to the one element that performs. */
-.pg-hero-visual {
-  position: relative;
-  width: 260px;
-  height: 260px;
-  flex: none;
-}
-.pg-hero-visual::before {
-  content: "";
-  position: absolute;
-  inset: -70px;
-  background: radial-gradient(closest-side, rgba(250, 249, 245, 0.09), transparent 72%);
-  pointer-events: none;
-}
-/* The scene: a box the canvas fills. The radial falloff behind it is Layer 2
-   (atmosphere) — one soft pool of light so the object reads as being in a room
-   rather than pasted on a panel. */
-.pg-hero-scene {
-  position: absolute;
-  inset: -18px;
-  border-radius: 50%;
-  overflow: hidden;
-}
-.pg-hero-scene::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  box-shadow: inset 0 0 60px 20px rgba(15, 14, 13, 0.55);
-  pointer-events: none;
-}
-.pg-hero-canvas { display: block; }
-
-.pg-hero-orbit {
-  position: absolute;
-  inset: 46px;
-  color: var(--pg-text);
-}
-
-/* One entrance on load: hero elements fade and rise, staggered. Cards
-   get the same treatment on scroll (see .pg-in in playground.js).
-   Under reduced motion everything renders in its final state. */
-.pg-hero-copy, .pg-hero-visual {
+/* One entrance on load: hero copy fades and rises. Cards get the same
+   treatment on scroll (see .pg-in in playground.js). Under reduced
+   motion everything renders in its final state. The right-side 3D
+   instrument (ring crawler + dot train) that used to sit beside the
+   copy was removed once the page-wide cube-lattice background
+   (pg-bg.js) took over as the site's one 3D element. */
+.pg-hero-copy {
   opacity: 0;
   transform: translateY(16px);
   animation: pg-rise 0.6s ease-out forwards;
 }
-.pg-hero-visual { animation-delay: 0.12s; }
 @keyframes pg-rise {
   to { opacity: 1; transform: none; }
 }
@@ -167,12 +188,13 @@
   transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .pg-hero-copy, .pg-hero-visual, .pg-cards.pg-reveal .pg-card {
+  .pg-hero-copy, .pg-hero-install, .pg-cards.pg-reveal .pg-card {
     opacity: 1;
     transform: none;
     animation: none;
     transition: border-color 0.15s ease;
   }
+  .pg-hero-rule-path { stroke-dashoffset: 0; animation: none; }
   /* Nothing slides, rises or presses — state changes land immediately. */
   .pg-controls.is-open { animation: none; }
   .pg-sidebar { transition: none; }

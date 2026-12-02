@@ -148,7 +148,7 @@
 <link rel="stylesheet" href="css/base.css?v=20261128">
 <link rel="stylesheet" href="css/tabs.css">
 <link rel="stylesheet" href="css/header.css?v=20261128">
-<link rel="stylesheet" href="css/hero.css?v=20261128">
+<link rel="stylesheet" href="css/hero.css?v=20261202c">
 <link rel="stylesheet" href="css/cards.css?v=20261213">
 <link rel="stylesheet" href="css/controls.css?v=20261211">
 <link rel="stylesheet" href="css/page.css?v=20261128">
@@ -200,7 +200,13 @@
   <div class="pg-hero-inner">
     <div class="pg-hero-copy">
       <p class="pg-hero-kicker">Path-driven UI motion library</p>
-      <h2 class="pg-hero-title">UI motion that<br>traces <em>real</em> paths</h2>
+      <h2 class="pg-hero-title">
+        <span class="pg-hero-title-sub">UI motion that</span>
+        <span class="pg-hero-title-main">traces <em>real</em> paths</span>
+      </h2>
+      <svg class="pg-hero-rule" viewBox="0 0 360 16" preserveAspectRatio="none" aria-hidden="true">
+        <path class="pg-hero-rule-path" d="M2 8C40 2 80 14 120 8S200 2 240 8 320 14 358 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
       <p class="pg-hero-sub">
         <span data-count="styles">160</span> styles, <span data-count="demos">343</span> live animations — loaders,
         transitions, interactive components and full page blocks. Every demo
@@ -212,13 +218,10 @@
         <a class="pg-hero-quiet" href="#blocks" data-dest-go="blocks">Blocks</a>
       </div>
     </div>
-    <div class="pg-hero-visual">
-      <!-- Layer 6 of the depth system: the scene. Canvas 2D, no dependencies;
-           it is decorative, so the drawing itself is hidden from assistive
-           tech while the control row beside it is a real, keyboard-reachable
-           set of buttons. -->
-      <div class="pg-hero-scene" id="pg-hero-scene" aria-hidden="true"></div>
-      <div class="pg-hero-orbit orbit-loader-wrap" id="pg-hero-orbit" aria-hidden="true"></div>
+    <div class="pg-hero-install">
+      <span class="pg-hero-install-prompt" aria-hidden="true">$</span>
+      <code class="pg-hero-install-cmd" id="pg-hero-install-snippet">npm install traceloop</code>
+      <button type="button" class="pg-copy" id="pg-hero-install-copy" data-label="Copy install command" aria-label="Copy install command" title="Copy install command"></button>
     </div>
   </div>
 </section>
@@ -619,8 +622,12 @@ nav.to(2);          // crawl the underline to the third tab</code></pre>
 <script src="js/pg-dest.js?v=20261214"></script>
 <script src="js/pg-mark.js?v=20261128"></script>
 <script src="js/docs-page.js?v=20261216"></script>
+<!-- Scoped dependency exception, playground only — see CLAUDE.md. Pinned
+     exact version, never @latest or a bare major. -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="js/pg-bg.js?v=20261202"></script>
 <script src="js/pg-main.js?v=20261215"></script>
+<script src="js/pg-hero-install.js?v=20261202b"></script>
 
 </body>
 </html>
