@@ -279,6 +279,7 @@ are the per-project one.
 | `src/styles/videoscrubber-loader.js` | `VideoScrubberLoader` | the seek bar with the preview: a thumbnail bubble slides along the track under your pointer |
 | `src/styles/masonry-loader.js` | `MasonryLoader` | the masonry wall that reflows with a glide — items travel to their new place on resize or insert |
 | `src/styles/passwordstrength-loader.js` | `PasswordStrengthLoader` | the segmented strength meter: segments fill as the password earns them, a phrase says what to do next |
+| `src/styles/rangeslider-loader.js` | `RangeSliderLoader` | the dual-handle range: two thumbs push against each other, the band between them is the selection |
 | `src/styles/depthstack-loader.js` | `DepthStackLoader` | floating panels in real CSS perspective, parted by the pointer |
 | `src/styles/textilluminate-loader.js` | `TextIlluminateLoader` | a sentence that lights up word by word as it crosses the viewport |
 | `src/styles/gooeymorph-loader.js` | `GooeyMorphLoader` | a round search button that unwinds into a field |

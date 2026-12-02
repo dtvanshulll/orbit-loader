@@ -66,6 +66,7 @@ import './styles/wireglobe-loader.js';
 import './styles/gyro-loader.js';
 import './styles/press-loader.js';
 import './styles/iconswap-loader.js';
+import './styles/rangeslider-loader.js';
 import './styles/passwordstrength-loader.js';
 import './styles/masonry-loader.js';
 import './styles/videoscrubber-loader.js';
@@ -375,6 +376,7 @@ export const DepthStackLoader = typeof window !== "undefined" ? window.DepthStac
 export const GyroLoader = typeof window !== "undefined" ? window.GyroLoader : undefined;
 export const PressLoader = typeof window !== "undefined" ? window.PressLoader : undefined;
 export const IconSwapLoader = typeof window !== "undefined" ? window.IconSwapLoader : undefined;
+export const RangeSliderLoader = typeof window !== "undefined" ? window.RangeSliderLoader : undefined;
 export const PasswordStrengthLoader = typeof window !== "undefined" ? window.PasswordStrengthLoader : undefined;
 export const MasonryLoader = typeof window !== "undefined" ? window.MasonryLoader : undefined;
 export const VideoScrubberLoader = typeof window !== "undefined" ? window.VideoScrubberLoader : undefined;
@@ -566,6 +568,7 @@ export const styles = {
   videoscrubber: VideoScrubberLoader,
   masonry: MasonryLoader,
   passwordstrength: PasswordStrengthLoader,
+  rangeslider: RangeSliderLoader,
   table: TableLoader,
   timepicker: TimePickerLoader,
   sequence: SequenceLoader

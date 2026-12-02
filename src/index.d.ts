@@ -1787,3 +1787,15 @@ export const PasswordStrengthLoader: {
   };
   wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
 };
+export const RangeSliderLoader: {
+  create(el: HTMLElement | string, options?: {
+    min?: number; max?: number; start?: [number, number]; step?: number;
+    color?: string; label?: string; sweepMs?: number; restMs?: number;
+    onRange?: (lo: number, hi: number) => void; autoStart?: boolean;
+  }): {
+    el: HTMLElement; thumbs: HTMLElement[];
+    setRange(lo: number, hi: number): void; values(): [number, number];
+    destroy(): void; isRunning(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
+};

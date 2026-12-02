@@ -79,6 +79,8 @@
         "chip", "segment", "stepper"
       ,
         "knob", "themeswitch"
+      ,
+        "rangeslider"
       ]
     },
     {

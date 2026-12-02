@@ -545,6 +545,26 @@
     },
     mount: ".tps-demo",
     options: { segments: 5, durationMs: 360, restMs: 2200 }
+  },
+
+  {
+    name: "Range Slider",
+    style: "rangeslider",
+    group: "controls",
+    motion: "functional",
+    note: "Two thumbs and the band between them — the thumbs push against each other, the band is the selection; a price bracket, not a value pick",
+    tags: ['range', 'slider', 'dual', 'thumbs', 'bracket', 'price', 'filter'],
+    box: {
+      width: 220, height: 84, borderRadius: 8,
+      styleCss: "display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 16px",
+      html: "<div style='display:flex;justify-content:space-between'>" +
+        "<span style='font:500 11px/1 Poppins,Arial,sans-serif;color:#faf9f5'>$12</span>" +
+        "<span style='font:400 10px/1 Lora,Georgia,serif;color:#8f8d84'>price per seat</span>" +
+        "<span style='font:500 11px/1 Poppins,Arial,sans-serif;color:#faf9f5'>$48</span></div>" +
+        "<div class='trs-demo'></div>"
+    },
+    mount: ".trs-demo",
+    options: { min: 0, max: 100, start: [12, 48], sweepMs: 5200, restMs: 1000 }
   }
   );
 })(typeof window !== "undefined" ? window : this);

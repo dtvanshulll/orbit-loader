@@ -3468,6 +3468,35 @@ Controller: `set(password)`, `score()`, `destroy()`, `isRunning()`.
 Reduced motion: segments and label jump to the new state — the
 assessment is information; only the fill travel is decoration.
 
+## RangeSliderLoader — `src/styles/rangeslider-loader.js`
+
+The dual-handle range: two thumbs on one track, the band between them
+lit, each thumb draggable and clamped so min never crosses max. Why a
+standalone style when slider exists: slider is one thumb picking one
+value; a range is two values and a constraint between them — price
+brackets, date windows, zoom extents — and the interaction is genuinely
+different: the thumbs push against each other, the band is the
+selection, and "which thumb does this drag move" is a real question a
+single-thumb slider never asks. Each thumb is a real slider
+(role=slider, arrow keys, shift for ×10, Home/End to that thumb's
+reachable bound) inside a group. Dragging follows the pointer exactly.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `min` / `max` | `0` / `100` | the bounds |
+| `start` | `null` | `[lo, hi]` starting values; omit for the outer quartiles |
+| `step` | `1` | the snap granularity |
+| `color` | `null` | band color; omit for the accent mark |
+| `label` | `'Range'` | the group's accessible name |
+| `sweepMs` | `5200` | the demo sweep's traverse |
+| `restMs` | `1000` | the demo loop's pause at the ends |
+| `onRange` | `null` | called with `(lo, hi)` after a change |
+| `autoStart` | `true` | run the demo sweep immediately |
+
+Controller: `thumbs`, `setRange(lo, hi)`, `values()`, `destroy()`,
+`isRunning()`. Reduced motion: no demo sweep; dragging and keyboard
+are unchanged — they are the feature.
+
 ## DepthStackLoader — `src/styles/depthstack-loader.js`
 
 Floating panels in real perspective: stacked sheets translated apart on

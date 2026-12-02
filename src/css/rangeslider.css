@@ -1,0 +1,54 @@
+/* RangeSliderLoader — the dual-handle range. The band between the
+   thumbs is the selection; thumbs are grips, not decorations. */
+
+.orbit-loader-rangeslider {
+  position: relative;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  touch-action: none;
+}
+
+.orbit-loader-rangeslider .trs-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.orbit-loader-rangeslider .trs-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 2px;
+  background: var(--trs-band, var(--tl-accent-mark));
+}
+
+.orbit-loader-rangeslider .trs-thumb {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--tl-raised);
+  border: 2px solid var(--tl-text);
+  transform: translate(-50%, -50%);
+  cursor: grab;
+  box-shadow: var(--tl-shadow-soft);
+  transition: transform 120ms ease;
+}
+
+.orbit-loader-rangeslider.is-dragging .trs-thumb,
+.orbit-loader-rangeslider .trs-thumb:hover {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+.orbit-loader-rangeslider .trs-thumb:focus-visible {
+  outline: 2px solid var(--tl-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader-rangeslider .trs-thumb { transition: none; }
+}
