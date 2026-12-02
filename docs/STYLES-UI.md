@@ -3225,6 +3225,32 @@ is the confirmation. The just-saved, row-copied moment.
 
 Controller: `play()`, `stop()`, `destroy()`. Reduced motion: no flash.
 
+## SuccessCheckLoader — `src/styles/successcheck-loader.js`
+
+The post-submit confirmation: a ring draws itself, a check draws inside
+it, an optional label fades in beside it. Why a standalone style when
+like/checkbox already draw checks: those draw inside a control the user
+is still holding; this one replaces the control — it is the whole
+response. The ring draws first (the envelope arriving), the check lands
+inside it (the message), the label last. The ring is the success tone by
+default — a green that means "went well", not decoration. The loader
+builds its own DOM in the container; `create()` and `wrap()` are the same
+call.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `size` | `44` | the circle's px size |
+| `color` | `null` | stroke color; omit for the success tone |
+| `label` | `null` | text beside the check, fading in after it lands |
+| `durationMs` | `700` | circle draw + check draw, total |
+| `restMs` | `0` | 0 plays once; > 0 repeats after this pause (demo loops) |
+| `onComplete` | `null` | called once the check lands |
+| `autoStart` | `true` | play immediately |
+
+Controller: `play()`, `stop()`, `destroy()`, `isRunning()`. Reduced
+motion: the finished state renders at create and `play()` is a no-op —
+the confirmation is information, only the journey is decoration.
+
 ## DepthStackLoader — `src/styles/depthstack-loader.js`
 
 Floating panels in real perspective: stacked sheets translated apart on

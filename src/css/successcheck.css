@@ -1,0 +1,22 @@
+/* SuccessCheckLoader — the drawn confirmation. The ring is the success
+   tone by default: a green that means "went well", not decoration. */
+
+.orbit-loader-successcheck {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tsc-mark { display: inline-flex; color: var(--tl-tone-success); flex: none; }
+.tsc-mark svg { display: block; overflow: visible; }
+
+.tsc-label {
+  font: 500 13px/1.3 var(--tl-font-body, "Lora", Georgia, serif);
+  color: var(--tl-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The finished state is painted at create under reduced motion; the
+     transitions here only govern the demo loop's reset between plays. */
+  .tsc-label { transition: none; }
+}

@@ -270,6 +270,7 @@ are the per-project one.
 | `src/styles/pop-loader.js` | `PopLoader` | the confirmation pop: one spring overshoot past rest and settle |
 | `src/styles/wiggle-loader.js` | `WiggleLoader` | the attention wobble: the element rocks on its base, rotation only, and settles |
 | `src/styles/flash-loader.js` | `FlashLoader` | a single pulse of brightness across the element and gone |
+| `src/styles/successcheck-loader.js` | `SuccessCheckLoader` | the post-submit confirmation: a ring draws, a check lands inside it, an optional label fades in |
 | `src/styles/depthstack-loader.js` | `DepthStackLoader` | floating panels in real CSS perspective, parted by the pointer |
 | `src/styles/textilluminate-loader.js` | `TextIlluminateLoader` | a sentence that lights up word by word as it crosses the viewport |
 | `src/styles/gooeymorph-loader.js` | `GooeyMorphLoader` | a round search button that unwinds into a field |

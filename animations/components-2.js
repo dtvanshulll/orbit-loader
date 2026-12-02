@@ -417,6 +417,20 @@
   },
 
   {
+    name: "Success Check",
+    style: "successcheck",
+    group: "feedback",
+    motion: "state",
+    note: "The ring draws, the check lands inside it, the label fades in — the form is gone and something has to say it went well",
+    tags: ['success', 'check', 'confirm', 'sent', 'saved', 'submit', 'done'],
+    box: {
+      width: 200, height: 84, borderRadius: 8,
+      styleCss: "display:flex;align-items:center;justify-content:center"
+    },
+    options: { label: "Payment sent", size: 40, durationMs: 700, restMs: 1800 }
+  },
+
+  {
     name: "Zoom",
     style: "zoom",
     group: "media",

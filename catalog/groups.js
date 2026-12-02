@@ -96,6 +96,8 @@
         "banner", "ticker", "sparkline", "shake", "pop", "wiggle", "flash"
       ,
         "countup", "cookiebar"
+      ,
+        "successcheck"
       ]
     },
     {

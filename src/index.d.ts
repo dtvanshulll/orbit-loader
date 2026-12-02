@@ -1685,3 +1685,15 @@ export const ParticleFieldLoader: {
   };
   wrap(el: HTMLElement | string, options?: LoaderOptions): LoaderController;
 };
+export const SuccessCheckLoader: {
+  create(el: HTMLElement | string, options?: {
+    size?: number; color?: string; label?: string;
+    durationMs?: number; restMs?: number;
+    onComplete?: () => void; autoStart?: boolean;
+  }): {
+    el: HTMLElement;
+    play(): void; stop(): void;
+    destroy(): void; isRunning(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
+};
