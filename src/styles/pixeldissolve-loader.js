@@ -17,7 +17,9 @@
    *   cellMs     (default 520)   one cell's fade
    *   ringMs     (default 60)    delay added per ring from the origin
    *   color      (default null)  the cell colour
-   *   autoReveal (default false) reveal on creation, from the centre
+   *   autoReveal (default false) reveal on creation, from the centre —
+   *                            note this sacrifices the "caused, not
+   *                            played" feeling the touch origin gives
    */
   function create(el, options) {
     options = options || {};

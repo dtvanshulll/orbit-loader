@@ -77,6 +77,11 @@
 
     content.addEventListener("pointerup", end);
     content.addEventListener("pointercancel", end);
+    // If the window loses focus mid-drag (alt-tab, OS gesture) no
+    // pointerup ever fires and the row freezes at a rubber-banded
+    // offset — settle it the way dock's own leave-fallback does.
+    function onBlur() { if (dragging) end(); }
+    global.addEventListener("blur", onBlur);
 
     action.addEventListener("click", function () {
       setOffset(sign * el.offsetWidth);
@@ -91,6 +96,7 @@
       isOpen: function () { return Math.abs(offset) > 0; },
       isRunning: function () { return false; },
       destroy: function () {
+        global.removeEventListener("blur", onBlur);
         content.style.transform = "";
         content.style.transition = "";
         while (el.firstChild) el.removeChild(el.firstChild);

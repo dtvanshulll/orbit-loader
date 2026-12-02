@@ -25,6 +25,8 @@
     var doc = global.document;
     var base = Number(options.value) || 0;
     var state = 0; // 1 up, -1 down, 0 none
+    // The bump's length was hardcoded while like/bookmark expose theirs.
+    var durationMs = Math.max(60, options.durationMs != null ? options.durationMs : 220);
 
     var reducedMotion = !!(global.matchMedia &&
       global.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -65,7 +67,7 @@
       score.animate(
         [{ transform: "translateY(" + (bumpDir > 0 ? "3px" : "-3px") + ")", opacity: 0.4 },
          { transform: "none", opacity: 1 }],
-        { duration: 220, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+        { duration: durationMs, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
     }
 
     function vote(dir) {

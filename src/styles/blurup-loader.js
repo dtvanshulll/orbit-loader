@@ -16,6 +16,8 @@
    *   height    (default 140)
    *   alt       (default "")
    *   durationMs(default 700)
+   *   onLoad    (default null)      fired once the real image reveals
+   *   onError   (default null)      fired once the image fails
    */
   function create(el, options) {
     options = options || {};
@@ -51,8 +53,17 @@
         { duration: durationMs, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
     }
 
-    img.addEventListener("load", reveal);
-    img.addEventListener("error", function () { el.classList.add("is-error"); });
+    // Terminal-event callbacks, like chat's onDone / speeddial's onSelect:
+    // setSrc() callers had no way to know when reveal or failure actually
+    // happened short of polling loaded().
+    img.addEventListener("load", function () {
+      reveal();
+      if (typeof options.onLoad === "function") options.onLoad();
+    });
+    img.addEventListener("error", function () {
+      el.classList.add("is-error");
+      if (typeof options.onError === "function") options.onError();
+    });
     if (options.src) img.src = options.src;
 
     /** Clearing the source drops back to the placeholder — useful when a list

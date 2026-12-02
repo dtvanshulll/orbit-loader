@@ -58,12 +58,19 @@
     var autoStart = options.autoStart !== false;
     var startOpen = !!options.startOpen;
 
+    // Checked once at creation, not live — same reasoning as the core.
+    // Read before the transition setup below, which branches on it.
+    var reducedMotion = !!(global.matchMedia &&
+      global.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
     var forcedPosition = global.getComputedStyle(el).position === "static";
     if (forcedPosition) el.style.position = "relative";
 
     // Height animates via CSS transition; the edge draw is WAAPI on
-    // dashoffset, started at the same moment.
-    el.style.transition = "height " + durationMs + "ms cubic-bezier(0.65, 0, 0.35, 1)";
+    // dashoffset, started at the same moment. Reduced motion skips the
+    // transition too — it was only gating the edge draw, so a reduced-
+    // motion user still watched a full-height animation.
+    if (!reducedMotion) el.style.transition = "height " + durationMs + "ms cubic-bezier(0.65, 0, 0.35, 1)";
     el.style.overflow = "hidden";
     el.style.height = closedHeight + "px";
 
@@ -94,10 +101,6 @@
     chevPath.setAttribute("d", "M6 9 L12 15 L18 9");
     chevron.appendChild(chevPath);
     el.appendChild(chevron);
-
-    // Checked once at creation, not live — same reasoning as the core.
-    var reducedMotion = !!(global.matchMedia &&
-      global.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
     var isOpen = false;
     var anim = null;

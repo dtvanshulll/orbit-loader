@@ -34,7 +34,7 @@
   transform-origin: bottom center;
   padding: 2px 7px;
   margin-left: 0;
-  border-radius: 5px;
+  border-radius: 4px;
   background: var(--tl-card);
   border: 1px solid var(--tl-border);
   color: var(--tl-text);

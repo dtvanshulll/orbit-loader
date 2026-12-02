@@ -13,6 +13,7 @@
   /**
    * options:
    *   saved     (default false)
+   *   color     (default null)  the saved state's accent; omit for --tl-gold
    *   label     (default "Save")
    *   onChange  (default null)  called with the new boolean
    *   durationMs(default 150)
@@ -25,6 +26,9 @@
     var doc = global.document;
     var saved = !!options.saved;
     var label = options.label || "Save";
+    // Per-instance saved accent, the way like/checkbox carry  —
+    // the saved colour was hardcoded to --tl-gold in the stylesheet.
+    if (options.color != null) el.style.setProperty("--tbm-color", String(options.color));
     var durationMs = Math.max(0, options.durationMs != null ? options.durationMs : 150);
 
     var reducedMotion = !!(global.matchMedia &&
@@ -93,6 +97,7 @@
         el.removeEventListener("keydown", onKey);
         if (svg.parentNode) svg.parentNode.removeChild(svg);
         el.classList.remove("orbit-loader-bookmark", "is-saved");
+        el.style.removeProperty("--tbm-color");
         el.removeAttribute("role");
         el.removeAttribute("tabindex");
         el.removeAttribute("aria-label");

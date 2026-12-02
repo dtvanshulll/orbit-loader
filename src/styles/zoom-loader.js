@@ -270,6 +270,8 @@
       };
       anim.onfinish = finish;
       track(anim);
+      // A lost finish event must not strand the overlay; 60ms covers a
+      // dropped onfinish without visibly outliving the animation.
       global.setTimeout(finish, durationMs * 0.8 + 60);
     }
 

@@ -46,6 +46,9 @@
     el.addEventListener("pointerenter", move);
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerleave", leave);
+    // Alt-tab while lit leaves the glow stuck on — un-light it.
+    function onBlur() { if (el.classList.contains("is-lit")) leave(); }
+    global.addEventListener("blur", onBlur);
 
     return {
       el: el,
@@ -53,6 +56,7 @@
       /** Truthful: nothing animates on its own, the gradient follows a pointer. */
       isRunning: function () { return false; },
       destroy: function () {
+        global.removeEventListener("blur", onBlur);
         el.removeEventListener("pointerenter", move);
         el.removeEventListener("pointermove", move);
         el.removeEventListener("pointerleave", leave);

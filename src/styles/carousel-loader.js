@@ -321,9 +321,15 @@
       viewport.addEventListener("pointermove", onMove);
       viewport.addEventListener("pointerup", onUp);
       viewport.addEventListener("pointercancel", onUp);
-      viewport.addEventListener("pointerleave", function () { if (dragging) onUp(); });
+      // Named so destroy() can remove it — the anonymous version leaked
+      // on every teardown.
+      viewport.addEventListener("pointerleave", onViewportLeave);
     }
     viewport.addEventListener("keydown", onKeyDown);
+    function onViewportLeave() { if (dragging) onUp(); }
+    // Alt-tab mid-drag fires no pointer event; settle the shelf anyway.
+    global.addEventListener("blur", onBlur);
+    function onBlur() { if (dragging) onUp(); }
 
     // A drag must not turn into a click on the slide under the finger.
     viewport.addEventListener("click", function (e) {
@@ -355,6 +361,8 @@
         viewport.removeEventListener("pointermove", onMove);
         viewport.removeEventListener("pointerup", onUp);
         viewport.removeEventListener("pointercancel", onUp);
+        viewport.removeEventListener("pointerleave", onViewportLeave);
+        global.removeEventListener("blur", onBlur);
         viewport.removeEventListener("keydown", onKeyDown);
         if (prevBtn) prevBtn.removeEventListener("click", prev);
         if (nextBtn) nextBtn.removeEventListener("click", next);

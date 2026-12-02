@@ -55,7 +55,7 @@
 
 .tchat-bubble {
   padding: 8px 11px;
-  border-radius: 12px;
+  border-radius: 8px;
   background: var(--tl-raised);
   border: 1px solid var(--tl-border);
   color: var(--tl-text);

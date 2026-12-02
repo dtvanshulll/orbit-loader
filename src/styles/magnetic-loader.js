@@ -84,11 +84,15 @@
       anim.onfinish = function () { if (anim === mine) { anim = null; el.style.willChange = prevWillChange || ""; } };
     }
 
-    el.addEventListener("pointerenter", onEnter);
-    el.addEventListener("pointermove", onMove);
-    el.addEventListener("pointerleave", release);
-    el.addEventListener("focus", onEnter);
-    el.addEventListener("blur", release);
+    // Skip attaching entirely under reduced motion, the way liquidhover
+    // does — the listeners were attached and left to no-op.
+    if (!reducedMotion) {
+      el.addEventListener("pointerenter", onEnter);
+      el.addEventListener("pointermove", onMove);
+      el.addEventListener("pointerleave", release);
+      el.addEventListener("focus", onEnter);
+      el.addEventListener("blur", release);
+    }
 
     return {
       el: el,

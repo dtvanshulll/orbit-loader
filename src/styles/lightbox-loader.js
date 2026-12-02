@@ -1,8 +1,8 @@
 /*!
  * LightboxLoader — a full-screen viewer for one image with thumbnails
- * (OPTIMISATIONS study: primereact galleria; our zoom/focus styles are the
- * motion vocabulary). The viewer opens from the thumbnail's rect, closes back
- * into it, arrows and Escape work, and the backdrop is a real button.
+ * (OPTIMISATIONS study: primereact galleria; the entrance borrows the
+ * zoom vocabulary's scale-and-settle, in place — not a shared-element fly).
+ * Arrows and Escape work, and the backdrop is a real button.
  * Sibling style module, container-based. Needs only lightbox.css.
  *
  *   var l = LightboxLoader.create(el, { items: [{ src, alt }…] });
@@ -101,9 +101,10 @@
         trap = global.TraceLoopInternals.trapFocus(viewer, { autoFocus: false });
       }
       closeBtn.focus();
-      // Enter from the thumbnail's rect: the stage scales out of where the
-      // thumbnail is, our zoom vocabulary.
-      var r = thumb.getBoundingClientRect();
+      // A scale-in-place entrance — the fly-from-thumbnail-rect trick is
+      // ZoomLoader's, not this style's (that would need the stage to
+      // start at the thumb's coordinates, which the fixed centered stage
+      // doesn't do).
       if (!global.matchMedia("(prefers-reduced-motion: reduce)").matches && stage.animate) {
         stage.animate(
           [
@@ -113,7 +114,6 @@
           { duration: 260, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
         );
       }
-      void r;
     }
     function hide() {
       if (!open) return;
@@ -128,15 +128,20 @@
       if (typeof options.onIndex === "function") options.onIndex(index);
     }
 
-    thumb.addEventListener("click", show);
-    closeBtn.addEventListener("click", hide);
-    prevBtn.addEventListener("click", function () { go(-1); });
-    nextBtn.addEventListener("click", function () { go(1); });
-    viewer.addEventListener("keydown", function (e) {
+    // Named handlers: destroy() removes them explicitly, the hygiene
+    // every peer in the group keeps.
+    function onPrev() { go(-1); }
+    function onNext() { go(1); }
+    function onKey(e) {
       if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
       else if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
       else if (e.key === "Escape") { e.preventDefault(); hide(); }
-    });
+    }
+    thumb.addEventListener("click", show);
+    closeBtn.addEventListener("click", hide);
+    prevBtn.addEventListener("click", onPrev);
+    nextBtn.addEventListener("click", onNext);
+    viewer.addEventListener("keydown", onKey);
 
     return {
       el: el,
@@ -148,6 +153,12 @@
       isRunning: function () { return false; },
       destroy: function () {
         hide();
+        if (trap) { trap.destroy(); trap = null; }
+        thumb.removeEventListener("click", show);
+        closeBtn.removeEventListener("click", hide);
+        prevBtn.removeEventListener("click", onPrev);
+        nextBtn.removeEventListener("click", onNext);
+        viewer.removeEventListener("keydown", onKey);
         if (viewer.parentNode) viewer.parentNode.removeChild(viewer);
         el.classList.remove("orbit-loader-lightbox");
         if (thumb.parentNode) thumb.parentNode.removeChild(thumb);

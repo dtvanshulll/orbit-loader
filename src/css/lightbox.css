@@ -34,7 +34,7 @@
   z-index: 60;
   display: grid;
   place-items: center;
-  background: rgba(10, 10, 9, 0.92);
+  background: color-mix(in srgb, var(--tl-stage) 92%, transparent);
 }
 .tllb-viewer[hidden] { display: none; }
 .tllb-stage {
@@ -69,6 +69,8 @@
   border-radius: 50%;
   color: var(--tl-text);
   cursor: pointer;
+  /* Floating controls over the full-screen backdrop read as elevated. */
+  box-shadow: var(--tl-shadow-pop);
 }
 .tllb-nav:hover { background: var(--tl-sunken); }
 .tllb-nav:focus-visible { outline: 2px solid var(--tl-accent); outline-offset: 2px; }
@@ -85,6 +87,7 @@
   background: var(--tl-raised);
   border: 1px solid var(--tl-border);
   border-radius: 50%;
+  box-shadow: var(--tl-shadow-pop);
   color: var(--tl-text);
   cursor: pointer;
 }

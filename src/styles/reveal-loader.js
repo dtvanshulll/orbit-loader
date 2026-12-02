@@ -71,6 +71,8 @@
       for (var i = 0; i < items.length; i++) {
         var item = items[i];
         if (!item || !item.animate) continue;
+        // The class is the opacity fallback for elements that can't
+        // animate — it lands before the animate-skip below on purpose.
         item.classList.add("is-revealed");
         if (reducedMotion) continue;
         var a = item.animate(

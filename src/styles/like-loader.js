@@ -40,6 +40,8 @@
    *   durationMs (default 420)        the draw + burst length
    *   label      (default 'Like')     aria-label when not liked
    *   labelOn    (default 'Unlike')   aria-label when liked
+   *   onChange   (default null)       called with (liked, count) on every
+   *                                       state change, user-driven or not
    *   trigger    (default 'click')    'click' toggles on click; 'none' leaves
    *                                   it to your own .toggle() calls
    *
@@ -206,6 +208,9 @@
       paint();
       if (liked && !was) playLike();
       else if (!liked && was) playUnlike();
+      // Notify on every path, including a user-driven click — bookmark
+      // and voting both carry onChange; like was the silent one.
+      if (typeof options.onChange === "function") options.onChange(liked, count);
     }
 
     function toggle() { apply(!liked); }

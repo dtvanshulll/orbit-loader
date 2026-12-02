@@ -13,12 +13,8 @@
   opacity: 0;
   transition: opacity 200ms linear;
   background: radial-gradient(
-    240px circle at var(--gx, 50%) var(--gy, 50%),
+    240px circle at var(--ttilt-gx, 50%) var(--ttilt-gy, 50%),
     rgba(250, 249, 245, 0.12),
     transparent 60%
   );
-}
-.orbit-loader-tilt.ttilt-no-anim { }
-@media (prefers-reduced-motion: reduce) {
-  .orbit-loader-tilt { }
 }

@@ -78,10 +78,12 @@
       cell.addEventListener("keydown", function (ev) {
         var cols = columns;
         var next = -1;
-        if (ev.key === "ArrowRight") next = i + 1;
-        else if (ev.key === "ArrowLeft") next = i - 1;
+        if (ev.key === "ArrowRight") next = (i % cols === cols - 1) ? -1 : i + 1;
+        else if (ev.key === "ArrowLeft") next = (i % cols === 0) ? -1 : i - 1;
         else if (ev.key === "ArrowDown") next = i + cols;
         else if (ev.key === "ArrowUp") next = i - cols;
+        // Left/right stop at the row edge instead of jumping to the
+        // next row mid-grid — the elasticstack sibling's convention.
         if (next >= 0 && next < cells.length) {
           ev.preventDefault();
           set(next);

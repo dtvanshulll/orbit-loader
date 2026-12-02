@@ -82,8 +82,8 @@
         setTransform(rx, ry, depth, true);
         if (glare) {
           glare.style.opacity = "1";
-          glare.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
-          glare.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+          glare.style.setProperty("--ttilt-gx", (px * 100).toFixed(1) + "%");
+          glare.style.setProperty("--ttilt-gy", (py * 100).toFixed(1) + "%");
         }
       }, 16);
     }
@@ -109,14 +109,29 @@
       };
     }
 
-    el.addEventListener("pointerenter", onEnter);
-    el.addEventListener("pointermove", onMove);
-    el.addEventListener("pointerleave", onLeave);
+    // A coarse pointer has no reliable leave gesture — a touch tap would
+    // leave the card leaning indefinitely. Touch devices skip the 3D
+    // lean entirely (the card stays flat, which is the correct static
+    // state), and a window blur flattens whatever the pointer left.
+    var finePointer = true;
+    try {
+      finePointer = global.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    } catch (e) { /* no matchMedia: assume fine */ }
+    function onBlur() { if (!reducedMotion) onLeave(); }
+    if (finePointer) {
+      el.addEventListener("pointerenter", onEnter);
+      el.addEventListener("pointermove", onMove);
+      el.addEventListener("pointerleave", onLeave);
+      global.addEventListener("blur", onBlur);
+    }
 
     function destroy() {
-      el.removeEventListener("pointerenter", onEnter);
-      el.removeEventListener("pointermove", onMove);
-      el.removeEventListener("pointerleave", onLeave);
+      if (finePointer) {
+        el.removeEventListener("pointerenter", onEnter);
+        el.removeEventListener("pointermove", onMove);
+        el.removeEventListener("pointerleave", onLeave);
+        global.removeEventListener("blur", onBlur);
+      }
       if (raf) { (global.cancelAnimationFrame || global.clearTimeout)(raf); raf = null; }
       if (glare && glare.parentNode) glare.parentNode.removeChild(glare);
       el.style.transform = prevTransform || "";

@@ -12,4 +12,3 @@
 
 /* Reduced motion keeps the shadow (a lift without travel is still feedback). */
 .orbit-loader-lift.tlift-no-anim { transition: box-shadow 180ms ease; }
-.orbit-loader-lift.tlift-no-anim { }

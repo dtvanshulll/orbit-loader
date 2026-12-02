@@ -58,5 +58,7 @@
 .tdf-trigger:focus-visible { outline: 2px solid var(--tl-accent); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .tdf-card { transition: opacity 140ms ease; }
+  /* A static end state, like every sibling: no motion at all, not a
+     slower one. The is-open class alone places the cards. */
+  .tdf-card { transition: none; }
 }

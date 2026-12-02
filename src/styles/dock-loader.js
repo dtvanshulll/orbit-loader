@@ -41,7 +41,6 @@
 
     var items = Array.prototype.slice.call(el.children);
     var centers = [];
-    var frames = [];
 
     el.classList.add("orbit-loader-dock");
     if (reducedMotion) el.classList.add("tdock-no-anim");
@@ -115,8 +114,10 @@
       items: items,
       /** Settle every item, e.g. after a scroll changed their positions. */
       reset: function () { centers = []; onLeave(); },
-      /** Truthful: the dock only runs while the pointer is inside it. */
-      isRunning: function () { return frames.length > 0; },
+      /** Truthful: the dock only runs while the pointer is inside it —
+          the old frames.length read a variable nothing ever pushed to,
+          so isRunning was unconditionally false. */
+      isRunning: function () { return !!centers.length; },
       isActive: function () { return !!centers.length; },
       destroy: function () {
         el.removeEventListener("pointerenter", measure);

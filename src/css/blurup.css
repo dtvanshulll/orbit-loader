@@ -5,7 +5,7 @@
   display: block;
   width: 100%;
   overflow: hidden;
-  border-radius: 9px;
+  border-radius: 8px;
   background: linear-gradient(120deg, var(--tl-raised), var(--tl-card-hi));
 }
 

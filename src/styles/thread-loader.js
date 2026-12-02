@@ -112,7 +112,11 @@
       if (typeof html === "string") {
         node = doc.createElement("div");
         node.className = "tth-item";
-        node.innerHTML = html;      // repo-authored markup, same rule as the catalog
+        // append() is a PUBLIC method a consumer calls with their own
+        // content — this is set as markup, unescaped. Pass pre-sanitized
+        // HTML or a DOM node; never route user-typed chat text through
+        // the string path (chat text is data, not markup).
+        node.innerHTML = html;
       } else {
         node = html;
         node.classList.add("tth-item");

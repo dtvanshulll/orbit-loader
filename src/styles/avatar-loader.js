@@ -201,7 +201,12 @@
       if (!ringPath) { buildRing(); }
       ringPath.setAttribute("data-presence", status);
       if (dotEl) dotEl.setAttribute("data-presence", status);
-      if (!reducedMotion) {
+      // Re-read the media query here: setPresence is user-triggered and
+      // infrequent, and the OS setting can flip after creation — the
+      // creation-time snapshot would otherwise decide redraws forever.
+      var motionAllowed = !(global.matchMedia &&
+        global.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      if (motionAllowed) {
         ringPath.style.strokeDasharray = "";
         ringPath.style.strokeDashoffset = "";
       }

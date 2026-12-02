@@ -98,7 +98,10 @@
       destroy: function () {
         while (el.firstChild) el.removeChild(el.firstChild);
         el.classList.remove("orbit-loader-deckfan", "is-open");
-        el.removeAttribute("style");
+        // Remove only the property this module set — removeAttribute
+        // ("style") also wiped any inline style the caller had on the
+        // container before create().
+        el.style.removeProperty("--tdf-duration");
       }
     };
   }

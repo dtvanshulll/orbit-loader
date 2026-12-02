@@ -307,6 +307,8 @@ everything else; the width animates with a CSS transition in step.
 | `color` | `null` | underline color; omit for currentColor |
 | `placeholder` | `'Search'` | text that fades in once the field is open; `''` for none |
 | `autoStart` | `true` | run the demo loop immediately |
+| `onOpen` | `null` | called once the field is open |
+| `onClose` | `null` | called once it has retracted |
 
 Controller also exposes: `open()`, `close()`, `toggle()`, `line`,
 `icon` (the Lucide magnifier — ring draws, then the handle),
@@ -1346,6 +1348,7 @@ right edge, `error()` hands it to red and shakes the field once,
 | `strokeWidth` | `2` | underline thickness, px |
 | `color` | `null` | focus underline; omit for currentColor |
 | `autoStart` | `true` | run the demo loop immediately |
+| `onSettled` | `null` | called once `success()`/`error()`'s check draw or shake finishes (or immediately under reduced motion) |
 
 Controller also exposes: `focus()`, `blur()`, `success()`,
 `error()`, `line`, `label`, `status`.
@@ -2141,6 +2144,8 @@ nothing below it moves when the real source lands.
 | `width` / `height` | `280` / `140` | the reserved ratio |
 | `alt` | `''` | alternative text (also the accessible name) |
 | `durationMs` | `700` | the fade |
+| `onLoad` | `null` | called when the real image finishes loading |
+| `onError` | `null` | called when it fails to load |
 
 Controller: `setSrc(src, alt)`, `loaded()`, `img`, `isRunning()` (false),
 `destroy()`. The placeholder's sweep stops the moment the image arrives.

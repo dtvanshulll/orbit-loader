@@ -41,6 +41,8 @@
    *   placeholder    (default 'Search') text that fades in once the
    *                  field is open; pass '' for none
    *   autoStart      (default true) run the demo loop immediately
+   *   onOpen         (default null) called once the field is open
+   *   onClose        (default null) called once it has retracted
    *
    * Reduced motion is checked once at creation: if set, the width
    * snaps and the underline never draws.
@@ -190,6 +192,7 @@
           if (isOpen) el.classList.add("tl-placeholder-in");
         }, durationMs * 0.8);
       }
+      if (typeof options.onOpen === "function") options.onOpen();
     }
 
     /** Close: everything retracts, placeholder fades out first. */
@@ -207,6 +210,7 @@
       } else {
         el.classList.remove("is-active");
       }
+      if (typeof options.onClose === "function") options.onClose();
     }
 
     /** Toggle — the common case for a search icon button. */

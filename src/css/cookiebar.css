@@ -37,7 +37,7 @@
   cursor: pointer;
 }
 
-.tcb-btn:hover { background: var(--tl-raised); }
+.tcb-btn:hover { background: var(--tl-raised-hi); }
 .tcb-btn:focus-visible { outline: 2px solid var(--tl-accent); outline-offset: 2px; }
 .tcb-btn.is-primary { background: var(--tl-accent); border-color: transparent; color: var(--tl-accent-ink); }
 

@@ -6,7 +6,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: color-mix(in srgb, var(--tl-stage) 60%, transparent);
   opacity: 0;
   pointer-events: none;
   transition: opacity 300ms ease;

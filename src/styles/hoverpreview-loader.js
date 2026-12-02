@@ -68,7 +68,9 @@
         img.src = item.image;
         img.alt = item.alt || "";
       }
-      panel.classList.add("is-shown");
+      // An item with no image would show an empty broken-image box —
+      // the panel only appears when there is something to show.
+      if (item.image) panel.classList.add("is-shown");
       el.setAttribute("data-value", String(i));
     }
 

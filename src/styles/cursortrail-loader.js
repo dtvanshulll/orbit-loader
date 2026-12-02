@@ -68,12 +68,11 @@
       var x = pending.clientX - rect.left;
       var y = pending.clientY - rect.top;
       for (var i = 0; i < nodes.length; i++) {
+        // The "lazy catch-up" is purely the CSS transition on each node
+        // (followMs); the JS placement is a fixed geometric offset.
         var lag = i * spread;
-        var tx = x - (i ? (nodes[i - 1].__dx || 0) : 0);
-        nodes[i].__dx = i ? (nodes[i].__dx || 0) : 0;
         nodes[i].style.transform = "translate(" + (x - (i * spread * 0.4)).toFixed(1) + "px," +
           (y - lag * 0.1).toFixed(1) + "px)";
-        void tx;
       }
       pending = null;
     }
@@ -97,7 +96,10 @@
       el.addEventListener("pointerenter", enter);
       el.addEventListener("pointermove", move);
       el.addEventListener("pointerleave", leave);
+      // Alt-tab mid-trail would freeze the decoration mid-surface.
+      global.addEventListener("blur", onBlur);
     }
+    function onBlur() { if (running) leave(); }
 
     return {
       el: el,
@@ -108,6 +110,7 @@
       destroy: function () {
         if (frame) global.cancelAnimationFrame(frame);
         frame = 0;
+        global.removeEventListener("blur", onBlur);
         el.removeEventListener("pointerenter", enter);
         el.removeEventListener("pointermove", move);
         el.removeEventListener("pointerleave", leave);

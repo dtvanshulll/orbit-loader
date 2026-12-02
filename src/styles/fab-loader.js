@@ -14,6 +14,8 @@
    *   actions  (default [])    [{ label, icon: "<svg path d>" }]
    *   label    (default "Actions")
    *   durationMs(default 260)
+   *   onOpen   (default null)   called when the fan opens
+   *   onClose  (default null)   called when it closes
    */
   function create(el, options) {
     options = options || {};
@@ -72,6 +74,12 @@
 
     var open = false;
 
+    // Tracked so destroy() can cancel an in-flight fan instead of
+    // relying on DOM removal to stop the animations.
+    var anims = [];
+
+    function track(a) { anims.push(a); return a; }
+
     function openMenu() {
       if (open) return;
       open = true;
@@ -79,14 +87,15 @@
       trigger.setAttribute("aria-expanded", "true");
       items.forEach(function (b) { b.setAttribute("tabindex", "0"); });
       if (!reducedMotion) {
-        plus.animate([{ transform: "rotate(0deg)" }, { transform: "rotate(135deg)" }],
-          { duration: durationMs, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
+        track(plus.animate([{ transform: "rotate(0deg)" }, { transform: "rotate(135deg)" }],
+          { duration: durationMs, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }));
         items.forEach(function (b, i) {
-          b.animate([{ opacity: 0, transform: "translateY(6px) scale(0.92)" }, { opacity: 1, transform: "none" }],
-            { duration: durationMs, delay: i * 40, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" });
+          track(b.animate([{ opacity: 0, transform: "translateY(6px) scale(0.92)" }, { opacity: 1, transform: "none" }],
+            { duration: durationMs, delay: i * 40, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" }));
         });
       }
       if (items[0]) items[0].focus();
+      if (typeof options.onOpen === "function") options.onOpen();
     }
 
     function close() {
@@ -96,10 +105,11 @@
       trigger.setAttribute("aria-expanded", "false");
       items.forEach(function (b) { b.setAttribute("tabindex", "-1"); });
       if (!reducedMotion) {
-        plus.animate([{ transform: "rotate(135deg)" }, { transform: "rotate(0deg)" }],
-          { duration: durationMs, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" });
+        track(plus.animate([{ transform: "rotate(135deg)" }, { transform: "rotate(0deg)" }],
+          { duration: durationMs, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }));
       }
       trigger.focus();
+      if (typeof options.onClose === "function") options.onClose();
     }
 
     function toggle() { if (open) close(); else openMenu(); }
@@ -120,6 +130,8 @@
       isOpen: function () { return open; },
       isRunning: function () { return false; },
       destroy: function () {
+        for (var i = 0; i < anims.length; i++) if (anims[i].cancel) anims[i].cancel();
+        anims = [];
         while (el.firstChild) el.removeChild(el.firstChild);
         el.classList.remove("orbit-loader-fab", "is-open");
       }

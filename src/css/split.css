@@ -29,7 +29,7 @@
 
 .tsplit-divider {
   position: relative;
-  border-radius: 3px;
+  border-radius: 4px;
   background: var(--tl-border);
   cursor: col-resize;
   touch-action: none;

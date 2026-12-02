@@ -14,6 +14,8 @@
    *   targets  (default [])    [{ label, icon, href }]
    *   label    (default "Share")
    *   open     (default false)
+   *   durationMs(default 200)  one item's stagger step
+   *   onChange (default null)  called with (expanded) when the bar opens/closes
    */
   function create(el, options) {
     options = options || {};
@@ -31,6 +33,8 @@
     var doc = global.document;
     var targets = options.targets || [];
     var expanded = !!options.open;
+    // The stagger's length was hardcoded while fab exposes durationMs.
+    var durationMs = Math.max(60, options.durationMs != null ? options.durationMs : 200);
     var reducedMotion = !!(global.matchMedia &&
       global.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -45,7 +49,13 @@
     var items = targets.map(function (t) {
       var a = doc.createElement("a");
       a.className = "tsb-target";
-      a.href = t.href || "#";
+      // Scheme allowlist: this file escapes its own strings but a
+      // javascript: href in consumer config would still execute on
+      // click — http/https/mailto only, # for the placeholder.
+      var href = t.href || "#";
+      var scheme = href.slice(0, href.indexOf(":")).toLowerCase();
+      if (href !== "#" && ["http", "https", "mailto"].indexOf(scheme) < 0) href = "#";
+      a.href = href;
       a.setAttribute("aria-label", String(t.label || "Share"));
       a.setAttribute("tabindex", "-1");
       a.innerHTML = t.icon
@@ -75,11 +85,16 @@
         a.setAttribute("tabindex", expanded ? "0" : "-1");
         if (!expanded || reducedMotion) return;
         a.animate([{ opacity: 0, transform: "translateX(6px) scale(0.9)" }, { opacity: 1, transform: "none" }],
-          { duration: 200, delay: i * 45, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" });
+          { duration: durationMs, delay: i * 45, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" });
       });
+      notify();
     }
 
     function toggle() { set(!expanded); }
+    // State-change notifications, like fab's onOpen/onClose.
+    function notify() {
+      if (typeof options.onChange === "function") options.onChange(expanded);
+    }
 
     set(expanded);
 

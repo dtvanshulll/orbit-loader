@@ -12,7 +12,8 @@
 
   /**
    * options:
-   *   html     (default "")    the card's content
+   *   html     (default "")    the card's content — trusted, unescaped
+   *                            caller markup; never pass user input
    *   offset   (default 14)    px from the pointer
    *   clamp    (default 8)     px kept inside the viewport
    *   delay    (default 120)   ms before it shows
@@ -32,6 +33,8 @@
     var card = doc.createElement("div");
     card.className = "tcc2-card";
     card.setAttribute("aria-hidden", "true");
+    // Trusted caller markup, set as-is — same contract tooltip's rich
+    // content documents; user-supplied text must be escaped first.
     card.innerHTML = options.html || "";
     doc.body.appendChild(card);
 
@@ -68,17 +71,24 @@
       card.classList.remove("is-shown");
     }
 
-    el.addEventListener("pointerenter", show);
-    el.addEventListener("pointermove", function (ev) {
+    // Named: destroy() must remove all five — the anonymous versions
+    // stayed attached to the caller's element after teardown.
+    function onMove(ev) {
       if (visible) place(ev);
       else if (!timer && delay === 0) show(ev);
-    });
-    el.addEventListener("pointerleave", hide);
-    el.addEventListener("focus", function () {
+    }
+    function onFocus() {
       var r = el.getBoundingClientRect();
       show({ clientX: r.left, clientY: r.bottom });
-    });
+    }
+    el.addEventListener("pointerenter", show);
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", hide);
+    el.addEventListener("focus", onFocus);
     el.addEventListener("blur", hide);
+    // Alt-tab while hovered leaves the card stuck open — hide it.
+    global.addEventListener("blur", onWindowBlur);
+    function onWindowBlur() { if (visible) hide(); }
 
     return {
       el: el,
@@ -93,6 +103,11 @@
       destroy: function () {
         hide();
         el.removeEventListener("pointerenter", show);
+        el.removeEventListener("pointermove", onMove);
+        el.removeEventListener("pointerleave", hide);
+        el.removeEventListener("focus", onFocus);
+        el.removeEventListener("blur", hide);
+        global.removeEventListener("blur", onWindowBlur);
         if (card.parentNode) card.parentNode.removeChild(card);
         el.classList.remove("orbit-loader-cursorcard");
       }

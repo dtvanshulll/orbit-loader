@@ -37,6 +37,8 @@
 .orbit-loader-speeddial .tsd-list.tl-open { pointer-events: auto; }
 .orbit-loader-speeddial .tsd-list.tl-measure { visibility: hidden; }
 .orbit-loader-speeddial .tsd-action {
+  /* Once fanned out these rows float over the page — pop elevation,
+     not the soft tier a small inline control wears. */
   position: absolute;
   display: flex;
   align-items: center;
@@ -44,6 +46,7 @@
   min-width: 44px;
   height: 44px;
   padding: 0 12px;
+  box-shadow: var(--tl-shadow-pop);
   border: 1px solid color-mix(in srgb, var(--tl-control-line) 64%, transparent);
   border-radius: 22px;
   background: var(--tsd-bg, var(--tl-card));
@@ -52,7 +55,6 @@
   font-size: 12px;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: var(--tl-shadow-soft);
 }
 .orbit-loader-speeddial .tsd-action:hover {
   border-color: currentColor;

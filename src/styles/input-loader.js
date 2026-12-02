@@ -37,6 +37,9 @@
    *   restMs      (default 1500)  the demo loop's pause per state
    *   strokeWidth (default 2)     underline thickness, px
    *   color       (default null)  focus underline; omit for currentColor
+   *   onSettled   (default null)  called once success()/error()'s
+   *                               check draw or shake finishes (or
+   *                               immediately under reduced motion)
    *   autoStart   (default true)  run the demo loop immediately
    *   delayMs     (default 0)     wait this long before the demo loop
    *                               starts. Multi-field forms stagger their
@@ -57,6 +60,9 @@
     var restMs = options.restMs != null ? options.restMs : 1500;
     var strokeWidth = options.strokeWidth != null ? options.strokeWidth : 2;
     var color = options.color != null ? options.color : null;
+    // success()/error() were fire-and-forget; siblings like subscribe
+    // expose a hook — this fires once the check draw or shake settles.
+    var onSettled = typeof options.onSettled === "function" ? options.onSettled : null;
     var autoStart = options.autoStart !== false;
     var delayMs = options.delayMs != null ? options.delayMs : 0;
 
@@ -197,7 +203,7 @@
       el.classList.add("tl-success");
       el.classList.add("is-active");
       drawTo(1, durationMs * 0.6, P.green || "#788c5d");
-      if (reducedMotion) { status.style.opacity = 1; return; }
+      if (reducedMotion) { status.style.opacity = 1; if (onSettled) onSettled(); return; }
       var len = check.getTotalLength ? check.getTotalLength() : 22;
       check.style.strokeDasharray = len + " " + len;
       check.style.strokeDashoffset = len;
@@ -208,6 +214,7 @@
           easing: "cubic-bezier(0.65, 0, 0.35, 1)", fill: "forwards" }
       );
       anim = a;
+      a.onfinish = function () { if (onSettled) onSettled(); };
     }
 
     /** Error: hand the line to red and shake the field once. */
@@ -216,7 +223,7 @@
       el.classList.add("tl-error");
       el.classList.add("is-active");
       drawTo(1, durationMs * 0.6, P.warn || "#d97757");
-      if (reducedMotion) return;
+      if (reducedMotion) { if (onSettled) onSettled(); return; }
       var a = el.animate(
         [{ transform: "translateX(0)" }, { transform: "translateX(-5px)" },
          { transform: "translateX(4px)" }, { transform: "translateX(-2px)" },

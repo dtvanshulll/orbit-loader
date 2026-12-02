@@ -87,6 +87,11 @@
         node.style.zIndex = String(100 - abs);
         node.style.opacity = String(distance);
         node.setAttribute("aria-hidden", abs === 0 ? "false" : "true");
+        // Fully faded items must not stay tab stops — aria-hidden alone
+        // leaves them focusable, so a keyboard user tabs into invisible
+        // slides. pointer-events comes from the CSS off-stage rule.
+        node.tabIndex = abs === 0 ? 0 : -1;
+        node.style.pointerEvents = distance ? "" : "none";
       });
       el.setAttribute("data-value", String(value));
     }
