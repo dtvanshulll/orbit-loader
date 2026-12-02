@@ -3553,3 +3553,34 @@ Verified in a browser: 15 facets render with correct labels/counts
 …), 92 category rows + All blocks, collapse/expand animates and aria state
 tracks. All gates green including the new BLOCK GROUPS gate; MCP smoke,
 integration and group checks pass.
+
+## Micro-animations batch — 12 new styles built (this session)
+
+Part 1 audit: all 87 shipped style names in docs/MICRO-ANIMATIONS.md
+verified in the catalog; 6 styles (shake, countup, shuffle, speeddial,
+swap, zoom) had source, exports and types but NO demo card — ruled an
+oversight and fixed with six real cards (commit 4dbc0e8).
+
+Part 2: the 13 candidates resolved one at a time, `npm test` green after
+each (binding rule held): successcheck (603a581), confetti (48dc254),
+readmore (45cefc7), hoveractions (b094a5e), draghandle (07d9cfa),
+waveform (882e4a1), videoscrubber (1fbb687), masonry (68ed52d),
+passwordstrength (09c2e6a), rangeslider (cb69cf8), colorpicker (118f57e),
+signaturepad (f80f493). `loadmore` dropped: datascroller already covers
+it (infinite list + skeleton tail + sentinel). Four starred candidates
+were verified against their named siblings before building; all four
+confirmed as genuinely new instruments.
+
+Catalog now 178 styles in 13 groups (text 11, buttons 15, forms 24,
+controls 12, nav 9, feedback 21, overlays 14, cards 16, media 12, data
+12, loaders 13, transitions 7, scenes 12), 367 cards. Every style: ES5
+IIFE sibling file, own CSS in the build order, traceloop.js export +
+styles map, index.d.ts types, React adapter, pg-data GLOBALS, index.html
+script+css, demo card with real options, README API row, STYLES-UI.md
+section, motion classification, reduced-motion handling. Gate catches
+along the way (all fixed, never by editing the gate): two duplicate card
+names (the block catalog already owned "Video Scrubber" and "Password
+Strength"), a magic-wait debounce (masonry, now rAF), a JS duration
+false positive (videoscrubber's media `total` option), one grid fix.
+docs/MICRO-ANIMATIONS.md flipped to shipped; ROADMAP notes the batch is
+closed.

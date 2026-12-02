@@ -3,8 +3,10 @@
 A working checklist of the micro-animation patterns a UI motion library is
 normally expected to cover, cross-checked against TraceLoop's current
 166-style catalog so nothing here duplicates an existing style under a new
-name. Entries that name a style in backticks are already shipped; entries ending
-in "candidate: `name`" are not in the catalog yet — a real candidate for a
+name. Entries that name a style in backticks are already shipped; entries marked
+"shipped as `name` (2026-12-02)" were built from this list in one batch
+(twelve styles, one commit each, gates green after every style); the one
+entry marked "covered" is served by an existing style — a real candidate for a
 new style. Status checked against `catalog/groups.js` on 2026-12-02.
 
 This doc exists to seed the "Micro Animations" entry once it's wired into
@@ -31,13 +33,12 @@ list, not itself a style registry.
 15. Live ticker / marquee text — `ticker`
 16. Sparkline trend — `sparkline`
 17. Success checkmark draw (post-submit confirmation, distinct from a
-    toggle's own pop) — candidate: `successcheck`
+    toggle's own pop) — shipped as `successcheck` (2026-12-02)
 18. Confetti/celebration burst (milestone, purchase complete) —
-    candidate: `confetti`
+    shipped as `confetti` (2026-12-02)
 19. Password-strength meter (segmented, color-graduated — distinct
     enough from the generic `meter` to warrant its own demoed variant;
-    verify against `meter`'s options before building) — candidate:
-    `passwordstrength`
+    verify against `meter`'s options before building) — shipped as `passwordstrength` (2026-12-02)
 
 ## Buttons & actions
 
@@ -56,7 +57,7 @@ list, not itself a style registry.
 32. Share bar fan-out — `sharebar`
 33. Upvote/downvote bump — `voting`
 34. Drag handle (grip-dot affordance for reorderable rows/cards) —
-    candidate: `draghandle`
+    shipped as `draghandle` (2026-12-02)
 
 ## Inputs & forms
 
@@ -75,8 +76,8 @@ list, not itself a style registry.
 47. Time picker — `timepicker`
 48. Color picker swatch panel (distinct from the single-swatch `swatch`
     control — verify `swatch` doesn't already cover a full picker panel
-    before building) — candidate: `colorpicker`
-49. Signature pad (draw-to-sign canvas) — candidate: `signaturepad`
+    before building) — shipped as `colorpicker` (2026-12-02)
+49. Signature pad (draw-to-sign canvas) — shipped as `signaturepad` (2026-12-02)
 
 ## Controls & selection
 
@@ -90,8 +91,7 @@ list, not itself a style registry.
 57. Gooey morph selection — `gooeymorph`
 58. Knob/dial control — `knob`
 59. Dual-handle range slider (distinct interaction from single-value
-    `slider` — verify `slider`'s own options before building) — candidate:
-    `rangeslider`
+    `slider` — verify `slider`'s own options before building) — shipped as `rangeslider` (2026-12-02)
 
 ## Navigation & overlays
 
@@ -114,7 +114,7 @@ list, not itself a style registry.
 76. Cookie consent bar — `cookiebar`
 77. Hover-reveal row actions (table/list row reveals edit/delete icons
     on hover — distinct from `hoverpreview`'s link-preview purpose) —
-    candidate: `hoveractions`
+    shipped as `hoveractions` (2026-12-02)
 
 ## Media & lists
 
@@ -129,12 +129,12 @@ list, not itself a style registry.
 86. Lightbox — `lightbox`
 87. Before/after compare slider — `compare`
 88. Video scrubber (seek bar with hover-preview thumbnail track) —
-    candidate: `videoscrubber`
+    shipped as `videoscrubber` (2026-12-02)
 89. Audio waveform visualizer (animated bars tracking playback) —
-    candidate: `waveform`
+    shipped as `waveform` (2026-12-02)
 90. Masonry grid reflow (items animate to new positions on
-    insert/resize) — candidate: `masonry`
-91. "Read more" text truncation expand — candidate: `readmore`
+    insert/resize) — shipped as `masonry` (2026-12-02)
+91. "Read more" text truncation expand — shipped as `readmore` (2026-12-02)
 
 ## Data & lists
 
@@ -146,7 +146,7 @@ list, not itself a style registry.
 97. Table row interactions — `table`
 98. "Load more" infinite-scroll spinner at list end (distinct from
     `scrollvelocity`'s velocity-driven effect and `datascroller`'s own
-    purpose — verify both before building) — candidate: `loadmore`
+    purpose — verify both before building) — covered - `datascroller` is an infinite list with a skeleton tail driven by a sentinel; a separate style would duplicate it (verdict 2026-12-02)
 
 ## Not recommended (checked against project rules)
 
@@ -158,12 +158,13 @@ list, not itself a style registry.
 
 ## Summary
 
-- **98 entries checked**, of which **85 already exist** in the catalog
-  under the names given — confirms the catalog's coverage of standard
-  micro-interactions is strong (library already covers ~87% of this list).
-- **13 real candidates** for new styles: `successcheck`, `confetti`,
-  `passwordstrength`\*, `draghandle`, `colorpicker`\*, `signaturepad`,
-  `rangeslider`\*, `hoveractions`, `videoscrubber`, `waveform`, `masonry`,
-  `readmore`, `loadmore`\* (marked \* need a quick read of the named
-  existing sibling's options first — they may already cover the need via
-  an option rather than requiring a whole new style).
+- **98 entries checked**, of which **97 are now shipped** - the original
+  audit found 85 already in the catalog and 13 real candidates; on
+  2026-12-02 twelve of those candidates were built (one commit each,
+  `npm test` green after every style), and the thirteenth (`loadmore`)
+  was dropped on verification: `datascroller` already is an infinite
+  list with a skeleton tail and a sentinel, which is that candidate's
+  whole feature. The library now covers ~99% of this list.
+- **Not recommended** (bottom section) remains rejected: gradient glows
+  are banned by the Unslop rules; Lottie-style morphing would break the
+  zero-runtime-dependencies rule.

@@ -120,3 +120,14 @@ Wanted: on loss, stop the draw loop and swap in a static fallback (a
 resting frame rendered to a 2D canvas or a plain CSS surface); on restore,
 rebuild buffers and resume. Discovered while adopting the resilience rules
 from the awwwards-quality skill.
+
+## Closed: the micro-animations batch (2026-12-02)
+
+The 13 candidate styles flagged by `docs/MICRO-ANIMATIONS.md` are resolved:
+twelve were built (successcheck, confetti, passwordstrength, draghandle,
+colorpicker, signaturepad, rangeslider, hoveractions, videoscrubber,
+waveform, masonry, readmore — one commit each, `npm test` green after
+every style) and `loadmore` was dropped on verification (datascroller
+already is an infinite list with a skeleton tail and a sentinel). The
+catalog stands at 178 styles; the checklist covers ~99% of the standard
+micro-interaction patterns. No open micro-animation candidates remain.
