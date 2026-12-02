@@ -17,3 +17,4 @@ templates/
 .impeccable/
 agent/
 skills-lock.json
+.fast/
