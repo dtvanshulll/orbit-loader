@@ -3308,6 +3308,31 @@ Controller: `toggle()`, `open()`, `close()`, `isOpen()`, `destroy()`,
 `isRunning()`. Reduced motion: the clamp toggles instantly — the state
 change is the point.
 
+## HoverActionsLoader — `src/styles/hoveractions-loader.js`
+
+The row that reveals its own controls: a list whose rows carry a
+cluster of icon buttons at the trailing edge, hidden until the row is
+hovered **or focused**. Why a standalone style when hoverpreview
+exists: hoverpreview reveals a *preview* — content from elsewhere
+appearing beside the pointer; this reveals the row's *own controls*,
+which were always there, spatially. And why not plain CSS: the actions
+must exist as real buttons with labels, keyboard reach and a focus
+twin — building them once here means every list gets the accessible
+version, not the CSS-only one mouse users can see and keyboard users
+cannot reach. The reveal is CSS-driven (`:hover` and `:focus-within`
+are twins — hover-only affordances are a regression); the JS builds
+the buttons, wires clicks, and stops the event from also selecting
+the row.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `actions` | `[]` | `[{ icon, label }]` — icon is an SVG string, label the accessible name |
+| `onSelect` | `null` | called with `(index, row, action)` |
+| `durationMs` | `140` | one reveal |
+
+Controller: `rows`, `destroy()`, `isRunning()` (false). Reduced motion:
+the reveal is instant — the actions appear without the slide.
+
 ## DepthStackLoader — `src/styles/depthstack-loader.js`
 
 Floating panels in real perspective: stacked sheets translated apart on

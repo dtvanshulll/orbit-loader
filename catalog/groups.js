@@ -158,6 +158,8 @@
         "table"
       ,
         "shuffle", "flipmove"
+      ,
+        "hoveractions"
       ]
     },
     {

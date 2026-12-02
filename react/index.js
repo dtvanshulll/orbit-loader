@@ -21,7 +21,7 @@ import {
   HandshakeLoader, TabLoader, PageLoader, ButtonLoader, ToastLoader,
   ProgressLoader, SearchLoader, ModalLoader, AccordionLoader, DrawerLoader,
   DropdownLoader, InputLoader, StepperLoader, TooltipLoader, TimelineLoader,
-  CommandLoader, SwapLoader, RouteLoader, CountUpLoader, SuccessCheckLoader, ConfettiLoader, ReadMoreLoader,
+  CommandLoader, SwapLoader, RouteLoader, CountUpLoader, SuccessCheckLoader, ConfettiLoader, ReadMoreLoader, HoverActionsLoader,
   SwitchLoader, CheckboxLoader, RadioLoader, SliderLoader,
   SkeletonLoader, MarqueeLoader,
   CompareLoader, LikeLoader, FlipLoader, AvatarLoader, PaginationLoader, ShimmerLoader, OtpLoader, RatingLoader, KbdLoader, CarouselLoader, RevealLoader, MagneticLoader, DockLoader, BeamsLoader, ScrollProgressLoader, TextRotateLoader, ComboboxLoader, SegmentLoader, ContextMenuLoader, SplitLoader, ChatLoader, ThreadLoader, StatusDotLoader, AlertLoader, LiftLoader, LinkUnderlineLoader, TickerLoader, SparklineLoader, MeterLoader, ProgressRingLoader, NotificationBadgeLoader, CountdownLoader, QuoteFadeLoader, TiltLoader, HighlightLoader, ZoomLoader, SpeedDialLoader, BannerLoader, CharFlipLoader, WordMorphLoader, LetterStaggerLoader, CoverflowLoader, KineticTextLoader, PixelDissolveLoader, CursorCardLoader, HoverPreviewLoader, SharedTooltipLoader, DeckFanLoader, AuroraLoader, RaysLoader, LightLinesLoader, WaveGridLoader, GridPlaneLoader, GooeyMorphLoader, CornerBracketsLoader, ScattersettleLoader, StackCardsLoader, FlipMoveLoader, LiquidHoverLoader, GlowFollowLoader, CursorTrailLoader, ElasticStackLoader, CellGlideLoader, DropzoneLoader, AttachmentLoader, PopoverLoader, CreditCardLoader, CookieBarLoader, ShareBarLoader, BlurUpLoader, RippleButtonLoader, TextMaskLoader, MaskInputLoader, SwatchLoader, ProgressPillsLoader, ScrollShadowLoader, StickyHeaderLoader, EmptyStateLoader, TabBarLoader, MenuBarLoader, ActionListLoader, ActionBarLoader, ScrollTopLoader, CoachmarkLoader, BreadcrumbLoader, SortHeaderLoader, SortableLoader, SwipeLoader, TreeViewLoader, ToastStackLoader, ChipLoader, ToggletipLoader, ThemeSwitchLoader, CopyButtonLoader, BookmarkLoader, IconButtonLoader, StepperInputLoader, TagInputLoader, VotingLoader, SubscribeLoader, FabLoader, CharCounterLoader,
@@ -285,3 +285,4 @@ export const Flash = makeComponent(FlashLoader, 'Flash', true);
 export const SuccessCheck = makeComponent(SuccessCheckLoader, 'SuccessCheck', true);
 export const Confetti = makeComponent(ConfettiLoader, 'Confetti', true);
 export const ReadMore = makeComponent(ReadMoreLoader, 'ReadMore', true);
+export const HoverActions = makeComponent(HoverActionsLoader, 'HoverActions', true);

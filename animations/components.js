@@ -11,6 +11,13 @@
   "use strict";
   var list = global.ORBIT_ANIMATIONS = global.ORBIT_ANIMATIONS || [];
   var DISPLAY = "font-family:var(--pg-font-head,Poppins,Arial,sans-serif);";
+  /* One file row for the Hover Actions card: name, size, plain surface. */
+  function filerow(name, size) {
+    return "<div style='display:flex;align-items:center;gap:9px;background:#262420;border:1px solid #33312c;border-radius:6px;padding:8px 10px'>" +
+      "<svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='#8f8d84' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z'/><polyline points='14 2 14 8 20 8'/></svg>" +
+      "<span style='font:400 11.5px/1 Lora,Georgia,serif;color:#b0aea5'>" + name + "</span>" +
+      "<span style='margin-left:auto;font:400 10px/1 Lora,Georgia,serif;color:#8f8d84'>" + size + "</span></div>";
+  }
   /* One dock tile: a Lucide stroke glyph on a rounded plate. Stroke geometry,
      never an emoji or a CSS-drawn shape. */
   function dockTile(d, color) {
@@ -1884,6 +1891,31 @@
         "<span style='font:400 11.5px/1 Lora,Georgia,serif;color:#8f8d84'>Write changelog</span></div></div>"
     },
     options: { intervalMs: 2600, durationMs: 480, moveFrom: "last" }
+  },
+
+  {
+    name: "Hover Actions",
+    style: "hoveractions",
+    group: "data",
+    motion: "micro",
+    note: "A row reveals its own controls at the trailing edge on hover or focus — the actions were always there; a clean layout just was not showing them",
+    tags: ['hover', 'actions', 'row', 'edit', 'delete', 'table', 'reveal'],
+    box: {
+      width: 240, height: 128, borderRadius: 8,
+      styleCss: "display:flex;flex-direction:column;justify-content:center;gap:5px;padding:0 14px",
+      html: "<div class='tha-demo' style='display:flex;flex-direction:column;gap:5px'>" +
+        filerow("Quarterly report.pdf", "2.1 MB") +
+        filerow("Brand refresh.key", "18.4 MB") +
+        filerow("Contract draft.docx", "96 KB") + "</div>"
+    },
+    options: {
+      durationMs: 140,
+      actions: [
+        { label: "Download", icon: "<svg viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4'/><polyline points='7 10 12 15 17 10'/><line x1='12' y1='15' x2='12' y2='3'/></svg>" },
+        { label: "Rename", icon: "<svg viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z'/></svg>" },
+        { label: "Delete", icon: "<svg viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='3 6 5 6 21 6'/><path d='M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2'/></svg>" }
+      ]
+    }
   },
 
   {

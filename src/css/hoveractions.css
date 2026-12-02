@@ -1,0 +1,80 @@
+/* HoverActionsLoader — the row that reveals its actions. The reveal is
+   CSS-driven: :hover and :focus-within are twins (hover-only
+   affordances are a regression), and the actions sit at the trailing
+   edge over the row's own background. */
+
+.orbit-loader-hoveractions .ha-row {
+  position: relative;
+  transition: background var(--ha-duration, 140ms) ease;
+}
+
+.orbit-loader-hoveractions .ha-row:hover,
+.orbit-loader-hoveractions .ha-row:focus-within {
+  background: color-mix(in srgb, var(--tl-accent-soft) 60%, transparent);
+  outline: none;
+}
+
+.orbit-loader-hoveractions .ha-row:focus-visible {
+  outline: 2px solid var(--tl-accent);
+  outline-offset: -2px;
+}
+
+.ha-actions {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--tl-raised-hi, var(--tl-raised));
+  border: 1px solid var(--tl-border);
+  border-radius: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%) translateX(6px);
+  transition: opacity var(--ha-duration, 140ms) ease,
+    transform var(--ha-duration, 140ms) ease,
+    visibility var(--ha-duration, 140ms) linear;
+  box-shadow: var(--tl-shadow-soft);
+}
+
+.orbit-loader-hoveractions .ha-row:hover .ha-actions,
+.orbit-loader-hoveractions .ha-row:focus-within .ha-actions {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+
+.ha-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  color: var(--tl-muted);
+  cursor: pointer;
+  transition: color 120ms ease, background 120ms ease;
+}
+
+.ha-action:hover { color: var(--tl-text); background: var(--tl-accent-soft); }
+.ha-action:focus-visible { outline: 2px solid var(--tl-accent); outline-offset: 1px; }
+.ha-action svg { display: block; }
+
+/* Reduced motion: the reveal is instant — the actions appear without
+   the slide; the state change is the point. */
+.ha-no-anim .ha-row,
+.ha-no-anim .ha-actions,
+.ha-no-anim .ha-action {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-loader-hoveractions .ha-row,
+  .ha-actions,
+  .ha-action { transition: none; }
+}

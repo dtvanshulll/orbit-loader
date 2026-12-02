@@ -1719,3 +1719,14 @@ export const ReadMoreLoader: {
   };
   wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
 };
+export const HoverActionsLoader: {
+  create(el: HTMLElement | string, options?: {
+    actions?: Array<{ icon?: string; label?: string }>;
+    onSelect?: (index: number, row: HTMLElement, action: { icon?: string; label?: string }) => void;
+    durationMs?: number;
+  }): {
+    el: HTMLElement; rows: HTMLElement[];
+    destroy(): void; isRunning(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
+};
