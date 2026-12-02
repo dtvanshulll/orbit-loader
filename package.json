@@ -1,6 +1,6 @@
 {
   "name": "traceloop",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "TraceLoop \u2014 a dependency-free UI component, animation and block library driven by real SVG paths: looping loaders and skeleton states, one-shot tab/page/button/toast/progress transitions, interactive components (inputs, steppers, command palettes, toggles, sliders) and composed real-world blocks, plus a sequence API that choreographs them. Import and go. No runtime dependencies.",
   "main": "dist/traceloop.umd.js",
   "module": "dist/traceloop.esm.js",
