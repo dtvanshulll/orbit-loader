@@ -188,7 +188,7 @@
   {
     name: "Terminal",
     style: "terminal",
-    group: "data",
+    group: "overlays",
     motion: "state",
     note: "A console that runs your handler and prints the transcript",
     tags: ['terminal','console','cli','command','repl'],

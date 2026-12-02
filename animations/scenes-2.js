@@ -75,7 +75,7 @@
   list.push(
   {
     name: "Deal Countdown",
-    category: "Countdown",
+    category: "Banners & Toasts",
     style: "toast",
     motion: "state",
     note: "A sale banner whose ring drains clockwise in the corner \u2014 urgency without a ticking number",
@@ -314,7 +314,7 @@
 
   {
     name: "Review Highlight",
-    category: "Reviews",
+    category: "Testimonial",
     style: "static",
     motion: "static",
     note: "A review with stars, quote and reviewer — the stars carry the emphasis, so nothing has to move.",

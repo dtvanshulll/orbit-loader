@@ -243,7 +243,7 @@
   {
     name: "Photo Compare",
     style: "compare",
-    group: "data",
+    group: "media",
     motion: "static",
     note: "Two layers share one frame and the divider decides how much of each you see — it draws itself in and sweeps to its start, then you drag it or use the arrow keys",
     tags: ['compare','before after','slider','divider','image','drag','diff'],
@@ -415,7 +415,7 @@
   {
     name: "Shine Badge",
     style: "shimmer",
-    group: "cards",
+    group: "loaders",
     motion: "micro",
     note: "A band of light crosses the badge and is gone: the surface never moves, so it reads as premium instead of demanding",
     tags: ['shimmer','shine','badge','premium','highlight','attention'],
@@ -466,7 +466,7 @@
   {
     name: "Section Reveal",
     style: "reveal",
-    group: "media",
+    group: "transitions",
     motion: "showcase",
     note: "Rows enter once, when the section is first seen, staggered down the list — after that the entrance never plays again, however far you scroll",
     tags: ['reveal','in-view','scroll','entrance','stagger','intersection'],
@@ -519,7 +519,7 @@
   {
     name: "Connected Nodes",
     style: "beams",
-    group: "data",
+    group: "scenes",
     motion: "showcase",
     note: "A light travels the measured path between two elements — the path is built from their live positions, so it survives a resize or a reflow",
     tags: ['beams','connect','path','nodes','light','flow','diagram'],
@@ -706,7 +706,7 @@
   {
     name: "Tilt Card",
     style: "tilt",
-    group: "media",
+    group: "cards",
     motion: "micro",
     note: "The card leans toward the pointer inside its own plane and springs flat again — the angle follows how far from the centre you are, clamped so it leans rather than tumbles",
     tags: ['tilt','3d','pointer','hover','card','lean','glare'],
@@ -949,7 +949,7 @@
   {
     name: "Simple Theme Switch",
     style: "themeswitch",
-    group: "nav",
+    group: "controls",
     motion: "state",
     note: "Light, dark or system in one control, with the indicator measured from the chosen button — it reports the mode and lets the app apply it",
     tags: ['theme','dark','light','system','appearance','switch','toggle'],
@@ -1063,7 +1063,7 @@
   {
     name: "Character Count",
     style: "charcounter",
-    group: "text",
+    group: "forms",
     motion: "state",
     note: "A live count that turns warm past eighty percent and red when it is over — the limit is what it counts, so it counts characters",
     tags: ['counter','characters','limit','textarea','form','validation'],
@@ -1309,7 +1309,7 @@
   {
     name: "Consent Bar",
     style: "cookiebar",
-    group: "overlays",
+    group: "feedback",
     motion: "state",
     note: "It rises once and reports the decision — and Decline is exactly as big as Accept, because a bar that makes no harder than yes is not a choice",
     tags: ['cookie','consent','bar','gdpr','accept','decline'],
@@ -1482,7 +1482,7 @@
   {
     name: "Glow Follow",
     style: "glowfollow",
-    group: "media",
+    group: "cards",
     motion: "micro",
     note: "A radial light that lives under the pointer and fades when it leaves — two custom properties and one gradient, so nothing runs per frame",
     tags: ['glow','spotlight','pointer','light','card','radial'],
@@ -1547,7 +1547,7 @@
   {
     name: "List Flip",
     style: "flipmove",
-    group: "transitions",
+    group: "data",
     motion: "functional",
     note: "Insert, remove or reorder and every survivor travels from where it was to where it is — the FLIP technique, measured twice and animated once",
     tags: ['flip','list','insert','remove','reorder','layout','transition'],
@@ -1638,7 +1638,7 @@
   {
     name: "Cursor Card",
     style: "cursorcard",
-    group: "media",
+    group: "overlays",
     motion: "state",
     note: "A link that raises a preview card which follows the cursor — the preview is anchored to the pointer, not the sentence, so it never covers what you are reading",
     tags: ['cursor', 'preview', 'card', 'link', 'hover', 'follow'],
@@ -1672,7 +1672,7 @@
   {
     name: "Shared Tooltip",
     style: "sharedtooltip",
-    group: "cards",
+    group: "overlays",
     motion: "state",
     note: "One tooltip that slides between the avatars as you move across them, measured to whoever is under the pointer",
     tags: ['tooltip', 'avatars', 'shared', 'stack', 'slide', 'people'],
@@ -1687,7 +1687,7 @@
   {
     name: "Deck Fan",
     style: "deckfan",
-    group: "media",
+    group: "cards",
     motion: "state",
     note: "A trigger that fans a deck of cards out above it and takes them back on the next press — cards, not buttons",
     tags: ['deck', 'fan', 'cards', 'trigger', 'spread', 'stack'],
@@ -1764,7 +1764,7 @@
   {
     name: "Gooey Search",
     style: "gooeymorph",
-    group: "controls",
+    group: "forms",
     motion: "state",
     note: "A round search button that unwinds into a field and folds back on Escape — the shape changes, not just the width",
     tags: ['search', 'morph', 'gooey', 'button', 'expand', 'shape'],

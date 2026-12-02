@@ -25,7 +25,7 @@
   list.push(
   {
     name: "Stats Row",
-    category: "Chart Card",
+    category: "Stats",
     style: "countup",
     motion: "showcase",
     note: "Three numbers counting up on offset clocks — a dashboard row arriving",
@@ -163,7 +163,7 @@
   },
   {
     name: "Video Scrubber",
-    category: "Audio Player",
+    category: "Video Player",
     style: "progress",
     motion: "functional",
     note: "The playhead crawls along the timeline while the watched portion fills ahead of it",

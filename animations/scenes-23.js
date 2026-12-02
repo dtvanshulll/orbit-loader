@@ -30,7 +30,7 @@
   {
     name: "FAQ Section",
     style: "static",
-    category: "Landing",
+    category: "FAQ",
     motion: "static",
     note: "The landing FAQ: question on the left as the row, answer underneath, and answers written by someone who has actually answered the phone",
     tags: ['faq','questions','answers','landing','accordion','support'],
@@ -69,7 +69,7 @@
   {
     name: "Split Breakdown",
     style: "static",
-    category: "Landing",
+    category: "Finance",
     motion: "static",
     note: "Where the money goes, as full-width bars that share one scale — the transparency section charities and agencies copy because it works",
     tags: ['breakdown','split','bars','transparency','budget','allocation','share'],

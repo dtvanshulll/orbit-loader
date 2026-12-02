@@ -229,7 +229,7 @@
 
   {
     name: "CTA Fill",
-    category: "CTA",
+    category: "Pricing",
     style: "button",
     motion: "micro",
     note: "A pricing card's action: the fill sweeps while the upgrade 'processes', then drains on success",

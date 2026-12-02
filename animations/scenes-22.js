@@ -71,7 +71,7 @@
   {
     name: "Process Stepper",
     style: "static",
-    category: "Landing",
+    category: "Stepper",
     motion: "static",
     note: "How the work runs, as five named steps with the first three already lit — and three columns of plain talk underneath instead of icons",
     tags: ['process','steps','how it works','landing','timeline','method'],
@@ -105,7 +105,7 @@
   {
     name: "Company Stats",
     style: "static",
-    category: "Landing",
+    category: "Stats",
     motion: "static",
     note: "The credibility band: four figures that only make sense together — years, turnover, people, and the one that earns trust, years on the same jobs",
     tags: ['stats','figures','company','about','credibility','band','landing'],
@@ -126,7 +126,7 @@
   {
     name: "Split Hero",
     style: "static",
-    category: "Landing",
+    category: "Hero",
     motion: "static",
     note: "A hero that leads with the reader's own to-do list, backs itself with trust pills, and asks for the postcode before the pitch",
     tags: ['hero','landing','headline','lede','trust','cta','local'],

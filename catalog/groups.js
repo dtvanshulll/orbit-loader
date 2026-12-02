@@ -28,9 +28,9 @@
       icon: "type",
       note: "letters, words and numbers that move",
       styles: [
-        "typewriter", "countup", "shuffle", "textrotate", "textmask",
+        "typewriter", "textrotate", "textmask",
         "wordmorph", "charflip", "letterstagger", "highlight", "quotefade",
-        "linkunderline", "charcounter", "textilluminate"
+        "linkunderline", "textilluminate"
       ]
     },
     {
@@ -59,6 +59,8 @@
         "datepicker", "textarea", "richtext"
       ,
         "timepicker"
+      ,
+        "charcounter", "gooeymorph"
       ]
     },
     {
@@ -68,9 +70,9 @@
       note: "controls that pick a value",
       styles: [
         "checkbox", "radio", "slider", "switch", "rating", "swatch",
-        "chip", "segment", "stepper", "gooeymorph"
+        "chip", "segment", "stepper"
       ,
-        "knob"
+        "knob", "themeswitch"
       ]
     },
     {
@@ -80,7 +82,7 @@
       note: "where you are and where you can go",
       styles: [
         "tab", "tabbar", "menubar", "breadcrumb", "pagination", "scrolltop",
-        "scrollprogress", "themeswitch", "stickyheader", "scrollshadow"
+        "scrollprogress", "stickyheader", "scrollshadow"
       ]
     },
     {
@@ -91,7 +93,10 @@
       styles: [
         "toast", "toaststack", "progress", "progressring", "progresspills",
         "meter", "notificationbadge", "statusdot", "countdown", "alert",
-        "banner", "ticker", "sparkline", "shake", "pop", "wiggle", "flash"]
+        "banner", "ticker", "sparkline", "shake", "pop", "wiggle", "flash"
+      ,
+        "countup", "cookiebar"
+      ]
     },
     {
       id: "overlays",
@@ -100,9 +105,11 @@
       note: "anything that sits on top of the page",
       styles: [
         "modal", "drawer", "tooltip", "toggletip", "popover", "contextmenu",
-        "dropdown", "command", "coachmark", "cookiebar"
+        "dropdown", "command", "coachmark"
       ,
         "floatingpanel"
+      ,
+        "speeddial", "sharedtooltip", "cursorcard", "terminal"
       ]
     },
     {
@@ -112,8 +119,10 @@
       note: "containers that answer the pointer",
       styles: [
         "accordion", "split", "dock", "emptystate", "cellglide",
-        "elasticstack", "lift", "shimmer", "cornerbrackets", "blurup",
-        "swipe", "flip", "speeddial", "sharedtooltip", "chat", "thread"
+        "elasticstack", "lift", "cornerbrackets", "blurup",
+        "swipe", "flip", "chat", "thread"
+      ,
+        "tilt", "glowfollow", "deckfan"
       ]
     },
     {
@@ -122,9 +131,9 @@
       icon: "image",
       note: "pictures that respond to the pointer",
       styles: [
-        "tilt", "avatar", "zoom", "carousel", "coverflow", "hoverpreview",
-        "cursorcard", "deckfan", "glowfollow", "cursortrail", "reveal",
-        "pixeldissolve"
+        "avatar", "zoom", "carousel", "coverflow", "hoverpreview",
+        "cursortrail",
+        "pixeldissolve", "compare"
       ,
         "lightbox"
       ]
@@ -136,11 +145,13 @@
       note: "tables, trees and selection",
       styles: [
         "timeline", "sortheader", "sortable", "treeview", "actionlist",
-        "actionbar", "beams", "compare"
+        "actionbar"
       ,
-        "picklist", "datascroller", "terminal"
+        "picklist", "datascroller"
       ,
         "table"
+      ,
+        "shuffle", "flipmove"
       ]
     },
     {
@@ -151,6 +162,8 @@
       styles: [
         "orbit", "dot", "ripple", "pulse", "chase", "typing", "handshake",
         "skeleton", "marquee", "scrollvelocity", "kinetictext", "gyro"
+      ,
+        "shimmer"
       ]
     },
     {
@@ -158,14 +171,14 @@
       label: "Transitions",
       icon: "route",
       note: "one screen becoming another",
-      styles: ["page", "route", "pathwipe", "swap", "flipmove", "stackcards", "scattersettle"]
+      styles: ["page", "route", "pathwipe", "swap", "reveal", "stackcards", "scattersettle"]
     },
     {
       id: "scenes",
       label: "Backgrounds & Effects",
       icon: "sparkles",
       note: "decorative scenes, CSS only",
-      styles: ["aurora", "rays", "lightlines", "wavegrid", "gridplane", "dither", "particlefield", "solid3d", "cubefield", "wireglobe", "depthstack"]
+      styles: ["aurora", "rays", "lightlines", "wavegrid", "gridplane", "dither", "particlefield", "solid3d", "cubefield", "wireglobe", "depthstack", "beams"]
     }
   ];
 

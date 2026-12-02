@@ -251,7 +251,7 @@
   },
   {
     name: "Settings Flip",
-    category: "Authentication",
+    category: "Settings",
     style: "swap",
     motion: "state",
     note: "Settings and profile trading places in one card — vertical, and the card resizes as the taller page takes over",

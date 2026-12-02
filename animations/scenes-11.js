@@ -122,7 +122,7 @@
   },
   {
     name: "Rec Indicator",
-    category: "Audio Player",
+    category: "Recording",
     style: "pulse",
     motion: "functional",
     note: "A recording badge: the red dot breathes while the timer runs beside it",
@@ -169,7 +169,7 @@
   },
   {
     name: "Burst Confirm",
-    category: "Confirmation",
+    category: "Checkout",
     style: "orbit",
     motion: "showcase",
     note: "The check draws while two rings burst from the tile behind it — done, loudly",
