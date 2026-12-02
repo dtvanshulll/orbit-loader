@@ -1709,3 +1709,13 @@ export const ConfettiLoader: {
   };
   wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
 };
+export const ReadMoreLoader: {
+  create(el: HTMLElement | string, options?: {
+    lines?: number; moreLabel?: string; lessLabel?: string; durationMs?: number;
+  }): {
+    el: HTMLElement;
+    toggle(): void; open(): void; close(): void; isOpen(): boolean;
+    destroy(): void; isRunning(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
+};

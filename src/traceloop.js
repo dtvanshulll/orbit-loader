@@ -66,6 +66,7 @@ import './styles/wireglobe-loader.js';
 import './styles/gyro-loader.js';
 import './styles/press-loader.js';
 import './styles/iconswap-loader.js';
+import './styles/readmore-loader.js';
 import './styles/confetti-loader.js';
 import './styles/pop-loader.js';
 import './styles/wiggle-loader.js';
@@ -368,6 +369,7 @@ export const DepthStackLoader = typeof window !== "undefined" ? window.DepthStac
 export const GyroLoader = typeof window !== "undefined" ? window.GyroLoader : undefined;
 export const PressLoader = typeof window !== "undefined" ? window.PressLoader : undefined;
 export const IconSwapLoader = typeof window !== "undefined" ? window.IconSwapLoader : undefined;
+export const ReadMoreLoader = typeof window !== "undefined" ? window.ReadMoreLoader : undefined;
 export const ConfettiLoader = typeof window !== "undefined" ? window.ConfettiLoader : undefined;
 export const PopLoader = typeof window !== "undefined" ? window.PopLoader : undefined;
 export const WiggleLoader = typeof window !== "undefined" ? window.WiggleLoader : undefined;
@@ -545,6 +547,7 @@ export const styles = {
   flash: FlashLoader,
   successcheck: SuccessCheckLoader,
   confetti: ConfettiLoader,
+  readmore: ReadMoreLoader,
   table: TableLoader,
   timepicker: TimePickerLoader,
   sequence: SequenceLoader

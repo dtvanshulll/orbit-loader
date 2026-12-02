@@ -31,6 +31,8 @@
         "typewriter", "textrotate", "textmask",
         "wordmorph", "charflip", "letterstagger", "highlight", "quotefade",
         "linkunderline", "textilluminate"
+      ,
+        "readmore"
       ]
     },
     {

@@ -3285,6 +3285,29 @@ motion: `play()` is a no-op — a burst is pure celebration decoration;
 the state change it marks belongs to the caller's own styles (the same
 contract pop documents).
 
+## ReadMoreLoader — `src/styles/readmore-loader.js`
+
+The truncation disclosure: a text block clamped to a few lines with a
+"Read more" control; expanding releases the clamp and the control flips
+to "Read less". Why height, not a fade: the text below the cut is not
+decoration appearing — it is the page making room for content the
+reader asked for. The clamp releases to the measured full height and is
+then removed entirely, so later reflows stay honest. The cut edge
+carries a fade mask applied to the text itself (mask-image, not an
+overlay), so it works on any surface. The control is a real button with
+aria-expanded and aria-controls.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `lines` | `3` | visible lines while clamped |
+| `moreLabel` | `'Read more'` | the control's label while clamped |
+| `lessLabel` | `'Read less'` | the label while expanded |
+| `durationMs` | `320` | one expand or collapse |
+
+Controller: `toggle()`, `open()`, `close()`, `isOpen()`, `destroy()`,
+`isRunning()`. Reduced motion: the clamp toggles instantly — the state
+change is the point.
+
 ## DepthStackLoader — `src/styles/depthstack-loader.js`
 
 Floating panels in real perspective: stacked sheets translated apart on

@@ -1919,6 +1919,21 @@
         "<span style='font:400 10.5px/1 Lora,Georgia,serif;color:#8f8d84'>Start your first project</span></div></div>"
     },
     options: { axis: "x", exitMs: 170, durationMs: 300, restMs: 2600 }
+  },
+
+  {
+    name: "Read More",
+    style: "readmore",
+    group: "text",
+    motion: "state",
+    note: "A text block clamped to three lines with a fade on the cut edge — expanding releases the clamp, because the page is making room for content the reader asked for",
+    tags: ['readmore', 'truncate', 'clamp', 'expand', 'disclosure', 'text'],
+    box: {
+      width: 240, height: 152, borderRadius: 8,
+      styleCss: "display:flex;flex-direction:column;justify-content:center;padding:0 16px",
+      html: "<div class='trm-demo' style='font:400 12px/1.55 Lora,Georgia,serif;color:#b0aea5'>The tunnel is the same lattice whichever way the page scrolls. Forward: once a cube is safely behind the camera, push it out to the far end. Backward: pulling an over-far cube back by the same tunnel length keeps the lattice honest with what you scrolled past. Nothing is copied — the pattern is studied, the implementation is ours.</div>"
+    },
+    options: { lines: 3, durationMs: 320 }
   }
 );
 })(typeof window !== "undefined" ? window : this);
