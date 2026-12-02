@@ -3497,6 +3497,31 @@ Controller: `thumbs`, `setRange(lo, hi)`, `values()`, `destroy()`,
 `isRunning()`. Reduced motion: no demo sweep; dragging and keyboard
 are unchanged — they are the feature.
 
+## ColorPickerLoader — `src/styles/colorpicker-loader.js`
+
+The color picker: a trigger swatch that opens a small panel with a
+saturation-value pad, a hue strip and a live hex readout. Why a
+standalone style when swatch exists: swatch is a row of preset chips —
+choosing from a menu; a picker is choosing from a *space*: two
+dimensions of saturation and brightness over a hue, which is how
+design tools have done it since before the web. The pad's gradients
+are the instrument itself (the SV square IS a gradient by definition),
+not decoration. The trigger is a real button with aria-expanded; the
+panel closes on Escape and outside click; the hex readout is a live
+region. HSV math is local and tiny — no dependencies.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `value` | `'#788c5d'` | the starting color, hex |
+| `swatches` | `null` | preset chips shown above the pad |
+| `onChange` | `null` | called with `(hex)` on every change |
+| `autoStart` | `true` | open the panel on create — a picker closed in a preview teaches nothing |
+
+Controller: `trigger`, `panel`, `open()`, `close()`, `toggle()`,
+`isOpen()`, `value()`, `setValue(hex)`, `destroy()`, `isRunning()`
+(false). Reduced motion: the panel opens instantly; dragging the pad
+and strip is pointer-driven and unchanged.
+
 ## DepthStackLoader — `src/styles/depthstack-loader.js`
 
 Floating panels in real perspective: stacked sheets translated apart on

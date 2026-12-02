@@ -1,0 +1,102 @@
+/* ColorPickerLoader — the color picker. The SV pad's gradients are the
+   instrument itself (the saturation-value square IS a gradient by
+   definition), not decoration; everything else is flat and tokened. */
+
+.orbit-loader-colorpicker {
+  display: inline-flex;
+}
+
+.tcp-trigger {
+  width: 34px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--tl-border);
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: var(--tl-shadow-soft);
+}
+
+.tcp-trigger:focus-visible { outline: 2px solid var(--tl-accent); outline-offset: 2px; }
+
+.tcp-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 172px;
+  padding: 10px;
+  background: var(--tl-raised);
+  border: 1px solid var(--tl-border);
+  border-radius: 8px;
+  box-shadow: var(--tl-shadow-pop);
+}
+
+.tcp-swatches { display: flex; gap: 5px; }
+
+.tcp-chip {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 1px solid var(--tl-border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.tcp-chip:focus-visible { outline: 2px solid var(--tl-accent); outline-offset: 1px; }
+
+.tcp-pad {
+  position: relative;
+  height: 96px;
+  border-radius: 6px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.tcp-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--tl-page);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  box-shadow: 0 0 0 1px var(--tl-border);
+}
+
+.tcp-hue {
+  position: relative;
+  height: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  touch-action: none;
+  background: linear-gradient(to right,
+    #f33 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f33 100%);
+}
+
+.tcp-huecursor {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--tl-page);
+  border: 1px solid var(--tl-border);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.tcp-hex {
+  font: 500 11px/1 var(--tl-font-head, "Poppins", Arial, sans-serif);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--tl-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tcp-panel { transition: none; }
+}

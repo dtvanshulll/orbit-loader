@@ -1799,3 +1799,15 @@ export const RangeSliderLoader: {
   };
   wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
 };
+export const ColorPickerLoader: {
+  create(el: HTMLElement | string, options?: {
+    value?: string; swatches?: string[];
+    onChange?: (hex: string) => void; autoStart?: boolean;
+  }): {
+    el: HTMLElement; trigger: HTMLButtonElement; panel: HTMLElement;
+    open(): void; close(): void; toggle(): void; isOpen(): boolean;
+    value(): string; setValue(hex: string): void;
+    destroy(): void; isRunning(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
+};

@@ -67,6 +67,8 @@
         "charcounter", "gooeymorph"
       ,
         "passwordstrength"
+      ,
+        "colorpicker"
       ]
     },
     {

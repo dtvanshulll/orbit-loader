@@ -565,6 +565,21 @@
     },
     mount: ".trs-demo",
     options: { min: 0, max: 100, start: [12, 48], sweepMs: 5200, restMs: 1000 }
+  },
+
+  {
+    name: "Color Picker",
+    style: "colorpicker",
+    group: "forms",
+    motion: "state",
+    note: "A trigger swatch opens a panel with a saturation-value pad, a hue strip and a live hex readout - choosing from a space, not from a menu",
+    tags: ['color', 'picker', 'hex', 'hue', 'swatch', 'design', 'theme'],
+    box: {
+      width: 200, height: 84, borderRadius: 8,
+      styleCss: "display:flex;align-items:flex-start;justify-content:flex-start;padding:12px 14px;position:relative;overflow:visible",
+      html: "<div style='font:400 10.5px/1.4 Lora,Georgia,serif;color:#8f8d84'>Accent color<br><span style='font:500 11.5px/1.6 Poppins,Arial,sans-serif;color:#faf9f5' id='tcp-readout'>#788C5D</span></div>"
+    },
+    options: { value: "#788c5d", swatches: ["#faf9f5", "#e8e6dc", "#788c5d", "#d97757", "#6a9bcc"], autoStart: true }
   }
   );
 })(typeof window !== "undefined" ? window : this);
