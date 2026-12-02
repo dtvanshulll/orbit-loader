@@ -9,3 +9,11 @@ tests/react-test.b*.js
 .tmp/
 .audit/
 .agents/
+templates/
+/index.html
+
+# local agent/tooling state (never shipped)
+.claude/
+.impeccable/
+agent/
+skills-lock.json
