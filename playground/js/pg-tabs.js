@@ -18,6 +18,13 @@
  * Accessibility: a real tablist — tabs are buttons with role="tab",
  * aria-selected, roving tabindex, and Left/Right/Home/End move between
  * them. Panels get role="tabpanel" and aria-labelledby when handed in.
+ *
+ * Why this does not ride the library's own TabLoader: TabLoader is a
+ * self-contained demo primitive — it renders its own SVG rail plus an
+ * evenly spaced label row and crawls by index/fraction, with a demo
+ * loop. It cannot attach to an existing tablist, so managing real
+ * buttons, aria-selected, roving tabindex, panels and measured label
+ * widths would all still live here. Hand-rolled underline, deliberate.
  */
 (function (global) {
   "use strict";

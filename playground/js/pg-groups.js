@@ -18,6 +18,60 @@
   var PG = global.PG = global.PG || {};
   var doc = global.document;
 
+  /* The collapse transition uses the playground's own motion tokens
+     (--pg-dur-base / --pg-ease-out); WAAPI needs literal values, so they
+     are mirrored here and kept in step with playground/css/base.css. */
+  var COLLAPSE_MS = 220;
+  var EASE_OUT = "cubic-bezier(0.22, 1, 0.36, 1)";
+  var reducedMotion = false;
+  try {
+    reducedMotion = global.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch (e) { /* no matchMedia: assume motion is fine */ }
+
+  /* Expand/collapse with real motion: the list grows from (or shrinks to)
+     zero height while fading, the way AccordionLoader treats a section —
+     the sidebar's own groups were the last instant show/hide on the site.
+     `hidden` stays the source of truth for tab order and assistive tech;
+     it is only cleared on expand (before the grow starts) and set on
+     collapse (after the shrink lands), so a half-open list is never
+     reachable. Interrupting a transition cancels the in-flight animation
+     and starts the return from wherever the height actually is. */
+  function toggleList(list, open) {
+    if (reducedMotion || !list.animate) {
+      list.hidden = !open;
+      return;
+    }
+    if (list._pgFacetAnim) { list._pgFacetAnim.cancel(); list._pgFacetAnim = null; }
+    if (open) {
+      list.hidden = false;
+      var full = list.scrollHeight;
+      list.style.overflow = "hidden";
+      list.style.height = "0px";
+      list.style.opacity = "0";
+      list._pgFacetAnim = list.animate(
+        [{ height: "0px", opacity: "0" }, { height: full + "px", opacity: "1" }],
+        { duration: COLLAPSE_MS, easing: EASE_OUT });
+      list._pgFacetAnim.onfinish = function () {
+        list.style.height = "";
+        list.style.overflow = "";
+        list.style.opacity = "";
+        list._pgFacetAnim = null;
+      };
+    } else {
+      list.style.overflow = "hidden";
+      list._pgFacetAnim = list.animate(
+        [{ height: list.scrollHeight + "px", opacity: "1" }, { height: "0px", opacity: "0" }],
+        { duration: COLLAPSE_MS, easing: EASE_OUT });
+      list._pgFacetAnim.onfinish = function () {
+        list.hidden = true;
+        list.style.height = "";
+        list.style.overflow = "";
+        list.style.opacity = "";
+        list._pgFacetAnim = null;
+      };
+    }
+  }
+
   /* Which destinations show grouped navigation. "home" and "docs" have no
      catalog, so nothing is built for them. */
   var LISTS = { animations: "pg-nav-animations", components: "pg-nav-components", blocks: "pg-nav-scenes" };
@@ -118,7 +172,7 @@
 
     head.addEventListener("click", function () {
       var next = list.hidden;
-      list.hidden = !next;
+      toggleList(list, next);
       head.setAttribute("aria-expanded", next ? "true" : "false");
       collapsed[id] = !next;
     });

@@ -156,11 +156,26 @@
 
   function copy(text, btn) {
     var done = function () {
-      btn.innerHTML = PG.ICON_CHECK;
+      /* The swap runs through the library's own IconSwapLoader — both
+         faces stay mounted and cross-fade, so "copied" reads as one icon
+         becoming the other instead of a hard cut. The controller is
+         created lazily on the first copy (face A = whatever the button
+         already holds, the copy glyph) and reused after that; set() is
+         idempotent, so a double click cannot desync the faces. */
+      var swap = btn._pgIconSwap;
+      if (!swap && global.IconSwapLoader) {
+        swap = global.IconSwapLoader.create(btn, { alt: PG.ICON_CHECK, durationMs: 220 });
+        btn._pgIconSwap = swap;
+      }
+      if (swap) swap.set(true);
+      else btn.innerHTML = PG.ICON_CHECK;   /* no IconSwapLoader: plain cut */
       btn.setAttribute("aria-label", "Copied");
       btn.classList.add("pg-copied");
-      setTimeout(function () {
-        btn.innerHTML = PG.ICON_COPY;
+      if (btn._pgCopyTimer) global.clearTimeout(btn._pgCopyTimer);
+      btn._pgCopyTimer = global.setTimeout(function () {
+        btn._pgCopyTimer = null;
+        if (swap) swap.set(false);
+        else btn.innerHTML = PG.ICON_COPY;
         btn.setAttribute("aria-label", btn.dataset.label);
         btn.classList.remove("pg-copied");
       }, 1400);

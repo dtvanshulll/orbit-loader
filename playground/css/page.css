@@ -75,9 +75,11 @@ body.pg-arriving .pg-cards { animation: pg-catalog-in var(--pg-dur-panel) var(--
 }
 .pg-search:focus-within .pg-search-kbd { display: none; }
 /* Clear button: appears only while the box holds text; one job —
-   empty the box and hand focus back. */
+   empty the box and hand focus back. Visibility (not display) carries
+   the show/hide so the opacity transition can actually run both ways;
+   visibility:hidden keeps it out of tab order while hidden. */
 .pg-search-clear {
-  display: none;
+  display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
@@ -89,11 +91,18 @@ body.pg-arriving .pg-cards { animation: pg-catalog-in var(--pg-dur-panel) var(--
   border: 0;
   border-radius: 6px;
   cursor: pointer;
-  transition: color 0.12s ease, background 0.12s ease;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--pg-dur-fast) var(--pg-ease-out),
+    visibility var(--pg-dur-fast) var(--pg-ease-out),
+    color 0.12s ease, background 0.12s ease;
 }
-.pg-search.has-value .pg-search-clear { display: inline-flex; }
+.pg-search.has-value .pg-search-clear { opacity: 1; visibility: visible; }
 .pg-search-clear:hover { color: var(--pg-text); background: rgba(250, 249, 245, 0.06); }
 .pg-search-clear:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) {
+  .pg-search-clear { transition: color 0.12s ease, background 0.12s ease; }
+}
 
 /* The header is one row on phones; the drawer carries navigation there,
    and a 300px search would crowd it out. */

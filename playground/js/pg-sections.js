@@ -68,9 +68,9 @@
   // category map) built as mockups and animated by the existing styles.
   // Each category becomes its own titled section after the style groups.
   var SCENE_SECTIONS = [
-    "Navbar", "Hero", "Stats", "FAQ", "Feedback", "CTA", "Pricing", "Newsletter", "Testimonial", "Application Shell", "Countdown", "Stepper", "Feature Grid", "Banners & Toasts", "Footer", "Data Table", "Team", "Leaderboard", "Audio Player", "Contact", "Reviews", "Sidebar", "Dashboard", "Chart Card", "Kanban", "Calendar", "Gallery", "Bento", "Shopping Cart", "Checkout", "Product Card", "About", "Inbox", "Issue List", "Settings", "Order History", "Integrations", "Activity", "File Manager", "Empty State", "Search",
+    "Navbar", "Hero", "Stats", "FAQ", "Feedback", "Pricing", "Newsletter", "Testimonial", "Application Shell", "Stepper", "Recording", "Video Player", "Finance", "Feature Grid", "Banners & Toasts", "Footer", "Data Table", "Team", "Leaderboard", "Audio Player", "Contact", "Sidebar", "Dashboard", "Chart Card", "Kanban", "Calendar", "Gallery", "Bento", "Shopping Cart", "Checkout", "Product Card", "About", "Inbox", "Issue List", "Settings", "Order History", "Integrations", "Activity", "File Manager", "Empty State", "Search",
     "Authentication", "Form", "Button", "Social", "Upload", "Download", "List", "Rating", "Poll", "Chat", "Checklist", "Annotation", "Confirmation", "Breadcrumbs", "Pagination",
-    "Error Pages", "Billing", "Changelog", "Developer", "Onboarding", "Status", "Booking", "Article", "Profile", "Help", "Maps", "Reports", "Media", "Product", "Programme", "Case Study", "Detail Page", "Legal", "Contacts", "Listings", "Jobs", "Music", "Menu", "Fundraising", "Forum", "Education", "Customers", "Events", "Schedule", "Styleguide", "Landing", "Social Proof", "Services", "Privacy", "Wallet", "Security", "AI Assistant"
+    "Error Pages", "Billing", "Changelog", "Developer", "Onboarding", "Status", "Booking", "Article", "Profile", "Help", "Maps", "Reports", "Media", "Product", "Programme", "Case Study", "Detail Page", "Legal", "Contacts", "Listings", "Jobs", "Music", "Menu", "Fundraising", "Forum", "Education", "Customers", "Events", "Schedule", "Styleguide", "Social Proof", "Services", "Privacy", "Wallet", "Security", "AI Assistant"
   ];
 
   PG.SECTIONS = SECTIONS;

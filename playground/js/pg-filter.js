@@ -12,6 +12,44 @@
   "use strict";
   var PG = global.PG = global.PG || {};
 
+  /* Filter-adjacent surfaces (results line, empty state, search clear)
+     fade instead of cutting: --pg-dur-fast / --pg-ease-out, mirrored as
+     literals because WAAPI/JS timers need values, kept in step with
+     playground/css/base.css. `hidden` stays the a11y source of truth —
+     it is cleared on show (before the fade-in starts) and set only after
+     the fade-out lands, so a half-faded element is never in tab order.
+     A timer, not transitionend, commits the hide: transitionend is
+     unreliable on elements that were display:none a frame earlier. */
+  var FADE_MS = 150;
+  var reducedMotion = false;
+  try {
+    reducedMotion = global.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch (e) { /* no matchMedia: assume motion is fine */ }
+
+  function fadeHidden(el, hide) {
+    if (!el) return;
+    if (el._pgFadeTimer) { global.clearTimeout(el._pgFadeTimer); el._pgFadeTimer = null; }
+    if (reducedMotion || !el.animate) { el.hidden = !!hide; return; }
+    if (hide) {
+      if (el.hidden) return;
+      el.classList.add("pg-fading");
+      el.animate([{ opacity: 1 }, { opacity: 0 }],
+        { duration: FADE_MS, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+      el._pgFadeTimer = global.setTimeout(function () {
+        el._pgFadeTimer = null;
+        el.hidden = true;
+        el.classList.remove("pg-fading");
+      }, FADE_MS + 30);
+    } else {
+      if (!el.hidden && !el.classList.contains("pg-fading")) return;
+      el.hidden = false;
+      void el.offsetWidth;            /* flush so the fade-in actually runs */
+      el.classList.remove("pg-fading");
+      el.animate([{ opacity: 0 }, { opacity: 1 }],
+        { duration: FADE_MS, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    }
+  }
+
   // The live search's state, shared by the filter and the intro wiring.
   var searchState = { query: "", ranked: false };
 
@@ -303,7 +341,7 @@
         }
         action.hidden = false;
       }
-      empty.hidden = !show;
+      fadeHidden(empty, !show);
     }
 
     /** The taxonomy label for a group id ("forms" -> "Inputs & Forms"). */
@@ -318,10 +356,9 @@
     function paintResults(raw, hits, tokens) {
       var results = document.getElementById("pg-results");
       if (results) {
-        results.hidden = !raw;
-        results.textContent = raw
-          ? hits + " result" + (hits === 1 ? "" : "s") + " for \u201C" + raw + "\u201D"
-          : "";
+        fadeHidden(results, !raw);
+        if (raw) results.textContent = hits + " result" + (hits === 1 ? "" : "s") +
+          " for \u201C" + raw + "\u201D";
       }
       paintEmpty(raw, hits);
     }
@@ -405,8 +442,10 @@
       // box (the input listener only fires on real user input).
       var form = document.getElementById("pg-search");
       if (form) form.classList.remove("has-value");
-      var clearBtn = document.querySelector(".pg-search-clear");
-      if (clearBtn) clearBtn.hidden = true;
+      /* The clear button itself is driven purely by the form's
+         has-value class (visibility + opacity in page.css) — no
+         hidden write here: with an author display rule in place the
+         attribute would be inert anyway. */
       paintResults("", 0, []);
       highlight([], []);
       // Clearing the query also clears what it filtered — the catalog
@@ -493,7 +532,6 @@
     var clearBtn = form.querySelector(".pg-search-clear");
     function syncClear() {
       form.classList.toggle("has-value", !!input.value);
-      if (clearBtn) clearBtn.hidden = !input.value;
     }
     if (clearBtn) {
       clearBtn.addEventListener("click", function () {
