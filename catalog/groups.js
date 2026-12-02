@@ -65,6 +65,8 @@
         "timepicker"
       ,
         "charcounter", "gooeymorph"
+      ,
+        "passwordstrength"
       ]
     },
     {

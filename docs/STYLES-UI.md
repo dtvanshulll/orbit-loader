@@ -3442,6 +3442,32 @@ Controller: `items`, `reflow()`, `addItem(node)`, `removeItem(node)`,
 instant — the new arrangement is the state; the travel is the
 decoration.
 
+## PasswordStrengthLoader — `src/styles/passwordstrength-loader.js`
+
+The segmented strength meter under a password field: segments fill as
+the password earns them, the tone moves from warning to success, and a
+short phrase says what the color alone would leave unsaid. Why a
+standalone style when meter exists: meter is a continuous gauge for an
+arbitrary 0–100 value; a password meter is a different instrument —
+discrete segments (you cannot be 63% strong), a scoring rule over the
+password itself, and a phrase that tells the reader what to do next.
+The scoring is deliberately simple and local: length plus character
+classes, repetition penalised — a UX signal, not a security audit; no
+network, no dependencies.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `segments` | `5` | segment count, 3–6 |
+| `labels` | `null` | phrases per score, low to high; omit for the built-ins |
+| `durationMs` | `360` | one fill step |
+| `restMs` | `2200` | the demo loop's pause between sample passwords |
+| `onScore` | `null` | called with `(score, segments)` |
+| `autoStart` | `true` | run the demo loop immediately |
+
+Controller: `set(password)`, `score()`, `destroy()`, `isRunning()`.
+Reduced motion: segments and label jump to the new state — the
+assessment is information; only the fill travel is decoration.
+
 ## DepthStackLoader — `src/styles/depthstack-loader.js`
 
 Floating panels in real perspective: stacked sheets translated apart on

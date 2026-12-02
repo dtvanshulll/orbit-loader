@@ -1776,3 +1776,14 @@ export const MasonryLoader: {
   };
   wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
 };
+export const PasswordStrengthLoader: {
+  create(el: HTMLElement | string, options?: {
+    segments?: number; labels?: string[]; durationMs?: number; restMs?: number;
+    onScore?: (score: number, segments: number) => void; autoStart?: boolean;
+  }): {
+    el: HTMLElement;
+    set(password: string): void; score(): number;
+    destroy(): void; isRunning(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
+};

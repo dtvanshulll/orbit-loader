@@ -527,6 +527,24 @@
     },
     mount: ".tms-demo",
     options: { columnWidth: 92, gap: 6, durationMs: 420 }
+  },
+
+  {
+    name: "Strength Meter",
+    style: "passwordstrength",
+    group: "forms",
+    motion: "state",
+    note: "Segments fill as the password earns them and a phrase says what the color alone would leave unsaid - discrete zones, because you cannot be 63 percent strong",
+    tags: ['password', 'strength', 'segments', 'sign up', 'security', 'meter'],
+    box: {
+      width: 220, height: 96, borderRadius: 8,
+      styleCss: "display:flex;flex-direction:column;justify-content:center;gap:9px;padding:0 16px",
+      html: "<div style='padding:8px 11px;background:#1c1b19;border:1px solid #33312c;border-radius:6px'>" +
+        "<span style='font:400 11.5px/1 Lora,Georgia,serif;color:#8f8d84'>••••••••••</span></div>" +
+        "<div class='tps-demo'></div>"
+    },
+    mount: ".tps-demo",
+    options: { segments: 5, durationMs: 360, restMs: 2200 }
   }
   );
 })(typeof window !== "undefined" ? window : this);
