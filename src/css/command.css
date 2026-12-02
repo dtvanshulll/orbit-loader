@@ -16,6 +16,7 @@
   cursor: pointer;
 }
 .orbit-loader-command-trigger:hover,
+.orbit-loader-command-trigger:focus-visible,
 .orbit-loader-command-trigger.tl-open { opacity: 1; }
 .orbit-loader-command-kbd {
   font-size: 10px;
