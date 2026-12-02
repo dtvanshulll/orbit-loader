@@ -38,7 +38,9 @@
     { url: "../docs/STYLES-MOTION.md", target: "pg-docs-motion-body", group: "Loaders & Motion",
       icon: "loaderCircle", demo: false },
     { url: "../docs/STYLES.md", target: "pg-docs-loaders-body", group: "Loaders (per-style)",
-      icon: "route", demo: true }
+      icon: "route", demo: true },
+    { url: "../docs/MICRO-ANIMATIONS.md", target: "pg-docs-micro-body", group: "Micro animations",
+      icon: "sparkles", demo: false }
   ];
 
   function esc(s) {

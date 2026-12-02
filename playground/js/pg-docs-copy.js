@@ -22,7 +22,8 @@
   var SECTION_HEADINGS = {
     "pg-docs-motion-body": "docs-motion",
     "pg-docs-loaders-body": "docs-loaders",
-    "pg-docs-ui-body": "docs-ui"
+    "pg-docs-ui-body": "docs-ui",
+    "pg-docs-micro-body": "docs-micro"
   };
 
   function promptFor(label, markdown) {
