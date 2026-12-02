@@ -1764,3 +1764,15 @@ export const VideoScrubberLoader: {
   };
   wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
 };
+export const MasonryLoader: {
+  create(el: HTMLElement | string, options?: {
+    columnWidth?: number; gap?: number; durationMs?: number;
+    onReflow?: () => void;
+  }): {
+    el: HTMLElement; items: HTMLElement[];
+    reflow(): void;
+    addItem(node: HTMLElement): void; removeItem(node: HTMLElement): void;
+    destroy(): void; isRunning(): boolean;
+  };
+  wrap(el: HTMLElement | string, options?: Record<string, unknown>): unknown;
+};

@@ -277,6 +277,7 @@ are the per-project one.
 | `src/styles/draghandle-loader.js` | `DragHandleLoader` | the six-dot grip: pointer drags, arrow keys nudge, release settles with a spring |
 | `src/styles/waveform-loader.js` | `WaveformLoader` | the playback waveform: bars light behind the playhead, the shape breathes only while playing |
 | `src/styles/videoscrubber-loader.js` | `VideoScrubberLoader` | the seek bar with the preview: a thumbnail bubble slides along the track under your pointer |
+| `src/styles/masonry-loader.js` | `MasonryLoader` | the masonry wall that reflows with a glide — items travel to their new place on resize or insert |
 | `src/styles/depthstack-loader.js` | `DepthStackLoader` | floating panels in real CSS perspective, parted by the pointer |
 | `src/styles/textilluminate-loader.js` | `TextIlluminateLoader` | a sentence that lights up word by word as it crosses the viewport |
 | `src/styles/gooeymorph-loader.js` | `GooeyMorphLoader` | a round search button that unwinds into a field |

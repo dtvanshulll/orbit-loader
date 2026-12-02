@@ -8,6 +8,18 @@
 (function (global) {
   "use strict";
   var list = global.ORBIT_ANIMATIONS = global.ORBIT_ANIMATIONS || [];
+  var DISPLAY = "font-family:var(--pg-font-head,Poppins,Arial,sans-serif);";
+  
+  /* One masonry tile for the Masonry card: a titled block with a set height. */
+  function masonryWall() {
+    function mb(title, h, tint) {
+      return "<div style='height:" + h + "px;background:#262420;border:1px solid #33312c;border-radius:6px;padding:8px 9px;box-sizing:border-box'>" +
+        "<span style='font:500 10px/1.2 Poppins,Arial,sans-serif;letter-spacing:0.03em;color:" + tint + "'>" + title + "</span></div>";
+    }
+    return "<div class='tms-demo' style='width:196px;height:120px'>" +
+      mb("Sprint 24 retro", 52, "#faf9f5") + mb("Design tokens", 34, "#b0aea5") +
+      mb("Hiring", 44, "#b0aea5") + mb("Roadmap Q3", 30, "#8f8d84") + "</div>";
+  }
 
   list.push(
 
@@ -499,6 +511,22 @@
     },
     mount: ".tvs-demo",
     options: { total: 96, value: 0.35, bubbleMs: 140 }
+  },
+
+  {
+    name: "Masonry",
+    style: "masonry",
+    group: "media",
+    motion: "functional",
+    note: "A wall packed shortest-column-first - add a card or resize and every item glides to its new place instead of the wall blinking into a new shape",
+    tags: ['masonry', 'grid', 'layout', 'reflow', 'wall', 'gallery', 'columns'],
+    box: {
+      width: 240, height: 148, borderRadius: 8,
+      styleCss: "display:flex;align-items:center;justify-content:center;overflow:hidden",
+      html: masonryWall()
+    },
+    mount: ".tms-demo",
+    options: { columnWidth: 92, gap: 6, durationMs: 420 }
   }
   );
 })(typeof window !== "undefined" ? window : this);

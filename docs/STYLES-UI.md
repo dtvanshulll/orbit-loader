@@ -3414,6 +3414,34 @@ Controller: `value()`, `seek(p)`, `destroy()`, `isRunning()`. Reduced
 motion: the bubble appears and moves instantly; scrubbing itself is
 pointer-driven and unchanged.
 
+## MasonryLoader — `src/styles/masonry-loader.js`
+
+The masonry wall that reflows with a glide: items are packed into
+columns shortest-first, and when the container resizes or the item set
+changes, every item travels to its new position instead of
+teleporting. Why FLIP (shuffle uses the same pattern): a masonry
+reflow moves almost every item — without the glide, adding one card
+makes the whole wall blink into a new shape, which reads as a glitch
+rather than as the wall absorbing something. Items are absolutely
+positioned by the loader (the container's height comes from the
+tallest column), so the caller's markup needs no per-item styles;
+column count derives from the container width and `columnWidth`. The
+loader is the single writer of each item's transform, so the previous
+position lives here — offsetLeft/offsetTop are useless for
+transform-positioned items.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `columnWidth` | `190` | target column width, px — column count derives from it |
+| `gap` | `12` | px between items, both axes |
+| `durationMs` | `420` | one reflow glide |
+| `onReflow` | `null` | called after a reflow settles |
+
+Controller: `items`, `reflow()`, `addItem(node)`, `removeItem(node)`,
+`destroy()`, `isRunning()` (false). Reduced motion: the reflow is
+instant — the new arrangement is the state; the travel is the
+decoration.
+
 ## DepthStackLoader — `src/styles/depthstack-loader.js`
 
 Floating panels in real perspective: stacked sheets translated apart on

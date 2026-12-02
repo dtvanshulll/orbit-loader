@@ -1,0 +1,12 @@
+/* MasonryLoader — the masonry wall that reflows with a glide. Items
+   are absolutely positioned by the loader; the container's height
+   comes from the tallest column. */
+
+.orbit-loader-masonry {
+  position: relative;
+}
+
+.orbit-loader-masonry > * {
+  box-sizing: border-box;
+  will-change: transform;
+}
