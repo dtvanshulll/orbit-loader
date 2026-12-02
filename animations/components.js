@@ -1858,5 +1858,67 @@
       zoom: 1.05
     }
   },
+
+  {
+    name: "Shuffle",
+    style: "shuffle",
+    group: "data",
+    motion: "state",
+    note: "A list that reorders itself with a FLIP glide — items travel to their new spots instead of jumping, so the reorder reads as a decision",
+    tags: ['shuffle', 'reorder', 'flip', 'list', 'queue', 'leaderboard', 'priority'],
+    box: {
+      width: 220, height: 140, borderRadius: 8,
+      styleCss: "display:flex;align-items:center;justify-content:center",
+      html: "<div class='tsf-demo' style='width:186px;display:flex;flex-direction:column;gap:5px'>" +
+        "<div style='display:flex;align-items:center;gap:8px;background:#262420;border:1px solid #33312c;border-radius:6px;padding:7px 10px'>" +
+        "<span style='width:5px;height:5px;border-radius:50%;background:#45423a;flex:none'></span>" +
+        "<span style='font:400 11.5px/1 Lora,Georgia,serif;color:#faf9f5'>Fix login race</span></div>" +
+        "<div style='display:flex;align-items:center;gap:8px;background:#262420;border:1px solid #33312c;border-radius:6px;padding:7px 10px'>" +
+        "<span style='width:5px;height:5px;border-radius:50%;background:#45423a;flex:none'></span>" +
+        "<span style='font:400 11.5px/1 Lora,Georgia,serif;color:#b0aea5'>Ship v0.2.0</span></div>" +
+        "<div style='display:flex;align-items:center;gap:8px;background:#262420;border:1px solid #33312c;border-radius:6px;padding:7px 10px'>" +
+        "<span style='width:5px;height:5px;border-radius:50%;background:#45423a;flex:none'></span>" +
+        "<span style='font:400 11.5px/1 Lora,Georgia,serif;color:#b0aea5'>Audit tokens</span></div>" +
+        "<div style='display:flex;align-items:center;gap:8px;background:#262420;border:1px solid #33312c;border-radius:6px;padding:7px 10px'>" +
+        "<span style='width:5px;height:5px;border-radius:50%;background:#45423a;flex:none'></span>" +
+        "<span style='font:400 11.5px/1 Lora,Georgia,serif;color:#8f8d84'>Write changelog</span></div></div>"
+    },
+    options: { intervalMs: 2600, durationMs: 480, moveFrom: "last" }
+  },
+
+  {
+    name: "Speed Dial",
+    style: "speeddial",
+    group: "overlays",
+    motion: "state",
+    note: "A trigger that fans its actions out along one direction with staggered scale-in — each emerges from the button's edge a beat after the last, and the close reverses the stagger",
+    tags: ['speeddial', 'fab', 'actions', 'fan', 'stagger', 'trigger', 'menu'],
+    box: {
+      width: 220, height: 140, borderRadius: 8,
+      styleCss: "display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px"
+    },
+    options: { actions: ["Edit", "Duplicate", "Delete"], trigger: "+", direction: "up", durationMs: 300, restMs: 1600 }
+  },
+
+  {
+    name: "Swap",
+    style: "swap",
+    group: "transitions",
+    motion: "state",
+    note: "Two panels trading places — the leaving one accelerates out and fades, the arriving one decelerates in; the log-in / sign-up flip",
+    tags: ['swap', 'panels', 'flip', 'sign in', 'sign up', 'wizard', 'transition'],
+    box: {
+      width: 220, height: 140, borderRadius: 8,
+      styleCss: "display:flex;align-items:center;justify-content:center",
+      html: "<div class='tsw-demo' style='position:relative;width:184px;height:100px'>" +
+        "<div style='position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:#262420;border:1px solid #33312c;border-radius:8px'>" +
+        "<span style='font:600 12px/1 Poppins,Arial,sans-serif;color:#faf9f5'>Welcome back</span>" +
+        "<span style='font:400 10.5px/1 Lora,Georgia,serif;color:#8f8d84'>Sign in to continue</span></div>" +
+        "<div style='position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:#262420;border:1px solid #33312c;border-radius:8px'>" +
+        "<span style='font:600 12px/1 Poppins,Arial,sans-serif;color:#faf9f5'>Create account</span>" +
+        "<span style='font:400 10.5px/1 Lora,Georgia,serif;color:#8f8d84'>Start your first project</span></div></div>"
+    },
+    options: { axis: "x", exitMs: 170, durationMs: 300, restMs: 2600 }
+  }
 );
 })(typeof window !== "undefined" ? window : this);

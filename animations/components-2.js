@@ -381,6 +381,55 @@
       html: "<span class='tfl-demo' style='font:600 12px/1 Poppins,Arial,sans-serif;letter-spacing:0.04em;color:#faf9f5;background:#33312c;border:1px solid #45423a;border-radius:6px;padding:9px 14px'>Row copied</span>"
     },
     options: { intensity: 1.35, durationMs: 450, restMs: 1400 }
+  },
+
+  {
+    name: "Shake",
+    style: "shake",
+    group: "feedback",
+    motion: "state",
+    note: "A damped horizontal judder that settles — the invalid field, the rejected card: the element physically resisting and giving up",
+    tags: ['shake', 'error', 'invalid', 'attention', 'reject', 'no', 'micro'],
+    box: {
+      width: 200, height: 84, borderRadius: 8,
+      styleCss: "display:flex;align-items:center;justify-content:center",
+      html: "<div class='tsh-demo' style='width:168px;padding:9px 12px;background:#262420;border:1px solid #45423a;border-radius:6px'>" +
+        "<div style='font:500 10.5px/1 Poppins,Arial,sans-serif;letter-spacing:0.04em;color:#8f8d84;margin-bottom:6px'>WORKSPACE NAME</div>" +
+        "<div style='font:400 12px/1 Lora,Georgia,serif;color:#faf9f5'>orbit-copy-2</div></div>"
+    },
+    options: { variant: "default", durationMs: 600, restMs: 1600 }
+  },
+
+  {
+    name: "Count Up",
+    style: "countup",
+    group: "feedback",
+    motion: "state",
+    note: "A number that counts itself up to its value — the stat that reads as something that just happened instead of data that was always there",
+    tags: ['countup', 'number', 'stat', 'dashboard', 'total', 'counter'],
+    box: {
+      width: 180, height: 84, borderRadius: 8,
+      styleCss: "display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:0 16px",
+      html: "<span style='font:500 10.5px/1 Poppins,Arial,sans-serif;letter-spacing:0.04em;color:#8f8d84'>DEPLOYS THIS WEEK</span>" +
+        "<span class='tcu-demo' style='font:600 22px/1.2 Poppins,Arial,sans-serif;color:#faf9f5;font-variant-numeric:tabular-nums'>0</span>"
+    },
+    options: { value: 12847, durationMs: 2200, restMs: 2400 }
+  },
+
+  {
+    name: "Zoom",
+    style: "zoom",
+    group: "media",
+    motion: "state",
+    note: "The thumbnail flies up to a full-stage preview and settles back into place — inspect the detail without losing where you were",
+    tags: ['zoom', 'preview', 'lightbox', 'image', 'expand', 'inspect'],
+    box: {
+      width: 160, height: 108, borderRadius: 8,
+      styleCss: "display:flex;align-items:center;justify-content:center",
+      html: "<div class='tzm-demo' style='width:120px;height:76px;border-radius:6px;background:#1c1b19;border:1px solid #33312c;display:flex;align-items:center;justify-content:center;color:#8f8d84'>" +
+        "<svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='3' width='18' height='18' rx='2'/><circle cx='8.5' cy='8.5' r='1.5'/><path d='M21 15l-5-5L5 21'/></svg></div>"
+    },
+    options: { maxWidth: 0.85, maxHeight: 0.85, durationMs: 380, restMs: 1600 }
   }
   );
 })(typeof window !== "undefined" ? window : this);
