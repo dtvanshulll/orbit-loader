@@ -122,7 +122,53 @@
     }
     try { document.dispatchEvent(new Event("pg-dest-change")); } catch (e) {}
     try { document.dispatchEvent(new Event("pg-intro-change")); } catch (e) {}
+
+    /* Write the destination into the URL as it changes. Deep links worked
+       inbound only — clicking a tab left the URL untouched, so a reload
+       landed back on the intro no matter where you were. replaceState, not
+       pushState: the destination is a view, not a history entry, and the
+       hash must simply be truthful at reload time. */
+    try {
+      var url = name === "home" ? global.location.pathname + global.location.search
+                                 : "#" + name;
+      global.history.replaceState(null, "", url);
+    } catch (e) { /* sandboxed/file contexts may refuse; deep links still work */ }
   }
+
+  /* Remember where you were across a reload. The browser's own scroll
+     restoration cannot do this here: the catalog builds after load, so the
+     document is too short at the browser's restore moment and the position
+     clamps to the top. We take over (scrollRestoration manual), save the
+     destination + scroll offset when the page is left, and restore both
+     after the catalog has finished building. */
+  var WHERE_KEY = "pg-where";
+
+  function saveWhere() {
+    try {
+      global.sessionStorage.setItem(WHERE_KEY, JSON.stringify({
+        dest: current, y: global.scrollY || 0
+      }));
+    } catch (e) { /* private mode / quota: live without the memory */ }
+  }
+
+  function restoreWhere() {
+    var saved = null;
+    try { saved = JSON.parse(global.sessionStorage.getItem(WHERE_KEY) || "null"); }
+    catch (e) { saved = null; }
+    if (saved && saved.dest === current && saved.y > 0) {
+      global.scrollTo(0, saved.y);
+    }
+  }
+
+  if (global.history && "scrollRestoration" in global.history) {
+    global.history.scrollRestoration = "manual";
+  }
+  global.addEventListener("pagehide", saveWhere);
+  global.addEventListener("visibilitychange", function () {
+    /* A phone switching apps may never fire pagehide before the tab is
+       frozen — save at the last visible moment too. */
+    if (global.document.visibilityState === "hidden") saveWhere();
+  });
 
   /** Build the header tabs and wire every destination entry point. */
   function initDestinations() {
@@ -219,4 +265,5 @@
   PG.setDest = setDest;
   PG.initDestinations = initDestinations;
   PG.placeIndicator = placeIndicator;
+  PG.restoreWhereYouWere = restoreWhere;
 })(typeof window !== "undefined" ? window : this);

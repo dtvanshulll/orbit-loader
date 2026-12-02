@@ -17,13 +17,16 @@
  * than nothing. Reduced motion: the lattice renders at rest, fully
  * assembled, with no spin/bob/drift/dolly.
  *
- * Two deliberate deferrals carried over from the previous version. It
- * boots on idle, not on load — the backdrop is the last thing a page
- * needs. And it skips entirely under automation (navigator.webdriver, or
- * a HeadlessChrome user agent): a full-viewport GL surface behind every
- * rendered card is the difference between a deterministic headless gate
- * and a GPU-process coin flip, and the decoration is exactly what the
- * gates don't need.
+ * Two deliberate deferrals carried over from the previous version. It boots
+ * as soon as the script evaluates — it sits directly before pg-main.js, whose
+ * synchronous 349-card build hogs the main thread for seconds; waiting for
+ * idle meant the backdrop appeared only AFTER that build, seconds of flat
+ * background on every visit (a user-reported defect). Booting here puts the
+ * lattice in the first paint. It still skips entirely under automation
+ * (navigator.webdriver, or a HeadlessChrome user agent): a full-viewport GL
+ * surface behind every rendered card is the difference between a
+ * deterministic headless gate and a GPU-process coin flip, and the decoration
+ * is exactly what the gates don't need.
  */
 (function (global) {
   "use strict";
@@ -227,11 +230,10 @@
     }
   }
 
-  function idle(fn) {
-    if (global.requestIdleCallback) global.requestIdleCallback(fn, { timeout: 2500 });
-    else global.setTimeout(fn, 1200);
-  }
-
-  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", function () { idle(boot); });
-  else idle(boot);
+  /* Boot now if the body exists (this script sits at the end of <body>),
+     else on DOMContentLoaded — never later. The idle deferral this replaces
+     put first paint of the lattice behind the catalog build. */
+  if (doc.body) boot();
+  else if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })(typeof window !== "undefined" ? window : this);

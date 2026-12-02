@@ -111,6 +111,10 @@
     // homepage routing.
     PG.initDestinations();
     fillDestinationCounts(list);
+    // The catalog is complete and the destination from the hash (or the
+    // default) is applied — the one moment a saved scroll offset can be
+    // restored without clamping to a half-built page.
+    if (PG.restoreWhereYouWere) PG.restoreWhereYouWere();
     // The Docs destination renders itself from the repository's own
     // markdown and works on the home page too (the MCP band's copy
     // button lives there), so it boots with the rest of the shell.
