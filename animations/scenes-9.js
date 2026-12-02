@@ -125,7 +125,7 @@
   },
   {
     name: "Comment Field",
-    category: "Contact",
+    category: "Feedback",
     style: "input",
     motion: "micro",
     note: "A composer row: the comment types itself, the send button arms beside it",
