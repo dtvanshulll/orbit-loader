@@ -120,16 +120,24 @@ place grouping is authored.
 - Cards in `animations/*.js` are stamped with the same `group` by
   `scripts/annotate-groups.js`, so search, filters and MCP can filter without
   re-deriving the mapping.
-- Blocks are **not** in the taxonomy. A block carries its own `category`
-  (Dashboard, Pricing, …), and the Blocks rail lists those categories as plain
-  rows under "All blocks" — a facet per category would be a disclosure holding
-  exactly one row.
+- Blocks are **not** in `catalog/groups.js`. A block carries its own
+  `category` (Dashboard, Pricing, …), and those categories are bundled into
+  **supergroups** by `catalog/block-groups.js` — the same authored,
+  one-file discipline, one layer up: 15 supergroups, every category mapped
+  to exactly one, enforced by `scripts/check-block-groups.js` (in
+  `npm test`). The Blocks rail builds one collapsible facet per supergroup
+  with the category rows beneath (a facet per category would be a
+  disclosure holding exactly one row), and `traceloop_search`'s `group`
+  filter accepts supergroup ids too.
 - `scripts/check-groups.js` fails `npm test` when a style is in no group, in two
   groups, when a group falls below three styles, or when a card's stamped group
   disagrees with the taxonomy. Never fix a failure by editing the test.
 
 Add a component: put its style in exactly one group in `catalog/groups.js`, run
-`node scripts/annotate-groups.js`, then `npm test`.
+`node scripts/annotate-groups.js`, then `npm test`. Add a block category: put
+it in exactly one supergroup in `catalog/block-groups.js` and register it in
+`SCENE_SECTIONS` in `playground/js/pg-sections.js` — the block-groups gate
+fails the build otherwise.
 
 ## Code / Tune tabs (binding)
 

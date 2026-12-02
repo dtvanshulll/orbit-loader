@@ -8,10 +8,13 @@
  * the page — a second copy of the same names under the hero was the thing this
  * replaces.
  *
- * The taxonomy itself lives in catalog/groups.js so the playground (sections +
- * this sidebar), the audit script and the MCP server all read one list. Blocks
- * are not in it: a block belongs to its own `category` (Dashboard, Pricing, …),
- * so the Blocks destination gets one row per category instead.
+ * The taxonomy itself lives in catalog/groups.js (styles) and
+ * catalog/block-groups.js (the supergroup layer above the blocks' own
+ * categories) so the playground (sections + this sidebar), the audit
+ * scripts and the MCP server all read one list. Blocks carry their own
+ * `category` (Dashboard, Pricing, …) and are bundled into supergroups
+ * here: the Blocks rail gets one collapsible facet per supergroup with
+ * the category rows beneath, mirroring the style rails.
  */
 (function (global) {
   "use strict";
@@ -240,8 +243,12 @@
     var frag = doc.createDocumentFragment();
 
     if (dest === "blocks") {
-      /* Blocks group by their own category, sorted; each row filters by
-         "cat:<name>". */
+      /* Blocks group by their own `category`, and the categories themselves
+         group by the authored supergroup taxonomy (catalog/block-groups.js)
+         — one collapsible facet per supergroup, the same shape the style
+         rails use, instead of 90+ equally-weighted flat rows. Categories
+         keep their own rows beneath (they still filter by "cat:<name>");
+         the supergroup is the container, not a filter. */
       var seen = {}, cats = [];
       for (var c = 0; c < cards.length; c++) {
         var cat = cards[c].cfg && cards[c].cfg.category;
@@ -249,17 +256,39 @@
         seen[cat] = 1;
         cats.push(cat);
       }
-      cats.sort(function (a, b) { return a.localeCompare(b); });
       var blockTotal = 0;
       for (var b = 0; b < cards.length; b++) if (cards[b].cfg && cards[b].cfg.category) blockTotal++;
       frag.appendChild(allRow(hooks, "All blocks", blockTotal));
-      /* Block categories are leaves, not containers: a facet per category
-         would be a disclosure holding exactly one row. They are a plain list
-         under the "All blocks" reset. */
-      for (var k = 0; k < cats.length; k++) {
-        var key = "cat:" + cats[k].toLowerCase();
-        frag.appendChild(styleRow(hooks, key, cats[k], countFor(cards, key, dest)));
+
+      var blockTaxonomy = (global.TraceLoopBlockGroups && global.TraceLoopBlockGroups.BLOCK_GROUPS) || [];
+      var placed = {};
+      for (var gi = 0; gi < blockTaxonomy.length; gi++) {
+        var supergroup = blockTaxonomy[gi];
+        var rows = [];
+        var total = 0;
+        for (var ci = 0; ci < supergroup.categories.length; ci++) {
+          var name = supergroup.categories[ci];
+          if (!seen[name]) continue;      /* no blocks in it on this page */
+          placed[name] = 1;
+          var key = "cat:" + name.toLowerCase();
+          var n = countFor(cards, key, dest);
+          if (!n) continue;               /* a 0-badge row promises an empty page */
+          total += n;
+          rows.push(styleRow(hooks, key, name, n));
+        }
+        if (!rows.length) continue;       /* a supergroup with nothing here */
+        frag.appendChild(facet(supergroup.id, supergroup.label, total, rows));
       }
+      /* Defensive: a category the taxonomy does not know must still be
+         reachable. check-block-groups.js makes this unreachable in CI;
+         this keeps a future config visible instead of silently dropped. */
+      var other = [];
+      for (var u = 0; u < cats.length; u++) {
+        if (placed[cats[u]]) continue;
+        var ukey = "cat:" + cats[u].toLowerCase();
+        other.push(styleRow(hooks, ukey, cats[u], countFor(cards, ukey, dest)));
+      }
+      if (other.length) frag.appendChild(facet("other", "Other", other.length, other));
       own.appendChild(frag);
       return;
     }

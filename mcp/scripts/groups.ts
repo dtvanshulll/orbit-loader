@@ -79,5 +79,34 @@ const md = (await client.callTool({
 } as never)) as never as TextResult;
 assert.ok(/Group: forms \(Inputs & Fields\)/.test(md.content[0].text), "results show id and label");
 
+// ---- block supergroups (catalog/block-groups.js) ----
+
+// 8. list_categories nests the categories under their supergroups
+const cats = (await client.callTool({ name: "traceloop_list_categories", arguments: {} } as never)) as never as TextResult;
+const catText = cats.content[0].text;
+assert.ok(/## Commerce & Payments \(\d+\)/.test(catText), "a supergroup heads its section with a count");
+assert.ok(/- Pricing \(\d+\)/.test(catText), "each category keeps its row and count");
+assert.ok(/Pass a supergroup id/.test(catText), "the listing says the ids are usable as a filter");
+
+// 9. filtering by a block supergroup id returns only blocks whose
+//    category maps into it
+const commerce = await search({ query: "pricing checkout cart", group: "commerce", destination: "blocks", limit: 20, response_format: "json" });
+assert.ok(commerce.structuredContent.count > 0, "a supergroup id returns hits");
+const ALLOWED = new Set(["Pricing", "Checkout", "Shopping Cart", "Billing", "Order History", "Product", "Product Card"]);
+for (const r of commerce.structuredContent.results) {
+  assert.ok(r.category && ALLOWED.has(r.category as string), "every hit is a commerce block, got " + r.category);
+}
+
+// 10. by label, casing-insensitive, same set as the id
+const bySupLabel = await search({ query: "pricing checkout cart", group: "Commerce & Payments", destination: "blocks", limit: 20, response_format: "json" });
+assert.equal(bySupLabel.structuredContent.count, commerce.structuredContent.count, "the supergroup label selects the same set");
+
+// 11. an unknown name is refused with BOTH families listed
+const bogus2 = (await client.callTool({
+  name: "traceloop_search",
+  arguments: { query: "pricing", group: "nonexistent", limit: 5 }
+} as never)) as never as TextResult;
+assert.ok(/Block supergroups:/.test(bogus2.content[0].text), "the refusal names the supergroup family too");
+
 console.log("Group checks passed");
 await client.close();

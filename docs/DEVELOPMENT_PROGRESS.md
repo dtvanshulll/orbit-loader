@@ -3519,3 +3519,37 @@ All gates green after each commit: smoke 231 files / 349 animations, audit
 catalog, groups (13 groups, min floor held), tokens (60 roles), palette,
 motion, grid, radius, bundle, react, browser gates (LEAK 0 / XSS 0 / ARIA 0 /
 STRESS 23/23), registry (349 configs, 92 categories, 166 styles).
+
+## Block supergroup layer — built (this session)
+
+The 15-supergroup proposal from `docs/audit/BLOCKS-TAXONOMY-AUDIT.md` was
+approved and shipped after a review pass corrected it (five unmapped
+categories, wrong per-group sums, a mis-filed Comment Field, stale headline
+numbers — see the audit doc's "Review findings").
+
+- `catalog/block-groups.js` — the authored taxonomy: 15 supergroups, all 92
+  block categories mapped exactly once, total 164 blocks. Same discipline as
+  `catalog/groups.js`: grouping is authored here, never auto-generated.
+- `scripts/check-block-groups.js` — the gate, in `npm test` after
+  `check-groups.js`: fails on an unmapped category, a category in two
+  supergroups, or a mapped name no config uses.
+- Playground Blocks rail (`pg-groups.js`): one collapsible facet per
+  supergroup with the category rows beneath — the styles sidebar's own
+  pattern, so the collapse animation from the micro-motion pass applies for
+  free. Category rows still filter by `cat:<name>`; the supergroup is the
+  container, not a filter. A defensive "Other" facet catches any category
+  the taxonomy does not know (unreachable while the gate is green).
+- MCP server: `catalog.blockGroups` + `blockGroupOf` loaded from the repo
+  (same never-a-copy rule); `traceloop_search`'s `group` filter accepts
+  supergroup ids and labels (style groups keep precedence); unknown names
+  are refused with both families listed; `traceloop_list_categories` nests
+  categories under their supergroups with counts. `mcp/scripts/groups.ts`
+  gained supergroup checks (id, label, casing, refusal message).
+- AGENTS.md/CLAUDE.md updated: the blocks bullet now describes the
+  supergroup layer and how to add a block category.
+
+Verified in a browser: 15 facets render with correct labels/counts
+(Authentication & Access 12, Commerce & Payments 17, Dashboards & Data 21,
+…), 92 category rows + All blocks, collapse/expand animates and aria state
+tracks. All gates green including the new BLOCK GROUPS gate; MCP smoke,
+integration and group checks pass.

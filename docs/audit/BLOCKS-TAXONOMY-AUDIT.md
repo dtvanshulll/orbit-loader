@@ -54,7 +54,17 @@ This is the concrete answer to "scattered": **blocks have categories, but
 no groups of categories**, so a 10-member category and a 1-member category
 read as equally important rows in the nav.
 
-## Proposed supergroup layer (for review, not yet applied)
+## Proposed supergroup layer — APPROVED AND APPLIED 2026-12-02
+
+Built as  + BLOCK GROUPS OK — 92 categories in 15 supergroups, 92 of 92 mapped, every block covered (auth-access:12, commerce:17, dashboards:21, forms-feedback:14, nav-shell:15, marketing:8, social-proof:8, messaging:6, content-media:7, status-system:7, search-discovery:4, settings-account:8, scheduling:6, files-uploads:4, utility-misc:27) (in
+`npm test`), the playground Blocks rail (one collapsible facet per
+supergroup via pg-groups.js's shared facet()), and MCP support
+(`traceloop_search`'s `group` filter accepts supergroup ids/labels;
+`traceloop_list_categories` nests categories under their supergroups).
+The corrected mapping below is what shipped, verbatim.
+
+---
+### Original proposal (kept for the record)
 
 This is a *proposal*, not an edit — `catalog/groups.js`'s own header says
 grouping must be deliberately authored in one place, and blocks currently

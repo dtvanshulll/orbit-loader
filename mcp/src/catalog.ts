@@ -40,6 +40,9 @@ export interface GroupDoc {
   label: string;
   note: string;
   count: number;
+  /** Block supergroups only: the member categories, in authored order.
+   *  Style groups omit it (their members are styles, listed elsewhere). */
+  categories?: string[];
 }
 
 export interface Catalog {
@@ -48,6 +51,11 @@ export interface Catalog {
   categories: string[];
   /** The functional taxonomy, with live counts. Shared with the playground. */
   groups: GroupDoc[];
+  /** The supergroup layer above the blocks' own categories, with live
+   *  counts. Shared with the playground's Blocks rail. */
+  blockGroups: GroupDoc[];
+  /** category -> supergroup id, for filtering blocks by supergroup. */
+  blockGroupOf: Map<string, string>;
 }
 
 /** The repo root: mcp/'s parent, or TRACELOOP_ROOT when set. Paths are
@@ -213,6 +221,48 @@ function loadGroups(cards: CardConfig[]): GroupDoc[] {
   }));
 }
 
+/** The block supergroup taxonomy (catalog/block-groups.js), with live
+ *  counts. Same contract as loadGroups: read from the repo, never a copy,
+ *  and degrading to [] when the file is absent so the server still boots. */
+function loadBlockGroups(cards: CardConfig[]): GroupDoc[] {
+  const file = path.join(repoRoot(), "catalog", "block-groups.js");
+  if (!fs.existsSync(file)) return [];
+  const stub: Record<string, unknown> = {};
+  try {
+    const run = new Function("window", "module", safeRead(file));
+    run(stub, { exports: {} });
+  } catch {
+    return [];
+  }
+  const api = (stub as { TraceLoopBlockGroups?: { BLOCK_GROUPS?: Array<{ id: string; label: string; note?: string; categories: string[] }> } }).TraceLoopBlockGroups;
+  const groups = api && api.BLOCK_GROUPS ? api.BLOCK_GROUPS : [];
+  return groups.map((g) => ({
+    id: g.id,
+    label: g.label,
+    note: g.note || "",
+    count: cards.filter((c) => c.category && g.categories.includes(c.category)).length,
+    categories: g.categories
+  }));
+}
+
+/** The flat category -> supergroup id map, read once per catalog load. */
+function loadBlockGroupMap(): Map<string, string> {
+  const file = path.join(repoRoot(), "catalog", "block-groups.js");
+  const map = new Map<string, string>();
+  if (!fs.existsSync(file)) return map;
+  const stub: Record<string, unknown> = {};
+  try {
+    const run = new Function("window", "module", safeRead(file));
+    run(stub, { exports: {} });
+  } catch {
+    return map;
+  }
+  const api = (stub as { TraceLoopBlockGroups?: { byCategory?: Record<string, string> } }).TraceLoopBlockGroups;
+  const byCategory = api && api.byCategory ? api.byCategory : {};
+  for (const [category, id] of Object.entries(byCategory)) map.set(category, id);
+  return map;
+}
+
 let cached: Catalog | null = null;
 let cachedStamp = "";
 
@@ -250,7 +300,14 @@ export function getCatalog(): Catalog {
   const categories = Array.from(
     new Set(cards.filter((c) => c.category).map((c) => c.category as string))
   ).sort();
-  cached = { cards, styles, categories, groups: loadGroups(cards) };
+  cached = {
+    cards,
+    styles,
+    categories,
+    groups: loadGroups(cards),
+    blockGroups: loadBlockGroups(cards),
+    blockGroupOf: loadBlockGroupMap()
+  };
   return cached;
 }
 

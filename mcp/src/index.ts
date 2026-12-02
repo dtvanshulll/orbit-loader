@@ -197,7 +197,7 @@ Use traceloop_get_component when you already know the exact name.`,
         destination: z.enum(["animations", "components", "blocks", "all"]).default("all")
           .describe("Restrict to one destination, or 'all'"),
         group: z.string().min(2).max(40).optional()
-          .describe("Restrict to one category, by id or by label: text, buttons, forms, nav, feedback, overlays, surfaces, data, loaders, transitions, scenes — or \"Inputs & Forms\" and the like. See traceloop_list_styles for the current list with counts"),
+          .describe("Restrict to one category, by id or by label: text, buttons, forms, nav, feedback, overlays, surfaces, data, loaders, transitions, scenes — or \"Inputs & Forms\" and the like. Block supergroups work too: commerce, dashboards, marketing, utility-misc, … See traceloop_list_styles for the style categories and traceloop_list_categories for the block supergroups, both with counts"),
         limit: z.number().int().min(1).max(50).default(20).describe("Maximum number of results"),
         response_format: z.enum(ResponseFormat).default(ResponseFormat.MARKDOWN)
           .describe("'markdown' for readable text, 'json' for structured data")
@@ -207,14 +207,18 @@ Use traceloop_get_component when you already know the exact name.`,
     async ({ query, destination, group, limit, response_format }) => {
       const catalog = getCatalog();
       const chosen = group ? resolveGroup(catalog.groups, group) : null;
-      if (group && !chosen) {
+      /* Style groups keep precedence; block supergroups are the fallback,
+         so a name that means both resolves to the style group. */
+      const chosenBlock = !chosen && group ? resolveGroup(catalog.blockGroups, group) : null;
+      if (group && !chosen && !chosenBlock) {
         /* A filter that matches nothing is a usage error, not an empty
            catalog: say which categories exist so the caller can retry. */
         const ids = catalog.groups.map((g) => `\`${g.id}\` (${g.label})`).join(", ");
+        const blockIds = catalog.blockGroups.map((g) => `\`${g.id}\` (${g.label})`).join(", ");
         return {
           content: [{
             type: "text",
-            text: `Unknown category '${group}'. Use one of: ${ids}.`
+            text: `Unknown category '${group}'. Style categories: ${ids}. Block supergroups: ${blockIds}.`
           }]
         };
       }
@@ -224,6 +228,8 @@ Use traceloop_get_component when you already know the exact name.`,
         .filter((h) => h.score > 0)
         .filter((h) => destination === "all" || destinationOf(h.card) === destination)
         .filter((h) => !chosen || h.card.group === chosen.id)
+        .filter((h) => !chosenBlock ||
+          (h.card.category != null && catalog.blockGroupOf.get(h.card.category) === chosenBlock.id))
         .sort((a, b) => b.score - a.score)
         .slice(0, limit)
         .map((h) => h.card);
@@ -236,6 +242,7 @@ Use traceloop_get_component when you already know the exact name.`,
       if (!hits.length) {
         const where = [
           chosen ? `category ${chosen.label}` : "",
+          chosenBlock ? `section ${chosenBlock.label}` : "",
           destination !== "all" ? `destination ${destination}` : ""
         ].filter(Boolean).join(" and ");
         return {
@@ -249,7 +256,7 @@ Use traceloop_get_component when you already know the exact name.`,
       }
       const text = [
         `# TraceLoop demos matching '${query}'` +
-          (chosen ? ` in ${chosen.label}` : ""), ``,
+          (chosen ? ` in ${chosen.label}` : chosenBlock ? ` in ${chosenBlock.label}` : ""), ``,
         hits.map((card) => formatCard(card, catalog.groups)).join("\n\n")
       ].join("\n");
       return { content: [{ type: "text", text: text.slice(0, CHARACTER_LIMIT) }] };
@@ -427,8 +434,32 @@ Use it to browse the composed blocks by theme, then traceloop_search with the ca
         if (!card.category) continue;
         counts.set(card.category, (counts.get(card.category) || 0) + 1);
       }
-      const rows = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
-      const text = rows.map(([cat, n]) => `- ${cat} (${n})`).join("\n");
+      /* Nested under the authored supergroups (catalog/block-groups.js):
+         the same data the Blocks rail shows, so a caller sees the
+         navigation shape and can pass a supergroup id as `group` in
+         traceloop_search. Unmapped categories would be unreachable — the
+         gate makes that a build failure, this renders them under Other. */
+      const lines: string[] = [];
+      const placed = new Set<string>();
+      for (const bg of catalog.blockGroups) {
+        const members = (bg.categories || []).filter((c) => counts.has(c));
+        if (!members.length) continue;
+        const total = members.reduce((sum, c) => sum + (counts.get(c) || 0), 0);
+        lines.push(`## ${bg.label} (${total})`);
+        for (const cat of members) {
+          placed.add(cat);
+          lines.push(`- ${cat} (${counts.get(cat)})`);
+        }
+        lines.push("");
+      }
+      const other = Array.from(counts.keys()).filter((c) => !placed.has(c)).sort();
+      if (other.length) {
+        lines.push("## Other");
+        for (const cat of other) lines.push(`- ${cat} (${counts.get(cat)})`);
+        lines.push("");
+      }
+      lines.push("Pass a supergroup id (e.g. `commerce`) as `group` in traceloop_search to narrow to one section.");
+      const text = lines.join("\n");
       return { content: [{ type: "text", text: `# TraceLoop block categories\n\n${text}` }] };
     }
   );
