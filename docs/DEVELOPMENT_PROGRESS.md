@@ -3473,3 +3473,49 @@ of a breadcrumb now that there are thirteen of them.
 that blocks carry, so the page claimed 138 styles for a library of 137.
 
 - Form primitives: DatePickerLoader + TextareaLoader shipped (audit P1 gaps); catalogue 331 cards / 154 styles; forms-verify 24/24.
+
+## Audit-driven fix pass + taxonomy application + playground motion (this session)
+
+`docs/COMPONENT-AUDIT.md` (the merged 2,851-line audit of all 166 styles and
+~340 blocks) is now fully actioned. Three commits:
+
+- **`dd34378` / `c297bd8` (earlier in session)** — fix passes 1 and 2:
+  text/buttons/forms/controls/nav, then feedback/data/loaders/transitions/
+  scenes and ~20 demo-config defects. Loaders' group-wide reduced-motion bug
+  fixed (all six looping styles now paint a static resting frame). New tokens:
+  `--tl-control-line`, `--tl-scrim`, `--tl-skeleton-*`, `--tl-tone-*`.
+- **`ec61abd` — fix pass 3**: cards + media groups and the small leftovers —
+  accordion reduced-motion height, radius-scale normalization (split 3px,
+  chat/blurup/cellglide/elasticstack 9-12px, sharedtooltip 5px), speeddial pop
+  elevation, dock `isRunning()` truthfulness, swipe/carousel/glowfollow/
+  cursortrail/cursorcard blur+listener-leak cleanup, coverflow tab-reachable
+  invisible slides, deckfan style-clobbering destroy, lightbox dead code +
+  false doc claim + trap/listener teardown, tilt namespace + coarse-pointer
+  guard, avatar live reduced-motion re-read, and the callback parity wins
+  (like onChange, bookmark color, voting/sharebar durationMs, fab onOpen/
+  onClose, sharebar onChange + href scheme allowlist, input onSettled, search
+  onOpen/onClose, blurup onLoad/onError). STYLES-UI.md option tables updated.
+- **`45b0cce` — taxonomy applied**: the consolidated move list landed in
+  `catalog/groups.js` in one pass (17 style moves; marquee/scrollvelocity
+  deliberately deferred as the audit's maintainer call) and 13 block category
+  moves (Recording/Video Player/Finance registered in SCENE_SECTIONS;
+  Countdown/CTA/Landing/Reviews emptied and removed). Cards re-stamped in
+  place; every group stays above the three-style floor; 166 styles, 92 block
+  categories.
+- **`69278d8` — playground micro-motion pass** (from
+  `docs/audit/PLAYGROUND-MOTION-PROMPT.md`): sidebar group collapse animates
+  (height+opacity, AccordionLoader's treatment, `hidden` stays the a11y
+  source of truth); every copy button swaps through IconSwapLoader (the
+  redundant CSS pop keyframe removed); the filter's results line, empty state
+  and search clear fade at `--pg-dur-fast`; the tab strip keeps its
+  hand-rolled underline with the TabLoader divergence now documented as
+  deliberate. Mobile drawer and Gap 5 (toast) untouched per the audit.
+
+Deliberately NOT applied (recorded in the audit): breaking callback renames,
+YAGNI feature gaps, block copy rewrites, `stepperinput` aria-live ordering and
+`combobox` blur race (need real AT verification).
+
+All gates green after each commit: smoke 231 files / 349 animations, audit
+catalog, groups (13 groups, min floor held), tokens (60 roles), palette,
+motion, grid, radius, bundle, react, browser gates (LEAK 0 / XSS 0 / ARIA 0 /
+STRESS 23/23), registry (349 configs, 92 categories, 166 styles).
