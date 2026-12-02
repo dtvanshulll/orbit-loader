@@ -84,7 +84,8 @@
     }
     function flushCode() {
       out.push('<div class="pg-docs-code">' +
-        '<button type="button" class="pg-docs-code-copy" data-copy-code>Copy</button>' +
+        '<button type="button" class="pg-docs-code-copy" data-copy-code aria-label="Copy code">' +
+        (PG.docsCodeCopyIcon || "") + "</button>" +
         "<pre><code>" + esc(code.join("\n")) + "</code></pre></div>");
       code = [];
     }

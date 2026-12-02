@@ -314,38 +314,67 @@ body.pg-docs-open .pg-footer { display: none; }
   letter-spacing: -0.01em;
   scroll-margin-top: calc(var(--pg-header-h) + 20px);
 }
-/* Copy for AI: a small split control next to each section heading so a
-   reader can hand the real reference text to an assistant instead of
-   screen-scraping the rendered page. */
-.pg-docs-copybar {
-  position: sticky;
-  top: calc(var(--pg-header-h) + 10px);
-  z-index: 5;
-  display: inline-block;
-  margin: 0 0 16px;
-  padding: 4px 6px 4px 0;
-  /* Opaque page background: the bar pins under the header while its
-     section scrolls, and body text must not show through it. */
-  background: var(--pg-bg);
+/* The section heading and its "Copy page" action share one row — the
+   button reads as a toolbar action on the title, not a floating extra. */
+.pg-docs-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 0 0 8px;
 }
+.pg-docs-head-row > .pg-docs-h2 { margin: 0; }
+
+.pg-docs-copybar { position: relative; flex: none; }
 .pg-docs-copybar-btn {
-  font: 500 12.5px/1 var(--pg-font-body);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 500 12px/1 var(--pg-font-body);
   color: var(--pg-secondary);
   background: var(--pg-raised);
   border: 1px solid var(--pg-border);
   border-radius: 6px;
-  padding: 7px 12px;
+  padding: 6px 10px;
   cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color 0.15s ease, border-color 0.15s ease, transform 100ms ease;
 }
+.pg-docs-copybar-btn svg { flex: none; opacity: 0.85; }
 .pg-docs-copybar-btn:hover { color: var(--pg-text); border-color: var(--pg-muted); }
+.pg-docs-copybar-btn:active { transform: scale(0.96); }
 .pg-docs-copybar-btn:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 2px; }
+.pg-docs-copybar-btn[aria-expanded="true"] svg:last-child { transform: rotate(180deg); }
+.pg-docs-copybar-btn svg:last-child { transition: transform var(--pg-dur-fast) var(--pg-ease-out); }
+.pg-docs-copybar-label { min-width: 5.5ch; text-align: left; }
+
+/* The clipboard/check cross-fade: both icons stay mounted and swap by
+   opacity+scale on .is-done, shared by the page button and every
+   per-code-block copy button below. */
+.pg-docs-copy-icon { position: relative; width: 14px; height: 14px; flex: none; }
+.pg-docs-copy-icon-a,
+.pg-docs-copy-icon-b {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+.pg-docs-copy-icon-b { opacity: 0; transform: scale(0.5); color: var(--pg-green); }
+.is-done .pg-docs-copy-icon-a { opacity: 0; transform: scale(0.5); }
+.is-done .pg-docs-copy-icon-b { opacity: 1; transform: scale(1); }
+@media (prefers-reduced-motion: reduce) {
+  .pg-docs-copybar-btn:active { transform: none; }
+  .pg-docs-copy-icon-a, .pg-docs-copy-icon-b { transition: none; }
+}
+
 .pg-docs-copybar-menu {
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
   z-index: 5;
-  min-width: 168px;
+  min-width: 260px;
   padding: 6px;
   background: var(--pg-card);
   border: 1px solid var(--pg-border);
@@ -353,19 +382,40 @@ body.pg-docs-open .pg-footer { display: none; }
   box-shadow: var(--pg-shadow);
 }
 .pg-docs-copybar-item {
-  display: block;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
   width: 100%;
   text-align: left;
-  font: 400 13px/1.4 var(--pg-font-body);
-  color: var(--pg-text);
   background: none;
   border: 0;
   border-radius: 6px;
-  padding: 8px 10px;
+  padding: 9px 10px;
   cursor: pointer;
 }
 .pg-docs-copybar-item:hover,
 .pg-docs-copybar-item:focus-visible { background: var(--pg-raised); outline: none; }
+.pg-docs-copybar-item-icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+  border-radius: 6px;
+  background: var(--pg-raised);
+  color: var(--pg-secondary);
+}
+.pg-docs-copybar-item-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pg-docs-copybar-item-title {
+  font: 500 13px/1.3 var(--pg-font-body);
+  color: var(--pg-text);
+}
+.pg-docs-copybar-item-desc {
+  font: 400 11.5px/1.4 var(--pg-font-body);
+  color: var(--pg-muted);
+}
 .pg-docs-h3 {
   margin: 24px 0 8px;
   font: 600 14px/1.4 var(--pg-font-head);
@@ -422,17 +472,25 @@ body.pg-docs-open .pg-footer { display: none; }
   position: absolute;
   top: 8px;
   right: 8px;
-  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
   border: 1px solid var(--pg-border);
   border-radius: 6px;
   background: var(--pg-card);
   color: var(--pg-secondary);
-  font: 500 11px/1.4 var(--pg-font-head);
   cursor: pointer;
-  transition: color var(--pg-dur-fast) linear, border-color var(--pg-dur-fast) linear;
+  transition: color var(--pg-dur-fast) linear, border-color var(--pg-dur-fast) linear, transform 100ms ease;
 }
 .pg-docs-code-copy:hover { color: var(--pg-text); border-color: var(--pg-border-hi); }
+.pg-docs-code-copy:active { transform: scale(0.94); }
 .pg-docs-code-copy:focus-visible { outline: 2px solid var(--pg-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .pg-docs-code-copy:active { transform: none; }
+}
 
 /* options tables: the API, read as a table rather than prose */
 .pg-docs-table {
