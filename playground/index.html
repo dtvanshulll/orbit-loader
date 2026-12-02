@@ -327,11 +327,11 @@
     <section class="pg-docs-section" id="docs-start">
       <h3 class="pg-docs-h2">Start here</h3>
       <p class="pg-docs-p">Install from npm, or drop in a script tag — the library has <strong>zero runtime dependencies</strong> and ships as plain ES5 IIFEs.</p>
-      <pre class="pg-docs-code"><code>npm install traceloop</code></pre>
-      <pre class="pg-docs-code"><code>import { TabLoader } from 'traceloop';
+      <div class="pg-docs-code"><button type="button" class="pg-docs-code-copy" data-copy-code>Copy</button><pre><code>npm install traceloop</code></pre></div>
+      <div class="pg-docs-code"><button type="button" class="pg-docs-code-copy" data-copy-code>Copy</button><pre><code>import { TabLoader } from 'traceloop';
 
 var nav = TabLoader.create(document.querySelector('.tabs'), { color: '#faf9f5' });
-nav.to(2);          // crawl the underline to the third tab</code></pre>
+nav.to(2);          // crawl the underline to the third tab</code></pre></div>
       <p class="pg-docs-p">Prefer no bundler? Load the UMD build and use <code class="pg-docs-inline">window.TraceLoop</code>, or include a single style file from <code class="pg-docs-inline">src/styles/</code> directly.</p>
     </section>
 
@@ -345,14 +345,14 @@ nav.to(2);          // crawl the underline to the third tab</code></pre>
         <li><code class="pg-docs-inline">traceloop_list_styles</code> — the thirteen functional categories with counts, then every style's API.</li>
         <li><code class="pg-docs-inline">traceloop_list_categories</code> — the block categories (Dashboard, Pricing, …) and their counts.</li>
       </ul>
-      <pre class="pg-docs-code"><code>{
+      <div class="pg-docs-code"><button type="button" class="pg-docs-code-copy" data-copy-code>Copy</button><pre><code>{
   "mcpServers": {
     "traceloop": {
       "command": "node",
       "args": ["&lt;path&gt;/traceloop/mcp/dist/index.js"]
     }
   }
-}</code></pre>
+}</code></pre></div>
       <p class="pg-docs-p"><a href="mcp.html">The full setup guide for each client →</a></p>
     </section>
 
@@ -621,7 +621,10 @@ nav.to(2);          // crawl the underline to the third tab</code></pre>
 <script src="js/pg-nav.js?v=20261214"></script>
 <script src="js/pg-dest.js?v=20261214"></script>
 <script src="js/pg-mark.js?v=20261128"></script>
-<script src="js/docs-page.js?v=20261216"></script>
+<script src="js/pg-docs-render.js?v=20261202"></script>
+<script src="js/pg-docs-nav.js?v=20261202"></script>
+<script src="js/docs-page.js?v=20261202"></script>
+<script src="js/pg-docs-copy.js?v=20261202"></script>
 <!-- Scoped dependency exception, playground only — see CLAUDE.md. Pinned
      exact version, never @latest or a bare major. -->
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
