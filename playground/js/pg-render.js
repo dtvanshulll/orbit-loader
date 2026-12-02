@@ -120,6 +120,8 @@
       return;
     }
     if (card.controller) card.controller.destroy();
+    card.controller = null;
+    clearSkeleton(card);
     card.stage.innerHTML = "";
     var boxEl = buildBox(cfg.box || {});
     card.stage.appendChild(boxEl);
@@ -194,19 +196,56 @@
    */
   var LAZY_MARGIN = "600px 0px 600px 0px";
 
+  /* The placeholder for a deactivated stage is the library's own
+     skeleton (SkeletonLoader, autoStart:false — static blocks, zero
+     animation offscreen, per the motion rules). An empty pinned-height
+     stage read as a dead hole in the grid; a skeleton reads as "content
+     is coming", which is literally what it is. It mounts on
+     deactivation and is destroyed on reactivation — never shimmering
+     (it would be invisible offscreen anyway and 300 stopped loops is
+     the exact problem lazy activation exists to prevent). */
+  function mountSkeleton(card) {
+    if (card.skeleton || !global.SkeletonLoader) return;
+    var host = global.document.createElement("div");
+    host.className = "pg-stage-skeleton";
+    card.stage.appendChild(host);
+    try {
+      card.skeleton = global.SkeletonLoader.create(host, {
+        rows: card.stage.offsetHeight > 200 ? 3 : 2,
+        autoStart: false
+      });
+    } catch (e) { card.skeleton = null; }
+  }
+
+  function clearSkeleton(card) {
+    if (!card.skeleton) return;
+    try { card.skeleton.destroy(); } catch (e) { /* already gone */ }
+    card.skeleton = null;
+  }
+
   function activate(card) {
     if (card.live) return;
+    clearSkeleton(card);
     card.stage.style.minHeight = ""; // release the placeholder
     render(card);
   }
 
   function deactivate(card) {
-    if (!card.live) return;
-    var h = card.stage.offsetHeight; // placeholder keeps the layout stable
-    if (PG.interact) PG.interact.disarm(card);
-    if (card.controller) card.controller.destroy();
-    card.stage.innerHTML = "";
-    if (h > 0) card.stage.style.minHeight = h + "px";
+    if (card.skeleton) return; // already holding a placeholder
+    if (card.live) {
+      var h = card.stage.offsetHeight; // placeholder keeps the layout stable
+      if (PG.interact) PG.interact.disarm(card);
+      if (card.controller) card.controller.destroy();
+      card.controller = null;
+      clearSkeleton(card);
+      card.stage.innerHTML = "";
+      if (h > 0) card.stage.style.minHeight = h + "px";
+    }
+    /* A card the observer passes over that was never rendered (it built
+       while its destination was hidden, so render() queued it) still
+       gets the placeholder — otherwise the far end of the catalog is a
+       field of empty holes until you scroll to it. */
+    mountSkeleton(card);
     card.live = false;
   }
 

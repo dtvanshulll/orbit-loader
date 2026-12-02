@@ -265,3 +265,10 @@
 }
 .pg-compare-stage { background: #141413; border-radius: 8px; }
 .pg-pin.is-pinned { color: var(--pg-text, #faf9f5); border-color: var(--pg-border-hi, #45423a); }
+
+/* Deactivated stages hold the library's own skeleton (pg-render mounts
+   SkeletonLoader with autoStart:false — static blocks, no shimmer
+   offscreen). Padded so the blocks don't touch the stage edges. */
+.pg-stage-skeleton {
+  padding: 16px;
+}
