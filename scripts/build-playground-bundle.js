@@ -65,8 +65,19 @@ const jsFiles = [
   "src/webgl/gl-shell.js",
 ].concat(listDir("src/styles", function (f) { return f.slice(-3) === ".js"; })
   .map(function (f) { return "src/styles/" + f; }))
-  .concat(listDir("src/shapes", function (f) { return f.slice(-3) === ".js"; })
-    .map(function (f) { return "src/shapes/" + f; }));
+  .concat([
+    /* The shapes files are ORDER-DEPENDENT, not a sortable set:
+       outline-glyphs.js is pure contour data built at load time FROM the
+       point math in shapes-core.js, so it must load last. An alphabetical
+       sort here put the data first, its load-time build threw, and the
+       whole OrbitLoaderShapes namespace never registered - every config
+       with a shape recipe then threw at render time and its card never
+       rendered. The order below is the one src/traceloop.js imports. */
+    "src/shapes/shapes-core.js",
+    "src/shapes/shapes-text.js",
+    "src/shapes/shapes-outline.js",
+    "src/shapes/outline-glyphs.js"
+  ].filter(function (f) { return fs.existsSync(path.join(root, f)); }));
 
 /* --- configs: every animations/*.js, sorted --- */
 const cfgFiles = listDir("animations", function (f) { return f.slice(-3) === ".js"; })
