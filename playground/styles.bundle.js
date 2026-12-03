@@ -13165,7 +13165,7 @@ function drawFrame(t) {
         })()
       : options.alt;
     var b = global.document.createElement("span");
-    b.className = "tis-face tis-b";
+    b.className = "tis-face tis-b is-alt";
     b.appendChild(altEl);
     b.setAttribute("aria-hidden", "true");
     el.textContent = "";
@@ -14966,7 +14966,7 @@ function drawFrame(t) {
     } else {
       var light = surfaceIsLight(el);
       el.style.setProperty("--tlq-color",
-        light ? "rgba(20, 19, 18, 0.16)" : "rgba(255, 255, 255, 0.22)");
+        light ? "rgba(20, 19, 18, 0.22)" : "rgba(255, 255, 255, 0.22)");
       el.style.setProperty("--tlq-blend", light ? "multiply" : "screen");
     }
 

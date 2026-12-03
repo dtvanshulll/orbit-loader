@@ -23,7 +23,8 @@ var gates = [
   { page: "tests/leak-audit.html", prefix: "LEAK", budget: 300000, pass: "LEAK: 0 FAILED" },
   { page: "tests/xss-verify.html", prefix: "XSS", budget: 30000, pass: "XSS: 0 FAILED" },
   { page: "tests/aria-verify.html", prefix: "ARIA", budget: 90000, pass: "ARIA: 0 FAILED" },
-  { page: "tests/stress-verify.html", prefix: "STRESS", budget: 90000, pass: "STRESS: 23 checks, 0 FAILED" }
+  { page: "tests/stress-verify.html", prefix: "STRESS", budget: 90000, pass: "STRESS: 23 checks, 0 FAILED" },
+  { page: "tests/deep-inspect.html", prefix: "INSPECT", budget: 480000, pass: "INSPECT: 0 FAILED" }
 ];
 
 var failed = false;

@@ -2199,13 +2199,13 @@
 }
 .orbit-loader-otp .totp-tick path {
   fill: none;
-  stroke: var(--pg-green, var(--tl-green));
+  stroke: var(--tl-tone-success);
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .orbit-loader-otp .totp-box.is-success {
-  border-color: var(--pg-green, var(--tl-green));
+  border-color: var(--tl-tone-success);
   background: var(--tl-raised);
 }
 .orbit-loader-otp .totp-box.is-success .totp-input { color: transparent; }
@@ -8157,6 +8157,12 @@ a.tbc-link:focus-visible { outline: 2px solid var(--tl-accent); outline-offset: 
   align-items: center;
   justify-content: center;
 }
+
+/* The alt face starts invisible: both faces share one grid cell, and
+   without this the two icons render superimposed until the first swap.
+   The swap's fill:forwards animations hold whichever opacity the state
+   needs from then on. */
+.orbit-loader-iconswap .tis-face.is-alt { opacity: 0; }
 
 /* ---- src/css/signaturepad.css ---- */
 /* SignaturePadLoader — the draw-to-sign pad. The canvas is the pad;

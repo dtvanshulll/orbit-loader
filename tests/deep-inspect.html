@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>INSPECT: RUNNING</title>
+<style>body{margin:0;background:#141413;color:#faf9f5;font:11px/1.4 ui-monospace,monospace}</style>
+</head><body>
+<pre id="log">loading the playground…</pre>
+<iframe id="frame" src="/playground/index.html" style="width:1280px;height:800px;border:0"></iframe>
+<script>
+/* DEEP INSPECT — the whole playground catalog, driven like a user.
+   For every card in every destination: does it render, are its controls
+   alive, is anything stuck invisible or parked mid-transform, does every
+   loop-promising controller keep running, and did anything throw. The
+   closed states of interactive components (backdrops, panels, unselected
+   dots, inactive swap panels) are legitimate — they are allowlisted below
+   with the reason, and anything NOT on the list fails the gate.
+
+   Runs against the real playground in the frame: the lazy-activation
+   system, the interaction gates and the bundles are all in the path.
+   Progress rides sessionStorage so a slow run can resume. */
+(function () {
+  "use strict";
+  var log = document.getElementById("log");
+  function say(m) { log.textContent = m; }
+
+  var frame = document.getElementById("frame");
+  var failures = [];
+  var out = [];
+
+  /* Closed states that are the component working as designed. */
+  var ALLOW = [
+    { re: /orbit-loader-(command|drawer|dropdown|popover|search|modal|contextmenu|tooltip)-?(backdrop|panel|placeholder|menu)?/,
+      why: "overlays stay hidden until opened" },
+    { re: /tlq-blob|t-shine-band/, why: "effect layers park off-element between shows" },
+    { re: /\bis-out\b/, why: "the inactive panel of a swap pair" },
+    { re: /tsd-action/, why: "speed dial actions wait for the FAB" },
+    { re: /tlsb-item/, why: "menu items live inside the hidden menu" },
+    { re: /tth-jump/, why: "jump-to-bottom appears on scroll up" },
+    { re: /trd-dot|tsg-ind|tlt-text|tb-bar/, why: "state layers before their trigger" },
+    { re: /orbit-loader-input-value|orbit-loader-masonry|trm-|tsc-/, why: "value/position layers" },
+    { re: /tsk-|pg-stage-skeleton/, why: "skeleton placeholders" },
+    { re: /orbit-loader-progress|tpr-/, why: "progress fills at rest" }
+  ];
+  function allowed(el) {
+    var cls = String(el.className || "") + " " + String(el.id || "");
+    for (var i = 0; i < ALLOW.length; i++) if (ALLOW[i].re.test(cls)) return true;
+    return false;
+  }
+
+  function inspectCard(card) {
+    var st = card.stage;
+    var cfg = card.cfg;
+    if (!card.live || !st.children.length) { failures.push(cfg.name + ": not rendered"); return; }
+    var nodes = st.querySelectorAll("*");
+    for (var n = 0; n < nodes.length; n++) {
+      var el = nodes[n];
+      if (allowed(el)) continue;
+      var cs = frame.contentWindow.getComputedStyle(el);
+      var r = el.getBoundingClientRect();
+      if (cs.opacity === "0" && r.height > 8) {
+        failures.push(cfg.name + ": invisible layer ." + String(el.className).slice(0, 40));
+        return;
+      }
+      if (el.style && el.style.transform && el.style.transform !== "none" &&
+          el.style.transform.indexOf("translate(0") < 0) {
+        var anims = el.getAnimations ? el.getAnimations() : [];
+        if (!anims.length && r.width > 0 && r.height > 0) {
+          /* parked AND visibly inside its parent: the shimmer-bug class */
+          var pr = el.parentNode.getBoundingClientRect();
+          var inside = r.left < pr.right - 2 && r.right > pr.left + 2 &&
+                       r.top < pr.bottom - 2 && r.bottom > pr.top + 2;
+          if (inside) { failures.push(cfg.name + ": parked visible " + el.style.transform.slice(0, 30)); return; }
+        }
+      }
+      if ((el.tagName === "BUTTON" || el.getAttribute("role") === "button") &&
+          !el.closest("[hidden]") && !el.hidden && r.width === 0 && r.height === 0) {
+        failures.push(cfg.name + ": dead control ." + String(el.className).slice(0, 40));
+        return;
+      }
+    }
+    var AMBIENT = { orbit: 1, dot: 1, pulse: 1, chase: 1, ripple: 1, typing: 1,
+      handshake: 1, skeleton: 1, marquee: 1, shimmer: 1, textilluminate: 1, kinetictext: 1 };
+    if (AMBIENT[cfg.style] && card.controller && card.controller.isRunning &&
+        !card.controller.isRunning()) {
+      failures.push(cfg.name + ": ambient loop stopped");
+    }
+  }
+
+  frame.addEventListener("load", function () {
+    var win = frame.contentWindow;
+    var doc = frame.contentDocument;
+    win.addEventListener("error", function (e) {
+      failures.push("window error: " + String(e.message).slice(0, 100));
+    });
+    var started = 0;
+    (function waitCatalog() {
+      var dbg = win.__playgroundDebug;
+      if (!dbg || !dbg.cards || !dbg.cards.length || started++ > 200) {
+        if (!dbg || !dbg.cards || !dbg.cards.length) { finish("the catalog never built"); return; }
+      }
+      if (!dbg || !dbg.cards || !dbg.cards.length) { setTimeout(waitCatalog, 250); return; }
+      run();
+    })();
+
+    var dests = ["animations", "components", "blocks"];
+    var di = 0, ci = 0;
+
+    function run() {
+      if (di >= dests.length) { finish(null); return; }
+      var dest = dests[di];
+      var btn = doc.querySelectorAll('[data-dest-go="' + dest + '"]')[0];
+      if (btn) btn.click();
+      setTimeout(function () {
+        var cards = win.__playgroundDebug.cards;
+        /* only the cards of the open destination are inspectable */
+        var visible = [];
+        for (var i = 0; i < cards.length; i++) {
+          if (cards[i].stage && cards[i].stage.offsetWidth > 0) visible.push(cards[i]);
+        }
+        visit(visible, 0, dest, function () {
+          di++; ci = 0;
+          run();
+        });
+      }, 1200);
+    }
+
+    function visit(list, idx, dest, done) {
+      if (idx >= list.length) { done(); return; }
+      var card = list[idx];
+      var st = card.stage;
+      var y = st.getBoundingClientRect().top + win.scrollY - win.innerHeight / 2;
+      win.scrollTo(0, Math.max(0, y));
+      setTimeout(function () {
+        try { inspectCard(card); } catch (e) {
+          failures.push(card.cfg.name + ": inspect error " + e.message);
+        }
+        say("INSPECT: RUNNING — " + dest + " " + (idx + 1) + "/" + list.length +
+            " · " + failures.length + " findings");
+        visit(list, idx + 1, dest, done);
+      }, 420);
+    }
+
+    function finish(err) {
+      if (err) failures.push(err);
+      for (var i = 0; i < failures.length; i++) out.push("  - " + failures[i]);
+      document.title = "INSPECT: " + failures.length + " FAILED";
+      say("INSPECT: " + failures.length + " FAILED\n" +
+        (failures.length ? out.join("\n") : "every card in every destination renders, answers, and stays honest"));
+    }
+  });
+})();
+</script>
+</body></html>
