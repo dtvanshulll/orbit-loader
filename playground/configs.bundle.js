@@ -2015,9 +2015,9 @@
     motion: "showcase",
     note: "The words are already there; a mask travels across them once and uncovers what was written",
     tags: ['mask','reveal','text','heading','wipe','clip'],
-    box: { width: 260, height: 96, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "display:flex;align-items:center;padding:0 16px" },
-    options: { durationMs: 620, direction: "left" },
-    mount: ".pg-stage > div"
+    box: { width: 260, height: 96, borderRadius: 8, background: "#262420", border: "1px solid #33312c", color: "#faf9f5", styleCss: "display:flex;align-items:center;padding:0 16px",
+      content: "Motion, uncovered" },
+    options: { durationMs: 620, direction: "left" }
   },
 
   {
@@ -2621,8 +2621,8 @@
     note: "A text block clamped to three lines with a fade on the cut edge — expanding releases the clamp, because the page is making room for content the reader asked for",
     tags: ['readmore', 'truncate', 'clamp', 'expand', 'disclosure', 'text'],
     box: {
-      width: 240, height: 152, borderRadius: 8,
-      styleCss: "display:flex;flex-direction:column;justify-content:center;padding:0 16px",
+      width: 240, height: 244, borderRadius: 8,
+      styleCss: "display:flex;flex-direction:column;justify-content:flex-start;padding:14px 16px",
       html: "<div class='trm-demo' style='font:400 12px/1.55 Lora,Georgia,serif;color:#b0aea5'>The tunnel is the same lattice whichever way the page scrolls. Forward: once a cube is safely behind the camera, push it out to the far end. Backward: pulling an over-far cube back by the same tunnel length keeps the lattice honest with what you scrolled past. Nothing is copied — the pattern is studied, the implementation is ours.</div>"
     },
     options: { lines: 3, durationMs: 320 }

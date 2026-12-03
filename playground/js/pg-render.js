@@ -204,6 +204,28 @@
      deactivation and is destroyed on reactivation — never shimmering
      (it would be invisible offscreen anyway and 300 stopped loops is
      the exact problem lazy activation exists to prevent). */
+  /* The placeholder never shimmers far offscreen — it is invisible there
+     and hundreds of looping bands is the exact problem lazy activation
+     exists to prevent. But a static gray bar flashing past during a fast
+     scroll reads as broken, not as loading. A second, wider ring starts
+     the shimmer for skeletons near the viewport (where they can actually
+     be seen) and stops it beyond — a few dozen bands at most, and the
+     placeholder reads as "coming" exactly when it is visible. */
+  var SKELETON_RING = "1400px 0px 1400px 0px";
+  var skeletonIO = null;
+
+  function ensureSkeletonRing() {
+    if (skeletonIO || !("IntersectionObserver" in global)) return;
+    skeletonIO = new global.IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        var card = entries[i].target.__card;
+        if (!card || !card.skeleton) continue;
+        if (entries[i].isIntersecting) card.skeleton.start();
+        else card.skeleton.stop();
+      }
+    }, { rootMargin: SKELETON_RING });
+  }
+
   function mountSkeleton(card) {
     if (card.skeleton || !global.SkeletonLoader) return;
     var host = global.document.createElement("div");
@@ -214,11 +236,14 @@
         rows: card.stage.offsetHeight > 200 ? 3 : 2,
         autoStart: false
       });
-    } catch (e) { card.skeleton = null; }
+    } catch (e) { card.skeleton = null; return; }
+    ensureSkeletonRing();
+    if (skeletonIO) skeletonIO.observe(card.stage);
   }
 
   function clearSkeleton(card) {
     if (!card.skeleton) return;
+    if (skeletonIO) skeletonIO.unobserve(card.stage);
     try { card.skeleton.destroy(); } catch (e) { /* already gone */ }
     card.skeleton = null;
   }

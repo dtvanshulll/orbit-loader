@@ -58,7 +58,7 @@
     el.setAttribute("aria-label", "Seek");
     el.setAttribute("aria-valuemin", "0");
     el.setAttribute("aria-valuemax", "100");
-    if (total) el.setAttribute("aria-valuetext", fmt(value * duration));
+    if (total) el.setAttribute("aria-valuetext", fmt(value * total));
 
     var track = doc.createElement("span");
     track.className = "tvs-track";
@@ -92,7 +92,7 @@
       fill.style.width = pct;
       thumb.style.left = pct;
       el.setAttribute("aria-valuenow", String(Math.round(value * 100)));
-      if (total) el.setAttribute("aria-valuetext", fmt(value * duration));
+      if (total) el.setAttribute("aria-valuetext", fmt(value * total));
     }
 
     function placeBubble(p) {
