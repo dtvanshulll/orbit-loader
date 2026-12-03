@@ -100,6 +100,13 @@
   function activate(id) {
     var target = global.document.getElementById(id);
     if (!target) return false;
+    /* Arm the tab system on first activation: the CSS only hides
+       non-active panes under .pg-docs-tabbed, so a world where this
+       module never runs still renders every page (long-scroll fallback). */
+    var host = global.document.querySelector(".pg-docs");
+    if (host && !host.classList.contains("pg-docs-tabbed")) {
+      host.classList.add("pg-docs-tabbed");
+    }
     var pane = target.classList.contains("pg-docs-pane") ? target
       : target.closest(".pg-docs-pane") || target;
     if (pane === current) {

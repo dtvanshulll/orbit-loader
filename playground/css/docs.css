@@ -595,11 +595,18 @@ body.pg-docs-open .pg-footer { display: none; }
 /* Every docs page is a pane: static sections and the per-heading panes
    grouped out of each rendered source. One is visible; a sidebar click
    swaps them with a page transition — old fades down and out, new rises
-   in — instead of the old scroll-jump that lost your place. */
+   in — instead of the old scroll-jump that lost your place.
+
+   The hiding is gated on .pg-docs-tabbed, which only the tab JS adds:
+   if that script never runs (a stale cached module, a fetch failure, a
+   broken extension), the sections stay visible and the docs degrade to
+   the old long readable page — never a blank destination. A screenshot
+   of an all-empty docs tab was exactly this failure with the gating
+   unconditional. */
 .pg-docs-pane { display: none; }
-.pg-docs-pane.is-active { display: block; }
-.pg-docs-section { display: none; }
-.pg-docs-section.is-active { display: block; }
+.pg-docs-tabbed .pg-docs-pane.is-active { display: block; }
+.pg-docs-tabbed .pg-docs-section { display: none; }
+.pg-docs-tabbed .pg-docs-section.is-active { display: block; }
 
 .pg-docs-enter { animation: pg-docs-in 240ms var(--pg-ease-out) both; }
 .pg-docs-leave { animation: pg-docs-out 130ms var(--pg-ease-in) both; }
