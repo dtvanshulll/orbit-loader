@@ -65,7 +65,12 @@
     }).then(function (text) {
       var res = PG.docsRender(text, spec);
       var host = document.getElementById(spec.target);
-      if (host) host.innerHTML = res.html;
+      if (host) {
+        host.innerHTML = res.html;
+        /* Each `##` heading becomes its own pane — the sidebar switches
+           pages, it does not scroll one long file (see pg-docs-nav.js). */
+        if (PG.docsPanify) PG.docsPanify(host);
+      }
       PG.docsRaw = PG.docsRaw || {};
       PG.docsRaw[spec.target] = text;
       return { label: spec.group, icon: spec.icon, links: res.sections };
@@ -168,12 +173,18 @@
         var btn = e.target.closest("[data-demo-style]");
         if (btn) { jumpToDemo(btn.getAttribute("data-demo-style")); return; }
         // Cross-links inside the guide ("[OrbitLoader](#doc-orbitloader)")
-        // must scroll like the sidebar does — a hash change would be read by
-        // the destination router as "go to a different page".
+        // switch to the pane that holds the target, then bring the anchor
+        // into view inside it — a hash change would be read by the
+        // destination router as "go to a different page".
         var jump = e.target.closest('a[href^="#doc-"]');
         if (!jump) return;
         e.preventDefault();
         var target = document.getElementById(jump.getAttribute("href").slice(1));
+        if (!target) return;
+        var pane = target.closest(".pg-docs-pane");
+        if (pane && pane.getAttribute("data-pane-id")) {
+          PG.docsActivate(pane.getAttribute("data-pane-id"));
+        }
         if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     }
@@ -190,6 +201,9 @@
       fail("pg-docs-loaders-body", "This browser cannot fetch the reference files.");
       fail("pg-docs-ui-body", "This browser cannot fetch the reference files.");
       PG.docsBuildNav(navHost, [{ label: "Getting started", links: baseLinks }], rail);
+      if (!(PG.docsActivateFromHash && PG.docsActivateFromHash())) {
+        PG.docsActivate("docs-start");
+      }
       return;
     }
 
@@ -200,8 +214,11 @@
       }
       groups.push({ label: "More", links: [{ name: "Elsewhere", id: "docs-links" }] });
       PG.docsBuildNav(navHost, groups, rail);
-      PG.docsWatchSpy(navHost.querySelectorAll("a[data-doc-link]"));
       if (PG.docsWireCopyMenus) PG.docsWireCopyMenus();
+      // Open the pane the hash names (deep link, reload), else Start here.
+      if (!(PG.docsActivateFromHash && PG.docsActivateFromHash())) {
+        PG.docsActivate("docs-start");
+      }
     });
   }
 

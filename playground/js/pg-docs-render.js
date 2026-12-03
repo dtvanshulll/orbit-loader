@@ -28,6 +28,16 @@
       return '<code class="pg-docs-inline">' + code + "</code>";
     });
     s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    /* Images: ![alt](src "title") renders as a framed figure with the
+       alt text as its caption — docs may embed screenshots; a raw img
+       dropped on the page would read as broken layout. */
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g,
+      function (m, alt, src, title) {
+        var cap = title || alt;
+        return '<figure class="pg-docs-figure"><img src="' + src + '" alt="' +
+          alt + '" loading="lazy">' +
+          (cap ? '<figcaption>' + cap + '</figcaption>' : "") + "</figure>";
+      });
     s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (m, label, href) {
       var ext = /^https?:/.test(href);
       return '<a href="' + href + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + label + "</a>";
@@ -105,6 +115,14 @@
       if (inCode) { code.push(ln); i++; continue; }
 
       if (!ln.trim()) { flushPara(); flushList(); i++; continue; }
+
+      // a line that is only an image: emit the figure at block level —
+      // a <figure> inside a <p> is invalid HTML and browsers will split it
+      if (/^\s*!\[[^\]]*\]\([^)]+\)\s*$/.test(ln)) {
+        flushPara(); flushList();
+        out.push(inline(ln.trim()));
+        i++; continue;
+      }
 
       // table: a header row followed by a separator row
       if (/^\s*\|/.test(ln) && /^\s*\|[\s:|-]+\|?\s*$/.test(lines[i + 1] || "")) {

@@ -1,9 +1,17 @@
 /*!
- * pg-docs-nav — the Docs destination's sidebar: builds the grouped link
- * list from the sections each source rendered, and keeps the current
- * section highlighted as you scroll. Split out of docs-page.js (which hit
- * this project's 400-line ceiling) — a clean boundary from the
- * fetch/markdown/boot logic that stayed there.
+ * pg-docs-nav — the Docs destination's sidebar and the tab system it
+ * drives. Split out of docs-page.js (which hit this project's 400-line
+ * ceiling) — a clean boundary from the fetch/markdown/boot logic that
+ * stayed there.
+ *
+ * The Docs destination used to be one long scroll: a sidebar link
+ * smooth-scrolled you down a several-thousand-pixel page and a scrollspy
+ * guessed which heading you were reading. That read like a page losing
+ * your place every click. It is tabs now: each `##` heading of a source
+ * (and each static section) is a pane; clicking a sidebar link swaps the
+ * pane with a page transition — old fades, new rises — the way a route
+ * change feels, and the hash tracks the open pane so deep links and
+ * reloads land on the same page.
  *
  * `rail` (the mobile drawer element) is passed in rather than shared
  * through a module-level variable, so this file has no hidden coupling
@@ -18,6 +26,31 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
+  }
+
+  /* Group a rendered source body into panes: each h4[id^="doc-"] starts
+     one; the content after it (until the next heading) belongs to it.
+     Content before the first heading joins the first pane so nothing
+     is orphaned. Static sections (#docs-start, #docs-mcp, #docs-links)
+     are already self-contained panes by virtue of being sections. */
+  function panify(bodyDiv) {
+    var children = [].slice.call(bodyDiv.childNodes);
+    var panes = [];
+    var current = null;
+    for (var i = 0; i < children.length; i++) {
+      var node = children[i];
+      var isHead = node.nodeType === 1 && node.tagName === "H4" &&
+        node.id && node.id.indexOf("doc-") === 0;
+      if (isHead || !current) {
+        current = global.document.createElement("div");
+        current.className = "pg-docs-pane";
+        if (isHead) current.setAttribute("data-pane-id", node.id);
+        bodyDiv.appendChild(current);
+        panes.push(current);
+      }
+      current.appendChild(node);
+    }
+    return panes;
   }
 
   function buildNav(container, groups, rail) {
@@ -38,7 +71,7 @@
         "</ul></div>";
     }).join("");
     // Collapsing a group is a reading aid, not navigation: the links stay
-    // in the DOM so search, scrollspy and deep links keep working.
+    // in the DOM so search and deep links keep working.
     container.addEventListener("click", function (e) {
       var head = e.target.closest ? e.target.closest(".pg-docs-group-label.is-toggle") : null;
       if (!head) return;
@@ -46,41 +79,101 @@
       var open = group.classList.toggle("is-collapsed");
       head.setAttribute("aria-expanded", open ? "false" : "true");
     });
-    // In-page jumps must not fight the destination router: they scroll,
-    // they do not change the hash the router reads.
+    // A sidebar link switches the pane — it never scrolls the page and
+    // never changes the hash the destination router reads (replaceState
+    // only, so the router's hashchange listener stays quiet).
     container.addEventListener("click", function (e) {
       var a = e.target.closest ? e.target.closest("a[data-doc-link]") : null;
       if (!a) return;
       e.preventDefault();
-      var el = document.getElementById(a.getAttribute("data-doc-link"));
-      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      PG.docsActivate(a.getAttribute("data-doc-link"));
       if (global.innerWidth < 1000 && rail) rail.classList.remove("is-open");
     });
   }
 
-  function watchSpy(links) {
-    if (!("IntersectionObserver" in global)) return;
-    var map = {};
-    for (var i = 0; i < links.length; i++) {
-      map[links[i].getAttribute("data-doc-link")] = links[i];
+  var current = null;
+  var currentLink = null;
+
+  /* Show one pane, hide the rest, transition the swap. The old pane
+     fades down and out (120ms) while the new one rises in (240ms) —
+     a page change, not a teleport. Reduced motion: instant swap. */
+  function activate(id) {
+    var target = global.document.getElementById(id);
+    if (!target) return false;
+    var pane = target.classList.contains("pg-docs-pane") ? target
+      : target.closest(".pg-docs-pane") || target;
+    if (pane === current) {
+      markLink(id);
+      return true;
     }
-    var current = null;
-    var io = new global.IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var link = map[entry.target.id];
-        if (!link || link === current) return;
-        if (current) current.classList.remove("is-current");
-        current = link;
-        link.classList.add("is-current");
-      });
-    }, { rootMargin: "-72px 0px -70% 0px", threshold: 0 });
-    Object.keys(map).forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
+    var reduced = global.matchMedia &&
+      global.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (current && !reduced) {
+      var leaving = current;
+      leaving.classList.add("pg-docs-leave");
+      global.setTimeout(function () {
+        leaving.classList.remove("pg-docs-leave", "is-active");
+      }, 130);
+    } else if (current) {
+      current.classList.remove("is-active");
+    }
+    var panes = global.document.querySelectorAll(".pg-docs-pane, .pg-docs-section");
+    for (var i = 0; i < panes.length; i++) {
+      if (panes[i] !== pane && panes[i] !== current) panes[i].classList.remove("is-active");
+    }
+    pane.classList.add("is-active");
+    if (!reduced) pane.classList.add("pg-docs-enter");
+    current = pane;
+    markLink(id);
+    /* The new page starts at the top of the docs area — a pane swap is a
+       page change, not a scroll position to preserve. */
+    var main = global.document.querySelector(".pg-docs-main");
+    /* offsetParent is null while the docs destination is hidden — the
+       activation that runs at boot must not scroll a page it cannot see. */
+    if (main && main.offsetParent) {
+      var top = main.getBoundingClientRect().top + global.scrollY - 76;
+      if (Math.abs(global.scrollY - top) > 40) global.scrollTo(0, Math.max(0, top));
+    }
+    if (reduced || !pane.classList.contains("pg-docs-enter")) {
+      /* nothing to clean up */
+    } else {
+      global.setTimeout(function () { pane.classList.remove("pg-docs-enter"); }, 260);
+    }
+    if (global.history && global.history.replaceState) {
+      global.history.replaceState(null, "", "#" + id);
+    }
+    return true;
+  }
+
+  function markLink(id) {
+    var links = global.document.querySelectorAll("a[data-doc-link]");
+    for (var i = 0; i < links.length; i++) {
+      var on = links[i].getAttribute("data-doc-link") === id;
+      links[i].classList.toggle("is-current", on);
+      if (on) links[i].setAttribute("aria-current", "location");
+      else links[i].removeAttribute("aria-current");
+      if (on) currentLink = links[i];
+    }
+  }
+
+  /* Deep links and reloads: open the pane the hash names. Returns false
+     when the hash is not a docs pane (the destination router's business). */
+  function activateFromHash() {
+    var h = (global.location.hash || "").replace("#", "");
+    if (!h) return false;
+    var el = global.document.getElementById(h);
+    if (!el) return false;
+    var pane = el.classList.contains("pg-docs-pane") ? el
+      : el.closest(".pg-docs-pane");
+    if (!pane && !el.classList.contains("pg-docs-section")) return false;
+    var id = pane && pane.getAttribute("data-pane-id") ? pane.getAttribute("data-pane-id")
+      : (pane ? (pane.querySelector("[id]") || pane).id : h);
+    return activate(id);
   }
 
   PG.docsBuildNav = buildNav;
-  PG.docsWatchSpy = watchSpy;
+  PG.docsPanify = panify;
+  PG.docsActivate = activate;
+  PG.docsActivateFromHash = activateFromHash;
 })(typeof window !== "undefined" ? window : this);
