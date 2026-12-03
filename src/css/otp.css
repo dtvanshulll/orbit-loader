@@ -82,13 +82,13 @@
 }
 .orbit-loader-otp .totp-tick path {
   fill: none;
-  stroke: var(--pg-green, var(--tl-green));
+  stroke: var(--tl-tone-success);
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .orbit-loader-otp .totp-box.is-success {
-  border-color: var(--pg-green, var(--tl-green));
+  border-color: var(--tl-tone-success);
   background: var(--tl-raised);
 }
 .orbit-loader-otp .totp-box.is-success .totp-input { color: transparent; }

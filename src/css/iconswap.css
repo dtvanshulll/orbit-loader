@@ -14,3 +14,9 @@
   align-items: center;
   justify-content: center;
 }
+
+/* The alt face starts invisible: both faces share one grid cell, and
+   without this the two icons render superimposed until the first swap.
+   The swap's fill:forwards animations hold whichever opacity the state
+   needs from then on. */
+.orbit-loader-iconswap .tis-face.is-alt { opacity: 0; }

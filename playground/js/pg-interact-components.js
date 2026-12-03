@@ -243,23 +243,20 @@
       }, "Press and watch the ripple");
     },
 
-    fab: function (x) {
-      if (x.c.trigger) {
-        press(x.c.trigger, function () { x.c.toggle(); }, "Open the actions");
-      }
-      each(x.el, ".tfab-action", function (a) {
-        press(a, function () {
-          // Choosing an action closes the dial, the way a real FAB does.
-          if (x.c.close) x.c.close();
-        }, (a.textContent || "Action").trim());
-      });
-    },
-
     sharebar: function (x) {
-      if (x.c.trigger) press(x.c.trigger, function () { x.c.toggle(); }, "Open sharing");
+      /* The style binds its own trigger toggle - pressing it here too
+         double-bound the open (the FAB lesson). The share targets are
+         the handler's job: the style never wires them. */
       each(x.el, ".tsb-target", function (t) {
         press(t, function () { x.c.close(); }, "Share to " + (t.textContent || "target").trim());
       });
+    },
+
+    iconswap: function (x) {
+      /* The style moves the consumer's markup into face A and swaps on
+         toggle() only - it binds no click of its own, so without this the
+         demo button did nothing and both icons sat stacked. */
+      pressable(x.el, function () { x.c.toggle(); }, "Swap the icon");
     },
 
     emptystate: function (x) {

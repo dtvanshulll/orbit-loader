@@ -55,7 +55,7 @@
         })()
       : options.alt;
     var b = global.document.createElement("span");
-    b.className = "tis-face tis-b";
+    b.className = "tis-face tis-b is-alt";
     b.appendChild(altEl);
     b.setAttribute("aria-hidden", "true");
     el.textContent = "";
