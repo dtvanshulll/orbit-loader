@@ -191,6 +191,16 @@
 
     wireCopyButtons();
 
+    /* Show Start here immediately — before any fetch resolves. A pane
+       swap is display toggling, so the docs destination is never empty,
+       not even for the instant the sources are in flight (and if a
+       source fails, the reader still has a page). */
+    var hashHit = PG.docsActivateFromHash && PG.docsActivateFromHash();
+    if (!hashHit) PG.docsActivate("docs-start");
+    /* A pane deep link (#doc-toastloader) is also a route: open the docs
+       destination, not just the pane inside the hidden one. */
+    if (hashHit && PG.setDest) PG.setDest("docs");
+
     if (!navHost) return;
     var baseLinks = [
       { name: "Start here", id: "docs-start" },
@@ -215,10 +225,10 @@
       groups.push({ label: "More", links: [{ name: "Elsewhere", id: "docs-links" }] });
       PG.docsBuildNav(navHost, groups, rail);
       if (PG.docsWireCopyMenus) PG.docsWireCopyMenus();
-      // Open the pane the hash names (deep link, reload), else Start here.
-      if (!(PG.docsActivateFromHash && PG.docsActivateFromHash())) {
-        PG.docsActivate("docs-start");
-      }
+      // A deep link into a rendered pane (the boot activation above can
+      // only reach the static sections) — activate() is a no-op when the
+      // pane is already open.
+      PG.docsActivateFromHash();
     });
   }
 

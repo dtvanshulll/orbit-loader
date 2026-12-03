@@ -140,7 +140,11 @@
     } else {
       global.setTimeout(function () { pane.classList.remove("pg-docs-enter"); }, 260);
     }
-    if (global.history && global.history.replaceState) {
+    /* Only write the hash while the docs destination is open — the boot
+       activation runs on the home page too, and it must not clobber a
+       deep link like #animations with a pane hash nobody can see. */
+    var open = global.document.body.classList.contains("pg-docs-open");
+    if (open && global.history && global.history.replaceState) {
       global.history.replaceState(null, "", "#" + id);
     }
     return true;
