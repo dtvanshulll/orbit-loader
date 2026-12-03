@@ -158,9 +158,16 @@ traceloop_get_component { name: "Login Form" }
 ## Verify the install
 
 Ask your client to call `traceloop_search` with `"checkbox"` — it
-should return the Task Checkbox demo. The repo also ships a smoke test
-(`npm run smoke`) and integration checks (`npx tsx scripts/integration.ts`)
-in `mcp/`.
+should return the Task Checkbox demo, with its usage snippet and the
+loader's options. That one call exercises the whole path: the server
+launched, resolved the repository root, parsed the catalog and ranked
+a real query.
+
+Prefer checking without a client? The repo ships a smoke test
+(`npm run smoke`) and integration checks
+(`npx tsx scripts/integration.ts`) in `mcp/` — the same checks the
+project's own gate suite runs, so a green run there means the server
+is correct against this exact checkout.
 
 ## Troubleshooting
 

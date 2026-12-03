@@ -2590,7 +2590,10 @@ Controller: `lines`, `isRunning()`, `destroy()`.
 ## WaveGridLoader — `src/styles/wave-grid-loader.js`
 
 A hairline grid with a wave travelling through it: one repeating background for
-the grid, one element for the wave.
+the grid, one element for the wave. The wave is a translated highlight band
+clipped to the grid's lines, so the disturbance reads as moving along the
+lines themselves rather than floating over them — direction, wavelength and
+amplitude are options, and reduced motion renders the grid at rest.
 
 | Option | Default | Meaning |
 |---|---|---|
