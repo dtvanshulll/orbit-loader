@@ -40,7 +40,9 @@
     { url: "../docs/STYLES.md", target: "pg-docs-loaders-body", group: "Loaders (per-style)",
       icon: "route", demo: true },
     { url: "../docs/MICRO-ANIMATIONS.md", target: "pg-docs-micro-body", group: "Micro animations",
-      icon: "sparkles", demo: false }
+      icon: "sparkles", demo: false },
+    { url: "../docs/MCP.md", target: "pg-docs-mcp-body", group: "MCP server",
+      icon: "plug", demo: false }
   ];
 
   function esc(s) {

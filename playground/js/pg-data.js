@@ -171,6 +171,8 @@
       '<path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/>'),
     components: pgIcon('<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>' +
       '<rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>'),
+    plug: pgIcon('<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/>' +
+      '<path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1z"/>'),
     blocks: pgIcon('<rect x="3" y="3" width="18" height="7" rx="1"/><rect x="3" y="14" width="9" height="7" rx="1"/>' +
       '<rect x="16" y="14" width="5" height="7" rx="1"/>'),
     palette: pgIcon('<circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/>' +

@@ -145,7 +145,7 @@
 
 
 
-<link rel="stylesheet" href="styles.bundle.css?v=mx6alj94">
+<link rel="stylesheet" href="styles.bundle.css?v=mx6fmx3g">
 <link rel="stylesheet" href="css/base.css?v=20261128">
 <link rel="stylesheet" href="css/tabs.css">
 <link rel="stylesheet" href="css/header.css?v=20261128">
@@ -337,27 +337,6 @@ nav.to(2);          // crawl the underline to the third tab</code></pre></div>
       <p class="pg-docs-p">Prefer no bundler? Load the UMD build and use <code class="pg-docs-inline">window.TraceLoop</code>, or include a single style file from <code class="pg-docs-inline">src/styles/</code> directly.</p>
     </section>
 
-    <section class="pg-docs-section" id="docs-mcp">
-      <h3 class="pg-docs-h2">MCP server</h3>
-      <p class="pg-docs-p">The repository ships a local <strong>Model Context Protocol</strong> server in <code class="pg-docs-inline">mcp/</code>. It reads the catalog from the repository at request time, so an agent always sees what actually exists, and every tool is read-only.</p>
-      <ul class="pg-docs-list">
-        <li><code class="pg-docs-inline">traceloop_search</code> — find components by use case, tag or name, optionally inside one category (<code class="pg-docs-inline">group</code>).</li>
-        <li><code class="pg-docs-inline">traceloop_get_component</code> — one demo's real usage code and option list.</li>
-        <li><code class="pg-docs-inline">traceloop_get_loader</code> — a style's API: options, defaults, controller methods.</li>
-        <li><code class="pg-docs-inline">traceloop_list_styles</code> — the thirteen functional categories with counts, then every style's API.</li>
-        <li><code class="pg-docs-inline">traceloop_list_categories</code> — the block categories (Dashboard, Pricing, …) and their counts.</li>
-      </ul>
-      <div class="pg-docs-code"><button type="button" class="pg-docs-code-copy" data-copy-code aria-label="Copy code"><span class="pg-docs-copy-icon"><span class="pg-docs-copy-icon-a"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg></span><span class="pg-docs-copy-icon-b"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span></button><pre><code>{
-  "mcpServers": {
-    "traceloop": {
-      "command": "node",
-      "args": ["&lt;path&gt;/traceloop/mcp/dist/index.js"]
-    }
-  }
-}</code></pre></div>
-      <p class="pg-docs-p"><a href="mcp.html">The full setup guide for each client →</a></p>
-    </section>
-
     <section class="pg-docs-section" id="docs-motion">
       <h3 class="pg-docs-h2">Loaders &amp; Motion</h3>
       <p class="pg-docs-p">Which family a job belongs to, how controllers are driven, and the rules that keep continuous motion from becoming decoration.</p>
@@ -380,6 +359,12 @@ nav.to(2);          // crawl the underline to the third tab</code></pre></div>
       <h3 class="pg-docs-h2">Micro animations</h3>
       <p class="pg-docs-p">The standard micro-interaction patterns a motion library is expected to cover, cross-checked against the catalog — shipped styles named, real gaps flagged as candidates.</p>
       <div id="pg-docs-micro-body"><p class="pg-docs-loading">Loading the checklist…</p></div>
+    </section>
+
+    <section class="pg-docs-section" id="docs-mcp">
+      <h3 class="pg-docs-h2">MCP server</h3>
+      <p class="pg-docs-p">Give coding agents the whole catalog: install, connect Claude Desktop, Claude Code, free-pi or any stdio client, the four tools, and troubleshooting.</p>
+      <div id="pg-docs-mcp-body"><p class="pg-docs-loading">Loading the guide…</p></div>
     </section>
 
     <section class="pg-docs-section" id="docs-links">
@@ -620,10 +605,10 @@ nav.to(2);          // crawl the underline to the third tab</code></pre></div>
 
 
 
-<script src="configs.bundle.js?v=mx6alj94"></script>
+<script src="configs.bundle.js?v=mx6fmx3g"></script>
 <script src="../catalog/groups.js?v=20261212"></script>
 <script src="../catalog/block-groups.js?v=20261202"></script>
-<script src="styles.bundle.js?v=mx6alj94"></script>
+<script src="styles.bundle.js?v=mx6fmx3g"></script>
 <script src="js/pg-data.js?v=20261212"></script>
 <script src="js/pg-sections.js?v=20261211"></script>
 <script src="js/pg-interact.js?v=20261208"></script>
