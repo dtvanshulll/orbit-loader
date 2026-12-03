@@ -152,7 +152,11 @@ body.pg-docs-open .pg-footer { display: none; }
   max-width: 1180px;
   margin: 0 auto;
   padding: 0 24px 96px;
-  align-items: start;
+  /* NO align-items:start, deliberately: it shrinks the rail's grid track
+     to the rail's own height, which leaves its position:sticky zero
+     travel — the rail scrolled away entirely while reading a long pane
+     (the sidebar text went fully gone). The rail must stretch to the
+     row height so sticky has room to hold it under the header. */
 }
 
 /* ---- docs rail ---- */
