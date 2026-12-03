@@ -32,17 +32,19 @@
      the Loaders & Motion guide (the map, lifecycle and rules), then the
      per-style reference. The guide renders without its own "see it
      running" buttons — it is documentation, not a demo shelf. */
+  /* MCP sits directly under Start here: the first thing an agent-minded
+     reader needs is how to point their tool at this catalog. */
   var SOURCES = [
-    { url: "../docs/STYLES-UI.md", target: "pg-docs-ui-body", group: "Components",
+    { url: "../docs/MCP.md", target: "pg-docs-mcp-body", group: "MCP server",
+      icon: "plug", demo: false },
+    { url: "../docs/STYLES-UI.md", target: "pg-docs-ui-body", group: "UI styles",
       icon: "components", demo: true },
     { url: "../docs/STYLES-MOTION.md", target: "pg-docs-motion-body", group: "Loaders & Motion",
       icon: "loaderCircle", demo: false },
-    { url: "../docs/STYLES.md", target: "pg-docs-loaders-body", group: "Loaders (per-style)",
+    { url: "../docs/STYLES.md", target: "pg-docs-loaders-body", group: "Loader reference",
       icon: "route", demo: true },
     { url: "../docs/MICRO-ANIMATIONS.md", target: "pg-docs-micro-body", group: "Micro animations",
-      icon: "sparkles", demo: false },
-    { url: "../docs/MCP.md", target: "pg-docs-mcp-body", group: "MCP server",
-      icon: "plug", demo: false }
+      icon: "sparkles", demo: false }
   ];
 
   function esc(s) {
@@ -203,14 +205,13 @@
 
     if (!navHost) return;
     var baseLinks = [
-      { name: "Start here", id: "docs-start" },
-      { name: "MCP server", id: "docs-mcp" }
+      { name: "Installation", id: "docs-start" }
     ];
 
     if (!global.fetch) {
       fail("pg-docs-loaders-body", "This browser cannot fetch the reference files.");
       fail("pg-docs-ui-body", "This browser cannot fetch the reference files.");
-      PG.docsBuildNav(navHost, [{ label: "Getting started", links: baseLinks }], rail);
+      PG.docsBuildNav(navHost, [{ label: "Install", links: baseLinks }], rail);
       if (!(PG.docsActivateFromHash && PG.docsActivateFromHash())) {
         PG.docsActivate("docs-start");
       }
@@ -218,7 +219,7 @@
     }
 
     Promise.all(SOURCES.map(loadSource)).then(function (results) {
-      var groups = [{ label: "Getting started", links: baseLinks }];
+      var groups = [{ label: "Install", links: baseLinks }];
       for (var i = 0; i < results.length; i++) {
         groups.push({ label: results[i].label, links: results[i].links });
       }

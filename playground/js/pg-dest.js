@@ -86,8 +86,13 @@
     if (name === "home") body.classList.add("pg-intro");
     else body.classList.remove("pg-intro");
     if (name !== "home" && name !== "docs") body.classList.add("pg-dest-" + name);
-    if (name === "docs") body.classList.add("pg-docs-open");
-    else body.classList.remove("pg-docs-open");
+    if (name === "docs") {
+      body.classList.add("pg-docs-open");
+      /* Opening Docs guarantees a visible page (see pg-docs-nav.js). */
+      if (PG.docsEnsureOpen) PG.docsEnsureOpen();
+    } else {
+      body.classList.remove("pg-docs-open");
+    }
 
     // The catalog's intro line follows the destination.
     var head = document.getElementById("pg-dest-head");

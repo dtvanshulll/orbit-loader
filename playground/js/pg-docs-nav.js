@@ -183,8 +183,22 @@
     return activate(id);
   }
 
+  /* Last-resort guarantee: whenever the docs destination opens, some
+     page must be visible. If activation was ever lost (a stale module
+     mix, an interrupted boot, a pane left hidden by a failed swap),
+     opening Docs re-activates the hash pane or Start here. A blank docs
+     destination is the one state this page must never reach. */
+  function ensureOpen() {
+    var host = global.document.querySelector(".pg-docs");
+    if (!host) return;
+    var openPane = host.querySelector(".pg-docs-pane.is-active, .pg-docs-section.is-active");
+    if (openPane && openPane.offsetHeight > 0) return;
+    if (!activateFromHash()) activate("docs-start");
+  }
+
   PG.docsBuildNav = buildNav;
   PG.docsPanify = panify;
   PG.docsActivate = activate;
   PG.docsActivateFromHash = activateFromHash;
+  PG.docsEnsureOpen = ensureOpen;
 })(typeof window !== "undefined" ? window : this);
