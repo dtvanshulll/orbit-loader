@@ -30,7 +30,11 @@
   // shimmer is ambient too: a shine that runs while the card is on screen
   // is an attention state (a "live" button, a recommended tier), not a
   // scripted demo — freezing it left those blocks looking static.
-  var AMBIENT = { orbit: 1, dot: 1, pulse: 1, chase: 1, ripple: 1, typing: 1, handshake: 1, skeleton: 1, marquee: 1, shimmer: 1 };
+  var AMBIENT = { orbit: 1, dot: 1, pulse: 1, chase: 1, ripple: 1, typing: 1, handshake: 1, skeleton: 1, marquee: 1, shimmer: 1,
+    /* textilluminate is scroll-driven: its input is the reader's own
+       scrolling, which exists on this page — gating it froze the sentence
+       fully lit and the effect never demonstrated. */
+    textilluminate: 1 };
 
   /* Styles whose *entrance is their resting state*: they are one-shot,
    * but if they do not play on arrival the card is empty (a flip card
@@ -42,7 +46,11 @@
   // then hold. Reveal enters on first view by definition, and text rotate is
   // a live slot — silencing either would leave a blank or frozen card.
   var ARRIVAL = { flip: 1, typewriter: 1, countup: 1, avatar: 1, reveal: 1, textrotate: 1, beams: 1,
-    ticker: 1, countdown: 1, quotefade: 1, progressring: 1 };
+    ticker: 1, countdown: 1, quotefade: 1, progressring: 1,
+    /* textmask: the mask travelling across the words IS the demo — gated
+       silence left the card as plain text with no effect at all
+       ("nothing happening"). */
+    textmask: 1 };
 
   /** True when this card must wait for the user (Components, Blocks). */
   function gates(cfg) {

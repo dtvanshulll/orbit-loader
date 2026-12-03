@@ -365,9 +365,6 @@
       pressable(x.el, function () { x.c.play(); }, "Celebrate");
       x.btn("Celebrate", function () { x.c.play(); }, "Burst the confetti");
     },
-    readmore: function (x) {
-      pressable(x.el, function () { x.c.toggle(); }, "Toggle the disclosure");
-    },
     waveform: function (x) {
       pressable(x.el, function () {
         if (x.c.value() >= 1) x.c.progress(0);
